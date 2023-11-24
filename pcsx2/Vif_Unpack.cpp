@@ -347,10 +347,14 @@ _vifT int nVifUnpack(const u8* data)
 		v.bSize = 0;
 		return ret;
 	}
+
 	s32 size = ret << 2;
+	int num_transferred = 0;
 
 	if (ret == vif.tag.size) // Full Transfer
 	{
+		num_transferred = vifRegs.num;
+
 		if (v.bSize) // Last transfer was partial
 		{
 			memcpy(&v.buffer[v.bSize], data, size);
@@ -394,14 +398,23 @@ _vifT int nVifUnpack(const u8* data)
 
 		if (!isFill)
 		{
-			vifRegs.num -= (size / vSize);
+			num_transferred = (size / vSize);
 		}
 		else
 		{
 			int dataSize = (size / vSize);
-			vifRegs.num = vifRegs.num - (((dataSize / vifRegs.cycle.cl) * (vifRegs.cycle.wl - vifRegs.cycle.cl)) + dataSize);
+			num_transferred = (((dataSize / vifRegs.cycle.cl) * (vifRegs.cycle.wl - vifRegs.cycle.cl)) + dataSize);
 		}
+
+		vifRegs.num -= num_transferred;
 	}
+
+	// If the amount unpacked is larger than the DMA we need to consider the extra data in quads.
+	const int extra = std::max(0, (num_transferred - static_cast<int>(ret >> 2)) * 2); // ret is 32bit.
+	if (idx)
+		g_vif1Cycles += extra;
+	else
+		g_vif0Cycles += extra;
 
 	return ret;
 }
