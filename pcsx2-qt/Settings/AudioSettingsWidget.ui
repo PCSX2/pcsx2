@@ -163,7 +163,7 @@
         <item>
          <widget class="QSlider" name="outputLatencyMS">
           <property name="minimum">
-           <number>15</number>
+           <number>1</number>
           </property>
           <property name="maximum">
            <number>200</number>
@@ -193,13 +193,6 @@
           </property>
           <property name="icon">
            <iconset theme="restart-line"/>
-          </property>
-         </widget>
-        </item>
-        <item>
-         <widget class="QCheckBox" name="outputLatencyMinimal">
-          <property name="text">
-           <string>Minimal</string>
           </property>
          </widget>
         </item>
@@ -415,7 +408,6 @@
   <tabstop>resetBufferMS</tabstop>
   <tabstop>outputLatencyMS</tabstop>
   <tabstop>resetOutputLatencyMS</tabstop>
-  <tabstop>outputLatencyMinimal</tabstop>
   <tabstop>standardVolume</tabstop>
   <tabstop>resetStandardVolume</tabstop>
   <tabstop>fastForwardVolume</tabstop>
