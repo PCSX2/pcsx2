@@ -535,6 +535,14 @@ bool GSDeviceVK::SelectDeviceExtensions(ExtensionList* extension_list, bool enab
 #endif
 	const bool rasterization_order_attachment_access = SupportsExtension(VK_EXT_RASTERIZATION_ORDER_ATTACHMENT_ACCESS_EXTENSION_NAME, false);
 
+	if (GSConfig.ExtendedDynamicStateVK)
+	{
+		m_optional_extensions.vk_ext_extended_dynamic_state =
+			SupportsExtension(VK_EXT_EXTENDED_DYNAMIC_STATE_EXTENSION_NAME, false);
+		m_optional_extensions.vk_ext_extended_dynamic_state3 =
+			SupportsExtension(VK_EXT_EXTENDED_DYNAMIC_STATE_3_EXTENSION_NAME, false);
+	}
+
 	m_optional_extensions.vk_ext_provoking_vertex = SupportsExtension(VK_EXT_PROVOKING_VERTEX_EXTENSION_NAME, false);
 	m_optional_extensions.vk_ext_line_rasterization = SupportsExtension(VK_EXT_LINE_RASTERIZATION_EXTENSION_NAME, false);
 	m_optional_extensions.vk_ext_rasterization_order_attachment_access = rasterization_order_attachment_access;
@@ -731,6 +739,10 @@ bool GSDeviceVK::CreateDevice(VkSurfaceKHR surface, bool enable_validation_layer
 	// VK_EXT_swapchain_maintenance1 types/enums are aliases of VK_KHR_swapchain_maintenance1 types/enums.
 	VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR swapchain_maintenance1_feature = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR};
 	VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT fragment_shader_interlock_ext_feature = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT};
+	VkPhysicalDeviceExtendedDynamicStateFeaturesEXT extended_dynamic_state_feature = {
+		VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT };
+	VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extended_dynamic_state3_feature = {
+		VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT };
 
 	if (m_optional_extensions.vk_khr_synchronization2)
 	{
@@ -770,6 +782,21 @@ bool GSDeviceVK::CreateDevice(VkSurfaceKHR surface, bool enable_validation_layer
 	{
 		fragment_shader_interlock_ext_feature.fragmentShaderPixelInterlock = VK_TRUE;
 		Vulkan::AddPointerToChain(&device_info, &fragment_shader_interlock_ext_feature);
+	}
+	if (GSConfig.ExtendedDynamicStateVK)
+	{
+		if (m_optional_extensions.vk_ext_extended_dynamic_state)
+		{
+			extended_dynamic_state_feature.extendedDynamicState = VK_TRUE;
+			Vulkan::AddPointerToChain(&device_info, &extended_dynamic_state_feature);
+		}
+		if (m_optional_extensions.vk_ext_extended_dynamic_state3)
+		{
+			extended_dynamic_state3_feature.extendedDynamicState3ColorBlendEnable = VK_TRUE;
+			extended_dynamic_state3_feature.extendedDynamicState3ColorBlendEquation = VK_TRUE;
+			extended_dynamic_state3_feature.extendedDynamicState3ColorWriteMask = VK_TRUE;
+			Vulkan::AddPointerToChain(&device_info, &extended_dynamic_state3_feature);
+		}
 	}
 
 	VkResult res = vkCreateDevice(m_physical_device, &device_info, nullptr, &m_device);
@@ -847,6 +874,10 @@ bool GSDeviceVK::ProcessDeviceExtensions()
 	VkPhysicalDeviceSwapchainMaintenance1FeaturesKHR swapchain_maintenance1_feature = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_SWAPCHAIN_MAINTENANCE_1_FEATURES_KHR};
 	VkPhysicalDeviceAttachmentFeedbackLoopLayoutFeaturesEXT attachment_feedback_loop_feature = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_ATTACHMENT_FEEDBACK_LOOP_LAYOUT_FEATURES_EXT};
 	VkPhysicalDeviceFragmentShaderInterlockFeaturesEXT fragment_shader_interlock_ext_feature = {VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_FRAGMENT_SHADER_INTERLOCK_FEATURES_EXT};
+	VkPhysicalDeviceExtendedDynamicStateFeaturesEXT extended_dynamic_state_feature = {
+		VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_FEATURES_EXT };
+	VkPhysicalDeviceExtendedDynamicState3FeaturesEXT extended_dynamic_state3_feature = {
+		VK_STRUCTURE_TYPE_PHYSICAL_DEVICE_EXTENDED_DYNAMIC_STATE_3_FEATURES_EXT };
 
 	// add in optional feature structs
 	if (m_optional_extensions.vk_khr_synchronization2)
@@ -863,6 +894,17 @@ bool GSDeviceVK::ProcessDeviceExtensions()
 		Vulkan::AddPointerToChain(&features2, &swapchain_maintenance1_feature);
 	if (m_optional_extensions.vk_ext_fragment_shader_interlock)
 		Vulkan::AddPointerToChain(&features2, &fragment_shader_interlock_ext_feature);
+	if (GSConfig.ExtendedDynamicStateVK)
+	{
+		if (m_optional_extensions.vk_ext_extended_dynamic_state)
+		{
+			Vulkan::AddPointerToChain(&features2, &extended_dynamic_state_feature);
+		}
+		if (m_optional_extensions.vk_ext_extended_dynamic_state3)
+		{
+			Vulkan::AddPointerToChain(&features2, &extended_dynamic_state3_feature);
+		}
+	}
 
 	// query
 	vkGetPhysicalDeviceFeatures2(m_physical_device, &features2);
@@ -950,6 +992,17 @@ bool GSDeviceVK::ProcessDeviceExtensions()
 	m_optional_extensions.vk_swapchain_maintenance1 &= !!swapchain_maintenance1_feature.swapchainMaintenance1;
 	m_optional_extensions.vk_ext_fragment_shader_interlock &= !!fragment_shader_interlock_ext_feature.fragmentShaderPixelInterlock;
 
+	if (GSConfig.ExtendedDynamicStateVK)
+	{
+		m_optional_extensions.vk_ext_extended_dynamic_state &=
+			(extended_dynamic_state_feature.extendedDynamicState == VK_TRUE);
+
+		m_optional_extensions.vk_ext_extended_dynamic_state3 &=
+			extended_dynamic_state3_feature.extendedDynamicState3ColorBlendEnable &&
+			extended_dynamic_state3_feature.extendedDynamicState3ColorBlendEquation &&
+			extended_dynamic_state3_feature.extendedDynamicState3ColorWriteMask;
+	}
+
 	Console.WriteLn("VK_%s_swapchain_maintenance1 is %s",
 		m_optional_extensions.vk_swapchain_maintenance1_is_khr ? "KHR" : "EXT",
 		m_optional_extensions.vk_swapchain_maintenance1 ? "supported" : "NOT supported");
@@ -968,6 +1021,12 @@ bool GSDeviceVK::ProcessDeviceExtensions()
 	PRINT_EXTENSION("VK_EXT_memory_budget",                                 vk_ext_memory_budget);
 	PRINT_EXTENSION("VK_KHR_driver_properties",                             vk_khr_driver_properties);
 	PRINT_EXTENSION("VK_EXT_calibrated_timestamps",                         vk_ext_calibrated_timestamps);
+	if (GSConfig.ExtendedDynamicStateVK)
+	{
+		PRINT_EXTENSION("VK_EXT_extended_dynamic_state",                      vk_ext_extended_dynamic_state);
+		PRINT_EXTENSION("VK_EXT_extended_dynamic_state3",                     vk_ext_extended_dynamic_state3);
+	}
+
 
 #undef PRINT_EXTENSION
 	return true;
@@ -5370,6 +5429,20 @@ VkPipeline GSDeviceVK::CreateTFXPipeline(const PipelineSelector& p)
 	gpb.SetDynamicViewportAndScissorState();
 	gpb.AddDynamicState(VK_DYNAMIC_STATE_BLEND_CONSTANTS);
 	gpb.AddDynamicState(VK_DYNAMIC_STATE_LINE_WIDTH);
+	if (UseExtendedDynamicState())
+	{
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_COLOR_BLEND_ENABLE_EXT);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_COLOR_BLEND_EQUATION_EXT);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_COLOR_WRITE_MASK_EXT);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_DEPTH_TEST_ENABLE);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_DEPTH_WRITE_ENABLE);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_DEPTH_COMPARE_OP);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_STENCIL_TEST_ENABLE);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_STENCIL_OP);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_STENCIL_COMPARE_MASK);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_STENCIL_WRITE_MASK);
+		gpb.AddDynamicState(VK_DYNAMIC_STATE_STENCIL_REFERENCE);
+	}
 
 	// Shaders
 	gpb.SetVertexShader(vs);
@@ -5629,6 +5702,11 @@ void GSDeviceVK::InvalidateCachedState()
 	m_tfx_texture_descriptor_set = VK_NULL_HANDLE;
 	m_tfx_rt_descriptor_set = VK_NULL_HANDLE;
 	m_utility_descriptor_set = VK_NULL_HANDLE;
+
+	if (UseExtendedDynamicState())
+	{
+		m_tfx_extended_dynamic_state = {};
+	}
 }
 
 void GSDeviceVK::SetIndexBuffer(VkBuffer buffer)
@@ -6117,7 +6195,8 @@ bool GSDeviceVK::ApplyTFXState(PipelineLayout layout, bool already_execed)
 	{
 		bool was_tfx = m_current_pipeline_layout == PipelineLayout::TFX || m_current_pipeline_layout == PipelineLayout::TFXROV;
 		m_current_pipeline_layout = layout;
-		flags |= DIRTY_FLAG_TFX_TEXTURES;
+		// TODO: EDS likely doesn't have to be reset because of the pipeline layout change.
+		flags |= DIRTY_FLAG_TFX_TEXTURES | DIRTY_TFX_EDS_STATE;
 		if (!was_tfx) // Pipeline layout compatibility rules say these don't have to be updated when swapping between ROV and non-ROV TFX.
 			flags |= DIRTY_FLAG_TFX_UBO | DIRTY_FLAG_VS_PUSH_CONSTANTS;
 
@@ -6221,6 +6300,78 @@ bool GSDeviceVK::ApplyTFXState(PipelineLayout layout, bool already_execed)
 		{
 			dsub.Update(m_device);
 			vkCmdBindDescriptorSets(cmdbuf, VK_PIPELINE_BIND_POINT_GRAPHICS, vklayout, 1, 1, &m_tfx_texture_descriptor_set, 0, nullptr);
+		}
+	}
+
+	if (UseExtendedDynamicState())
+	{
+		if (flags & DIRTY_FLAG_TFX_EDS_COLOR_BLEND)
+		{
+			if (m_tfx_extended_dynamic_state.date_primid_init)
+			{
+				VkColorBlendEquationEXT vk_blend_eqn = { VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO,
+					VK_BLEND_OP_MIN, VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO, VK_BLEND_OP_ADD };
+				VkBool32 vk_enable = true;
+				vkCmdSetColorBlendEquationEXT(cmdbuf, 0, 1, &vk_blend_eqn);
+				vkCmdSetColorBlendEnableEXT(cmdbuf, 0, 1, &vk_enable);
+			}
+			else if (m_tfx_extended_dynamic_state.bs.enable)
+			{
+				const GSHWDrawConfig::BlendState& bs = m_tfx_extended_dynamic_state.bs;
+				VkColorBlendEquationEXT vk_blend_eqn = { s_vk_blend_factors[bs.src_factor], s_vk_blend_factors[bs.dst_factor],
+					s_vk_blend_ops[bs.op], s_vk_blend_factors[bs.src_factor_alpha], s_vk_blend_factors[bs.dst_factor_alpha],
+					VK_BLEND_OP_ADD };
+				VkBool32 vk_enable = true;
+				vkCmdSetColorBlendEquationEXT(cmdbuf, 0, 1, &vk_blend_eqn);
+				vkCmdSetColorBlendEnableEXT(cmdbuf, 0, 1, &vk_enable);
+			}
+			else
+			{
+				VkColorBlendEquationEXT vk_blend_eqn = { VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO, VK_BLEND_OP_ADD,
+					VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO, VK_BLEND_OP_ADD };
+				VkBool32 vk_enable = false;
+				vkCmdSetColorBlendEquationEXT(cmdbuf, 0, 1, &vk_blend_eqn);
+				vkCmdSetColorBlendEnableEXT(cmdbuf, 0, 1, &vk_enable);
+			}
+		}
+
+		if (flags & DIRTY_FLAG_TFX_EDS_COLOR_MASK)
+		{
+			if (m_tfx_extended_dynamic_state.date_primid_init)
+			{
+				VkColorComponentFlags vk_color_mask = VK_COLOR_COMPONENT_R_BIT;
+				vkCmdSetColorWriteMaskEXT(cmdbuf, 0, 1, &vk_color_mask);
+			}
+			else
+			{
+				VkColorComponentFlags vk_color_mask =
+					static_cast<VkColorComponentFlags>(m_tfx_extended_dynamic_state.cms.wrgba);
+				vkCmdSetColorWriteMaskEXT(cmdbuf, 0, 1, &vk_color_mask);
+			}
+		}
+
+		if (flags & DIRTY_FLAG_TFX_EDS_DEPTH)
+		{
+			vkCmdSetDepthTestEnableEXT(cmdbuf, true);
+			vkCmdSetDepthCompareOpEXT(cmdbuf, s_vk_compare_ops[m_tfx_extended_dynamic_state.dss.ztst]);
+			vkCmdSetDepthWriteEnableEXT(cmdbuf, m_tfx_extended_dynamic_state.dss.zwe);
+		}
+
+		if (flags & DIRTY_FLAG_TFX_EDS_STENCIL)
+		{
+			if (m_tfx_extended_dynamic_state.dss.date)
+			{
+				const VkStencilOpState& sos = GetDATEStencilOpState(m_tfx_extended_dynamic_state.dss.date_one);
+				vkCmdSetStencilOpEXT(cmdbuf, VK_STENCIL_FACE_FRONT_AND_BACK, sos.failOp, sos.passOp, sos.depthFailOp, sos.compareOp);
+				vkCmdSetStencilCompareMask(cmdbuf, VK_STENCIL_FACE_FRONT_AND_BACK, 1);
+				vkCmdSetStencilWriteMask(cmdbuf, VK_STENCIL_FACE_FRONT_AND_BACK, 1);
+				vkCmdSetStencilReference(cmdbuf, VK_STENCIL_FACE_FRONT_AND_BACK, 1);
+				vkCmdSetStencilTestEnableEXT(cmdbuf, true);
+			}
+			else
+			{
+				vkCmdSetStencilTestEnableEXT(cmdbuf, false);
+			}
 		}
 	}
 
@@ -6988,6 +7139,58 @@ void GSDeviceVK::UpdateHWPipelineSelector(const DrawPassConfig& config, Pipeline
 		pipe.bs = {};
 		pipe.ps.no_color1 = true;
 	}
+	
+	if (UseExtendedDynamicState())
+	{
+		// Update pipeline's dynamic state.
+		SetTFXExtendedDynamicState(depth, blend, colormask, IsDATEModePrimIDInit(ps.date));
+
+		// Clear the pipeline selector thats we don't use to defaults.
+		pipe.dss = GSHWDrawConfig::DepthStencilSelector();
+		pipe.bs = GSHWDrawConfig::BlendState();
+		pipe.cms = GSHWDrawConfig::ColorMaskSelector();
+	}
+}
+
+void GSDeviceVK::SetTFXExtendedDynamicState(
+	const GSHWDrawConfig::DepthStencilSelector& dss, const GSHWDrawConfig::BlendState& bs,
+	const GSHWDrawConfig::ColorMaskSelector& cms, bool date_primid_init)
+{
+	// Stencil
+	if (m_tfx_extended_dynamic_state.dss.date != dss.date ||
+		m_tfx_extended_dynamic_state.dss.date_one != dss.date_one)
+	{
+		m_dirty_flags |= DIRTY_FLAG_TFX_EDS_STENCIL;
+	}
+
+	// Depth
+	if (m_tfx_extended_dynamic_state.dss.ztst != dss.ztst ||
+		m_tfx_extended_dynamic_state.dss.zwe != dss.zwe)
+	{
+		m_dirty_flags |= DIRTY_FLAG_TFX_EDS_DEPTH;
+	}
+
+	// Blending
+	if (m_tfx_extended_dynamic_state.date_primid_init != date_primid_init)
+	{
+		m_dirty_flags |= DIRTY_FLAG_TFX_EDS_COLOR_BLEND;
+		m_dirty_flags |= DIRTY_FLAG_TFX_EDS_COLOR_MASK;
+	}
+	if (m_tfx_extended_dynamic_state.bs.key != bs.key)
+	{
+		m_dirty_flags |= DIRTY_FLAG_TFX_EDS_COLOR_BLEND;
+	}
+
+	// Color mask
+	if (m_tfx_extended_dynamic_state.cms.key != cms.key)
+	{
+		m_dirty_flags |= DIRTY_FLAG_TFX_EDS_COLOR_MASK;
+	}
+
+	m_tfx_extended_dynamic_state.dss = dss;
+	m_tfx_extended_dynamic_state.bs = bs;
+	m_tfx_extended_dynamic_state.cms = cms;
+	m_tfx_extended_dynamic_state.date_primid_init = date_primid_init;
 }
 
 void GSDeviceVK::UploadHWDrawVerticesAndIndices(GSHWDrawConfig& config)
