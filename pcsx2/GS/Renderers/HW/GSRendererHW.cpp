@@ -6453,6 +6453,11 @@ void GSRendererHW::DetermineBarriers(GSTextureCache::Target* rt, GSTextureCache:
 		m_conf.drawlist = &m_drawlist;
 		m_conf.drawlist_bbox = &m_drawlist_bbox;
 	}
+	if (m_conf.blend_multi_pass.require_full_barrier && features.feedback_loops())
+	{
+		ComputeDrawlistGetSize(rt->m_scale);
+		m_conf.drawlist = &m_drawlist;
+	}
 }
 
 void GSRendererHW::EmulateDither()
@@ -7131,15 +7136,50 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 	// Primitives don't overlap.
 	const bool no_prim_overlap = (m_prim_overlap == PRIM_OVERLAP_NO);
 
-	// HW blend can be done in multiple passes when there's no overlap.
-	// Blend multi pass is only useful when texture barriers aren't supported.
-	// Speed wise Texture barriers > blend multi pass > texture copies.
-	const bool blend_multi_pass_support = !features.texture_barrier && no_prim_overlap && is_basic_blend && COLCLAMP.CLAMP;
-	const bool bmix1_multi_pass1 = blend_multi_pass_support && blend_mix1 && (alpha_c0_high_max_one || alpha_c2_high_one) && m_conf.ps.blend_d == 2;
-	const bool bmix1_multi_pass2 = blend_multi_pass_support && (blend_flag & BLEND_MIX1) && m_conf.ps.blend_b == m_conf.ps.blend_d && !m_conf.ps.dither && alpha_high_one;
-	const bool bmix3_multi_pass = blend_multi_pass_support && blend_mix3 && !m_conf.ps.dither && alpha_high_one;
-	// We don't want to enable blend mix if we are doing a multi pass, it's useless.
-	blend_mix &= !(bmix1_multi_pass1 || bmix1_multi_pass2 || bmix3_multi_pass);
+	// HW blend can be done in multiple passes instead of using texture copies.
+	// Get a list of supported formulas from BLEND_MIX that can be done in blend multipass.
+	const bool bmix1_multi_pass1 = blend_mix1 && (alpha_c0_high_max_one || alpha_c2_high_one) && m_conf.ps.blend_d == 2;
+	const bool bmix1_multi_pass2 = !!(blend_flag & BLEND_MIX1) && m_conf.ps.blend_b == m_conf.ps.blend_d && alpha_high_one;
+	const bool bmix3_multi_pass =  blend_mix3 && alpha_high_one;
+	// Get a list of supported formulas from BLEND_HW that can be done in blend multipass.
+	const bool complex_alpha_test = m_cached_ctx.TEST.ATE && m_cached_ctx.TEST.ATST != ATST_ALWAYS && m_cached_ctx.TEST.ATST != ATST_NEVER && m_cached_ctx.TEST.AFAIL != AFAIL_KEEP;
+	bool blend_multi_pass_support =
+		// Blend multi pass is only useful when texture barriers aren't supported.
+		// Speed wise Texture barriers > blend multi pass > texture copies.
+		!features.texture_barrier &&
+		// No barriers were previously enabled, such as fbmask, date, shuffles, blend_ad_alpha_masked.
+		!(m_conf.require_one_barrier || m_conf.require_full_barrier) &&
+		// Enable blend multipass for the following formulas such as BLEND_MIX1,BLEND_MIX3, BLEND_HW1, BLEND_HW3 to BLEND_HW9.
+		(bmix1_multi_pass1 || bmix1_multi_pass2 || bmix3_multi_pass || (blend_ad && !!(blend_flag & (BLEND_HW1))) || !!(blend_flag & (BLEND_HW3 | BLEND_HW4 | BLEND_HW5 | BLEND_HW6 | BLEND_HW7 | BLEND_HW8 | BLEND_HW9))) &&
+		// No colclip as there is precision loss, maybe the shaders could be fine tuned but for now no.
+		COLCLAMP.CLAMP &&
+		// We can make blend multipass work with alpha test but will need more complex work so enable it only if the second pass doesn't write color.
+		(!complex_alpha_test || m_conf.alpha_test == GSHWDrawConfig::AlphaTestMode::SIMPLE_FB_ONLY || m_conf.alpha_test == GSHWDrawConfig::AlphaTestMode::SIMPLE_RGB_ONLY || m_cached_ctx.TEST.AFAIL == AFAIL_ZB_ONLY) &&
+		// Same goes with date one with no overlap, it can work but let's not make it more complex and exclude it instead,
+		// to make date/stencil_one work we need to keep the stencil on the first pass aka disable stencil_one on the first pass, then enable it on second,
+		// however you still need the copy for the initial stencil date setup so you're better off using date barrier which will be faster anyway.
+		// Also no primid date, haven't worked out the best approach to make sure it properly works.
+		!(date_options.stencil_one || date_options.primid) &&
+		// No dithering except for BLEND_HW 4, 6, 8 as it's been properly adjusted.
+		// For reference bmix1_multi_pass2, bmix3_multi_pass are also dither draws.
+		// Needs to be investigated if we can extend dithering more.
+		(!m_conf.ps.dither || !!(blend_flag & (BLEND_HW4 | BLEND_HW6 | BLEND_HW8))) &&
+		// No PABE as it's too complex to implement, it's possible to implement just a pain.
+		!PABE &&
+		// No RTA alpha correction except on the following formula.
+		(alpha_c1_high_no_rta_correct || !!(blend_flag & BLEND_HW8)) &&
+		// Enable blend multipass when there's no overlap or when multidraw fb copy is supported, just so blend levels are consistent accross renderers.
+		(no_prim_overlap || features.multidraw_fb_copy) &&
+		// Let's check when blend multipass can fully replace sw blending:
+		// If destination format is 16-bit then we don't need to worry about bits being masked or dithering.
+		// On 16-bit destination format Ad blends are fine only if we are subtracting in the equation since Alpha won't be above 128.
+		// On 16-bit destination format As, Af blends are fine only if we are subtracting and the Alpha is 128 or less.
+		((m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16) || ((blend_ad || alpha_eq_less_one || alpha_eq_one) && blend.op != GSDevice::OP_ADD));
+
+	// Clear color blending setup. Depending on the alpha, format, formula we can fully hw emulate it.
+	const bool blend_hw1 = !!(blend_flag & (BLEND_HW1) && (alpha_eq_less_one || (!blend_ad && m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16) || alpha_c1_high_no_rta_correct));
+	const bool blend_hw2 = !!(blend_flag & (BLEND_HW2) && (alpha_eq_less_one || m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16));
+	const bool blend_hw1_hw2 = blend_hw1 || blend_hw2;
 
 	const bool one_barrier = m_conf.require_one_barrier || blend_ad_alpha_masked;
 	// Condition 1: Require full sw blend for full barrier.
@@ -7149,13 +7189,6 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 	const bool prefer_sw_blend = (features.feedback_loops() && m_conf.require_full_barrier) || (m_conf.require_one_barrier && (no_prim_overlap || m_channel_shuffle)) || m_conf.ps.shuffle || (no_prim_overlap && (m_conf.tex == m_conf.rt));
 	const bool free_blend = blend_non_recursive // Free sw blending, doesn't require barriers or reading fb
 	                        || accumulation_blend; // Mix of hw/sw blending
-
-	// Warning no break on purpose
-	// Note: the [[fallthrough]] attribute tell compilers not to complain about not having breaks.
-	bool sw_blending = false;
-	// Try to lower sw blend on dx11, try to use blend multipass if possible on basic blend.
-	const bool blend_multipass_group = blend_multi_pass_support && !features.texture_barrier &&
-		(bmix1_multi_pass1 || bmix1_multi_pass2 || bmix3_multi_pass || (blend_flag & (BLEND_HW3 | BLEND_HW4 | BLEND_HW5 | BLEND_HW6 | BLEND_HW7 | BLEND_HW8 | BLEND_HW9)));
 
 	const bool barriers_supported = features.feedback_loops();
 	const bool blend_requires_barrier =
@@ -7167,10 +7200,13 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 		// On fbfetch, one barrier is like full barrier.
 		|| (one_barrier && (no_prim_overlap || features.framebuffer_fetch))
 		// Blending with alpha > 1 will be wrong, except BLEND_HW2.
-		|| (!(blend_flag & BLEND_HW2) && !blend_multipass_group && (alpha_c2_high_one || alpha_c0_high_max_one) && no_prim_overlap)
+		|| (!blend_hw1_hw2 && (alpha_c2_high_one || alpha_c0_high_max_one) && no_prim_overlap)
 		// Ad blends are completely wrong without sw blend (Ad is 0.5 not 1 for 128). We can spare a barrier for it.
-		|| (blend_ad && !blend_multipass_group && no_prim_overlap && !new_rt_alpha_scale));
+		|| (blend_ad && !blend_hw1_hw2 && no_prim_overlap && !new_rt_alpha_scale));
 
+	// Warning no break on purpose
+	// Note: the [[fallthrough]] attribute tell compilers not to complain about not having breaks.
+	bool sw_blending = false;
 	switch (GSConfig.AccurateBlendingUnit)
 	{
 		case AccBlendLevel::Maximum:
@@ -7198,17 +7234,21 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 			color_dest_blend2 &= !(prefer_sw_blend || m_conf.ps.dither);
 			blend_zero_to_one_range &= !(prefer_sw_blend || m_conf.ps.dither);
 			accumulation_blend &= !prefer_sw_blend;
+			blend_multi_pass_support &= !prefer_sw_blend;
 			// Enable sw blending for barriers.
 			sw_blending |= blend_requires_barrier || prefer_sw_blend;
 			// Enable sw blending for free blending (non recursive, accumulation).
 			sw_blending |= free_blend;
-			// Do not run BLEND MIX if sw blending is already present, it's less accurate.
-			blend_mix &= !sw_blending;
+			// Do not run BLEND MIX if sw blending or blend multipass is already present, it's less accurate.
+			blend_mix &= !(sw_blending || blend_multi_pass_support);
 			sw_blending |= blend_mix;
 			[[fallthrough]];
 		case AccBlendLevel::Minimum:
 			// Enable sw blending for non recursive mode.
 			sw_blending |= blend_non_recursive;
+			// Replace sw blend with blend multipass if possible.
+			blend_multi_pass_support &= sw_blending;
+			sw_blending &= !blend_multi_pass_support;
 			break;
 	}
 
@@ -7533,7 +7573,6 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				blend.src = GSDevice::CONST_ONE;
 				blend.dst = GSDevice::CONST_ONE;
 				// Render pass 2: Blend the result (Cd) from render pass 1 with alpha range of 0-2.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_ALPHA_DST_FACTOR);
 				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_COLOR, (m_conf.ps.blend_c == 2) ? GSDevice::CONST_COLOR : GSDevice::SRC1_COLOR, GSDevice::OP_ADD, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, m_conf.ps.blend_c == 2, AFIX};
 			}
@@ -7547,7 +7586,6 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				blend.dst = GSDevice::SRC1_COLOR;
 				blend.op = GSDevice::OP_SUBTRACT;
 				// Render pass 2: Take result (Cd) from render pass 1 and double it.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_ONE_DST_FACTOR);
 				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_COLOR, GSDevice::CONST_ONE, blend_multi_pass.op, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
@@ -7561,7 +7599,6 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				blend.dst = GSDevice::SRC1_COLOR;
 				blend.op = GSDevice::OP_REV_SUBTRACT;
 				// Render pass 2: Take result (Cd) from render pass 1 and double it.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_ONE_DST_FACTOR);
 				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_COLOR, GSDevice::CONST_ONE, blend_multi_pass.op, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
@@ -7573,7 +7610,6 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				m_conf.ps.blend_hw = static_cast<u8>(HWBlendType::SRC_HALF_ONE_DST_FACTOR);
 				blend.dst = (m_conf.ps.blend_c == 1) ? GSDevice::DST_ALPHA : GSDevice::SRC1_COLOR;
 				// Render pass 2: Take result (Cd) from render pass 1 and double it.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_ONE_DST_FACTOR);
 				m_conf.blend_multi_pass.blend = {true, blend_multi_pass.src, GSDevice::CONST_ONE, blend_multi_pass.op, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
@@ -7581,10 +7617,13 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 			{
 				// Alpha = Ad.
 				// Cs*Alpha, Cs*Alpha + Cd, Cd - Cs*Alpha.
-				// Render pass 1: Do Cs*Alpha, Cs*Alpha + Cd or Cd - Cs*Alpha on first pass.
-				// Render pass 2: Take result (Cd) from render pass 1 and either add or rev subtract Cs*Alpha based on the blend operation.
-				m_conf.blend_multi_pass.enable = true;
-				m_conf.blend_multi_pass.blend = {true, blend_multi_pass.src, GSDevice::CONST_ONE, blend_multi_pass.op, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
+				// Render pass 1: Do the blend but halve the Cd using a const color factor of 0.5.
+				m_conf.ps.blend_c = (blend.dst == GSDevice::CONST_ONE) ? 2 : m_conf.ps.blend_c;
+				AFIX = (blend.dst == GSDevice::CONST_ONE) ? 64 : 0;
+				blend.dst = (blend.dst == GSDevice::CONST_ONE) ? GSDevice::CONST_COLOR : blend.dst;
+				// Render pass 2: Take result (Cd) from render pass 1 and double it.
+				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_ONE_DST_FACTOR);
+				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_COLOR, GSDevice::CONST_ONE, GSDevice::OP_ADD, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
 			else if ((alpha_c0_high_max_one || alpha_c2_high_one) && (blend_flag & BLEND_HW4))
 			{
@@ -7598,7 +7637,6 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				blend.dst = (m_conf.ps.blend_c == 2) ? GSDevice::CONST_COLOR : GSDevice::SRC1_COLOR;
 				blend.op = GSDevice::OP_ADD;
 				// Render pass 2: Add or subtract result of render pass 1(Cd) from Cs.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.dither = dither * GSConfig.Dithering;
 				m_conf.blend_multi_pass.blend = {true, blend_multi_pass.src, GSDevice::CONST_ONE, blend_multi_pass.op, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
@@ -7608,7 +7646,6 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				// Cd*Alpha - Cs*Alpha, Cs*Alpha - Cd*Alpha.
 				// Render pass 1: Do (Cd - Cs)*Alpha, (Cs - Cd)*Alpha or Cd*Alpha on first pass.
 				// Render pass 2: Take result (Cd) from render pass 1 and double it.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_ONE_DST_FACTOR);
 				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_COLOR, GSDevice::CONST_ONE, GSDevice::OP_ADD, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
@@ -7617,11 +7654,11 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				// Alpha = Ad.
 				// Cs + Cd*Alpha, Cs - Cd*Alpha.
 				// Render pass 1: Multiply Cs by 0.5, then do Cs + Cd*Alpha or Cs - Cd*Alpha.
+				// Also do dithering since we don't modify Cs with alpha.
 				m_conf.ps.blend_c = 2;
 				AFIX = 64;
 				blend.src = GSDevice::CONST_COLOR;
 				// Render pass 2: Take result (Cd) from render pass 1 and double it.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_ONE_DST_FACTOR);
 				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_COLOR, GSDevice::CONST_ONE, GSDevice::OP_ADD, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
@@ -7635,7 +7672,6 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				blend.dst = GSDevice::DST_ALPHA;
 				blend.op = GSDevice::OP_SUBTRACT;
 				// Render pass 2: Take result (Cd) from render pass 1 and double it.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_ONE_DST_FACTOR);
 				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_COLOR, GSDevice::CONST_ONE, GSDevice::OP_ADD, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
@@ -7644,8 +7680,8 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				// Alpha = Ad.
 				// Cs*(1 + Alpha).
 				// Render pass 1: Do Cs.
-				// Render pass 2: Try to double Cs, then take result (Cd) from render pass 1 and add Cs*Alpha to it.
-				m_conf.blend_multi_pass.enable = true;
+				// Also do dithering since we don't modify Cs with alpha.
+				// Render pass 2: Try to double Cs by taking result (Cd) from render pass 1 and adding Cs*Alpha to it.
 				m_conf.blend_multi_pass.blend_hw = static_cast<u8>(HWBlendType::SRC_DOUBLE);
 				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_ALPHA, GSDevice::CONST_ONE, blend_multi_pass.op, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
@@ -7655,12 +7691,13 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 				// Cs*(1 - Alpha).
 				// Render pass 1: Do Cs*(1 - Alpha).
 				// Render pass 2: Take result (Cd) from render pass 1 and subtract Cs*Alpha from it.
-				m_conf.blend_multi_pass.enable = true;
 				m_conf.blend_multi_pass.blend = {true, GSDevice::DST_ALPHA, GSDevice::CONST_ONE, GSDevice::OP_REV_SUBTRACT, GSDevice::CONST_ONE, GSDevice::CONST_ZERO, false, 0};
 			}
+
+			m_conf.blend_multi_pass.require_full_barrier = !(no_prim_overlap || m_conf.ps.shuffle || m_channel_shuffle);
 		}
 
-		if (!m_conf.blend_multi_pass.enable && blend_flag & BLEND_HW1)
+		if (!m_conf.blend_multi_pass.blend.enable && blend_flag & BLEND_HW1)
 		{
 			m_conf.ps.blend_hw = static_cast<u8>(HWBlendType::SRC_ONE_DST_FACTOR);
 		}
@@ -7668,7 +7705,7 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 		{
 			m_conf.ps.blend_hw = static_cast<u8>(HWBlendType::SRC_ALPHA_DST_FACTOR);
 		}
-		else if (!m_conf.blend_multi_pass.enable && alpha_c1_high_no_rta_correct && (blend_flag & BLEND_HW3))
+		else if (!m_conf.blend_multi_pass.blend.enable && alpha_c1_high_no_rta_correct && (blend_flag & BLEND_HW3))
 		{
 			m_conf.ps.blend_hw = static_cast<u8>(HWBlendType::SRC_DOUBLE);
 		}
@@ -7682,8 +7719,8 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 			m_conf.cb_ps.TA_MaxDepth_Af.a = static_cast<float>(AFIX) / 128.0f;
 		}
 
-		const GSDevice::BlendFactor src_factor_alpha = m_conf.blend_multi_pass.enable ? GSDevice::CONST_ZERO : GSDevice::CONST_ONE;
-		const GSDevice::BlendFactor dst_factor_alpha = m_conf.blend_multi_pass.enable ? GSDevice::CONST_ONE : GSDevice::CONST_ZERO;
+		const GSDevice::BlendFactor src_factor_alpha = m_conf.blend_multi_pass.blend.enable ? GSDevice::CONST_ZERO : GSDevice::CONST_ONE;
+		const GSDevice::BlendFactor dst_factor_alpha = m_conf.blend_multi_pass.blend.enable ? GSDevice::CONST_ONE : GSDevice::CONST_ZERO;
 		m_conf.blend = {true, blend.src, blend.dst, blend.op, src_factor_alpha, dst_factor_alpha, m_conf.ps.blend_c == 2, AFIX};
 	}
 
@@ -7709,7 +7746,7 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 __fi void GSRendererHW::SetupDualSourceBlend()
 {
 	m_conf.ps.no_color1 = !(m_conf.blend.enable && m_conf.blend.HasDualSourceBlendFactor());
-	if (m_conf.blend_multi_pass.enable)
+	if (m_conf.blend_multi_pass.blend.enable)
 	{
 		m_conf.blend_multi_pass.no_color1 = !m_conf.blend_multi_pass.blend.HasDualSourceBlendFactor();
 	}
@@ -9310,7 +9347,7 @@ void GSRendererHW::EmulateAlphaTestSecondPass()
 			}
 			else
 			{
-				if (m_conf.blend_multi_pass.enable)
+				if (m_conf.blend_multi_pass.blend.enable)
 				{
 					m_conf.blend_multi_pass.blend.src_factor_alpha = GSDevice::SRC1_ALPHA;
 					m_conf.blend_multi_pass.blend.dst_factor_alpha = GSDevice::INV_SRC1_ALPHA;
