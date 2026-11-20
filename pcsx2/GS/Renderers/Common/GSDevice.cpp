@@ -1386,7 +1386,22 @@ static void ResolveShaderIncludes(std::string* source, std::span<const ShaderInc
 	}
 }
 
-bool GSDevice::GetTFXShaderSource(std::string* source)
+static void ReplaceShaderStaticBranches(std::string* source)
+{
+	// Comment out the dynamic branch definitions.
+	StringUtil::ReplaceAll(source, "#define _IF_", "//");
+	StringUtil::ReplaceAll(source, "#define _ELIF_", "//");
+	StringUtil::ReplaceAll(source, "#define _ELSE_", "//");
+	StringUtil::ReplaceAll(source, "#define _ENDIF_", "//");
+
+	// Replace the macros with preprocessor branches.
+	StringUtil::ReplaceAll(source, "_IF_", "#if");
+	StringUtil::ReplaceAll(source, "_ELIF_", "#elif");
+	StringUtil::ReplaceAll(source, "_ELSE_", "#else");
+	StringUtil::ReplaceAll(source, "_ENDIF_", "#endif");
+}
+
+bool GSDevice::GetTFXShaderSource(std::string* source, bool dynamic_branches)
 {
 	static constexpr const char* names[] = {
 		"tfx_defs.inc",
@@ -1421,6 +1436,13 @@ bool GSDevice::GetTFXShaderSource(std::string* source)
 	}
 
 	ResolveShaderIncludes(source, includes);
+
+	if (!dynamic_branches)
+	{
+		// Replace dynamic branches in the shader with preprocessor branches.
+		ReplaceShaderStaticBranches(source);
+	}
+
 	return true;
 }
 

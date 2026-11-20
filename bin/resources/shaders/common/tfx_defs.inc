@@ -1,6 +1,12 @@
 // SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
 // SPDX-License-Identifier: GPL-3.0+
 
+// Allows certain branches to be made either either dynamic or static.
+#define _IF_(X)   if (X) {
+#define _ELIF_(X) } else if (X) {
+#define _ELSE_    } else {
+#define _ENDIF_   }
+
 #if !defined(PCSX2_MSL)
 	// Constants for non-Metal backends (Metal defines them separately).
 	#define FMT_32 0
