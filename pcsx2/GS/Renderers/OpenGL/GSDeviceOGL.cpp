@@ -3344,30 +3344,16 @@ void GSDeviceOGL::RenderHW(GSHWDrawConfig& config)
 	}
 
 	SendHWDraw(config, rt_feedbackloop_pass1 ? draw_rt_clone : nullptr, draw_rt, ds_feedbackloop_pass1 ? draw_ds_clone : nullptr, draw_ds_as_rt ? draw_ds_as_rt : draw_ds,
-		config.require_one_barrier, config.require_full_barrier);
+		config.require_one_barrier, config.require_full_barrier,
+		psel,
+		config.blend_multi_pass.blend.IsEffective(config.colormask) && !config.blend_multi_pass.require_full_barrier,
+		config.blend_multi_pass.blend.IsEffective(config.colormask) && config.blend_multi_pass.require_full_barrier);
 
-	if (config.blend_multi_pass.enable)
-	{
-		if (config.blend.IsEffective(config.colormask))
-		{
-			OMSetBlendState(config.blend_multi_pass.blend.enable, s_gl_blend_factors[config.blend_multi_pass.blend.src_factor],
-				s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor], s_gl_blend_ops[config.blend_multi_pass.blend.op],
-				s_gl_blend_factors[config.blend_multi_pass.blend.src_factor_alpha], s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor_alpha],
-				config.blend_multi_pass.blend.constant_enable, config.blend_multi_pass.blend.constant);
-		}
-		else
-		{
-			OMSetBlendState();
-		}
-		psel.ps.no_color1 = config.blend_multi_pass.no_color1;
-		psel.ps.blend_hw = config.blend_multi_pass.blend_hw;
-		psel.ps.dither = config.blend_multi_pass.dither;
-		SetupPipeline(psel);
-		Draw(config);
-	}
-
+	// Alpha second pass.
 	if (config.alpha_second_pass.enable)
 	{
+		// TODO: BLend multipass expansion.
+
 		// cbuffer will definitely be dirty if aref changes, no need to check it
 		if (config.cb_ps.FogColor_AREF.a != config.alpha_second_pass.ps_aref)
 		{
@@ -3389,10 +3375,12 @@ void GSDeviceOGL::RenderHW(GSHWDrawConfig& config)
 		{
 			OMSetBlendState();
 		}
+
 		const bool one_barrier = config.alpha_second_pass.require_one_barrier && m_features.feedback_loops();
 		SetupOM(config.alpha_second_pass.depth);
 		SendHWDraw(config, rt_feedbackloop_pass2 ? draw_rt_clone : nullptr, draw_rt, ds_feedbackloop_pass2 ? draw_ds_clone : nullptr, draw_ds_as_rt ? draw_ds_as_rt : draw_ds,
-			one_barrier, config.alpha_second_pass.require_full_barrier);
+			one_barrier, config.alpha_second_pass.require_full_barrier,
+			psel, false, false);
 	}
 
 	if (colclip_rt)
@@ -3465,13 +3453,15 @@ void GSDeviceOGL::FeedbackCopyAndBind(const GSHWDrawConfig& config,
 
 void GSDeviceOGL::SendHWDraw(const GSHWDrawConfig& config,
 	GSTexture* draw_rt_clone, GSTexture* draw_rt, GSTexture* draw_ds_clone, GSTexture* draw_ds,
-	const bool one_barrier, const bool full_barrier)
+	const bool one_barrier, const bool full_barrier,
+	ProgramSelector& psel, const bool blend_multipass_one_barrier, const bool blend_multipass_full_barrier)
 {
 #ifdef PCSX2_DEVBUILD
 	if ((one_barrier || full_barrier) && !(config.IsFeedbackLoopRT(config.ps) || config.IsFeedbackLoopDepth(config.ps))) [[unlikely]]
 		Console.Warning("OpenGL: Possible unnecessary barrier detected.");
 #endif
 
+	// Texture barriers / Frame buffer copies
 	if (full_barrier)
 	{
 		pxAssert(config.drawlist && !config.drawlist->empty());
@@ -3520,8 +3510,78 @@ void GSDeviceOGL::SendHWDraw(const GSHWDrawConfig& config,
 			// Optimization: For alpha second pass we can reuse the copy snapshot from the first pass.
 			FeedbackCopyAndBind(config, draw_rt, draw_rt_clone, draw_ds, draw_ds_clone, config.drawarea, config.samplearea);
 		}
+		Draw(config);
+
+		return;
 	}
 
+	// Blend Multipass
+	if (blend_multipass_one_barrier || blend_multipass_full_barrier)
+	{
+		// Pixel shader setup.
+		PSSelector blend_multi_pass_ps = config.ps;
+		blend_multi_pass_ps.no_color1 = config.blend_multi_pass.no_color1;
+		blend_multi_pass_ps.blend_hw = config.blend_multi_pass.blend_hw;
+		blend_multi_pass_ps.dither = config.blend_multi_pass.dither;
+
+		// Full barrier
+		if (blend_multipass_full_barrier)
+		{
+			const u32 draw_list_size = static_cast<u32>(config.drawlist->size());
+			const u32 indices_per_prim = config.indices_per_prim;
+
+			pxAssert(config.drawlist && !config.drawlist->empty());
+
+			for (u32 n = 0, p = 0; n < draw_list_size; n++)
+			{
+				const u32 count = config.drawlist->at(n) * indices_per_prim;
+
+				// Normal draw
+				// If adding blend multipass with alpha second pass add OMSetBlendState, SetupPipeline.
+				OMSetBlendState(config.blend.enable, s_gl_blend_factors[config.blend.src_factor],
+					s_gl_blend_factors[config.blend.dst_factor], s_gl_blend_ops[config.blend.op],
+					s_gl_blend_factors[config.blend.src_factor_alpha], s_gl_blend_factors[config.blend.dst_factor_alpha],
+					config.blend.constant_enable, config.blend.constant);
+				psel.ps = config.ps;
+				SetupPipeline(psel);
+				Draw(config, p, count);
+
+				// Blend multipass draw
+				OMSetBlendState(config.blend_multi_pass.blend.enable, s_gl_blend_factors[config.blend_multi_pass.blend.src_factor],
+					s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor], s_gl_blend_ops[config.blend_multi_pass.blend.op],
+					s_gl_blend_factors[config.blend_multi_pass.blend.src_factor_alpha], s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor_alpha],
+					config.blend_multi_pass.blend.constant_enable, config.blend_multi_pass.blend.constant);
+				psel.ps = blend_multi_pass_ps;
+				SetupPipeline(psel);
+				Draw(config, p, count);
+
+				p += count;
+			}
+
+			return;
+		}
+
+		// One barrier
+		if (blend_multipass_one_barrier)
+		{
+			// Normal draw
+			// If adding blend multipass with alpha second pass add OMSetBlendState, SetupPipeline.
+			Draw(config);
+
+			// Blend multipass draw
+			OMSetBlendState(config.blend_multi_pass.blend.enable, s_gl_blend_factors[config.blend_multi_pass.blend.src_factor],
+				s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor], s_gl_blend_ops[config.blend_multi_pass.blend.op],
+				s_gl_blend_factors[config.blend_multi_pass.blend.src_factor_alpha], s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor_alpha],
+				config.blend_multi_pass.blend.constant_enable, config.blend_multi_pass.blend.constant);
+			psel.ps = blend_multi_pass_ps;
+			SetupPipeline(psel);
+			Draw(config);
+
+			return;
+		}
+	}
+
+	// Draw
 	Draw(config);
 }
 
