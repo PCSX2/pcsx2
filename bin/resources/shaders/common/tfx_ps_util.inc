@@ -3,24 +3,27 @@
 
 PS_STATIC void discard_all()
 {
-	if (PS_ROV_COLOR != 0 || PS_ROV_DEPTH != PS_ROV_DEPTH_NONE)
+	_IF_ (PS_ROV_COLOR != 0 || PS_ROV_DEPTH != PS_ROV_DEPTH_NONE)
 		color_discarded = depth_discarded = true;
-	else
+	_ELSE_
 		discard;
+	_ENDIF_
 }
 
 PS_STATIC void discard_color(IN_OUT_PARAM(float4, color))
 {
-	if (PS_ROV_COLOR != 0)
+	_IF_ (PS_ROV_COLOR != 0)
 		color_discarded = true;
-	else
+	_ELSE_
 		color = current_color;
+	_ENDIF_
 }
 
 PS_STATIC void discard_depth(IN_OUT_PARAM(float, depth))
 {
-	if (PS_ROV_DEPTH == PS_ROV_DEPTH_READ_WRITE)
+	_IF_ (PS_ROV_DEPTH == PS_ROV_DEPTH_READ_WRITE)
 		depth_discarded = true;
-	else
+	_ELSE_
 		depth = current_depth;
+	_ENDIF_
 }
