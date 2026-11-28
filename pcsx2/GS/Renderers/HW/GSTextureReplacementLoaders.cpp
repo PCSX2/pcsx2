@@ -245,11 +245,11 @@ bool GSTextureReplacements::SavePNGImage(const std::string& filename, u32 width,
 		png_destroy_write_struct(&png_ptr, &info_ptr);
 	});
 
-	if (setjmp(png_jmpbuf(png_ptr)))
-		return false;
-
 	auto fp = FileSystem::OpenManagedCFile(filename.c_str(), "wb");
 	if (!fp)
+		return false;
+
+	if (setjmp(png_jmpbuf(png_ptr)))
 		return false;
 
 	png_init_io(png_ptr, fp.get());
