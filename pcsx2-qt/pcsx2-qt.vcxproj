@@ -172,6 +172,9 @@
     <ClCompile Include="GameList\GameListModel.cpp" />
     <ClCompile Include="GameList\GameListRefreshThread.cpp" />
     <ClCompile Include="GameList\GameListWidget.cpp" />
+    <ClCompile Include="SaveStateManager\SaveStateDetailsWidget.cpp" />
+    <ClCompile Include="SaveStateManager\SaveStateManagerWindow.cpp" />
+    <ClCompile Include="SaveStateManager\SaveStatesWidget.cpp" />
     <ClCompile Include="AboutDialog.cpp" />
     <ClCompile Include="AutoUpdaterDialog.cpp" />
     <ClCompile Include="CoverDownloadDialog.cpp" />
@@ -235,6 +238,10 @@
     <QtMoc Include="GameList\GameListModel.h" />
     <QtMoc Include="GameList\GameListWidget.h" />
     <QtMoc Include="GameList\GameListRefreshThread.h" />
+    <QtMoc Include="SaveStateManager\SaveStateDetailsWidget.h" />
+    <QtMoc Include="SaveStateManager\SaveStateManagerWindow.h" />
+    <QtMoc Include="SaveStateManager\SaveStateModel.h" />
+    <QtMoc Include="SaveStateManager\SaveStatesWidget.h" />
     <QtMoc Include="Tools\InputRecording\NewInputRecordingDlg.h" />
     <QtMoc Include="Tools\InputRecording\InputRecordingViewer.h" />
     <ClInclude Include="QtUtils.h" />
@@ -389,6 +396,7 @@
     <QtUi Include="SetupWizardDialog.ui" />
     <QtUi Include="Tools\InputRecording\InputRecordingViewer.ui" />
     <QtUi Include="Tools\InputRecording\NewInputRecordingDlg.ui" />
+    <QtUi Include="SaveStateManager\SaveStateManagerWindow.ui" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Import Project="$(SolutionDir)common\vsprops\QtCompile.targets" />

@@ -17,6 +17,7 @@
 #include "Settings/ControllerSettingsWindow.h"
 #include "Settings/SettingsWindow.h"
 #include "Debugger/DebuggerWindow.h"
+#include "SaveStateManager/SaveStateManagerWindow.h"
 #include "ui_MainWindow.h"
 
 class QProgressBar;
@@ -125,6 +126,7 @@ public:
 	void doSettings(const char* category = nullptr);
 	void doGameSettings(const char* category = nullptr);
 
+	void openSaveStateManager();
 	void openDebugger();
 	void checkMousePosition(int x, int y);
 public Q_SLOTS:
@@ -200,6 +202,7 @@ private Q_SLOTS:
 	void onAboutActionTriggered();
 	void onToolsOpenDataDirectoryTriggered();
 	void onToolsCoverDownloaderTriggered();
+	void onToolsSaveStateManagerTriggered();
 	void onToolsControllerTesterTriggered();
 	void onShowFavoriteIconsTriggered(bool enabled);
 	void onShowCustomSettingsIconsTriggered(bool enabled);
@@ -333,6 +336,7 @@ private:
 
 	SettingsWindow* m_settings_window = nullptr;
 	ControllerSettingsWindow* m_controller_settings_window = nullptr;
+	SaveStateManagerWindow* m_save_state_manager_window = nullptr;
 	InputRecordingViewer* m_input_recording_viewer = nullptr;
 	AutoUpdaterDialog* m_auto_updater_dialog = nullptr;
 
