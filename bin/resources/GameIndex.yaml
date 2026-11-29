@@ -30373,7 +30373,6 @@ SLES-55544:
   roundModes:
     vu1RoundMode: 0 # Fixes VU size spam and potential graphical issues with GH3 engine.
   gsHWFixes:
-    preloadFrameData: 1 # Fixes icons and text while changing video modes.
     targetPageRearranging: 1 # Fixes artifacts when switching characters.
     cpuCLUTRender: 1 # Fixes broken rainbow rendering.
     halfPixelOffset: 4 # Mostly aligns post-processing.
@@ -75495,7 +75494,6 @@ SLUS-21866:
   roundModes:
     vu1RoundMode: 0 # Fixes VU size spam and potential graphical issues with GH3 engine.
   gsHWFixes:
-    preloadFrameData: 1 # Fixes icons and text while changing video modes.
     targetPageRearranging: 1 # Fixes artifacts when switching characters.
     cpuCLUTRender: 1 # Fixes broken rainbow rendering.
     halfPixelOffset: 4 # Mostly aligns post-processing.
