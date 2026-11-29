@@ -1468,11 +1468,15 @@ static uint cdvdStartSeek(uint newsector, CDVD_MODE_TYPE mode, bool transition_t
 
 	if (cdvd.Spinning && transition_to_CLV)
 	{
-		const float psx_clk_cycles = static_cast<float>(PSXCLK);
-		const float old_rpm = (psx_clk_cycles / static_cast<float>(old_rotspeed)) * 60.0f;
-		const float new_rpm = (psx_clk_cycles / static_cast<float>(cdvd.RotSpeed)) * 60.0f;
-		// A rough cycles per RPM change based on 333ms for a full spin up.
-		drive_speed_change_cycles = (psx_clk_cycles / 1000.0f) * (0.054950495049505f * std::abs(new_rpm - old_rpm));
+		const float psx_clk = static_cast<float>(PSXCLK);
+		const float old_rpm = (psx_clk / static_cast<float>(old_rotspeed)) * 60.0f;
+		const float new_rpm = (psx_clk / static_cast<float>(cdvd.RotSpeed)) * 60.0f;
+		// Min rotation is used for CAV to maintain outer max speed.
+		const float max_cav_rpm = static_cast<float>((mode == MODE_CDROM) ? CD_MIN_ROTATION_X1 * 24 : DVD_MIN_ROTATION_X1 * 4);
+
+		// Full spin up delay divided by the max CAV speed to get the ram up/down cycles per rpm (presume linear).
+		const float cycles_per_rpm = (psx_clk / 3.0f) / max_cav_rpm;
+		drive_speed_change_cycles = static_cast<int>(cycles_per_rpm * std::abs(new_rpm - old_rpm));
 		CDVDCancelReadAhead();
 	}
 	cdvdUpdateStatus(CDVD_STATUS_SEEK);
