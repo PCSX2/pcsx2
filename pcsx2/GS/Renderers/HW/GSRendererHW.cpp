@@ -115,7 +115,7 @@ void GSRendererHW::VSync(u32 field, bool registers_written, bool idle_frame)
 				}
 			}
 		}
-		else
+		else if (m_draw_transfers.size() > 2) // Two potential frames being uploaded.
 		{
 			m_draw_transfers.clear();
 		}
