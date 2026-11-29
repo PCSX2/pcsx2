@@ -662,11 +662,11 @@ void psxRecompileCodeConst0(R3000AFNPTR constcode, R3000AFNPTR_INFO constscode, 
 	const bool t_is_used = EEINST_USEDTEST(_Rt_);
 
 	if (!s_is_const)
-		_addNeededGPRtoX86reg(_Rs_);
+		_addNeededPSXtoX86reg(_Rs_);
 	if (!t_is_const)
-		_addNeededGPRtoX86reg(_Rt_);
+		_addNeededPSXtoX86reg(_Rt_);
 	if (!d_is_const)
-		_addNeededGPRtoX86reg(_Rd_);
+		_addNeededPSXtoX86reg(_Rd_);
 
 	u32 info = 0;
 	int regs = _checkX86reg(X86TYPE_PSX, _Rs_, MODE_READ);
