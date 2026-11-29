@@ -1011,8 +1011,12 @@ bool TrySwapDelaySlot(u32 rs, u32 rt, u32 rd, bool allow_loadstore)
 		case 57: // SWC1
 		case 54: // LQC2
 		case 62: // SQC2
-			// fprintf(stderr, "SWAPPING coprocessor load delay slot (block %08X) %08X %s\n", s_pCurBlockEx->startpc, pc, disasm.c_str());
-			break;
+		{
+			// If link register is used as a base, it could point to bad memory.
+			if (!allow_loadstore || (rd != 0 && rd == opcode_rs))
+				goto is_unsafe;
+		}
+		break;
 
 		case 0: // SPECIAL
 		{
