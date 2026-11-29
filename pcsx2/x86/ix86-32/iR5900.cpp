@@ -961,7 +961,7 @@ bool TrySwapDelaySlot(u32 rs, u32 rt, u32 rd, bool allow_loadstore)
 		case 9: // ADDIU
 		case 10: // SLTI
 		case 11: // SLTIU
-		case 12: // ANDIU
+		case 12: // ANDI
 		case 13: // ORI
 		case 14: // XORI
 		case 24: // DADDI
@@ -1049,8 +1049,8 @@ bool TrySwapDelaySlot(u32 rs, u32 rt, u32 rd, bool allow_loadstore)
 				case 58: // DSRL
 				case 59: // DSRA
 				case 60: // DSLL32
-				case 62: // DSRL31
-				case 64: // DSRA32
+				case 62: // DSRL32
+				case 63: // DSRA32
 				{
 					if ((rs != 0 && rs == opcode_rd) || (rt != 0 && rt == opcode_rd) || (rd != 0 && (rd == opcode_rs || rd == opcode_rt || rd == opcode_rd)))
 						goto is_unsafe;
@@ -1167,13 +1167,12 @@ bool TrySwapDelaySlot(u32 rs, u32 rt, u32 rd, bool allow_loadstore)
 			switch (opcode_encoded & 0x3F)
 			{
 				case 8: // MMI0
-				case 9: // MMI1
-				case 10: // MMI2
-				case 40: // MMI3
+				case 9: // MMI2
+				case 40: // MMI1
 				case 41: // MMI3
 				case 52: // PSLLH
 				case 54: // PSRLH
-				case 55: // LSRAH
+				case 55: // PSRAH
 				case 60: // PSLLW
 				case 62: // PSRLW
 				case 63: // PSRAW
