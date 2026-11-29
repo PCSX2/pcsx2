@@ -1169,7 +1169,7 @@ static __ri void _vuLQI(VURegs* VU)
 		if (_Z) VU->VF[_Ft_].UL[2] = ptr[2];
 		if (_W) VU->VF[_Ft_].UL[3] = ptr[3];
 	}
-	if (_Fs_ != 0)
+	if (_Is_ != 0)
 		VU->VI[_Is_].US[0]++;
 }
 
@@ -1187,7 +1187,7 @@ static __ri void _vuSQ(VURegs* VU)
 static __ri void _vuSQD(VURegs* VU)
 {
 	_vuBackupVI(VU, _It_);
-	if (_Ft_ != 0)
+	if (_It_ != 0)
 		VU->VI[_It_].US[0]--;
 	u32 addr = (VU->VI[_It_].US[0] * 16);
 	u32* ptr = (u32*)GET_VU_MEM(VU, addr);
@@ -1206,7 +1206,7 @@ static __ri void _vuSQI(VURegs* VU)
 	if (_Y) ptr[1] = VU->VF[_Fs_].UL[1];
 	if (_Z) ptr[2] = VU->VF[_Fs_].UL[2];
 	if (_W) ptr[3] = VU->VF[_Fs_].UL[3];
-	if(_Ft_ != 0) VU->VI[_It_].US[0]++;
+	if(_It_ != 0) VU->VI[_It_].US[0]++;
 }
 
 static __ri void _vuILW(VURegs* VU)
@@ -1794,9 +1794,9 @@ static __ri void _vuXITOP(VURegs* VU)
 		return;
 
 	if (VU == &VU1 && THREAD_VU1)
-		VU->VI[_It_].US[0] = vu1Thread.vifRegs.itop;
+		VU->VI[_It_].US[0] = vu1Thread.vifRegs.itop & 0x3ff;
 	else
-		VU->VI[_It_].US[0] = VU->GetVifRegs().itop;
+		VU->VI[_It_].US[0] = VU->GetVifRegs().itop & ((VU == &VU1) ? 0x3ff : 0xff);
 }
 
 void _vuXGKICKTransfer(s32 cycles, bool flush)
