@@ -323,10 +323,10 @@ EERECOMPILE_CODERC0(MULTU1, XMMINFO_READS | XMMINFO_READT | (_Rd_ ? XMMINFO_WRIT
 
 static void recDIVconst(int upper)
 {
-	s32 quot, rem;
+	u32 quot, rem;
 	if (g_cpuConstRegs[_Rs_].UL[0] == 0x80000000 && g_cpuConstRegs[_Rt_].SL[0] == -1)
 	{
-		quot = (s32)0x80000000;
+		quot = 0x80000000;
 		rem = 0;
 	}
 	else if (g_cpuConstRegs[_Rt_].SL[0] != 0)
@@ -339,7 +339,7 @@ static void recDIVconst(int upper)
 		quot = (g_cpuConstRegs[_Rs_].SL[0] < 0) ? 1 : -1;
 		rem = g_cpuConstRegs[_Rs_].SL[0];
 	}
-	recWritebackConstHILO((u64)quot | ((u64)rem << 32), 0, upper);
+	recWritebackConstHILO(static_cast<u64>(quot) | (static_cast<u64>(rem) << 32), 0, upper);
 }
 
 static void recDIV_const()
