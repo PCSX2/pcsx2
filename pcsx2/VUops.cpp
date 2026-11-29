@@ -1310,10 +1310,11 @@ static __ri void _vuRGET(VURegs* VU)
 
 static __ri void _vuRNEXT(VURegs* VU)
 {
+	AdvanceLFSR(VU);
+
 	if (_Ft_ == 0)
 		return;
 
-	AdvanceLFSR(VU);
 	if (_X) VU->VF[_Ft_].UL[0] = VU->VI[REG_R].UL;
 	if (_Y) VU->VF[_Ft_].UL[1] = VU->VI[REG_R].UL;
 	if (_Z) VU->VF[_Ft_].UL[2] = VU->VI[REG_R].UL;
