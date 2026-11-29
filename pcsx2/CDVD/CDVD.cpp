@@ -833,7 +833,7 @@ static u32 cdvdRotationTime(CDVD_MODE_TYPE mode)
 	if (cdvd.SpindlCtrl & CDVD_SPINDLE_CAV)
 	{
 		// Calculate rotations per second from RPM
-		const float rotationPerSecond = static_cast<float>(((mode == MODE_CDROM) ? CD_MAX_ROTATION_X1 : DVD_MAX_ROTATION_X1) * cdvd.Speed) / 60.0f;
+		const float rotationPerSecond = static_cast<float>(((mode == MODE_CDROM) ? CD_MIN_ROTATION_X1 : DVD_MIN_ROTATION_X1) * cdvd.Speed) / 60.0f;
 		// Calculate MS per rotation by dividing 1 second of milliseconds by the number of rotations.
 		const float msPerRotation = 1000.0f / rotationPerSecond;
 		// Calculate how many cycles 1 millisecond takes in IOP clocks, multiply by the time for 1 rotation.
@@ -1543,10 +1543,9 @@ static uint cdvdStartSeek(uint newsector, CDVD_MODE_TYPE mode, bool transition_t
 			}
 			else
 			{
-				if (delta >= cdvd.nextSectorsBuffered)
-				{
+				// If the delta is < 0 or the read ahead is further than the buffered amount, the read ahead gets cancelled since it's no use to anybody.
+				if (static_cast<s32>(cdvd.SeekToSector - cdvd.CurrentSector) < 0 || delta >= cdvd.nextSectorsBuffered)
 					CDVDCancelReadAhead();
-				}
 				else
 					cdvd.nextSectorsBuffered -= delta;
 			}
