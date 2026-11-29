@@ -729,9 +729,11 @@ void LD()
 	if (addr & 7) [[unlikely]]
 		RaiseAddressError(addr, false);
 
+	u64 mem = memRead64(addr);
+
 	if (!_Rt_) return;
 
-	cpuRegs.GPR.r[_Rt_].UD[0] = memRead64(addr);
+	cpuRegs.GPR.r[_Rt_].UD[0] = mem;
 }
 
 static const u64 LDL_MASK[8] =
