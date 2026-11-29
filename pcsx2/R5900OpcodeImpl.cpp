@@ -1243,7 +1243,7 @@ void MFSA() {
 }
 
 void MTSA() {
-	cpuRegs.sa = (u32)cpuRegs.GPR.r[_Rs_].UD[0];
+	cpuRegs.sa = static_cast<u32>(cpuRegs.GPR.r[_Rs_].UD[0]) & 0xF;
 }
 
 // SNY supports three basic modes, two which synchronize memory accesses (related
