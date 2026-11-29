@@ -552,7 +552,7 @@ bool psxTrySwapDelaySlot(u32 rs, u32 rt, u32 rd)
 				case 42: // SLT
 				case 43: // SLTU
 				{
-					if ((rs != 0 && rs == opcode_rd) || (rt != 0 && rt == opcode_rd) || (rd != 0 && (rd == opcode_rs || rd == opcode_rt)))
+					if ((rs != 0 && rs == opcode_rd) || (rt != 0 && rt == opcode_rd) || (rd != 0 && (rd == opcode_rs || rd == opcode_rt || rd == opcode_rd)))
 						goto is_unsafe;
 				}
 				break;
@@ -580,7 +580,7 @@ bool psxTrySwapDelaySlot(u32 rs, u32 rt, u32 rd)
 				case 0: // MFC0
 				case 2: // CFC0
 				{
-					if ((rs != 0 && rs == opcode_rt) || (rt != 0 && rt == opcode_rt) || (rd != 0 && rd == opcode_rt))
+					if ((rs != 0 && rs == opcode_rt) || (rt != 0 && rt == opcode_rt) || (rd != 0 && (rd == opcode_rt || rd == opcode_rd)))
 						goto is_unsafe;
 				}
 				break;
