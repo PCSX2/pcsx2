@@ -2471,20 +2471,39 @@ std::string GSDeviceVK::GetDriverInfo() const
 	std::string ret;
 	const u32 api_version = m_device_properties.apiVersion;
 	const u32 driver_version = m_device_properties.driverVersion;
+	std::string driver_str;
+	if (m_device_properties.vendorID == 0x8086)
+	{
+		// Intel
+		driver_str = StringUtil::StdStringFromFormat("%u.%u", driver_version >> 14, driver_version & 0x3FFF);
+	}
+	else if (m_device_properties.vendorID == 0x10DE)
+	{
+		// Nvidia
+		driver_str = StringUtil::StdStringFromFormat("%u.%u.%u.%u",
+			(driver_version >> 22) & 0x3FF, (driver_version >> 14) & 0x0FF,
+			(driver_version >> 6) & 0x0FF, driver_version & 0x03F);
+	}
+	else
+	{
+		// AMD and anything else
+		driver_str = StringUtil::StdStringFromFormat("%u.%u.%u",
+			VK_VERSION_MAJOR(driver_version), VK_VERSION_MINOR(driver_version), VK_VERSION_PATCH(driver_version));
+	}
 	if (m_optional_extensions.vk_khr_driver_properties)
 	{
 		const VkPhysicalDeviceDriverProperties& props = m_device_driver_properties;
 		ret = StringUtil::StdStringFromFormat(
-			"Driver %u.%u.%u\nVulkan %u.%u.%u\nConformance Version %u.%u.%u.%u\n%s\n%s\n%s",
-			VK_VERSION_MAJOR(driver_version),  VK_VERSION_MINOR(driver_version),  VK_VERSION_PATCH(driver_version),
+			"Driver %s\nVulkan %u.%u.%u\nConformance Version %u.%u.%u.%u\n%s\n%s\n%s",
+			driver_str.c_str(),
 			VK_API_VERSION_MAJOR(api_version), VK_API_VERSION_MINOR(api_version), VK_API_VERSION_PATCH(api_version),
 			props.conformanceVersion.major, props.conformanceVersion.minor, props.conformanceVersion.subminor,
 			props.conformanceVersion.patch, props.driverInfo, props.driverName, m_device_properties.deviceName);
 	}
 	else
 	{
-		ret = StringUtil::StdStringFromFormat("Driver %u.%u.%u\nVulkan %u.%u.%u\n%s",
-			VK_VERSION_MAJOR(driver_version),  VK_VERSION_MINOR(driver_version),  VK_VERSION_PATCH(driver_version),
+		ret = StringUtil::StdStringFromFormat("Driver %s\nVulkan %u.%u.%u\n%s",
+			driver_str.c_str(),
 			VK_API_VERSION_MAJOR(api_version), VK_API_VERSION_MINOR(api_version), VK_API_VERSION_PATCH(api_version),
 			m_device_properties.deviceName);
 	}
