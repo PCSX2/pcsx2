@@ -340,7 +340,8 @@ static void mVU_FMACc(microVU& mVU, int recPass, int opCase, microOpcode opEnum,
 		xmm Fs, Ft, ACC, tempFt;
 		setupFtReg(mVU, Ft, tempFt, opCase, clampType);
 
-		ACC = mVU.regAlloc->allocReg(32);
+		const bool ACCisModified = (_XYZW_SS2 || (clampType & cACC));
+		ACC = ACCisModified ? mVU.regAlloc->allocReg(32, 0, 0xf) : mVU.regAlloc->allocReg(32);
 		Fs = mVU.regAlloc->allocReg(_Fs_, _Fd_, _X_Y_Z_W);
 
 		if (_XYZW_SS2)
