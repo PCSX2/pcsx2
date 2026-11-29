@@ -1108,12 +1108,17 @@ bool TrySwapDelaySlot(u32 rs, u32 rt, u32 rd, bool allow_loadstore)
 				case 6: // CTC1
 				case 16: // S
 				{
-					const u32 funct = (opcode_encoded & 0x3F);
-					if (funct == 50 || funct == 52 || funct == 54) // C.EQ, C.LT, C.LE
-					{
-						// affects flags that we're comparing
+					// If any of the following are passed, it's not a COP branch, so we don't care if the condition flag is changing here.
+					if (rs != 0 || rt != 0 || rd != 0)
+						break;
+
+					// CTC1 is writing to the condition register.
+					if (((opcode_encoded >> 21) & 0x1F) == 6 && opcode_rd == 31)
 						goto is_unsafe;
-					}
+
+					const u32 funct = (opcode_encoded & 0x3F);
+					if (funct == 50 || funct == 52 || funct == 54 || funct == 48) // C.EQ, C.LT, C.LE, C.F update condition flag being used.
+						goto is_unsafe;
 				}
 					[[fallthrough]];
 
@@ -1142,6 +1147,11 @@ bool TrySwapDelaySlot(u32 rs, u32 rt, u32 rd, bool allow_loadstore)
 					if ((rs != 0 && rs == opcode_rt) || (rt != 0 && rt == opcode_rt) || (rd != 0 && rd == opcode_rt))
 						goto is_unsafe;
 				}
+				break;
+
+				case 6: // CTC2
+					if (opcode_rd == REG_CMSAR1 || opcode_rd == REG_FBRST) // Can change VU1 running state.
+						goto is_unsafe;
 				break;
 
 				default:
