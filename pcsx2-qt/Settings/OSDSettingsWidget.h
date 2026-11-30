@@ -23,7 +23,7 @@ private Q_SLOTS:
 	void onPerformancePosChanged();
 	void onOsdShowSettingsToggled();
 	void onBrowseOsdFontPathClicked();
-	void onClearOsdFontPathClicked();
+	void onResetOsdFontPathClicked();
 	void onSelectAllClicked();
 	void onDeselectAllClicked();
 	void setAllCheckboxes(bool checked);

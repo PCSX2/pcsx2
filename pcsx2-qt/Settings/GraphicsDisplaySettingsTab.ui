@@ -278,17 +278,31 @@
     </widget>
    </item>
    <item row="5" column="1">
-    <widget class="QSpinBox" name="stretchY">
-     <property name="suffix">
-      <string extracomment="Percentage sign that shows next to a value. You might want to add a space before if your language requires it.">%</string>
-     </property>
-     <property name="minimum">
-      <number>1</number>
-     </property>
-     <property name="maximum">
-      <number>300</number>
-     </property>
-    </widget>
+    <layout class="QHBoxLayout" name="stretchYLayout">
+     <item>
+      <widget class="QSpinBox" name="stretchY">
+       <property name="suffix">
+        <string extracomment="Percentage sign that shows next to a value. You might want to add a space before if your language requires it.">%</string>
+       </property>
+       <property name="minimum">
+        <number>1</number>
+       </property>
+       <property name="maximum">
+        <number>300</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="resetStretchY">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
+       </property>
+      </widget>
+     </item>
+    </layout>
    </item>
    <item row="8" column="0">
     <spacer name="verticalSpacer">
@@ -306,14 +320,28 @@
    <item row="6" column="1">
     <layout class="QGridLayout" name="gridLayout_2" columnstretch="0,1,0,1">
      <item row="0" column="3">
-      <widget class="QSpinBox" name="cropTop">
-       <property name="suffix">
-        <string>px</string>
-       </property>
-       <property name="maximum">
-        <number>1000</number>
-       </property>
-      </widget>
+      <layout class="QHBoxLayout" name="cropTopLayout">
+       <item>
+        <widget class="QSpinBox" name="cropTop">
+         <property name="suffix">
+          <string>px</string>
+         </property>
+         <property name="maximum">
+          <number>1000</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="resetCropTop">
+         <property name="toolTip">
+          <string>Reset</string>
+         </property>
+         <property name="icon">
+          <iconset theme="restart-line"/>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </item>
      <item row="0" column="2">
       <widget class="QLabel" name="cropTopLabel">
@@ -336,14 +364,28 @@
       </widget>
      </item>
      <item row="0" column="1">
-      <widget class="QSpinBox" name="cropLeft">
-       <property name="suffix">
-        <string>px</string>
-       </property>
-       <property name="maximum">
-        <number>1000</number>
-       </property>
-      </widget>
+      <layout class="QHBoxLayout" name="cropLeftLayout">
+       <item>
+        <widget class="QSpinBox" name="cropLeft">
+         <property name="suffix">
+          <string>px</string>
+         </property>
+         <property name="maximum">
+          <number>1000</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="resetCropLeft">
+         <property name="toolTip">
+          <string>Reset</string>
+         </property>
+         <property name="icon">
+          <iconset theme="restart-line"/>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </item>
      <item row="1" column="0">
       <widget class="QLabel" name="cropRightLabel">
@@ -356,14 +398,28 @@
       </widget>
      </item>
      <item row="1" column="1">
-      <widget class="QSpinBox" name="cropRight">
-       <property name="suffix">
-        <string>px</string>
-       </property>
-       <property name="maximum">
-        <number>1000</number>
-       </property>
-      </widget>
+      <layout class="QHBoxLayout" name="cropRightLayout">
+       <item>
+        <widget class="QSpinBox" name="cropRight">
+         <property name="suffix">
+          <string>px</string>
+         </property>
+         <property name="maximum">
+          <number>1000</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="resetCropRight">
+         <property name="toolTip">
+          <string>Reset</string>
+         </property>
+         <property name="icon">
+          <iconset theme="restart-line"/>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </item>
      <item row="1" column="2">
       <widget class="QLabel" name="cropBottomLabel">
@@ -376,14 +432,28 @@
       </widget>
      </item>
      <item row="1" column="3">
-      <widget class="QSpinBox" name="cropBottom">
-       <property name="suffix">
-        <string>px</string>
-       </property>
-       <property name="maximum">
-        <number>1000</number>
-       </property>
-      </widget>
+      <layout class="QHBoxLayout" name="cropBottomLayout">
+       <item>
+        <widget class="QSpinBox" name="cropBottom">
+         <property name="suffix">
+          <string>px</string>
+         </property>
+         <property name="maximum">
+          <number>1000</number>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QToolButton" name="resetCropBottom">
+         <property name="toolTip">
+          <string>Reset</string>
+         </property>
+         <property name="icon">
+          <iconset theme="restart-line"/>
+         </property>
+        </widget>
+       </item>
+      </layout>
      </item>
     </layout>
    </item>
@@ -396,10 +466,15 @@
   <tabstop>interlacing</tabstop>
   <tabstop>bilinearFiltering</tabstop>
   <tabstop>stretchY</tabstop>
+  <tabstop>resetStretchY</tabstop>
   <tabstop>cropLeft</tabstop>
+  <tabstop>resetCropLeft</tabstop>
   <tabstop>cropRight</tabstop>
+  <tabstop>resetCropRight</tabstop>
   <tabstop>cropTop</tabstop>
+  <tabstop>resetCropTop</tabstop>
   <tabstop>cropBottom</tabstop>
+  <tabstop>resetCropBottom</tabstop>
   <tabstop>widescreenPatches</tabstop>
   <tabstop>noInterlacingPatches</tabstop>
   <tabstop>PCRTCAntiBlur</tabstop>

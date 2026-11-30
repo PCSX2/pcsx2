@@ -204,17 +204,31 @@
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
       <item row="1" column="1">
-       <widget class="QSpinBox" name="maxFrameLatency">
-        <property name="suffix">
-         <string extracomment="This string will appear next to the amount of frames selected, in a dropdown box."> frames</string>
-        </property>
-        <property name="minimum">
-         <number>1</number>
-        </property>
-        <property name="maximum">
-         <number>5</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="maxFrameLatencyLayout">
+        <item>
+         <widget class="QSpinBox" name="maxFrameLatency">
+          <property name="suffix">
+           <string extracomment="This string will appear next to the amount of frames selected, in a dropdown box."> frames</string>
+          </property>
+          <property name="minimum">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <number>5</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetMaxFrameLatency">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="label_2">
@@ -329,6 +343,7 @@
   <tabstop>precacheCDVD</tabstop>
   <tabstop>fastCDVD</tabstop>
   <tabstop>maxFrameLatency</tabstop>
+  <tabstop>resetMaxFrameLatency</tabstop>
   <tabstop>optimalFramePacing</tabstop>
   <tabstop>syncToHostRefreshRate</tabstop>
   <tabstop>vsync</tabstop>

@@ -156,7 +156,7 @@
     </widget>
    </item>
    <item row="4" column="1">
-    <layout class="QHBoxLayout" name="textureOffsetLayout" stretch="0,1,0,1">
+    <layout class="QHBoxLayout" name="textureOffsetLayout" stretch="0,1,0,0,1,0">
      <item>
       <widget class="QLabel" name="textureOffsetXLabel">
        <property name="text">
@@ -175,6 +175,16 @@
       </widget>
      </item>
      <item>
+      <widget class="QToolButton" name="resetTextureOffsetX">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QLabel" name="textureOffsetYLabel">
        <property name="text">
         <string>Y:</string>
@@ -188,6 +198,16 @@
       <widget class="QSpinBox" name="textureOffsetY">
        <property name="maximum">
         <number>1000</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="resetTextureOffsetY">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
        </property>
       </widget>
      </item>
@@ -253,7 +273,9 @@
   <tabstop>roundSprite</tabstop>
   <tabstop>bilinearHack</tabstop>
   <tabstop>textureOffsetX</tabstop>
+  <tabstop>resetTextureOffsetX</tabstop>
   <tabstop>textureOffsetY</tabstop>
+  <tabstop>resetTextureOffsetY</tabstop>
   <tabstop>alignSprite</tabstop>
   <tabstop>nativePaletteDraw</tabstop>
   <tabstop>mergeSprite</tabstop>

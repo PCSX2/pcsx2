@@ -364,12 +364,12 @@
      </property>
      <layout class="QGridLayout" name="iconLayout">
       <item row="1" column="2">
-       <widget class="QPushButton" name="resetIconButton">
+       <widget class="QToolButton" name="resetIconButton">
         <property name="toolTip">
          <string>Reset to default application icon</string>
         </property>
-        <property name="text">
-         <string>Reset</string>
+        <property name="icon">
+         <iconset theme="restart-line"/>
         </property>
        </widget>
       </item>

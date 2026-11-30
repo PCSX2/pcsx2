@@ -722,8 +722,8 @@ namespace SettingWidgetBinder
 	}
 
 	template <typename WidgetType>
-	static inline void BindWidgetToIntSetting(
-		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, int default_value, int option_offset = 0)
+	static inline void BindWidgetToIntSetting(SettingsInterface* sif, WidgetType* widget, QAbstractButton* reset_button,
+		std::string section, std::string key, int default_value, int option_offset = 0)
 	{
 		using Accessor = SettingAccessor<WidgetType>;
 
@@ -739,7 +739,7 @@ namespace SettingWidgetBinder
 			else
 				Accessor::setNullableIntValue(widget, std::nullopt);
 
-			Accessor::connectValueChanged(widget, [sif, widget, section = std::move(section), key = std::move(key), option_offset]() {
+			auto value_changed = [sif, widget, section = std::move(section), key = std::move(key), option_offset]() {
 				if (std::optional<int> new_value = Accessor::getNullableIntValue(widget); new_value.has_value())
 					sif->SetIntValue(section.c_str(), key.c_str(), new_value.value() + option_offset);
 				else
@@ -747,11 +747,28 @@ namespace SettingWidgetBinder
 
 				QtHost::SaveGameSettings(sif, true);
 				g_emu_thread->reloadGameSettings();
-			});
+			};
+
+			if (reset_button)
+			{
+				QObject::connect(reset_button, &QAbstractButton::clicked, widget, [widget, value_changed]() {
+					const QSignalBlocker sb(widget);
+					Accessor::setNullableIntValue(widget, std::nullopt);
+					value_changed();
+				});
+			}
+
+			Accessor::connectValueChanged(widget, std::move(value_changed));
 		}
 		else
 		{
 			Accessor::setIntValue(widget, static_cast<int>(value));
+
+			if (reset_button)
+			{
+				QObject::connect(reset_button, &QAbstractButton::clicked, widget,
+					[widget, default_value, option_offset]() { Accessor::setIntValue(widget, default_value - option_offset); });
+			}
 
 			Accessor::connectValueChanged(widget, [widget, section = std::move(section), key = std::move(key), option_offset]() {
 				const int new_value = Accessor::getIntValue(widget);
@@ -760,6 +777,13 @@ namespace SettingWidgetBinder
 				g_emu_thread->applySettings();
 			});
 		}
+	}
+
+	template <typename WidgetType>
+	static inline void BindWidgetToIntSetting(
+		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, int default_value, int option_offset = 0)
+	{
+		BindWidgetToIntSetting(sif, widget, nullptr, std::move(section), std::move(key), default_value, option_offset);
 	}
 
 	template <typename WidgetType>
@@ -844,8 +868,8 @@ namespace SettingWidgetBinder
 	}
 
 	template <typename WidgetType>
-	static inline void BindWidgetToFloatSetting(
-		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, float default_value)
+	static inline void BindWidgetToFloatSetting(SettingsInterface* sif, WidgetType* widget, QAbstractButton* reset_button,
+		std::string section, std::string key, float default_value)
 	{
 		using Accessor = SettingAccessor<WidgetType>;
 
@@ -861,7 +885,7 @@ namespace SettingWidgetBinder
 			else
 				Accessor::setNullableFloatValue(widget, std::nullopt);
 
-			Accessor::connectValueChanged(widget, [sif, widget, section = std::move(section), key = std::move(key)]() {
+			auto value_changed = [sif, widget, section = std::move(section), key = std::move(key)]() {
 				if (std::optional<float> new_value = Accessor::getNullableFloatValue(widget); new_value.has_value())
 					sif->SetFloatValue(section.c_str(), key.c_str(), new_value.value());
 				else
@@ -869,11 +893,28 @@ namespace SettingWidgetBinder
 
 				QtHost::SaveGameSettings(sif, true);
 				g_emu_thread->reloadGameSettings();
-			});
+			};
+
+			if (reset_button)
+			{
+				QObject::connect(reset_button, &QAbstractButton::clicked, widget, [widget, value_changed]() {
+					const QSignalBlocker sb(widget);
+					Accessor::setNullableFloatValue(widget, std::nullopt);
+					value_changed();
+				});
+			}
+
+			Accessor::connectValueChanged(widget, std::move(value_changed));
 		}
 		else
 		{
 			Accessor::setFloatValue(widget, value);
+
+			if (reset_button)
+			{
+				QObject::connect(reset_button, &QAbstractButton::clicked, widget,
+					[widget, default_value]() { Accessor::setFloatValue(widget, default_value); });
+			}
 
 			Accessor::connectValueChanged(widget, [widget, section = std::move(section), key = std::move(key)]() {
 				const float new_value = Accessor::getFloatValue(widget);
@@ -882,6 +923,13 @@ namespace SettingWidgetBinder
 				g_emu_thread->applySettings();
 			});
 		}
+	}
+
+	template <typename WidgetType>
+	static inline void BindWidgetToFloatSetting(
+		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, float default_value)
+	{
+		BindWidgetToFloatSetting(sif, widget, nullptr, std::move(section), std::move(key), default_value);
 	}
 
 	template <typename WidgetType>

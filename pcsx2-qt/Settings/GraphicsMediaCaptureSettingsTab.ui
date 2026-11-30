@@ -21,7 +21,7 @@
      </property>
      <layout class="QGridLayout" name="gridLayout_2">
       <item row="0" column="0">
-       <layout class="QHBoxLayout" name="screenshotLayout" stretch="0,1,0,0,0">
+       <layout class="QHBoxLayout" name="screenshotLayout" stretch="0,1,0,0,0,0">
         <item>
          <widget class="QLabel" name="screenshotSizeLabel">
           <property name="text">
@@ -99,6 +99,16 @@
           </property>
          </widget>
         </item>
+        <item>
+         <widget class="QToolButton" name="resetScreenshotQuality">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
        </layout>
       </item>
      </layout>
@@ -173,23 +183,37 @@
             </widget>
            </item>
            <item row="1" column="1">
-            <widget class="QSpinBox" name="audioCaptureBitrate">
-             <property name="suffix">
-              <string> kbps</string>
-             </property>
-             <property name="minimum">
-              <number>16</number>
-             </property>
-             <property name="maximum">
-              <number>2048</number>
-             </property>
-             <property name="singleStep">
-              <number>1</number>
-             </property>
-             <property name="value">
-              <number>67</number>
-             </property>
-            </widget>
+            <layout class="QHBoxLayout" name="audioCaptureBitrateLayout">
+             <item>
+              <widget class="QSpinBox" name="audioCaptureBitrate">
+               <property name="suffix">
+                <string> kbps</string>
+               </property>
+               <property name="minimum">
+                <number>16</number>
+               </property>
+               <property name="maximum">
+                <number>2048</number>
+               </property>
+               <property name="singleStep">
+                <number>1</number>
+               </property>
+               <property name="value">
+                <number>67</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QToolButton" name="resetAudioCaptureBitrate">
+               <property name="toolTip">
+                <string>Reset</string>
+               </property>
+               <property name="icon">
+                <iconset theme="restart-line"/>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
            <item row="2" column="0" colspan="2">
             <widget class="QCheckBox" name="enableAudioCaptureArguments">
@@ -263,23 +287,37 @@
             </widget>
            </item>
            <item row="2" column="1">
-            <widget class="QSpinBox" name="videoCaptureBitrate">
-             <property name="suffix">
-              <string extracomment="Unit that will appear next to a number. Alter the space or whatever is needed before the text depending on your language."> kbps</string>
-             </property>
-             <property name="minimum">
-              <number>100</number>
-             </property>
-             <property name="maximum">
-              <number>200000</number>
-             </property>
-             <property name="singleStep">
-              <number>100</number>
-             </property>
-             <property name="value">
-              <number>420</number>
-             </property>
-            </widget>
+            <layout class="QHBoxLayout" name="videoCaptureBitrateLayout">
+             <item>
+              <widget class="QSpinBox" name="videoCaptureBitrate">
+               <property name="suffix">
+                <string extracomment="Unit that will appear next to a number. Alter the space or whatever is needed before the text depending on your language."> kbps</string>
+               </property>
+               <property name="minimum">
+                <number>100</number>
+               </property>
+               <property name="maximum">
+                <number>200000</number>
+               </property>
+               <property name="singleStep">
+                <number>100</number>
+               </property>
+               <property name="value">
+                <number>420</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QToolButton" name="resetVideoCaptureBitrate">
+               <property name="toolTip">
+                <string>Reset</string>
+               </property>
+               <property name="icon">
+                <iconset theme="restart-line"/>
+               </property>
+              </widget>
+             </item>
+            </layout>
            </item>
            <item row="3" column="0">
             <widget class="QLabel" name="videoCaptureResolutionLabel">
@@ -292,7 +330,7 @@
             </widget>
            </item>
            <item row="3" column="1">
-            <layout class="QHBoxLayout" name="videoCaptureResolutionLayout" stretch="1,0,1,0">
+            <layout class="QHBoxLayout" name="videoCaptureResolutionLayout" stretch="1,0,0,1,0,0">
              <item>
               <widget class="QSpinBox" name="videoCaptureWidth">
                <property name="minimum">
@@ -306,6 +344,16 @@
                </property>
                <property name="value">
                 <number>640</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QToolButton" name="resetVideoCaptureWidth">
+               <property name="toolTip">
+                <string>Reset</string>
+               </property>
+               <property name="icon">
+                <iconset theme="restart-line"/>
                </property>
               </widget>
              </item>
@@ -332,6 +380,16 @@
                </property>
                <property name="value">
                 <number>480</number>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QToolButton" name="resetVideoCaptureHeight">
+               <property name="toolTip">
+                <string>Reset</string>
+               </property>
+               <property name="icon">
+                <iconset theme="restart-line"/>
                </property>
               </widget>
              </item>
@@ -388,19 +446,24 @@
   <tabstop>screenshotSize</tabstop>
   <tabstop>screenshotFormat</tabstop>
   <tabstop>screenshotQuality</tabstop>
+  <tabstop>resetScreenshotQuality</tabstop>
   <tabstop>captureContainer</tabstop>
   <tabstop>enableVideoCapture</tabstop>
   <tabstop>videoCaptureCodec</tabstop>
   <tabstop>videoCaptureFormat</tabstop>
   <tabstop>videoCaptureBitrate</tabstop>
+  <tabstop>resetVideoCaptureBitrate</tabstop>
   <tabstop>videoCaptureWidth</tabstop>
+  <tabstop>resetVideoCaptureWidth</tabstop>
   <tabstop>videoCaptureHeight</tabstop>
+  <tabstop>resetVideoCaptureHeight</tabstop>
   <tabstop>videoCaptureResolutionAuto</tabstop>
   <tabstop>enableVideoCaptureArguments</tabstop>
   <tabstop>videoCaptureArguments</tabstop>
   <tabstop>enableAudioCapture</tabstop>
   <tabstop>audioCaptureCodec</tabstop>
   <tabstop>audioCaptureBitrate</tabstop>
+  <tabstop>resetAudioCaptureBitrate</tabstop>
   <tabstop>enableAudioCaptureArguments</tabstop>
   <tabstop>audioCaptureArguments</tabstop>
  </tabstops>

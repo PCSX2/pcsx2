@@ -50,9 +50,9 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* settings_dialog, QWidge
 	SettingWidgetBinder::BindWidgetToEnumSetting(sif, m_ui.syncMode, "SPU2/Output", "SyncMode",
 		&Pcsx2Config::SPU2Options::ParseSyncMode, &Pcsx2Config::SPU2Options::GetSyncModeName,
 		Pcsx2Config::SPU2Options::DEFAULT_SYNC_MODE);
-	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.bufferMS, "SPU2/Output", "BufferMS",
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.bufferMS, m_ui.resetBufferMS, "SPU2/Output", "BufferMS",
 		AudioStreamParameters::DEFAULT_BUFFER_MS);
-	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.outputLatencyMS, "SPU2/Output", "OutputLatencyMS",
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.outputLatencyMS, m_ui.resetOutputLatencyMS, "SPU2/Output", "OutputLatencyMS",
 		AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS);
 	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.outputLatencyMinimal, "SPU2/Output", "OutputLatencyMinimal", false);
 	connect(m_ui.audioBackend, &QComboBox::currentIndexChanged, this, &AudioSettingsWidget::updateDriverNames);
@@ -66,6 +66,8 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* settings_dialog, QWidge
 
 	connect(m_ui.bufferMS, &QSlider::valueChanged, this, &AudioSettingsWidget::updateLatencyLabel);
 	connect(m_ui.outputLatencyMS, &QSlider::valueChanged, this, &AudioSettingsWidget::updateLatencyLabel);
+	connect(m_ui.resetBufferMS, &QToolButton::clicked, this, &AudioSettingsWidget::updateLatencyLabel);
+	connect(m_ui.resetOutputLatencyMS, &QToolButton::clicked, this, &AudioSettingsWidget::updateLatencyLabel);
 	connect(m_ui.outputLatencyMinimal, &QCheckBox::checkStateChanged, this, &AudioSettingsWidget::onMinimalOutputLatencyChanged);
 	onMinimalOutputLatencyChanged();
 	updateLatencyLabel();
@@ -309,6 +311,7 @@ void AudioSettingsWidget::onMinimalOutputLatencyChanged()
 {
 	const bool minimal = dialog()->getEffectiveBoolValue("SPU2/Output", "OutputLatencyMinimal", false);
 	m_ui.outputLatencyMS->setEnabled(!minimal);
+	m_ui.resetOutputLatencyMS->setEnabled(!minimal);
 	updateLatencyLabel();
 }
 

@@ -31,23 +31,37 @@
        </widget>
       </item>
       <item row="0" column="1">
-       <widget class="QSpinBox" name="scale">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="suffix">
-         <string>%</string>
-        </property>
-        <property name="minimum">
-         <number>50</number>
-        </property>
-        <property name="maximum">
-         <number>500</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="scaleLayout">
+        <item>
+         <widget class="QSpinBox" name="scale">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="suffix">
+           <string>%</string>
+          </property>
+          <property name="minimum">
+           <number>50</number>
+          </property>
+          <property name="maximum">
+           <number>500</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetScale">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="1" column="0">
        <widget class="QLabel" name="marginLabel">
@@ -60,23 +74,37 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QSpinBox" name="margin">
-        <property name="sizePolicy">
-         <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
-          <horstretch>0</horstretch>
-          <verstretch>0</verstretch>
-         </sizepolicy>
-        </property>
-        <property name="suffix">
-         <string>px</string>
-        </property>
-        <property name="minimum">
-         <number>0</number>
-        </property>
-        <property name="maximum">
-         <number>100</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="marginLayout">
+        <item>
+         <widget class="QSpinBox" name="margin">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="MinimumExpanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+          <property name="suffix">
+           <string>px</string>
+          </property>
+          <property name="minimum">
+           <number>0</number>
+          </property>
+          <property name="maximum">
+           <number>100</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetMargin">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="messagesPosLabel">
@@ -233,9 +261,12 @@
          </widget>
         </item>
         <item>
-         <widget class="QPushButton" name="clearOsdFontPath">
-          <property name="text">
-           <string>Default</string>
+         <widget class="QToolButton" name="resetOsdFontPath">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
           </property>
          </widget>
         </item>
@@ -528,13 +559,15 @@
  </widget>
  <tabstops>
   <tabstop>scale</tabstop>
+  <tabstop>resetScale</tabstop>
   <tabstop>margin</tabstop>
+  <tabstop>resetMargin</tabstop>
   <tabstop>messagesPos</tabstop>
   <tabstop>performancePos</tabstop>
   <tabstop>boldText</tabstop>
   <tabstop>osdFontPath</tabstop>
   <tabstop>browseOsdFontPath</tabstop>
-  <tabstop>clearOsdFontPath</tabstop>
+  <tabstop>resetOsdFontPath</tabstop>
   <tabstop>selectAllButton</tabstop>
   <tabstop>deselectAllButton</tabstop>
   <tabstop>showSpeedPercentages</tabstop>
