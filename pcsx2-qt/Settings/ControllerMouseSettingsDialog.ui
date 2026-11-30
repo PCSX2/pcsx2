@@ -89,6 +89,16 @@
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QToolButton" name="resetPointerYSpeed">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
    <item row="1" column="0">
@@ -156,6 +166,16 @@
        </property>
        <property name="text">
         <string>10</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="resetPointerXSpeed">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
        </property>
       </widget>
      </item>
@@ -281,6 +301,16 @@
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QToolButton" name="resetPointerInertia">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
    <item row="1" column="1">
@@ -348,6 +378,16 @@
        </property>
        <property name="text">
         <string>10</string>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="resetPointerXDeadZone">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
        </property>
       </widget>
      </item>
@@ -421,16 +461,31 @@
        </property>
       </widget>
      </item>
+     <item>
+      <widget class="QToolButton" name="resetPointerYDeadZone">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
+       </property>
+      </widget>
+     </item>
     </layout>
    </item>
   </layout>
  </widget>
  <tabstops>
   <tabstop>pointerXSpeedSlider</tabstop>
+  <tabstop>resetPointerXSpeed</tabstop>
   <tabstop>pointerXDeadZoneSlider</tabstop>
+  <tabstop>resetPointerXDeadZone</tabstop>
   <tabstop>pointerYSpeedSlider</tabstop>
+  <tabstop>resetPointerYSpeed</tabstop>
   <tabstop>pointerYDeadZoneSlider</tabstop>
+  <tabstop>resetPointerYDeadZone</tabstop>
   <tabstop>pointerInertiaSlider</tabstop>
+  <tabstop>resetPointerInertia</tabstop>
  </tabstops>
  <resources>
   <include location="../resources/resources.qrc"/>
