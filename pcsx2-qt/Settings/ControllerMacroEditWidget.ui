@@ -104,6 +104,16 @@
           </property>
          </widget>
         </item>
+        <item>
+         <widget class="QToolButton" name="resetPressure">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
        </layout>
       </item>
      </layout>
@@ -150,7 +160,7 @@
        </widget>
       </item>
       <item row="2" column="0">
-       <layout class="QHBoxLayout" name="deadzoneLayout" stretch="0,1,0">
+       <layout class="QHBoxLayout" name="deadzoneLayout" stretch="0,1,0,0">
         <item>
          <widget class="QLabel" name="deadzoneLabel">
           <property name="text">
@@ -187,6 +197,16 @@
          <widget class="QLabel" name="deadzoneValue">
           <property name="text">
            <string>100%</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetDeadzone">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
           </property>
          </widget>
         </item>

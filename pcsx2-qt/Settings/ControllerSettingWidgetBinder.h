@@ -13,6 +13,7 @@
 
 #include <QtCore/QtCore>
 #include <QtGui/QAction>
+#include <QtWidgets/QAbstractButton>
 #include <QtWidgets/QCheckBox>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QDoubleSpinBox>
@@ -59,10 +60,16 @@ namespace ControllerSettingWidgetBinder
 
 	/// Interface specific method of BindWidgetToIntSetting().
 	template <typename WidgetType>
-	static inline void BindWidgetToInputProfileInt(
-		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, s32 default_value, s32 option_offset = 0)
+	static inline void BindWidgetToInputProfileInt(SettingsInterface* sif, WidgetType* widget, QAbstractButton* reset_button,
+		std::string section, std::string key, s32 default_value, s32 option_offset = 0)
 	{
 		using Accessor = SettingWidgetBinder::SettingAccessor<WidgetType>;
+
+		if (reset_button)
+		{
+			QObject::connect(reset_button, &QAbstractButton::clicked, widget,
+				[widget, default_value, option_offset]() { Accessor::setIntValue(widget, default_value - option_offset); });
+		}
 
 		if (sif)
 		{
@@ -90,12 +97,25 @@ namespace ControllerSettingWidgetBinder
 		}
 	}
 
+	template <typename WidgetType>
+	static inline void BindWidgetToInputProfileInt(
+		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, s32 default_value, s32 option_offset = 0)
+	{
+		BindWidgetToInputProfileInt(sif, widget, nullptr, std::move(section), std::move(key), default_value, option_offset);
+	}
+
 	/// Interface specific method of BindWidgetToFloatSetting().
 	template <typename WidgetType>
-	static inline void BindWidgetToInputProfileFloat(
-		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, float default_value, float multiplier = 1.0f)
+	static inline void BindWidgetToInputProfileFloat(SettingsInterface* sif, WidgetType* widget, QAbstractButton* reset_button,
+		std::string section, std::string key, float default_value, float multiplier = 1.0f)
 	{
 		using Accessor = SettingWidgetBinder::SettingAccessor<WidgetType>;
+
+		if (reset_button)
+		{
+			QObject::connect(reset_button, &QAbstractButton::clicked, widget,
+				[widget, default_value, multiplier]() { Accessor::setFloatValue(widget, default_value * multiplier); });
+		}
 
 		if (sif)
 		{
@@ -125,10 +145,16 @@ namespace ControllerSettingWidgetBinder
 
 	/// Interface specific method of BindWidgetToNormalizedSetting().
 	template <typename WidgetType>
-	static inline void BindWidgetToInputProfileNormalized(
-		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, float range, float default_value)
+	static inline void BindWidgetToInputProfileNormalized(SettingsInterface* sif, WidgetType* widget, QAbstractButton* reset_button,
+		std::string section, std::string key, float range, float default_value)
 	{
 		using Accessor = SettingWidgetBinder::SettingAccessor<WidgetType>;
+
+		if (reset_button)
+		{
+			QObject::connect(reset_button, &QAbstractButton::clicked, widget,
+				[widget, range, default_value]() { Accessor::setIntValue(widget, static_cast<int>(default_value * range)); });
+		}
 
 		if (sif)
 		{
@@ -154,6 +180,13 @@ namespace ControllerSettingWidgetBinder
 				g_emu_thread->applySettings();
 			});
 		}
+	}
+
+	template <typename WidgetType>
+	static inline void BindWidgetToInputProfileNormalized(
+		SettingsInterface* sif, WidgetType* widget, std::string section, std::string key, float range, float default_value)
+	{
+		BindWidgetToInputProfileNormalized(sif, widget, nullptr, std::move(section), std::move(key), range, default_value);
 	}
 
 	/// Interface specific method of BindWidgetToStringSetting().
