@@ -4289,6 +4289,8 @@ TRANSLATE_NOOP("FullscreenUI", "Determines which field the game list will be sor
 TRANSLATE_NOOP("FullscreenUI", "Reverses the game list sort order from the default (usually ascending to descending).");
 TRANSLATE_NOOP("FullscreenUI", "Shows Titles for Games when in Game Grid View Mode");
 TRANSLATE_NOOP("FullscreenUI", "Only displays games marked as favorites in the list and grid.");
+TRANSLATE_NOOP("FullscreenUI", "Shows a star icon in the game list on favorited games.");
+TRANSLATE_NOOP("FullscreenUI", "Shows a gear icon in the game list on games with custom settings applied.");
 TRANSLATE_NOOP("FullscreenUI", "Operations");
 TRANSLATE_NOOP("FullscreenUI", "Identifies any new files added to the game directories.");
 TRANSLATE_NOOP("FullscreenUI", "Forces a full rescan of all games previously identified.");
@@ -4393,6 +4395,8 @@ TRANSLATE_NOOP("FullscreenUI", "Sort By");
 TRANSLATE_NOOP("FullscreenUI", "Sort Reversed");
 TRANSLATE_NOOP("FullscreenUI", "Show Titles");
 TRANSLATE_NOOP("FullscreenUI", "Favorites Only");
+TRANSLATE_NOOP("FullscreenUI", "Show Favorite Icons");
+TRANSLATE_NOOP("FullscreenUI", "Show Custom Settings Icons");
 TRANSLATE_NOOP("FullscreenUI", "Scan For New Games");
 TRANSLATE_NOOP("FullscreenUI", "Rescan All Games");
 TRANSLATE_NOOP("FullscreenUI", "Website");
