@@ -112,11 +112,25 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QSpinBox" name="saveDrawStart">
-        <property name="maximum">
-         <number>99999999</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="saveDrawStartLayout">
+        <item>
+         <widget class="QSpinBox" name="saveDrawStart">
+          <property name="maximum">
+           <number>99999999</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetSaveDrawStart">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="label_2">
@@ -129,14 +143,28 @@
        </widget>
       </item>
       <item row="2" column="1">
-       <widget class="QSpinBox" name="saveDrawCount">
-        <property name="minimum">
-         <number>1</number>
-        </property>
-        <property name="maximum">
-         <number>99999999</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="saveDrawCountLayout">
+        <item>
+         <widget class="QSpinBox" name="saveDrawCount">
+          <property name="minimum">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <number>99999999</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetSaveDrawCount">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="3" column="0">
        <widget class="QLabel" name="label_3">
@@ -149,11 +177,25 @@
        </widget>
       </item>
       <item row="3" column="1">
-       <widget class="QSpinBox" name="saveFrameStart">
-        <property name="maximum">
-         <number>99999999</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="saveFrameStartLayout">
+        <item>
+         <widget class="QSpinBox" name="saveFrameStart">
+          <property name="maximum">
+           <number>99999999</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetSaveFrameStart">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="4" column="0">
        <widget class="QLabel" name="label_4">
@@ -166,14 +208,28 @@
        </widget>
       </item>
       <item row="4" column="1">
-       <widget class="QSpinBox" name="saveFrameCount">
-        <property name="minimum">
-         <number>1</number>
-        </property>
-        <property name="maximum">
-         <number>99999999</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="saveFrameCountLayout">
+        <item>
+         <widget class="QSpinBox" name="saveFrameCount">
+          <property name="minimum">
+           <number>1</number>
+          </property>
+          <property name="maximum">
+           <number>99999999</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetSaveFrameCount">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="5" column="0">
        <widget class="QLabel" name="label_5">
@@ -268,14 +324,28 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QSpinBox" name="replayFrameStart">
-        <property name="minimum">
-         <number>0</number>
-        </property>
-        <property name="maximum">
-         <number>99999999</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="replayFrameStartLayout">
+        <item>
+         <widget class="QSpinBox" name="replayFrameStart">
+          <property name="minimum">
+           <number>0</number>
+          </property>
+          <property name="maximum">
+           <number>99999999</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetReplayFrameStart">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="2" column="0">
        <widget class="QLabel" name="labelDumpReplay2">
@@ -288,14 +358,28 @@
        </widget>
       </item>
       <item row="2" column="1">
-       <widget class="QSpinBox" name="replayFrameEnd">
-        <property name="minimum">
-         <number>0</number>
-        </property>
-        <property name="maximum">
-         <number>99999999</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="replayFrameEndLayout">
+        <item>
+         <widget class="QSpinBox" name="replayFrameEnd">
+          <property name="minimum">
+           <number>0</number>
+          </property>
+          <property name="maximum">
+           <number>99999999</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetReplayFrameEnd">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
       <item row="3" column="0">
        <widget class="QLabel" name="labelDumpReplay3">
@@ -308,14 +392,28 @@
        </widget>
       </item>
       <item row="3" column="1">
-       <widget class="QSpinBox" name="replayLoopCount">
-        <property name="minimum">
-         <number>0</number>
-        </property>
-        <property name="maximum">
-         <number>99999999</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="replayLoopCountLayout">
+        <item>
+         <widget class="QSpinBox" name="replayLoopCount">
+          <property name="minimum">
+           <number>0</number>
+          </property>
+          <property name="maximum">
+           <number>99999999</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetReplayLoopCount">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </widget>
@@ -337,17 +435,31 @@
        </widget>
       </item>
       <item row="1" column="1">
-       <widget class="QSpinBox" name="savedMetricsCaptureSeconds">
-        <property name="suffix">
-         <string> seconds</string>
-        </property>
-        <property name="minimum">
-         <number>0</number>
-        </property>
-        <property name="maximum">
-         <number>99999999</number>
-        </property>
-       </widget>
+       <layout class="QHBoxLayout" name="savedMetricsCaptureSecondsLayout">
+        <item>
+         <widget class="QSpinBox" name="savedMetricsCaptureSeconds">
+          <property name="suffix">
+           <string> seconds</string>
+          </property>
+          <property name="minimum">
+           <number>0</number>
+          </property>
+          <property name="maximum">
+           <number>99999999</number>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetSavedMetricsCaptureSeconds">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+       </layout>
       </item>
      </layout>
     </widget>
@@ -377,9 +489,13 @@
   <tabstop>saveInfo</tabstop>
   <tabstop>saveTransferImages</tabstop>
   <tabstop>saveDrawStart</tabstop>
+  <tabstop>resetSaveDrawStart</tabstop>
   <tabstop>saveDrawCount</tabstop>
+  <tabstop>resetSaveDrawCount</tabstop>
   <tabstop>saveFrameStart</tabstop>
+  <tabstop>resetSaveFrameStart</tabstop>
   <tabstop>saveFrameCount</tabstop>
+  <tabstop>resetSaveFrameCount</tabstop>
   <tabstop>hwDumpDirectory</tabstop>
   <tabstop>hwDumpBrowse</tabstop>
   <tabstop>hwDumpOpen</tabstop>

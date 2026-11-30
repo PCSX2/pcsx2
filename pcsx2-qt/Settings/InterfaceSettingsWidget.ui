@@ -269,6 +269,16 @@
          </widget>
         </item>
         <item>
+         <widget class="QToolButton" name="resetBackgroundOpacity">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
+          </property>
+         </widget>
+        </item>
+        <item>
          <widget class="QLabel" name="backgroundScaleLabel">
           <property name="sizePolicy">
            <sizepolicy hsizetype="Fixed" vsizetype="Preferred">
@@ -416,6 +426,7 @@
   <tabstop>backgroundBrowse</tabstop>
   <tabstop>backgroundReset</tabstop>
   <tabstop>backgroundOpacity</tabstop>
+  <tabstop>resetBackgroundOpacity</tabstop>
   <tabstop>backgroundScale</tabstop>
   <tabstop>autoUpdateTag</tabstop>
   <tabstop>autoUpdateEnabled</tabstop>

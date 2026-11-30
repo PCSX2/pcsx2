@@ -58,9 +58,12 @@
          </widget>
         </item>
         <item>
-         <widget class="QPushButton" name="resetSearchDirectory">
-          <property name="text">
+         <widget class="QToolButton" name="resetSearchDirectory">
+          <property name="toolTip">
            <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
           </property>
          </widget>
         </item>
