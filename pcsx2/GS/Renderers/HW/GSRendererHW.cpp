@@ -9730,6 +9730,15 @@ __ri void GSRendererHW::DrawPrims(GSTextureCache::Target* rt, GSTextureCache::Ta
 		GSHWDrawConfig::DumpConfig(GetDrawDumpPath("%05d_hwconfig.txt", s_n), m_conf);
 	}
 
+	if (GSConfig.DisableDualSourceBlend &&
+		(GSDevice::IsDualSourceBlendFactor(m_conf.blend.src_factor) ||
+		GSDevice::IsDualSourceBlendFactor(m_conf.blend.dst_factor) ||
+		GSDevice::IsDualSourceBlendFactor(m_conf.blend.src_factor_alpha) ||
+		GSDevice::IsDualSourceBlendFactor(m_conf.blend.dst_factor_alpha)))
+	{
+		Console.Warning("HAS A DUAL SOURCE BLEND FACTOR: {}", s_n);
+	}
+
 	if (!m_channel_shuffle_width)
 		g_gs_device->RenderHW(m_conf);
 	else
