@@ -5823,7 +5823,7 @@ void GSRendererHW::EmulateZbuffer(const GSTextureCache::Target* ds)
 
 	// Even when Z is read-only, Z floor must be enabled with ZTST_GREATER since otherwise there
 	// can be false passing if the incoming Z is not floored when the buffer value is floored.
-	m_conf.ps.zfloor = !flat_z &&
+	m_conf.ps.zfloor = !flat_z && !GSConfig.DisableShaderDepthWrite &&
 		(m_cached_ctx.DepthWrite() || (m_cached_ctx.DepthRead() && m_cached_ctx.TEST.ZTST == ZTST_GREATER));
 
 	if (m_cached_ctx.DepthWrite() && large_z)
@@ -5833,7 +5833,7 @@ void GSRendererHW::EmulateZbuffer(const GSTextureCache::Target* ds)
 			// Clamp in vertex shader.
 			m_conf.cb_vs.max_depth = max_z;
 		}
-		else
+		else if (!GSConfig.DisableShaderDepthWrite)
 		{
 			// Clamp in pixel shader.
 			m_conf.cb_ps.TA_MaxDepth_Af.z = static_cast<float>(max_z) * 0x1p-32f;
@@ -7706,6 +7706,39 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 		date_options.primid = false;
 		date_options.barrier = true;
 	}
+
+	
+	if (m_conf.IsBlending() && (
+		GSDevice::IsDualSourceBlendFactor(m_conf.blend.src_factor) ||
+		GSDevice::IsDualSourceBlendFactor(m_conf.blend.dst_factor)) &&
+		GSConfig.DisableDualSourceBlend)
+	{
+		GL_INS("HW: Using SW blend%s", m_conf.blend.enable ? " and disabling HW" : "");
+		m_conf.ps.blend_a = m_optimized_blend.A;
+		m_conf.ps.blend_b = m_optimized_blend.B;
+		m_conf.ps.blend_c = m_optimized_blend.C;
+		m_conf.ps.blend_d = m_optimized_blend.D;
+
+		if (m_conf.ps.blend_c == ALPHA_C_FIX)
+			m_conf.cb_ps.TA_MaxDepth_Af.a = m_optimized_blend.FIX / 128.0f;
+
+		// Disable HW or mixed blend or multipass blend
+		m_conf.blend = {};
+		m_conf.ps.blend_hw = false;
+		m_conf.ps.blend_mix = false;
+		m_conf.blend_multi_pass = {};
+
+		if (!m_conf.ps.no_color1)
+		{
+			// We should never need dual source with SW blend
+			GL_INS("HW: Disabling dual source blending");
+			m_conf.ps.no_color1 = true;
+		}
+
+		// Only needed with HW blend.
+		m_conf.ps.round_inv = false;
+		m_conf.ps.a_masked = false;
+	}
 }
 
 // In certain cases using a ROV with depth or color will force the other one
@@ -9204,7 +9237,7 @@ void GSRendererHW::EmulateAlphaTest(DATEOptions& date_options)
 
 		m_conf.alpha_test = GSHWDrawConfig::AlphaTestMode::SIMPLE_FB_ONLY;
 	}
-	else if (simple_rgb_only)
+	else if (simple_rgb_only && !GSConfig.DisableDualSourceBlend)
 	{
 		// First pass is to update color; second pass is to update Z;
 		GL_INS("Alpha test: RGBA (A with dual-source blend), then Z (accurate)");

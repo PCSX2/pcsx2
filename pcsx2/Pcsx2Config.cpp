@@ -761,6 +761,11 @@ Pcsx2Config::GSOptions::GSOptions()
 	HWROV = false;
 	HWROVLogging = false;
 	HWROVBarriersVK = false;
+	DisableShaderDepthWrite = false;
+	DisableDualSourceBlend = false;
+	DisableConservativeDepth = false;
+	DisableBarriers = false;
+	DisableTestAndSampleDepth = false;
 
 	ManualUserHacks = false;
 	UserHacks_AlignSpriteX = false;
@@ -924,7 +929,9 @@ bool Pcsx2Config::GSOptions::RestartOptionsAreEqual(const GSOptions& right) cons
 		   OpEqu(OverrideTextureBarriers) &&
 		   OpEqu(DepthFeedbackMode) &&
 		   OpEqu(HWAA1) &&
-		   OpEqu(ExclusiveFullscreenControl);
+		   OpEqu(ExclusiveFullscreenControl) &&
+		   OpEqu(DisableBarriers) &&
+		   OpEqu(DisableConservativeDepth);
 }
 
 void Pcsx2Config::GSOptions::LoadSave(SettingsWrapper& wrap)
@@ -1065,6 +1072,11 @@ void Pcsx2Config::GSOptions::LoadSave(SettingsWrapper& wrap)
 	SettingsWrapBitBool(HWROV);
 	SettingsWrapBitBool(HWROVLogging);
 	SettingsWrapBitBool(HWROVBarriersVK);
+	SettingsWrapBitBool(DisableShaderDepthWrite);
+	SettingsWrapBitBool(DisableDualSourceBlend);
+	SettingsWrapBitBool(DisableConservativeDepth);
+	SettingsWrapBitBool(DisableBarriers);
+	SettingsWrapBitBool(DisableTestAndSampleDepth);
 	SettingsWrapIntEnumEx(AccurateBlendingUnit, "accurate_blending_unit");
 	SettingsWrapIntEnumEx(TextureFiltering, "filter");
 	SettingsWrapIntEnumEx(TexturePreloading, "texture_preloading");
