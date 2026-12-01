@@ -7738,6 +7738,14 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 		// Only needed with HW blend.
 		m_conf.ps.round_inv = false;
 		m_conf.ps.a_masked = false;
+
+		const bool blend_non_recursive_one_barrier = blend_non_recursive && blend_ad_alpha_masked;
+		if (blend_non_recursive_one_barrier)
+			m_conf.require_one_barrier |= true;
+		else if (features.feedback_loops())
+			m_conf.require_full_barrier |= !blend_non_recursive;
+		else
+			m_conf.require_one_barrier |= !blend_non_recursive;
 	}
 }
 
