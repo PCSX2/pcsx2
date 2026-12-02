@@ -963,7 +963,7 @@ static __fi void _vuSQRT(VURegs* VU)
 
 	if (VU->VF[_Ft_].UL[_Ftf_] & 0x80000000)
 		VU->statusflag |= 0x10;
-	VU->q.F = sqrt(fabs(ft));
+	VU->q.F = sqrtf(fabs(ft));
 	VU->q.F = vuDouble(VU->q.UL);
 }
 
@@ -990,7 +990,7 @@ static __fi void _vuRSQRT(VURegs* VU)
 		if (ft < 0.0)
 			VU->statusflag |= 0x10;
 
-		VU->q.F = fs / sqrt(fabs(ft));
+		VU->q.F = fs / sqrtf(fabs(ft));
 		VU->q.F = vuDouble(VU->q.UL);
 	}
 }
@@ -1656,7 +1656,7 @@ static __ri void _vuELENG(VURegs* VU)
 
 	if (p >= 0)
 	{
-		p = sqrt(p);
+		p = sqrtf(p);
 	}
 	VU->p.F = p;
 }
@@ -1667,7 +1667,7 @@ static __ri void _vuERLENG(VURegs* VU)
 
 	if (p >= 0)
 	{
-		p = sqrt(p);
+		p = sqrtf(p);
 		if (p != 0)
 		{
 			p = 1.0f / p;
@@ -1743,7 +1743,7 @@ static __ri void _vuESQRT(VURegs* VU)
 
 	if (p >= 0)
 	{
-		p = sqrt(p);
+		p = sqrtf(p);
 	}
 
 	VU->p.F = p;
@@ -1755,7 +1755,7 @@ static __ri void _vuERSQRT(VURegs* VU)
 
 	if (p >= 0)
 	{
-		p = sqrt(p);
+		p = sqrtf(p);
 		if (p)
 		{
 			p = 1.0f / p;
