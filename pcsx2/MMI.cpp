@@ -1048,7 +1048,7 @@ static __fi void _PMADDW(int dd, int ss)
 	//Multiplication error on the PS2 causes this not to be exactly >> 32 (off by 1)
 	temp2 = (s32)(temp2 / 4294967295);
 
-	cpuRegs.LO.SD[dd] = (s32)(temp & 0xffffffff) + cpuRegs.LO.SL[ss];
+	cpuRegs.LO.SD[dd] = (s32)((u32)temp + cpuRegs.LO.UL[ss]);
 	cpuRegs.HI.SD[dd] = (s32)temp2;
 
 	if (_Rd_)
@@ -1089,7 +1089,7 @@ __fi void  _PMSUBW(int dd, int ss)
 	//Multiplication error on the PS2 causes this not to be exactly >> 32 (off by 1)
 	temp2 = (s32)(temp2 / 4294967295);
 
-	cpuRegs.LO.SD[dd] = cpuRegs.LO.SL[ss] - (s32)(temp & 0xffffffff);
+	cpuRegs.LO.SD[dd] = (s32)(cpuRegs.LO.UL[ss] - (u32)temp);
 	cpuRegs.HI.SD[dd] = (s32)temp2;
 
 	if (_Rd_)

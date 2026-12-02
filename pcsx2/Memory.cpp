@@ -1215,7 +1215,7 @@ u64 EEMemoryInterface::Read64(u32 address, bool* valid)
 
 u128 EEMemoryInterface::Read128(u32 address, bool* valid)
 {
-	u128 value;
+	alignas(16) u128 value;
 	memRead128(address, value);
 	if (valid)
 		*valid = true;
@@ -1251,8 +1251,9 @@ bool EEMemoryInterface::Write64(u32 address, u64 value)
 	return true;
 
 }
-bool EEMemoryInterface::Write128(u32 address, u128 value)
+bool EEMemoryInterface::Write128(u32 address, u128 value_)
 {
+	alignas(16) u128 value = value_;
 	memWrite128(address, value);
 	return true;
 }

@@ -97,7 +97,7 @@ namespace OpcodeImpl
 		if (_Ft_) {
 			memRead128(addr, VU0.VF[_Ft_].UQ);
 		} else {
-			u128 val;
+			alignas(16) u128 val;
  			memRead128(addr, val);
 		}
 	}
