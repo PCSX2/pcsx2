@@ -555,9 +555,19 @@ namespace usb_eyetoy
 				pControl->Stop();
 			}
 
+			sourcefilter.reset();
+			pSourceConfig.reset();
+			samplegrabberfilter.reset();
+			samplegrabber.reset();
+			nullrenderer.reset();
+
+			pGraphBuilder.reset();
+			pGraph.reset();
+			pControl.reset();
+
 			dshowCoInitialize.reset();
 			return 0;
-		};
+		}
 
 		int DirectShow::GetImage(uint8_t* buf, size_t len)
 		{
