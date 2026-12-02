@@ -3203,16 +3203,25 @@ static void VU0regsMI_XITOP(_VURegsNum* VUregsn) { _vuRegsXITOP(&VU0, VUregsn); 
 static void VU0regsMI_XGKICK(_VURegsNum* VUregsn) { _vuRegsXGKICK(&VU0, VUregsn); }
 static void VU0regsMI_XTOP(_VURegsNum* VUregsn) { _vuRegsXTOP(&VU0, VUregsn); }
 
+static void UnknownOp()
+{
+	static bool warned = false;
+	if (!warned)
+	{
+		warned = true;
+		Console.Warning("Unknown VU micromode opcode called");
+	}
+	CPU_LOG("Unknown VU micromode opcode called");
+}
+
 void VU0unknown()
 {
-	pxFail("Unknown VU micromode opcode called");
-	CPU_LOG("Unknown VU micromode opcode called");
+	UnknownOp();
 }
 
 static void VU0regsunknown(_VURegsNum* VUregsn)
 {
-	pxFail("Unknown VU micromode opcode called");
-	CPU_LOG("Unknown VU micromode opcode called");
+	UnknownOp();
 }
 
 // --------------------------------------------------------------------------------------
@@ -3571,14 +3580,12 @@ static void VU1regsMI_XTOP(_VURegsNum* VUregsn) { _vuRegsXTOP(&VU1, VUregsn); }
 
 static void VU1unknown()
 {
-	pxFail("Unknown VU micromode opcode called");
-	CPU_LOG("Unknown VU micromode opcode called");
+	UnknownOp();
 }
 
 static void VU1regsunknown(_VURegsNum* VUregsn)
 {
-	pxFail("Unknown VU micromode opcode called");
-	CPU_LOG("Unknown VU micromode opcode called");
+	UnknownOp();
 }
 
 
