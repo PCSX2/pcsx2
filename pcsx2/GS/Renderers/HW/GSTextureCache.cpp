@@ -3864,14 +3864,19 @@ bool GSTextureCache::PreloadTarget(GIFRegTEX0 TEX0, const GSVector2i& size, cons
 					}
 
 					const int dst_offset_height = ((page_diff / new_buffer_width) * GSLocalMemory::m_psm[old_dst->m_TEX0.PSM].pgs.y);
-					const int texture_height = (dst->m_TEX0.TBW == old_dst->m_TEX0.TBW) ? (dst_offset_height + old_dst->m_valid.w) : (dst_offset_height + overlapping_pages_height);
-
-					if (texture_height > dst->m_unscaled_size.y && !dst->ResizeTexture(dst->m_unscaled_size.x, texture_height, true))
+					// Need this later for the copy
+					const int old_texture_height = (dst->m_TEX0.TBW == old_dst->m_TEX0.TBW) ? (dst_offset_height + old_dst->m_valid.w) : (dst_offset_height + overlapping_pages_height);
+					const int texture_height = std::max(dst->m_valid.w, old_texture_height);
+					const int texture_width = std::max(dst->m_valid.z, (dst->m_TEX0.TBW == old_dst->m_TEX0.TBW) ? std::max(dst->m_unscaled_size.x, old_dst->m_unscaled_size.x) : dst->m_unscaled_size.x);
+					if ((texture_height > dst->m_unscaled_size.y || texture_width > dst->m_unscaled_size.x))
 					{
-						// Resize failed, probably ran out of VRAM, better luck next time. Fall back to CPU.
-						DevCon.Warning("Failed to resize target on preload? Draw %lld", GSState::s_n);
-						i++;
-						continue;
+						if (!dst->ResizeTexture(texture_width, texture_height, true))
+						{
+							// Resize failed, probably ran out of VRAM, better luck next time. Fall back to CPU
+							DevCon.Warning("Failed to resize target on preload? Draw %lld", GSState::s_n);
+							i++;
+							continue;
+						}
 					}
 
 					const int dst_offset_width = (page_diff % new_buffer_width) * GSLocalMemory::m_psm[old_dst->m_TEX0.PSM].pgs.x;
@@ -3882,7 +3887,7 @@ bool GSTextureCache::PreloadTarget(GIFRegTEX0 TEX0, const GSVector2i& size, cons
 					if (((!hw_clear && (preserve_target || preload)) || dst_rect_scale.rintersect(draw_rect).rempty()) && dst->GetScale() == old_dst->GetScale())
 					{
 						int copy_width = ((old_dst->m_texture->GetWidth()) > (dst->m_texture->GetWidth()) ? (dst->m_texture->GetWidth()) : old_dst->m_texture->GetWidth()) - dst_offset_scaled_width;
-						int copy_height = (texture_height - dst_offset_height) * old_dst->m_scale;
+						int copy_height = (old_texture_height - dst_offset_height) * old_dst->m_scale;
 
 						GL_INS("TC: RT double buffer copy from FBP 0x%x, %dx%d => %d,%d", old_dst->m_TEX0.TBP0, copy_width, copy_height, 0, dst_offset_scaled_height);
 
