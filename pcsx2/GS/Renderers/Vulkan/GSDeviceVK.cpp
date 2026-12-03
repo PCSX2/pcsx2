@@ -3016,6 +3016,28 @@ bool GSDeviceVK::CheckFeatures()
 	                 has_rov_storage_flags &&
 	                 !m_features.framebuffer_fetch;
 
+#ifdef _WIN32
+	if (m_device_properties.vendorID == INTEL_VENDOR_ID)
+	{
+		// Older Intel drivers appears to have experience a device loss if simultaneously
+		// using HW blending (possibly restricted to dual source blending) and shader depth
+		// writing. Until we have a better alternative, disable shader depth writing and AA1
+		// on these systems. Last known driver to be broken is 101.2145.
+		constexpr u32 intel_broken_driver_version = INTEL_DRIVER_MAKE_VERSION(101, 2145);
+		m_features.broken_shader_depth = (m_device_properties.driverVersion <= intel_broken_driver_version);
+		m_features.aa1 &= !m_features.broken_shader_depth;
+		if (m_features.broken_shader_depth)
+		{
+			Host::AddKeyedOSDMessage(
+				"GSDeviceVK_BrokenShaderDepth",
+				TRANSLATE_STR("GS",
+					"Shader depth and AA1 disabled due to Vulkan / Intel driver incompatibility. "
+					"Selecting automatic renderer recommended."),
+				Host::OSD_WARNING_DURATION);
+		}
+	}
+#endif
+
 	return true;
 }
 
