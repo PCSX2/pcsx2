@@ -39414,8 +39414,8 @@ SLPM-62406:
   name-en: "Kurogane no Houkou - Warship Commander [Koei The Best]"
   region: "NTSC-J"
 SLPM-62407:
-  name: "高橋尚子とマラソンしようよ！"
-  name-sort: "たかはししょうことまらそんしようよ！"
+  name: "高橋尚子のマラソンしようよ！"
+  name-sort: "たかはししょうこのまらそんしようよ！"
   name-en: "Takahashi Naoko no Marathon Shiyou yo!"
   region: "NTSC-J"
   gsHWFixes:
@@ -48233,7 +48233,9 @@ SLPM-66119:
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
 SLPM-66121:
-  name: "Spider-Man 2 [TAITO BEST]"
+  name: "スパイダーマン 2 [TAITO BEST]"
+  name-sort: "すぱいだーまん 2  [TAITO BEST]"
+  name-en: "Spider Man 2  [TAITO BEST]"
   region: "NTSC-J"
   gsHWFixes:
     recommendedBlendingLevel: 3 # Fixes missing water sheen.
@@ -63015,8 +63017,8 @@ SLPS-25822:
   name-en: "Suzumiya Haruhi no Tomadoi [Standard Edition]"
   region: "NTSC-J"
 SLPS-25823:
-  name: "スパイダーマン3"
-  name-sort: "すぱいだーまん3"
+  name: "スパイダーマン 3"
+  name-sort: "すぱいだーまん 3"
   name-en: "Spider-Man 3"
   region: "NTSC-J"
   gameFixes:
@@ -77173,10 +77175,11 @@ TCPS-10092:
     gpuPaletteConversion: 0 # Stops potential crashes from too many palette textures.
     nativeScaling: 2 # Fixes post-processing.
 TCPS-10094:
-  name: "イースⅢ ～ワンダラーズフロムイース～"
-  name-sort: "いーす3 わんだらーずふろむいーす"
-  name-en: "Ys III - Wanderers from Ys"
+  name: "イースⅢ ～ワンダラーズ フロム イース～"
+  name-sort: "いーす3 わんだらーず ふろむ いーす"
+  name-en: "Ys III - Wanderers from Ys [Limited Edition]"
   region: "NTSC-J"
+  compat: 5
 TCPS-10106:
   name: "イースⅣ ～MASK OF THE SUN -a new theory-～"
   name-sort: "いーす4 ～ますく おぶ ざ さん － あ にゅーせおりー～"
@@ -77239,7 +77242,9 @@ TCPS-10125:
   name-en: "Raiden III"
   region: "NTSC-J"
 TCPS-10127:
-  name: "Spider-Man 2 [TAITO BEST]"
+  name: "スパイダーマン 2 [TAITO BEST]"
+  name-sort: "すぱいだーまん 2  [TAITO BEST]"
+  name-en: "Spider Man 2  [TAITO BEST]"
   region: "NTSC-J"
   gsHWFixes:
     recommendedBlendingLevel: 3 # Fixes missing water sheen.
@@ -77299,8 +77304,8 @@ TCPS-10148:
   name-en: "Rei-Shiki Kanjou Sentouki Ni [Limited Edition]"
   region: "NTSC-J"
 TCPS-10150:
-  name: "ラクガキ王国2 ～魔王城の戦い～"
-  name-sort: "らくがきおうこく2 ～まおうじょうのたたかい～"
+  name: "ラクガキ王国2 ～魔王城の戦い～ [TAITO BEST]"
+  name-sort: "らくがきおうこく2 ～まおうじょうのたたかい～ [TAITO BEST]"
   name-en: "Rakugaki Oukoku 2 - Maoh jou no Tatakai [TAITO BEST]"
   region: "NTSC-J"
   gsHWFixes:
@@ -77316,12 +77321,14 @@ TCPS-10153:
   name-en: "Rozen Maiden - Duellwalzer [Limited Edition]"
   region: "NTSC-J"
 TCPS-10154:
-  name: "イースⅤ ～Lost Kefin - Kingdom of Sand～"
+  name: "イースⅤ ～Lost Kefin,Kingdom of Sand～"
   name-sort: "いーす5 ～Lost Kefin,Kingdom of Sand～"
   name-en: "Ys V - Lost Kefin, Kingdom of Sand"
   region: "NTSC-J"
 TCPS-10158:
-  name: "Ultimate Spider-Man"
+  name: "アルティメット スパイダーマン"
+  name-sort: "あるてぃめっと すぱいだーまん"
+  name-en: "Ultimate Spider-Man"
   region: "NTSC-J"
   clampModes:
     vu1ClampMode: 0 # Fixes Spider-Man's eye texture colour.
