@@ -1200,7 +1200,10 @@ bool GSDevice12::CreateSwapChain()
 			m_command_queue.get(), window_hwnd, &swap_chain_desc, nullptr, nullptr, m_swap_chain.put());
 
 		if (FAILED(hr))
-			Console.Warning("D3D12: Failed to create windowed swap chain.");
+		{
+			Console.Error("D3D12: Failed to create windowed swap chain: 0x%08X", hr);
+			return false;
+		}
 	}
 
 	// MWA needs to be called on the correct factory.
