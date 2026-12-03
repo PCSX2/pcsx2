@@ -3185,6 +3185,32 @@ bool GSDeviceVK::CheckFeatures()
 	                 has_rov_storage_flags &&
 	                 !m_features.framebuffer_fetch;
 
+#ifdef _WIN32
+	if (m_device_properties.vendorID == INTEL_VENDOR_ID)
+	{
+		// Older Intel drivers appear to have these issues:
+		// - Device loss if simultaneously using HW blending (possibly restricted to dual source blending)
+		//   and shader depth writing. Until we have a better alternative, disable shader depth writing and AA1
+		//   on these systems.
+		// - Broken feedback barriers within render passes, due to subpass self dependency working incorrectly.
+		//   On these system, only do barriers outside of render passes by ending the render pass if needed.
+		// Last known driver version to be broken for both these issues is 101.2146.
+		constexpr u32 intel_broken_driver_version = INTEL_DRIVER_MAKE_VERSION(101, 2146);
+		m_features.broken_intel_drivers = (m_device_properties.driverVersion <= intel_broken_driver_version);
+		m_features.aa1 &= !m_features.broken_intel_drivers;
+		if (m_features.broken_intel_drivers)
+		{
+			Host::AddKeyedOSDMessage(
+				"GSDeviceVK_BrokenIntelDrivers",
+				TRANSLATE_STR("GS",
+					"Vulkan / Intel driver incompatibility. Shader depth and AA1 disabled. "
+					"Render pass barrier workaround may reduce performance. "
+					"Selecting automatic renderer recommended."),
+				Host::OSD_WARNING_DURATION);
+		}
+	}
+#endif
+
 	return true;
 }
 
@@ -7154,6 +7180,14 @@ VkAccessFlags2 GSDeviceVK::GetFeedbackLoopInputAccessFlags(bool in_render_pass) 
 
 void GSDeviceVK::FeedbackBarrier(GSTextureVK* rt, GSTextureVK* ds, bool in_render_pass)
 {
+	const VkRenderPass render_pass = m_current_render_pass;
+	const GSVector4i render_pass_area = m_current_render_pass_area;
+	if (in_render_pass && m_features.broken_intel_drivers)
+	{
+		GL_INS("Ending render pass for broken Intel feedback barrier.");
+		EndRenderPass();
+	}
+
 	VkImageMemoryBarrier2 barrier_template = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2};
 	barrier_template.dstStageMask = VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT;
 	barrier_template.dstAccessMask = GetFeedbackLoopInputAccessFlags(in_render_pass);
@@ -7198,6 +7232,9 @@ void GSDeviceVK::FeedbackBarrier(GSTextureVK* rt, GSTextureVK* ds, bool in_rende
 	dependency.pImageMemoryBarriers = barriers.data();
 
 	vkCmdPipelineBarrier2KHR(GetCurrentCommandBuffer(), &dependency);
+
+	if (in_render_pass && m_features.broken_intel_drivers)
+		BeginRenderPass(GetRenderPassForRestarting(render_pass), render_pass_area);
 }
 
 void GSDeviceVK::SendHWDraw(const GSHWDrawConfig& config, GSTextureVK* draw_rt, GSTextureVK* draw_ds,
