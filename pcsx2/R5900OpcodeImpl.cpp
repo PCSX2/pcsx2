@@ -14,6 +14,8 @@
 #include "Host.h"
 #include "VMManager.h"
 
+#include "common/CheckedMath.h"
+
 #include "fmt/format.h"
 
 GS_VideoMode gsVideoMode = GS_VideoMode::Uninitialized;
@@ -21,14 +23,15 @@ bool gsIsInterlaced = false;
 
 static __fi bool _add64_Overflow( s64 x, s64 y, s64 &ret )
 {
-	const s64 result = x + y;
+	s64 result;
 
 	// Let's all give gigaherz a big round of applause for finding this gem,
 	// which apparently works, and generates compact/fast x86 code too (the
 	// other method below is like 5-10 times slower).
 
-	if( ((~(x^y))&(x^result)) < 0 ) {
-		cpuException(0x30, cpuRegs.branch);		// fixme: is 0x30 right for overflow??
+	if (!Common::CheckedAdd(x, y, &result))
+	{
+		cpuException(0x30, cpuRegs.branch); // fixme: is 0x30 right for overflow??
 		return true;
 	}
 
@@ -41,22 +44,42 @@ static __fi bool _add64_Overflow( s64 x, s64 y, s64 &ret )
 	return false;
 }
 
+static __fi bool _sub64_Overflow( s64 x, s64 y, s64 &ret )
+{
+	s64 result;
+	if (!Common::CheckedSub(x, y, &result))
+	{
+		cpuException(0x30, cpuRegs.branch); // fixme: is 0x30 right for overflow??
+		return true;
+	}
+
+	ret = result;
+	return false;
+}
+
 static __fi bool _add32_Overflow( s32 x, s32 y, s64 &ret )
 {
-	GPR_reg64 result;  result.SD[0] = (s64)x + y;
-
-	// This 32bit method can rely on the MIPS documented method of checking for
-	// overflow, whichs imply compares bit 32 (rightmost bit of the upper word),
-	// against bit 31 (leftmost of the lower word).
-
-	// If bit32 != bit31 then we have an overflow.
-	if( (result.UL[0]>>31) != (result.UL[1] & 1) ) {
+	s32 result;
+	if (!Common::CheckedAdd(x, y, &result))
+	{
 		cpuException(0x30, cpuRegs.branch);
 		return true;
 	}
 
-	ret = result.SD[0];
+	ret = result;
+	return false;
+}
 
+static __fi bool _sub32_Overflow( s32 x, s32 y, s64 &ret )
+{
+	s32 result;
+	if (!Common::CheckedSub(x, y, &result))
+	{
+		cpuException(0x30, cpuRegs.branch);
+		return true;
+	}
+
+	ret = result;
 	return false;
 }
 
@@ -347,7 +370,7 @@ void DADD()
 void SUB()
 {
 	s64 result;
-	bool overflow = _add32_Overflow( cpuRegs.GPR.r[_Rs_].SD[0], -cpuRegs.GPR.r[_Rt_].SD[0], result );
+	bool overflow = _sub32_Overflow( cpuRegs.GPR.r[_Rs_].SD[0], cpuRegs.GPR.r[_Rt_].SD[0], result );
 	if (overflow || !_Rd_) return;
 	cpuRegs.GPR.r[_Rd_].SD[0] = result;
 }
@@ -356,7 +379,7 @@ void SUB()
 void DSUB()
 {
 	s64 result;
-	bool overflow = _add64_Overflow( cpuRegs.GPR.r[_Rs_].SD[0], -cpuRegs.GPR.r[_Rt_].SD[0], result );
+	bool overflow = _sub64_Overflow( cpuRegs.GPR.r[_Rs_].SD[0], cpuRegs.GPR.r[_Rt_].SD[0], result );
 	if (overflow || !_Rd_) return;
 	cpuRegs.GPR.r[_Rd_].SD[0] = result;
 }
