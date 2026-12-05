@@ -1599,7 +1599,7 @@ bool GSDevice12::CheckFeatures(const u32& vendor_id)
 	Console.WriteLnFmt("D3D12: Casting Fully Typed Formats: {}", m_typed_casting_supported ? "Supported" : "Not Supported");
 
 	D3D12_FEATURE_DATA_D3D12_OPTIONS5 device_options5 = {};
-	hr = m_device->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS5, &device_options5, sizeof(device_options5));
+	hr = CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS5, &device_options5, sizeof(device_options5));
 	m_render_pass_tier = SUCCEEDED(hr) ? device_options5.RenderPassesTier : D3D12_RENDER_PASS_TIER_0;
 	Console.WriteLnFmt("D3D12: Render Passes: Tier {}", static_cast<u32>(m_render_pass_tier));
 
