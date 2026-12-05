@@ -552,7 +552,7 @@ bool psxTrySwapDelaySlot(u32 rs, u32 rt, u32 rd)
 				case 42: // SLT
 				case 43: // SLTU
 				{
-					if ((rs != 0 && rs == opcode_rd) || (rt != 0 && rt == opcode_rd) || (rd != 0 && (rd == opcode_rs || rd == opcode_rt)))
+					if ((rs != 0 && rs == opcode_rd) || (rt != 0 && rt == opcode_rd) || (rd != 0 && (rd == opcode_rs || rd == opcode_rt || rd == opcode_rd)))
 						goto is_unsafe;
 				}
 				break;
@@ -580,7 +580,7 @@ bool psxTrySwapDelaySlot(u32 rs, u32 rt, u32 rd)
 				case 0: // MFC0
 				case 2: // CFC0
 				{
-					if ((rs != 0 && rs == opcode_rt) || (rt != 0 && rt == opcode_rt) || (rd != 0 && rd == opcode_rt))
+					if ((rs != 0 && rs == opcode_rt) || (rt != 0 && rt == opcode_rt) || (rd != 0 && (rd == opcode_rt || rd == opcode_rd)))
 						goto is_unsafe;
 				}
 				break;
@@ -662,11 +662,11 @@ void psxRecompileCodeConst0(R3000AFNPTR constcode, R3000AFNPTR_INFO constscode, 
 	const bool t_is_used = EEINST_USEDTEST(_Rt_);
 
 	if (!s_is_const)
-		_addNeededGPRtoX86reg(_Rs_);
+		_addNeededPSXtoX86reg(_Rs_);
 	if (!t_is_const)
-		_addNeededGPRtoX86reg(_Rt_);
+		_addNeededPSXtoX86reg(_Rt_);
 	if (!d_is_const)
-		_addNeededGPRtoX86reg(_Rd_);
+		_addNeededPSXtoX86reg(_Rd_);
 
 	u32 info = 0;
 	int regs = _checkX86reg(X86TYPE_PSX, _Rs_, MODE_READ);
