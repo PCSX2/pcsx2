@@ -1120,6 +1120,24 @@ static bool CheckVersion(const std::string& filename, zip_t* zf, Error* error)
 	return true;
 }
 
+bool SaveState_CheckVersion(const std::string& filename, Error* error)
+{
+	zip_error_t ze = {};
+	auto zf = zip_open_managed(filename.c_str(), ZIP_RDONLY, &ze);
+	if (!zf)
+	{
+		Console.Error("Failed to open zip file '%s' for save state load: %s", filename.c_str(), zip_error_strerror(&ze));
+		if (zip_error_code_zip(&ze) == ZIP_ER_NOENT)
+			Error::SetString(error, "Savestate file does not exist.");
+		else
+			Error::SetString(error, fmt::format("Savestate zip error: {}", zip_error_strerror(&ze)));
+
+		return false;
+	}
+
+	return CheckVersion(filename, zf.get(), error);
+}
+
 static zip_int64_t CheckFileExistsInState(zip_t* zf, const char* name, bool required)
 {
 	zip_int64_t index = zip_name_locate(zf, name, /*ZIP_FL_NOCASE*/ 0);

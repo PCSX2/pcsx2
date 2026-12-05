@@ -567,6 +567,7 @@ void MainWindow::connectSignals()
 	connect(m_ui.actionCheckForUpdates, &QAction::triggered, this, [this]() { checkForUpdates(true, true); });
 	connect(m_ui.actionOpenDataDirectory, &QAction::triggered, this, &MainWindow::onToolsOpenDataDirectoryTriggered);
 	connect(m_ui.actionCoverDownloader, &QAction::triggered, this, &MainWindow::onToolsCoverDownloaderTriggered);
+	connect(m_ui.actionSaveStateManager, &QAction::triggered, this, &MainWindow::onToolsSaveStateManagerTriggered);
 	connect(m_ui.actionControllerTester, &QAction::triggered, this, &MainWindow::onToolsControllerTesterTriggered);
 	connect(m_ui.actionShowFavoriteIcons, &QAction::triggered, this, &MainWindow::onShowFavoriteIconsTriggered);
 	connect(m_ui.actionShowCustomSettingsIcons, &QAction::triggered, this, &MainWindow::onShowCustomSettingsIconsTriggered);
@@ -823,6 +824,13 @@ void MainWindow::quit()
 void MainWindow::destroySubWindows()
 {
 	DebuggerWindow::destroyInstance();
+
+	if (m_save_state_manager_window)
+	{
+		m_save_state_manager_window->close();
+		m_save_state_manager_window->deleteLater();
+		m_save_state_manager_window = nullptr;
+	}
 
 	if (m_controller_settings_window)
 	{
@@ -2307,6 +2315,11 @@ void MainWindow::onToolsCoverDownloaderTriggered()
 	dlg.exec();
 }
 
+void MainWindow::onToolsSaveStateManagerTriggered()
+{
+	openSaveStateManager();
+}
+
 void MainWindow::onToolsControllerTesterTriggered()
 {
 	const std::string path = Path::Combine(EmuFolders::Cache, "padtest_ps2.elf");
@@ -3458,6 +3471,23 @@ void MainWindow::doGameSettings(const char* category)
 	{
 		SettingsWindow::openGamePropertiesDialog(
 			nullptr, s_current_title.toStdString(), std::string(), s_current_disc_crc, true, category);
+	}
+}
+
+void MainWindow::openSaveStateManager()
+{
+	if (!m_save_state_manager_window)
+		m_save_state_manager_window = new SaveStateManagerWindow();
+
+	if (!m_save_state_manager_window->isVisible())
+	{
+		m_save_state_manager_window->show();
+	}
+	else
+	{
+		m_save_state_manager_window->raise();
+		m_save_state_manager_window->activateWindow();
+		m_save_state_manager_window->setFocus();
 	}
 }
 
