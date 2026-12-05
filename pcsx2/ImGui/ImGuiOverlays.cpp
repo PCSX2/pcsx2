@@ -1479,19 +1479,9 @@ void SaveStateSelectorUI::RefreshList(const std::string& serial, u32 crc)
 
 void SaveStateSelectorUI::Clear()
 {
-	// called on CPU thread at shutdown, textures should already be deleted, unless running
-	// big picture UI, in which case we have to delete them here...
+	// called on CPU thread at shutdown, textures should already be deleted
 	for (ListEntry& li : s_slots)
-	{
-		if (li.preview_texture)
-		{
-			MTGS::RunOnGSThread([tex = li.preview_texture.release()]() {
-				g_gs_device->Recycle(tex);
-			});
-		}
-
 		li = {};
-	}
 
 	s_current_slot.store(0, std::memory_order_release);
 }
