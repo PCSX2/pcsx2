@@ -5,6 +5,7 @@
 
 #include <QtCore/QCoreApplication>
 #include <QtCore/QDir>
+#include <QtCore/QEvent>
 #include <QtCore/QFileInfo>
 #include <QtCore/QLocale>
 #include <QtCore/QtGlobal>
@@ -15,6 +16,8 @@
 #include <QtGui/QIcon>
 #include <QtGui/QKeyEvent>
 #include <QtGui/QPainter>
+#include <QtGui/QWheelEvent>
+#include <QtWidgets/QAbstractSpinBox>
 #include <QtWidgets/QComboBox>
 #include <QtWidgets/QDialog>
 #include <QtWidgets/QFileDialog>
@@ -29,6 +32,7 @@
 #include <QtWidgets/QStyle>
 #include <QtWidgets/QTableView>
 #include <QtWidgets/QTreeView>
+#include <QtWidgets/QWidget>
 
 #include <fmt/format.h>
 
@@ -354,6 +358,49 @@ namespace QtUtils
 		};
 		update_label(slider->value());
 		QObject::connect(slider, &QSlider::valueChanged, label, std::move(update_label));
+	}
+
+	class WheelUnlessFocusedFilter final : public QObject
+	{
+	public:
+		explicit WheelUnlessFocusedFilter(QObject* parent)
+			: QObject(parent)
+		{
+		}
+
+	protected:
+		bool eventFilter(QObject* object, QEvent* event) override
+		{
+			if (event->type() != QEvent::Wheel || static_cast<QWidget*>(object)->hasFocus())
+				return false;
+
+			// shift + wheel scrolls the settings help text
+			if (static_cast<QWheelEvent*>(event)->modifiers() & Qt::ShiftModifier)
+				return false;
+
+			// let the scroll area have it
+			event->ignore();
+			return true;
+		}
+	};
+
+	void IgnoreWheelUnlessFocused(QWidget* widget)
+	{
+		static WheelUnlessFocusedFilter* filter = new WheelUnlessFocusedFilter(qApp);
+
+		for (QWidget* child : widget->findChildren<QWidget*>())
+		{
+			if (!qobject_cast<QAbstractSpinBox*>(child) &&
+				!qobject_cast<QComboBox*>(child) &&
+				!qobject_cast<QSlider*>(child))
+				continue;
+
+			// don't give it focus on scroll
+			if (child->focusPolicy() == Qt::WheelFocus)
+				child->setFocusPolicy(Qt::StrongFocus);
+
+			child->installEventFilter(filter);
+		}
 	}
 
 	void SetWindowResizeable(QWidget* widget, bool resizeable)

@@ -82,6 +82,16 @@
             </property>
            </widget>
           </item>
+          <item>
+           <widget class="QToolButton" name="resetCasSharpness">
+            <property name="toolTip">
+             <string>Reset</string>
+            </property>
+            <property name="icon">
+             <iconset theme="restart-line"/>
+            </property>
+           </widget>
+          </item>
          </layout>
         </item>
        </layout>
@@ -122,14 +132,28 @@
          </widget>
         </item>
         <item row="0" column="3">
-         <widget class="QSpinBox" name="shadeBoostContrast">
-          <property name="minimum">
-           <number>1</number>
-          </property>
-          <property name="maximum">
-           <number>100</number>
-          </property>
-         </widget>
+         <layout class="QHBoxLayout" name="shadeBoostContrastLayout">
+          <item>
+           <widget class="QSpinBox" name="shadeBoostContrast">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="resetShadeBoostContrast">
+            <property name="toolTip">
+             <string>Reset</string>
+            </property>
+            <property name="icon">
+             <iconset theme="restart-line"/>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
         <item row="0" column="2">
          <widget class="QLabel" name="contrastLabel">
@@ -142,14 +166,28 @@
          </widget>
         </item>
         <item row="0" column="1">
-         <widget class="QSpinBox" name="shadeBoostBrightness">
-          <property name="minimum">
-           <number>1</number>
-          </property>
-          <property name="maximum">
-           <number>100</number>
-          </property>
-         </widget>
+         <layout class="QHBoxLayout" name="shadeBoostBrightnessLayout">
+          <item>
+           <widget class="QSpinBox" name="shadeBoostBrightness">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="resetShadeBoostBrightness">
+            <property name="toolTip">
+             <string>Reset</string>
+            </property>
+            <property name="icon">
+             <iconset theme="restart-line"/>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
         <item row="1" column="0">
          <widget class="QLabel" name="gammaLabel">
@@ -162,14 +200,28 @@
          </widget>
         </item>
         <item row="1" column="1">
-         <widget class="QSpinBox" name="shadeBoostGamma">
-          <property name="minimum">
-           <number>1</number>
-          </property>
-          <property name="maximum">
-           <number>100</number>
-          </property>
-         </widget>
+         <layout class="QHBoxLayout" name="shadeBoostGammaLayout">
+          <item>
+           <widget class="QSpinBox" name="shadeBoostGamma">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="resetShadeBoostGamma">
+            <property name="toolTip">
+             <string>Reset</string>
+            </property>
+            <property name="icon">
+             <iconset theme="restart-line"/>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
         <item row="1" column="2">
          <widget class="QLabel" name="saturationLabel">
@@ -182,14 +234,28 @@
          </widget>
         </item>
         <item row="1" column="3">
-         <widget class="QSpinBox" name="shadeBoostSaturation">
-          <property name="minimum">
-           <number>1</number>
-          </property>
-          <property name="maximum">
-           <number>100</number>
-          </property>
-         </widget>
+         <layout class="QHBoxLayout" name="shadeBoostSaturationLayout">
+          <item>
+           <widget class="QSpinBox" name="shadeBoostSaturation">
+            <property name="minimum">
+             <number>1</number>
+            </property>
+            <property name="maximum">
+             <number>100</number>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QToolButton" name="resetShadeBoostSaturation">
+            <property name="toolTip">
+             <string>Reset</string>
+            </property>
+            <property name="icon">
+             <iconset theme="restart-line"/>
+            </property>
+           </widget>
+          </item>
+         </layout>
         </item>
        </layout>
       </item>
@@ -268,13 +334,18 @@
  <tabstops>
   <tabstop>casMode</tabstop>
   <tabstop>casSharpness</tabstop>
+  <tabstop>resetCasSharpness</tabstop>
   <tabstop>fxaa</tabstop>
   <tabstop>tvShader</tabstop>
   <tabstop>shadeBoost</tabstop>
   <tabstop>shadeBoostBrightness</tabstop>
+  <tabstop>resetShadeBoostBrightness</tabstop>
   <tabstop>shadeBoostContrast</tabstop>
+  <tabstop>resetShadeBoostContrast</tabstop>
   <tabstop>shadeBoostGamma</tabstop>
+  <tabstop>resetShadeBoostGamma</tabstop>
   <tabstop>shadeBoostSaturation</tabstop>
+  <tabstop>resetShadeBoostSaturation</tabstop>
  </tabstops>
  <resources/>
  <connections/>

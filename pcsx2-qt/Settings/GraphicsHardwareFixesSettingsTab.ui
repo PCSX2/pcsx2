@@ -168,9 +168,29 @@
       </widget>
      </item>
      <item>
+      <widget class="QToolButton" name="resetSkipDrawStart">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
+       </property>
+      </widget>
+     </item>
+     <item>
       <widget class="QSpinBox" name="skipDrawEnd">
        <property name="maximum">
         <number>10000</number>
+       </property>
+      </widget>
+     </item>
+     <item>
+      <widget class="QToolButton" name="resetSkipDrawEnd">
+       <property name="toolTip">
+        <string>Reset</string>
+       </property>
+       <property name="icon">
+        <iconset theme="restart-line"/>
        </property>
       </widget>
      </item>
@@ -393,7 +413,9 @@
   <tabstop>hwAutoFlush</tabstop>
   <tabstop>textureInsideRt</tabstop>
   <tabstop>skipDrawStart</tabstop>
+  <tabstop>resetSkipDrawStart</tabstop>
   <tabstop>skipDrawEnd</tabstop>
+  <tabstop>resetSkipDrawEnd</tabstop>
   <tabstop>disableDepthEmulation</tabstop>
   <tabstop>frameBufferConversion</tabstop>
   <tabstop>disablePartialInvalidation</tabstop>

@@ -89,9 +89,12 @@
        </widget>
       </item>
       <item row="1" column="3">
-       <widget class="QPushButton" name="texturesReset">
-        <property name="text">
+       <widget class="QToolButton" name="texturesReset">
+        <property name="toolTip">
          <string>Reset</string>
+        </property>
+        <property name="icon">
+         <iconset theme="restart-line"/>
         </property>
        </widget>
       </item>

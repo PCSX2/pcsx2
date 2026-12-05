@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "QtHost.h"
+#include "QtUtils.h"
 #include "Settings/ControllerSettingsWindow.h"
 #include "Settings/ControllerGlobalSettingsWidget.h"
 #include "Settings/ControllerBindingWidget.h"
@@ -498,6 +499,8 @@ void ControllerSettingsWindow::createWidgets()
 		m_hotkey_settings = new HotkeySettingsWidget(m_ui.settingsContainer, this);
 		m_ui.settingsContainer->addWidget(m_hotkey_settings);
 	}
+
+	QtUtils::IgnoreWheelUnlessFocused(m_ui.settingsContainer);
 
 	m_ui.applyProfile->setEnabled(isEditingProfile());
 	m_ui.renameProfile->setEnabled(isEditingProfile());

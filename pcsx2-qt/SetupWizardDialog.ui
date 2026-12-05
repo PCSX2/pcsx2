@@ -277,9 +277,12 @@
           </widget>
          </item>
          <item>
-          <widget class="QPushButton" name="resetBiosSearchDirectory">
-           <property name="text">
+          <widget class="QToolButton" name="resetBiosSearchDirectory">
+           <property name="toolTip">
             <string>Reset</string>
+           </property>
+           <property name="icon">
+            <iconset theme="restart-line"/>
            </property>
           </widget>
          </item>

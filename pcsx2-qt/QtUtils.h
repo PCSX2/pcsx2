@@ -102,6 +102,9 @@ namespace QtUtils
 	/// Binds a label to a slider's value.
 	void BindLabelToSlider(QSlider* slider, QLabel* label, float range = 1.0f);
 
+	/// Stops spin boxes, combo boxes and sliders from changing on scroll unless they have focus.
+	void IgnoreWheelUnlessFocused(QWidget* widget);
+
 	/// Changes whether a window is resizable.
 	void SetWindowResizeable(QWidget* widget, bool resizeable);
 	void SetWindowResizeable(QWindow* window, bool resizeable);
