@@ -179,11 +179,10 @@ bool PNGLoader(GSTextureReplacements::File& file, const char* filename, GSTextur
 	png_uint_32 height = 0;
 	int bitDepth = 0;
 	int colorType = -1;
-	if (png_get_IHDR(png_ptr, info_ptr, &width, &height, &bitDepth, &colorType, nullptr, nullptr, nullptr) != 1 ||
-		width == 0 || height == 0)
-	{
+	if (png_get_IHDR(png_ptr, info_ptr, &width, &height, &bitDepth, &colorType, nullptr, nullptr, nullptr) != 1)
 		return false;
-	}
+	if (width == 0 || height == 0 || bitDepth != 8 || (colorType != PNG_COLOR_TYPE_RGB && colorType != PNG_COLOR_TYPE_RGBA))
+		return false;
 
 	const u32 pitch = width * sizeof(u32);
 	const u64 data_size = static_cast<u64>(pitch) * height;
@@ -196,32 +195,14 @@ bool PNGLoader(GSTextureReplacements::File& file, const char* filename, GSTextur
 	tex->pitch = pitch;
 	tex->data.resize(static_cast<size_t>(data_size));
 
-	const png_uint_32 row_bytes = png_get_rowbytes(png_ptr, info_ptr);
-	std::vector<u8> row_data(row_bytes);
+	if (colorType == PNG_COLOR_TYPE_RGB)
+	{
+		png_set_filler(png_ptr, 0x80, PNG_FILLER_AFTER);
+		png_read_update_info(png_ptr, info_ptr);
+	}
 
 	for (u32 y = 0; y < height; y++)
-	{
-		png_read_row(png_ptr, static_cast<png_bytep>(row_data.data()), nullptr);
-
-		const u8* row_ptr = row_data.data();
-		u8* out_ptr = tex->data.data() + y * pitch;
-		if (colorType == PNG_COLOR_TYPE_RGB)
-		{
-			for (u32 x = 0; x < width; x++)
-			{
-				u32 pixel = static_cast<u32>(*(row_ptr)++);
-				pixel |= static_cast<u32>(*(row_ptr)++) << 8;
-				pixel |= static_cast<u32>(*(row_ptr)++) << 16;
-				pixel |= 0x80000000u; // make opaque
-				std::memcpy(out_ptr, &pixel, sizeof(pixel));
-				out_ptr += sizeof(pixel);
-			}
-		}
-		else if (colorType == PNG_COLOR_TYPE_RGBA)
-		{
-			std::memcpy(out_ptr, row_ptr, pitch);
-		}
-	}
+		png_read_row(png_ptr, tex->data.data() + y * pitch, nullptr);
 
 	return true;
 }
@@ -245,11 +226,11 @@ bool GSTextureReplacements::SavePNGImage(const std::string& filename, u32 width,
 		png_destroy_write_struct(&png_ptr, &info_ptr);
 	});
 
-	if (setjmp(png_jmpbuf(png_ptr)))
-		return false;
-
 	auto fp = FileSystem::OpenManagedCFile(filename.c_str(), "wb");
 	if (!fp)
+		return false;
+
+	if (setjmp(png_jmpbuf(png_ptr)))
 		return false;
 
 	png_init_io(png_ptr, fp.get());
