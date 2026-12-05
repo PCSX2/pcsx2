@@ -54,6 +54,16 @@ enum : u32
 static u32 s_debug_scope_depth = 0;
 #endif
 
+#define INTEL_DRIVER_VERSION_MAJOR(X) ((X) >> 14)
+#define INTEL_DRIVER_VERSION_MINOR(X) ((X) & 0x3FFF)
+#define INTEL_DRIVER_MAKE_VERSION(MAJOR, MINOR) (((MAJOR) << 14) | ((MINOR) & 0x3FFF))
+#define NVIDIA_DRIVER_VERSION_MAJOR(X)     (((X) >> 22) & 0x3FF)
+#define NVIDIA_DRIVER_VERSION_MINOR(X)     (((X) >> 14) & 0x0FF)
+#define NVIDIA_DRIVER_VERSION_SECONDARY(X) (((X) >> 6) & 0x0FF)
+#define NVIDIA_DRIVER_VERSION_BUILD(X)     ((X) & 0x03F)
+#define INTEL_VENDOR_ID 0x8086
+#define NVIDIA_VENDOR_ID 0x10DE
+
 namespace ReplaceVK
 {
 	static VkPipelineStageFlags TranslateStageFlags(VkPipelineStageFlags2 flags2)
@@ -2471,22 +2481,35 @@ std::string GSDeviceVK::GetDriverInfo() const
 	std::string ret;
 	const u32 api_version = m_device_properties.apiVersion;
 	const u32 driver_version = m_device_properties.driverVersion;
+	const VkDriverId driver_id = m_device_driver_properties.driverID;
+	const u32 vendor_id = m_device_properties.vendorID;
 	std::string driver_str;
-	if (m_device_properties.vendorID == 0x8086)
+
+	// Specially parse these proprietary driver versions.
+	// Assumes Intel/Nvidia systems without the driver properties extension
+	// is proprietary since only very out of date Mesa drivers will lack it.
+	const bool proprietary_driver =
+		!m_optional_extensions.vk_khr_driver_properties ||
+		(driver_id == VK_DRIVER_ID_NVIDIA_PROPRIETARY) ||
+		(driver_id == VK_DRIVER_ID_INTEL_PROPRIETARY_WINDOWS);
+
+	if (vendor_id == INTEL_VENDOR_ID && proprietary_driver)
 	{
-		// Intel
-		driver_str = StringUtil::StdStringFromFormat("%u.%u", driver_version >> 14, driver_version & 0x3FFF);
+		driver_str = StringUtil::StdStringFromFormat("%u.%u",
+			INTEL_DRIVER_VERSION_MAJOR(driver_version),
+			INTEL_DRIVER_VERSION_MINOR(driver_version));
 	}
-	else if (m_device_properties.vendorID == 0x10DE)
+	else if (vendor_id == NVIDIA_VENDOR_ID && proprietary_driver)
 	{
-		// Nvidia
 		driver_str = StringUtil::StdStringFromFormat("%u.%u.%u.%u",
-			(driver_version >> 22) & 0x3FF, (driver_version >> 14) & 0x0FF,
-			(driver_version >> 6) & 0x0FF, driver_version & 0x03F);
+			NVIDIA_DRIVER_VERSION_MAJOR(driver_version),
+			NVIDIA_DRIVER_VERSION_MINOR(driver_version),
+			NVIDIA_DRIVER_VERSION_SECONDARY(driver_version),
+			NVIDIA_DRIVER_VERSION_BUILD(driver_version));
 	}
 	else
 	{
-		// AMD and anything else
+		// AMD, Mesa, and anything else
 		driver_str = StringUtil::StdStringFromFormat("%u.%u.%u",
 			VK_VERSION_MAJOR(driver_version), VK_VERSION_MINOR(driver_version), VK_VERSION_PATCH(driver_version));
 	}
@@ -2992,6 +3015,28 @@ bool GSDeviceVK::CheckFeatures()
 	                 m_device_features.fragmentStoresAndAtomics &&
 	                 has_rov_storage_flags &&
 	                 !m_features.framebuffer_fetch;
+
+#ifdef _WIN32
+	if (m_device_properties.vendorID == INTEL_VENDOR_ID)
+	{
+		// Older Intel drivers appears to have experience a device loss if simultaneously
+		// using HW blending (possibly restricted to dual source blending) and shader depth
+		// writing. Until we have a better alternative, disable shader depth writing and AA1
+		// on these systems. Last known driver to be broken is 101.2145.
+		constexpr u32 intel_broken_driver_version = INTEL_DRIVER_MAKE_VERSION(101, 2145);
+		m_features.broken_shader_depth = (m_device_properties.driverVersion <= intel_broken_driver_version);
+		m_features.aa1 &= !m_features.broken_shader_depth;
+		if (m_features.broken_shader_depth)
+		{
+			Host::AddKeyedOSDMessage(
+				"GSDeviceVK_BrokenShaderDepth",
+				TRANSLATE_STR("GS",
+					"Shader depth and AA1 disabled due to Vulkan / Intel driver incompatibility. "
+					"Selecting automatic renderer recommended."),
+				Host::OSD_WARNING_DURATION);
+		}
+	}
+#endif
 
 	return true;
 }
