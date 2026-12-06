@@ -43,7 +43,7 @@ ALCH-00003:
   name-en: "Chocolat Maid Cafe Curio [Limited Edition]"
   region: "NTSC-J"
 ALCH-00005:
-  name: "はるのあしおと －Step of Spring－ パクパクパック [限定版]"
+  name: "はるのあしおと -Step of Spring- パクパクパック [限定版]"
   name-sort: "はるのあしおと Step of Spring ぱくぱくぱっく [げんていばん]"
   name-en: "Haru no Ashioto - Step of Spring [Paku Paku Pack]"
   region: "NTSC-J"
@@ -139,7 +139,7 @@ DMP-P205:
   region: "NTSC-J"
 FVGK-0007:
   name: "Lの季節2 ～Invisible Memories～ [限定版]"
-  name-sort: "Lのきせつ2 ～いんびじぶるめもりーず～ [げんていばん]"
+  name-sort: "えるのきせつ2 ～いんびじぶるめもりーず～ [げんていばん]"
   name-en: "L no Kisetsu 2 - Invisible Memories [Limited Edition]"
   region: "NTSC-J"
 FVGK-0015:
@@ -187,7 +187,7 @@ PAPX-90020:
     nativeScaling: 1 # Fixes post effects.
     textureInsideRT: 1 # Fixes post shuffles.
 PAPX-90201:
-  name: "ファンタビジョン [体験版]"
+  name: "FANTAVISION [体験版]"
   name-sort: "ふぁんたびじょん [たいけんばん]"
   name-en: "Fantavision [Trial]"
   region: "NTSC-J"
@@ -206,7 +206,7 @@ PAPX-90203:
     autoFlush: 1 # Fixes missing lens flare and intensity.
     getSkipCount: "GSC_PolyphonyDigitalGames" # Fixes post-processing.
 PAPX-90204:
-  name: "TVDJ ～ティービィーディージェー～ [体験版]"
+  name: "TVDJ [体験版]"
   name-sort: "TVDJ [たいけんばん]"
   name-en: "TVDJ [Trial]"
   region: "NTSC-J"
@@ -247,7 +247,7 @@ PAPX-90210:
   region: "NTSC-J"
 PAPX-90211:
   name: "EXTERMINATION [体験版]"
-  name-sort: "エクスターミネーション [たいけんばん]"
+  name-sort: "えくすたーみねーしょん [たいけんばん]"
   name-en: "Extermination [Trial]"
   region: "NTSC-J"
   gameFixes:
@@ -404,8 +404,8 @@ PAPX-90502:
   name-en: "Yamanote-sen - Train Simulator Real, The [Trial]"
   region: "NTSC-J"
 PAPX-90503:
-  name: "ポポロクロイス ～はじまりの冒険～ ポポロクロイス [ファン限定ディスク]"
-  name-sort: "ぽぽろくろいす はじまりのぼうけん ぽぽろくろいす [ふぁんげんていでぃすく]"
+  name: "ポポロクロイス ～はじまりの冒険～ [ファン限定ディスク]"
+  name-sort: "ぽぽろくろいす はじまりのぼうけん [ふぁんげんていでぃすく]"
   name-en: "PoPoLoCrois - Hajimari no Bouken [Fan Gentei Disc]"
   region: "NTSC-J"
 PAPX-90504:
@@ -1461,7 +1461,9 @@ SCAJ-20026:
   name: "Generation of Chaos 3"
   region: "NTSC-Unk"
 SCAJ-20027:
-  name: "Tenchu 3"
+  name: "天誅 参"
+  name-sort: "てんちゅう3"
+  name-en: "Tenchu 3"
   region: "NTSC-J"
   gsHWFixes:
     recommendedBlendingLevel: 4 # Fixes various shading effects.
@@ -1547,7 +1549,7 @@ SCAJ-20047:
     halfPixelOffset: 5 # Fixes alignment of shuffles and post-processing.
 SCAJ-20048:
   name: "R:RACING EVOLUTION"
-  name-sort: "Rれーしんぐえぼりゅーしょん"
+  name-sort: "あーる れーしんぐえぼりゅーしょん"
   name-en: "R:Racing Evolution"
   region: "NTSC-J"
   gsHWFixes:
@@ -1571,7 +1573,9 @@ SCAJ-20052:
     - "SCAJ-20052"
     - "SCAJ-20001"
 SCAJ-20055:
-  name: "Battle Gear 3"
+  name: "バトルギア3"
+  name-sort: "ばとるぎあ3"
+  name-en: "Battle Gear 3"
   region: "NTSC-J"
   clampModes:
     vuClampMode: 3 # Stops car from falling through track.
@@ -2497,7 +2501,9 @@ SCAJ-20185:
   name: "Super Robot Taisen - Original Generations"
   region: "NTSC-Unk"
 SCAJ-20188:
-  name: "Final Fantasy XII International - Zodiac Job System"
+  name: "ファイナルファンタジーⅫ インターナショナル ゾディアックジョブシステム"
+  name-sort: "ふぁいなるふぁんたじー12 いんたーなしょなる ぞでぃあっくじょぶしすてむ"
+  name-en: "Final Fantasy XII International - Zodiac Job System"
   region: "NTSC-J"
   gsHWFixes:
     halfPixelOffset: 4 # Fixes bloom misalignment.
@@ -8720,8 +8726,8 @@ SCPS-15008:
   region: "NTSC-J"
   compat: 5
 SCPS-15009:
-  name: "GRAN TURISMO3 A-spec"
-  name-sort: "ぐらんつーりすも3 A-spec"
+  name: "GRAN TURISMO 3 - A-spec"
+  name-sort: "ぐらんつーりすも 3 - A-spec"
   name-en: "Gran Turismo 3 - A-Spec"
   region: "NTSC-J"
   gsHWFixes: *gran-turismo-3-gs-fixes
@@ -8737,7 +8743,7 @@ SCPS-15010:
   gsHWFixes: *gran-turismo-3-gs-fixes
 SCPS-15011:
   name: "EXTERMINATION"
-  name-sort: "エクスターミネーション"
+  name-sort: "えくすたーみねーしょん"
   name-en: "Extermination"
   region: "NTSC-J"
   gameFixes:
@@ -9517,7 +9523,7 @@ SCPS-15102:
     halfPixelOffset: 2 # Aligns post bloom.
     nativeScaling: 2 # Fixes doubled post and DOF effects.
 SCPS-15103:
-  name: "ガンパレード・オーケストラ 白の章 ～青森ペンギン伝説～（限定版）"
+  name: "ガンパレード・オーケストラ 白の章 ～青森ペンギン伝説～ [限定版]"
   name-sort: "がんぱれーど おーけすとら しろのしょう あおもりぺんぎんでんせつ [げんていばん]"
   name-en: "Gunparade Orchestra - Shiro no Shou - Aomori Penguin Densetsu [Limited Edition]"
   region: "NTSC-J"
@@ -9620,7 +9626,7 @@ SCPS-15111:
   name-en: "Brave Story - Wataru no Bouken"
   region: "NTSC-J"
 SCPS-15112:
-  name: "BLOOD+ ～双翼のバトル輪舞曲～"
+  name: "BLOOD+ 双翼のバトル輪舞曲"
   name-sort: "ぶらっどぷらす そうよくのばとるろんど"
   name-en: "Blood+ - Souyoku no Battle Rondo"
   region: "NTSC-J"
@@ -9933,14 +9939,14 @@ SCPS-19211:
     halfPixelOffset: 4 # Aligns post bloom.
     nativeScaling: 1 # Fixes light blooms.
 SCPS-19213:
-  name: "Operator's Side [USBマイク同梱版] [PlayStation2 the Best]"
+  name: "OPERATOR'S SIDE [USBマイク同梱版] [PlayStation2 the Best]"
   name-sort: "おぺれーたーずさいど [USBまいくどうこんばん] [PlayStation2 the Best]"
   name-en: "Operator's Side [PlayStation2 the Best] [with Microphone]"
   region: "NTSC-J"
   gsHWFixes:
     alignSprite: 1 # Fixes vertical lines.
 SCPS-19214:
-  name: "Operator's Side [PlayStation2 the Best]"
+  name: "OPERATOR'S SIDE [PlayStation2 the Best]"
   name-sort: "おぺれーたーずさいど [PlayStation2 the Best]"
   name-en: "Operator's Side [PlayStation2 the Best]"
   region: "NTSC-J"
@@ -10368,9 +10374,9 @@ SCPS-19333:
     forceEvenSpritePosition: 1 # Fixes font artifacts and out-of-bound 2D textures.
     gpuPaletteConversion: 2 # Fixes micro-stuttering and reduces HC size.
 SCPS-19335:
-  name: "ワンダと巨像 [PlayStation 2 the Best Reprint]"
-  name-sort: "わんだときょぞう [PlayStation 2 the Best Reprint]"
-  name-en: "Wanda to Kyozou [PlayStation 2 the Best Reprint]"
+  name: "ワンダと巨像 [PlayStation2 the Best Reprint]"
+  name-sort: "わんだときょぞう [PlayStation2 the Best Reprint]"
+  name-en: "Wanda to Kyozou [PlayStation2 the Best Reprint]"
   region: "NTSC-J"
   roundModes:
     eeRoundMode: 3 # Prevents Wander from moving when charging the floor.
@@ -10409,7 +10415,7 @@ SCPS-51008:
     textureInsideRT: 2 # Fixes water reflection.
     autoFlush: 1 # Fixes shading on objects and foliage.
 SCPS-51009:
-  name: "U - underwarter unit"
+  name: "U - underwater unit"
   name-sort: "U - あんだーうぉーたー ゆにっと"
   name-en: "U - Underwater Unit"
   region: "NTSC-J"
@@ -10435,9 +10441,9 @@ SCPS-51012:
     autoFlush: 2 # Fixes Depth of Field effect.
     halfPixelOffset: 4 # Aligns Depth of Field.
 SCPS-51013:
-  name: "トルネコの大冒険3"
-  name-sort: "とるねこのだいぼうけん3"
-  name-en: "Torneko's Adventure 3"
+  name: "ドラゴンクエスト・キャラクターズ トルネコの大冒険3 ～不思議のダンジョン～"
+  name-sort: "どらごんくえすと きゃらくたーず とるねこのだいぼうけん3 ふしぎのだんじょん"
+  name-en: "Dragon Quest Characters - Toruneko no Daibouken 3"
   region: "NTSC-J"
 SCPS-51014:
   name: "ニンジャアサルト"
@@ -10482,9 +10488,9 @@ SCPS-55002:
     halfPixelOffset: 2 # Reduces blurriness.
     alignSprite: 1 # Fixes vertical lines on hidden ghosts.
 SCPS-55003:
-  name: "Vampire Night"
-  name-sort: "ヴぁんぱいあないと"
-  name-en: "Vampire Night"
+  name: "ヴァンパイアナイト [PlayStation2 the Best]"
+  name-sort: "ヴぁんぱいあないと [PlayStation2 the Best]"
+  name-en: "Vampire Night [PlayStation2 the Best]"
   region: "NTSC-J"
 SCPS-55004:
   name: "ジャック×ダクスター 旧世界の遺産"
@@ -10597,8 +10603,8 @@ SCPS-55018:
   name-en: "Kingdom of Scribbling"
   region: "NTSC-J"
 SCPS-55019:
-  name: "スターオーシャン3 - Till the End of Time"
-  name-sort: "すたーおーしゃん3 - Till the End of Time"
+  name: "スターオーシャン3 Till the End of Time"
+  name-sort: "すたーおーしゃん3 Till the End of Time"
   name-en: "Star Ocean 3"
   region: "NTSC-J"
   compat: 5
@@ -10615,8 +10621,8 @@ SCPS-55020:
   name-en: "Kengō 2"
   region: "NTSC-J"
 SCPS-55021:
-  name: "スーパーロボット大戦 IMPACT"
-  name-sort: "すーぱーろぼっとたいせん IMPACT"
+  name: "スーパーロボット大戦IMPACT"
+  name-sort: "すーぱーろぼっとたいせんIMPACT"
   name-en: "Super Robot Taisen Impact"
   region: "NTSC-J"
 SCPS-55022:
@@ -10963,8 +10969,8 @@ SCPS-56016:
     autoFlush: 1 # Corrects shadows (Currently still broken even with this).
     getSkipCount: "GSC_DTGames"
 SCPS-72001:
-  name: "GRAN TURISMO3 A-spec [MEGA HITS!]"
-  name-sort: "ぐらんつーりすも3 A-spec [MEGA HITS!]"
+  name: "GRAN TURISMO 3 - A-spec [MEGA HITS!]"
+  name-sort: "ぐらんつーりすも 3 - A-spec [MEGA HITS!]"
   name-en: "Gran Turismo 3 - A-Spec [MEGA HITS!]"
   region: "NTSC-J"
   gsHWFixes: *gran-turismo-3-gs-fixes
@@ -33941,12 +33947,12 @@ SLPM-55008:
   compat: 5
 SLPM-55009:
   name: "Lの季節2 ～Invisible Memories～ [通常版]"
-  name-sort: "Lのきせつ2 ～いんびじぶるめもりーず～ [つうじょうばん]"
+  name-sort: "えるのきせつ2 ～いんびじぶるめもりーず～ [つうじょうばん]"
   name-en: "L no Kisetsu 2 - Invisible Memories [Standard Edition]"
   region: "NTSC-J"
 SLPM-55010:
   name: "らぶ☆どろ ～LoveDrops～ [Best Selection]"
-  name-sort: "らぶ☆どろ ～らぶどろっぷす～ [Best Selection]"
+  name-sort: "らぶ☆どろ らぶどろっぷす [Best Selection]"
   name-en: "LoveDrops [Best Selection]"
   region: "NTSC-J"
 SLPM-55011:
@@ -34083,8 +34089,8 @@ SLPM-55033:
   name-en: "J. League Winning Eleven 2008 - Club Championship"
   region: "NTSC-J"
 SLPM-55034:
-  name: "バトルフィールド2 - モダンコンバット [EA:SY! 1980]"
-  name-sort: "ばとるふぃーるど2 - もだんこんばっと [EA:SY! 1980]"
+  name: "バトルフィールド2 モダンコンバット [EA:SY! 1980]"
+  name-sort: "ばとるふぃーるど2 もだんこんばっと [EA:SY! 1980]"
   name-en: "Battlefield 2 - Modern Combat [EA:SY! 1980]"
   region: "NTSC-J"
   gsHWFixes:
@@ -34371,8 +34377,8 @@ SLPM-55080:
     textureInsideRT: 1 # Fixes post shuffle effect.
     halfPixelOffset: 2 # Fixes boxes around shuffle effect pages.
 SLPM-55081:
-  name: "ドラッグオンドラグーン2 ～封印の紅 背徳の黒～ [ULTIMATE HITS]"
-  name-sort: "どらっぐおんどらぐーん2 ～ふういんのあか はいとくのくろ～ [ULTIMATE HITS]"
+  name: "ドラッグ オン ドラグーン2 ～封印の紅、背徳の黒～ [ULTIMATE HITS]"
+  name-sort: "どらっぐ おん どらぐーん2 ～ふういんのあか はいとくのくろ～ [ULTIMATE HITS]"
   name-en: "Drag-on Dragoon 2 - Fuuin no Aka, Haitoku no Kuro [Ultimate Hits]"
   region: "NTSC-J"
   clampModes:
@@ -34555,22 +34561,22 @@ SLPM-55112:
   region: "NTSC-J"
 SLPM-55113:
   name: "WIN BACK 2 Project Poseidon [コーエー定番シリーズ]"
-  name-sort: "うぃん ばっく 2 ぷろじぇくとぽせいどん [こーえーていんばんしりーず]"
+  name-sort: "うぃん ばっく 2 ぷろじぇくとぽせいどん [こーえーていばんしりーず]"
   name-en: "WinBack 2 - Project Poseidon [KOEI Teiban Series]"
   region: "NTSC-J"
 SLPM-55114:
-  name: "マナケミア２ ～おちた学園と錬金術士たち～ [ガストBest Price]"
-  name-sort: "まなけみあ2 おちたがくえんとれんきんじゅつしたち [がすとBest Price]"
-  name-en: "Mana Khemia 2 - Ochita Gakuen to Renkinjutsushi Tachi"
+  name: "マナケミア2 ～おちた学園と錬金術士たち～ [Gust Best Price]"
+  name-sort: "まなけみあ2 おちたがくえんとれんきんじゅつしたち [Gust Best Price]"
+  name-en: "Mana Khemia 2 - Ochita Gakuen to Renkinjutsushi Tachi [Gust Best Price]"
   region: "NTSC-J"
   gsHWFixes:
     roundSprite: 1 # Fixes lines in sprites but still some lines left.
   speedHacks:
     mvuFlag: 0 # Fixes missing graphical effects.
 SLPM-55115:
-  name: "ドカポンキングダム [Best Price]"
-  name-sort: "どかぽんきんぐだむ [Best Price]"
-  name-en: "Dokapon Kingdom [Best Price]"
+  name: "ドカポンキングダム [STING the Best]"
+  name-sort: "どかぽんきんぐだむ [STING the Best]"
+  name-en: "Dokapon Kingdom [STING the Best]"
   region: "NTSC-J"
 SLPM-55117:
   name: "beatmania Ⅱ DX 15 - DJ Troopers"
@@ -34607,7 +34613,7 @@ SLPM-55122:
   name-en: "Gundam Musou 2"
   region: "NTSC-J"
 SLPM-55125:
-  name: "はかれなはーと 君がために輝きを [Russell games best]"
+  name: "はかれなはーと ～君がために輝きを～ [Russell games best]"
   name-sort: "はかれなはーと きみがためにかがやきを [Russell games best]"
   name-en: "Hakarena Heart - Kimi ga Tame ni Kagayaki wo [Russell games best]"
   region: "NTSC-J"
@@ -34839,13 +34845,13 @@ SLPM-55161:
   name-en: "Kanuchi - Kuroki Tsubasa no Shou [Standard Edition]"
   region: "NTSC-J"
 SLPM-55162:
-  name: "Myself; Yourself それぞれのfinale [初回限定版]"
-  name-sort: "まいせるふ ゆあせるふ それぞれのfinale [しょかいげんていばん]"
+  name: "Myself;Yourself それぞれのfinale [初回限定版]"
+  name-sort: "まいせるふゆあせるふ それぞれのfinale [しょかいげんていばん]"
   name-en: "Myself; Yourself - Sorezore no Finale [First Limited Edition]"
   region: "NTSC-J"
 SLPM-55163:
-  name: "Myself; Yourself それぞれのfinale"
-  name-sort: "まいせるふ ゆあせるふ それぞれのfinale"
+  name: "Myself;Yourself それぞれのfinale"
+  name-sort: "まいせるふゆあせるふ それぞれのfinale"
   name-en: "Myself; Yourself - Sorezore no Finale"
   region: "NTSC-J"
 SLPM-55164:
@@ -34884,13 +34890,13 @@ SLPM-55170:
   name-en: "Skip Beat!"
   region: "NTSC-J"
 SLPM-55171:
-  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [ディスク 1] [KADOKAWA THE Best]"
-  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [でぃすく1] [KADOKAWA THE Best]"
+  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [KADOKAWA THE Best] [ディスク 1]"
+  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [KADOKAWA THE Best] [でぃすく 1]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [Disc 1] [Kadokawa The Best]"
   region: "NTSC-J"
 SLPM-55172:
-  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [ディスク 2] [KADOKAWA THE Best]"
-  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [でぃすく2] [KADOKAWA THE Best]"
+  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [KADOKAWA THE Best] [ディスク 2]"
+  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [KADOKAWA THE Best] [でぃすく 2]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [Disc 2] [Kadokawa The Best]"
   region: "NTSC-J"
 SLPM-55173:
@@ -35314,9 +35320,9 @@ SLPM-55248:
   name-en: "Kin'iro no Corda 3"
   region: "NTSC-J"
 SLPM-55249:
-  name: "金色のコルダ [KOEI The Best]"
-  name-sort: "きんいろのこるだ [KOEI The Best]"
-  name-en: "Kin'iro no Corda [KOEI The Best]"
+  name: "金色のコルダ2 [KOEI The Best]"
+  name-sort: "きんいろのこるだ2 [KOEI The Best]"
+  name-en: "Kin'iro no Corda 2 [KOEI The Best]"
   region: "NTSC-J"
 SLPM-55250:
   name: "ウォーシップガンナー2 - 鋼鉄の咆哮 [コーエー定番シリーズ]"
@@ -35460,7 +35466,7 @@ SLPM-55279:
   name-en: "Otometeki Koi Kakumei Rabu Rebo!! [Best Version]"
   region: "NTSC-J"
 SLPM-55280:
-  name: "Palais de Reine/パレドゥレーヌ [ベスト版]"
+  name: "パレドゥレーヌ [ベスト版]"
   name-sort: "ぱれどぅれーぬ [べすとばん]"
   name-en: "Palais de Reine [Best Edition]"
   region: "NTSC-J"
@@ -35511,7 +35517,7 @@ SLPM-55290:
   region: "NTSC-J"
 SLPM-55291:
   name: "グランド・セフト・オート：Vice City [ROCKSTAR CLASSICS]"
-  name-sort: "ぐらんど・せふと・おーと3.1 ばいすしてぃ[ROCKSTAR CLASSICS]"
+  name-sort: "ぐらんど・せふと・おーと3.1 ばいすしてぃ [ROCKSTAR CLASSICS]"
   name-en: "Grand Theft Auto - Vice City[Rockstar Classics]"
   region: "NTSC-J"
 SLPM-55292:
@@ -35670,13 +35676,13 @@ SLPM-60122:
   gsHWFixes:
     alignSprite: 1 # Fixes vertical lines.
 SLPM-60123:
-  name: "劇空間プロ野球 -AT THE END OF THE CENTURY 1999 [体験版]"
-  name-sort: "げきくうかんぷろやきゅう -AT THE END OF THE CENTURY 1999 [たいけんばん]"
+  name: "劇空間プロ野球 AT THE END OF THE CENTURY 1999 [体験版]"
+  name-sort: "げきくうかんぷろやきゅう AT THE END OF THE CENTURY 1999 [たいけんばん]"
   name-en: "Gekikuukan Pro Yakyuu - At The End of the Century 1999 [Trial]"
   region: "NTSC-J"
 SLPM-60124:
   name: "エクストリーム・レーシング SSX [体験版]"
-  name-sort: "えくすとりーむ れーしんぐ SSX [たいけんばん]"
+  name-sort: "えくすとりーむ・れーしんぐ SSX [たいけんばん]"
   name-en: "X-treme Racing SSX [Trial]"
   region: "NTSC-J"
   gsHWFixes:
@@ -36024,7 +36030,7 @@ SLPM-60200:
   region: "NTSC-J"
 SLPM-60202:
   name: "R-TYPE FINAL [体験版]"
-  name-sort: "Rたいぷ ふぁいなる [たいけんばん]"
+  name-sort: "あーるたいぷ ふぁいなる [たいけんばん]"
   name-en: "R-Type Final [Trial]"
   region: "NTSC-J"
 SLPM-60204:
@@ -36104,7 +36110,7 @@ SLPM-60215:
   region: "NTSC-J"
 SLPM-60216:
   name: "R:RACING EVOLUTION [体験版]"
-  name-sort: "Rれーしんぐえぼりゅーしょん [たいけんばん]"
+  name-sort: "あーる れーしんぐえぼりゅーしょん [たいけんばん]"
   name-en: "R:Racing Evolution [Trial]"
   region: "NTSC-J"
   gsHWFixes:
@@ -36206,8 +36212,8 @@ SLPM-60245:
   name-en: "Virtua Fighter Cyber Generation - Ambition of the Judgement Six [Trial]"
   region: "NTSC-J"
 SLPM-60246:
-  name: "バーンアウト3 テークダウン [体験版]"
-  name-sort: "ばーんあうと3 てーくだうん [たいけんばん]"
+  name: "バーンアウト3 テイクダウン [体験版]"
+  name-sort: "ばーんあうと3 ていくだうん [たいけんばん]"
   name-en: "Burnout 3 - Takedown [Trial]"
   region: "NTSC-J"
   clampModes:
@@ -37084,7 +37090,7 @@ SLPM-61119:
     - "SLPS-68520" # Last Raven
     - "SLPS-73247" # Last Raven
 SLPM-61120:
-  name: "ドラッグ オン ドラグーン2 ～封印の紅 背徳の黒～ [体験版]"
+  name: "ドラッグ オン ドラグーン2 ～封印の紅、背徳の黒～ [体験版]"
   name-sort: "どらっぐ おん どらぐーん2 ～ふういんのあか はいとくのくろ～ [たいけんばん]"
   name-en: "Drag-on Dragoon 2 - Fuuin no Aka, Haitoku no Kuro [Trial]"
   region: "NTSC-J"
@@ -37165,7 +37171,7 @@ SLPM-61131:
   name-en: "Dengeki PS2 / DengekiPlayStation D85"
   region: "NTSC-J"
 SLPM-61132:
-  name: "戦神-いくさがみ- [店頭体験版]"
+  name: "戦神 -いくさがみ- [店頭体験版]"
   name-sort: "いくさがみ [てんとうたいけんばん]"
   name-en: "Ikusa Gami [Store Demo]"
   region: "NTSC-J"
@@ -37502,8 +37508,8 @@ SLPM-62026:
   name-en: "Silent Scope"
   region: "NTSC-J"
 SLPM-62027:
-  name: "スノーボード ヘヴン"
-  name-sort: "すのーぼーど へゔん"
+  name: "スノーボードヘヴン"
+  name-sort: "すのーぼーどへゔん"
   name-en: "Snowboard Heaven"
   region: "NTSC-J"
   gameFixes:
@@ -37729,7 +37735,7 @@ SLPM-62071:
   name-en: "Jikkyou Powerful Pro Yakyuu 8"
   region: "NTSC-J"
 SLPM-62072:
-  name: "HorseBreaker"
+  name: "ホースブレーカー"
   name-sort: "ほーすぶれーかー"
   name-en: "Horse Breaker"
   region: "NTSC-J"
@@ -37757,9 +37763,9 @@ SLPM-62076:
   gsHWFixes:
     estimateTextureRegion: 1 # Improves performance and reduces hash cache size when moving.
 SLPM-62077:
-  name: "マエストロムジークⅡ 同梱版"
-  name-sort: "まえすとろむじーく2 どうこんばん"
-  name-en: "Maestro Music 2, The"
+  name: "マエストロムジークⅡ [コントローラ同梱版]"
+  name-sort: "まえすとろむじーく2 [こんとろーらどうこんばん]"
+  name-en: "Maestro Music 2, The [with Controller]"
   region: "NTSC-J"
 SLPM-62078:
   name: "マエストロムジークⅡ"
@@ -37992,7 +37998,7 @@ SLPM-62124:
   name-en: "Ready 2 Rumble Boxing - Round 2"
   region: "NTSC-J"
 SLPM-62125:
-  name: "GAUNTLET DARK LEGACY"
+  name: "ガントレット ダークレガシー"
   name-sort: "がんとれっと だーくれがしー"
   name-en: "Gauntlet - Dark Legacy"
   region: "NTSC-J"
@@ -38015,7 +38021,7 @@ SLPM-62128:
   name-en: "Le Mans 24 Hours"
   region: "NTSC-J"
 SLPM-62129:
-  name: "CLIMAX TENNIS"
+  name: "クライマックス テニス"
   name-sort: "くらいまっくす てにす"
   name-en: "Climax Tennis"
   region: "NTSC-J"
@@ -38285,9 +38291,9 @@ SLPM-62186:
   name-en: "Get Backers - The Stolen City of Infinite"
   region: "NTSC-J"
 SLPM-62188:
-  name: "クレイジーバンプ ～かっとびカーバトル！～"
-  name-sort: "くれいじーばんぷ ～かっとびかーばとる！～"
-  name-en: "Crazy BUMP's - Kattobi Car Battle!"
+  name: "クレイジーバンプ ～かっとびカーバトル！～ [SYSCOM GAME GALLERY]"
+  name-sort: "くれいじーばんぷ ～かっとびかーばとる！～ [SYSCOM GAME GALLERY]"
+  name-en: "Crazy BUMP's - Kattobi Car Battle! [SYSCOM GAME GALLERY]"
   region: "NTSC-J"
 SLPM-62189:
   name: "MIDNIGHT CLUB ～STREET RACING～ [SYSCOM GAME GALLERY]"
@@ -38345,8 +38351,8 @@ SLPM-62199:
   name-en: "Dragon Quest Characters - Toruneko no Daibouken 3"
   region: "NTSC-J"
 SLPM-62200:
-  name: "ホースブレーカー [コーエーサマ－チャンス 2002]"
-  name-sort: "ほーすぶれーかー [こーえーさｍ－ちゃんす 2002]"
+  name: "ホースブレーカー [コーエーサマーチャンス 2002]"
+  name-sort: "ほーすぶれーかー [こーえーさまーちゃんす 2002]"
   name-en: "Horse Breaker [Koei Summer Chance 2002]"
   region: "NTSC-J"
 SLPM-62201:
@@ -38489,8 +38495,8 @@ SLPM-62228:
   name-en: "Silpheed - The Lost Planet"
   region: "NTSC-J"
 SLPM-62229:
-  name: "スーパーパズルボブル 2"
-  name-sort: "すーぱーぱずるぼぶる 2"
+  name: "スーパーパズルボブル2"
+  name-sort: "すーぱーぱずるぼぶる2"
   name-en: "Super Puzzle Bobble 2"
   region: "NTSC-J"
   compat: 5
@@ -38543,8 +38549,8 @@ SLPM-62238:
   name-en: "Gakuen Toshi Vara Noir"
   region: "NTSC-J"
 SLPM-62239:
-  name: "Supercar Street Challenge"
-  name-sort: "すーぱーかー すとりーと ちゃれんじ"
+  name: "スーパーカー ストリートチャレンジ"
+  name-sort: "すーぱーかー すとりーとちゃれんじ"
   name-en: "Supercar Street Challenge"
   region: "NTSC-J"
 SLPM-62240:
@@ -38731,8 +38737,8 @@ SLPM-62274:
   name-en: "Jikkyou Powerful Pro Yakyuu 9 Ketteiban"
   region: "NTSC-J"
 SLPM-62275:
-  name: "SPACE RAIDERS"
-  name-sort: "すぺーす れいだーす"
+  name: "スペースレイダース"
+  name-sort: "すぺーすれいだーす"
   name-en: "Space Raiders"
   region: "NTSC-J"
 SLPM-62276:
@@ -38796,8 +38802,8 @@ SLPM-62286:
   gsHWFixes:
     getSkipCount: "GSC_SandGrainGames"
 SLPM-62287:
-  name: "ファイヤープロレスリングZ 闘辞苑 同梱BOX"
-  name-sort: "ふぁいやーぷろれすりんぐZ とうじえん どうこんBOX"
+  name: "ファイヤープロレスリングZ [闘辞苑同梱BOX版]"
+  name-sort: "ふぁいやーぷろれすりんぐZ [とうじえん どうこんBOXばん]"
   name-en: "Fire Pro Wrestling Z [with Toujien BOX]"
   region: "NTSC-J"
   gameFixes:
@@ -39231,8 +39237,8 @@ SLPM-62371:
   region: "NTSC-J"
   compat: 5
 SLPM-62372:
-  name: "SuperLite 2000 パズル おえかきパズル"
-  name-sort: "すーぱーらいと 2000 ぱずる おえかきぱずる"
+  name: "SuperLite 2000 パズルゲーム おえかきパズル"
+  name-sort: "すーぱーらいと 2000 ぱずるげーむ おえかきぱずる"
   name-en: "Oekaki Puzzle [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-62373:
@@ -39311,13 +39317,13 @@ SLPM-62386:
   name-en: "Ishikura Noboru Kudan no Igo Kouza - Chuukyuu-hen - Jitsuryoku 5-kyuu o Mezasu Hito e"
   region: "NTSC-J"
 SLPM-62387:
-  name: "SuperLite 2000 ぱずる 数独"
-  name-sort: "すーぱーらいと 2000 ぱずる すうどく"
+  name: "SuperLite 2000 パズルゲーム 数独"
+  name-sort: "すーぱーらいと 2000 ぱずるげーむ すうどく"
   name-en: "Sudoku [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-62388:
-  name: "SuperLite 2000 パズル ナンクロ"
-  name-sort: "すーぱーらいと 2000 ぱずる なんくろ"
+  name: "SuperLite 2000 パズルゲーム ナンクロ"
+  name-sort: "すーぱーらいと 2000 ぱずるげーむ なんくろ"
   name-en: "Numcro [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-62389:
@@ -39504,8 +39510,8 @@ SLPM-62422:
   region: "NTSC-J"
   compat: 5
 SLPM-62423:
-  name: "SuperLite 2000 パズル テトリス KIWAMEMICHI"
-  name-sort: "すーぱーらいと 2000 ぱずる てとりす KIWAMEMICHI"
+  name: "SuperLite 2000 パズルゲーム テトリス KIWAMEMICHI"
+  name-sort: "すーぱーらいと 2000 ぱずるげーむ てとりす KIWAMEMICHI"
   name-en: "Tetris Kiwamemichi [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-62424:
@@ -39642,8 +39648,8 @@ SLPM-62447:
   name-en: "Sega Ages 2500 Series Vol.13 - Outrun"
   region: "NTSC-J"
 SLPM-62448:
-  name: "SuperLite 2000 パズル クロスワード"
-  name-sort: "すーぱーらいと 2000 ぱずる くろすわーど"
+  name: "SuperLite 2000 パズルゲーム クロスワード"
+  name-sort: "すーぱーらいと 2000 ぱずるげーむ くろすわーど"
   name-en: "Crossword [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-62449:
@@ -39700,8 +39706,8 @@ SLPM-62459:
   roundModes:
     eeDivRoundMode: 3 # Fixes grid like pattern.
 SLPM-62460:
-  name: "SuperLite2000 シミュレーション 箱庭鉄道 ～ブルートレイン・特急編～"
-  name-sort: "すーぱーらいと 2000 しみゅれーしょん はこにわてつどう ぶるーとれいんとっきゅうへん"
+  name: "SuperLite 2000 鉄道模型シミュレーション 箱庭鉄道 ～ブルートレイン・特急編～"
+  name-sort: "すーぱーらいと 2000 てつどうもけいしみゅれーしょん はこにわてつどう ぶるーとれいんとっきゅうへん"
   name-en: "Hakoniwa Tetsudou - Blue Train Tokkyuuhen [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-62461:
@@ -39735,8 +39741,8 @@ SLPM-62465:
   name-en: "LeMans 24 Hours [Sega The Best 2800]"
   region: "NTSC-J"
 SLPM-62466:
-  name: "SuperLite 2000 パズル ZOOO"
-  name-sort: "すーぱーらいと 2000 ぱずる ZOOO"
+  name: "SuperLite 2000 パズルゲーム ZOOO"
+  name-sort: "すーぱーらいと 2000 ぱずるげーむ ZOOO"
   name-en: "Zooo [Superlite 2000 Series]"
   region: "NTSC-J"
   compat: 5
@@ -39816,14 +39822,14 @@ SLPM-62479:
   name-en: "Karaoke Revolution - J-Pop Vol.9"
   region: "NTSC-J"
 SLPM-62480:
-  name: "対戦ホットギミック コスプレ雀 スペシャル版"
-  name-sort: "たいせんほっとぎみっく こすぷれじゃん すぺしゃるばん"
+  name: "対戦ホットギミック コスプレ雀 [スペシャル版]"
+  name-sort: "たいせんほっとぎみっく こすぷれじゃん [すぺしゃるばん]"
   name-en: "Hot Gimmick Cosplay Mahjong [Limited Edition]"
   region: "NTSC-J"
   compat: 5
 SLPM-62481:
-  name: "SuperLite2000 スポーツ わくわくバレー2"
-  name-sort: "すーぱーらいと 2000 すぽーつ わくわくばれー2"
+  name: "SuperLite 2000 スポーツゲーム わくわくバレー2"
+  name-sort: "すーぱーらいと 2000 すぽーつげーむ わくわくばれー2"
   name-en: "Waku Waku Volleyball 2 [Superlite 2000 Series]"
   region: "NTSC-J"
 SLPM-62482:
@@ -40032,7 +40038,7 @@ SLPM-62516:
   name-en: "EyeToy Sports - Let's Play Sports!"
   region: "NTSC-J"
 SLPM-62517:
-  name: "Winning Post 5 [KOEI The Best]"
+  name: "Winning Post5 [KOEI The Best]"
   name-sort: "ういにんぐぽすと5 [KOEI The Best]"
   name-en: "Winning Post 5 [Koei The Best]"
   region: "NTSC-J"
@@ -40059,8 +40065,8 @@ SLPM-62521:
   name-en: "Kiwame Mahjong DXII - The 4th Mondo 21 Cup Competition [Athena Best Collection]"
   region: "NTSC-J"
 SLPM-62523:
-  name: "式神の城 [TAITO The Best]"
-  name-sort: "しきがみのしろ [TAITO The Best]"
+  name: "式神の城 [TAITO BEST]"
+  name-sort: "しきがみのしろ [TAITO BEST]"
   name-en: "Shikigami no Shiro [TAITO BEST]"
   region: "NTSC-J"
 SLPM-62524:
@@ -40150,8 +40156,8 @@ SLPM-62540:
   name-en: "Mezase! Super Hustler [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-62541:
-  name: "SuperLite 2000 スポーツ めざせ！ スーパーボウラー"
-  name-sort: "すーぱーらいと 2000 すぽーつ めざせ！ すーぱーぼうらー"
+  name: "SuperLite 2000 スポーツゲーム めざせ！ スーパーボウラー"
+  name-sort: "すーぱーらいと 2000 すぽーつげーむ めざせ！ すーぱーぼうらー"
   name-en: "Mezase! Super Bowler [Superlite 2000 Series]"
   region: "NTSC-J"
 SLPM-62542:
@@ -40191,23 +40197,23 @@ SLPM-62547:
     cpuSpriteRenderLevel: 2 # Needed for above.
     gpuPaletteConversion: 2 # Improves FPS and reduces HC size.
 SLPM-62548:
-  name: "SuperLite 2000 パズル 平成博徒伝"
-  name-sort: "すーぱーらいと 2000 ぱずる へいせいばくとでん"
+  name: "SuperLite 2000 テーブルゲーム 平成博徒伝"
+  name-sort: "すーぱーらいと 2000 てーぶるげーむ へいせいばくとでん"
   name-en: "Heisei Bakutoden [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-62549:
   name: "おとなのギャル雀 ～きみにハネ満！～ [JALECO the BEST]"
-  name-sort: "おとなのぎゃるじゃん ～きみにはねまん！～ [JALECO the BEST]"
+  name-sort: "おとなのぎゃるじゃん きみにはねまん！ [JALECO the BEST]"
   name-en: "Otona no Gal Jan - Kimi ni Hane Man [Jaleco the Best]"
   region: "NTSC-J"
 SLPM-62550:
   name: "ウィザードリィ エンパイアⅢ ～覇王の系譜～ [Good Price] [限定版]"
-  name-sort: "うぃざーどりぃ えんぱいあ3 ～はおうのけいふ～ [Good Price] [げんていばん]"
+  name-sort: "うぃざーどりぃ えんぱいあ3 はおうのけいふ [Good Price] [げんていばん]"
   name-en: "Wizardry Empire III - Ancestry of the Emperor [Good Price - Limited Edition]"
   region: "NTSC-J"
 SLPM-62551:
   name: "ウィザードリィ エンパイアⅢ ～覇王の系譜～ [Good Price] [通常版]"
-  name-sort: "うぃざーどりぃ えんぱいあ3 ～はおうのけいふ～ [Good Price] [つうじょうばん]"
+  name-sort: "うぃざーどりぃ えんぱいあ3 はおうのけいふ [Good Price] [つうじょうばん]"
   name-en: "Wizardry Empire III - Ancestry of the Emperor [Good Price - Standard Edition]"
   region: "NTSC-J"
 SLPM-62552:
@@ -40284,7 +40290,7 @@ SLPM-62564:
     - XGKickHack # Fixes distant car textures.
 SLPM-62565:
   name: "ボボボーボ・ボーボボ 集まれ！！体感ボーボボ [カメラ同梱]"
-  name-sort: "ぼぼぼーぼ・ぼーぼぼ あつまれ！！たいかんぼーぼぼ [かめらどうこん]"
+  name-sort: "ぼぼぼーぼ ぼーぼぼ あつまれ！！たいかんぼーぼぼ [かめらどうこん]"
   name-en: "Boboboubo Boubobo - Atsumare!! Taikan Boubobo [Doukonban]"
   region: "NTSC-J"
 SLPM-62566:
@@ -40501,8 +40507,8 @@ SLPM-62606:
     cpuSpriteRenderLevel: 2 # Needed for above.
     gpuPaletteConversion: 2 # Improves FPS and reduces HC size.
 SLPM-62607:
-  name: "式神の城II [TAITO The Best]"
-  name-sort: "しきがみのしろII [TAITO The Best]"
+  name: "式神の城II [TAITO BEST]"
+  name-sort: "しきがみのしろII [TAITO BEST]"
   name-en: "Shikigami no Shiro II [TAITO BEST]"
   region: "NTSC-J"
   gsHWFixes:
@@ -40523,8 +40529,8 @@ SLPM-62610:
   name-en: "Saikyou Toudai Shogi Supesharu II"
   region: "NTSC-J"
 SLPM-62611:
-  name: "対戦ホットギミック アクセス雀 スペシャル版"
-  name-sort: "たいせんほっとぎみっく あくせすじゃん すぺしゃるばん"
+  name: "対戦ホットギミック アクセス雀 [スペシャル版]"
+  name-sort: "たいせんほっとぎみっく あくせすじゃん [すぺしゃるばん]"
   name-en: "Taisen Hot Gimmick Axes Jong [Limited Edition]"
   region: "NTSC-J"
   compat: 5
@@ -40534,7 +40540,7 @@ SLPM-62612:
   name-en: "Taisen Hot Gimmick Axes Jong"
   region: "NTSC-J"
 SLPM-62613:
-  name: "Tough - Dark Fight"
+  name: "TOUGH DARK FIGHT"
   name-sort: "たふ だーく ふぁいと"
   name-en: "Tough - Dark Fight"
   region: "NTSC-J"
@@ -40753,8 +40759,8 @@ SLPM-62652:
     halfPixelOffset: 4 # Aligns Depth of Field.
     nativeScaling: 1 # Fixes Depth of Field effect.
 SLPM-62653:
-  name: "彩京シューティングコレクション Vol.1 STRIKERS1945 Ⅰ&Ⅱ [TAITO The Best]"
-  name-sort: "さいきょうしゅーてぃんぐこれくしょん Vol.1 STRIKERS1945 1&2 [TAITO The Best]"
+  name: "彩京シューティングコレクション Vol.1 STRIKERS1945 Ⅰ&Ⅱ [TAITO BEST]"
+  name-sort: "さいきょうしゅーてぃんぐこれくしょん Vol.1 STRIKERS1945 1&2 [TAITO BEST]"
   name-en: "Psikyo Shooting Collection Vol.1 - Strikers 1945 1-2 [TAITO BEST]"
   region: "NTSC-J"
   gameFixes:
@@ -40770,8 +40776,8 @@ SLPM-62656:
   name-en: "Sega Ages 2500 Series Vol.12 - Puyo Puyo Perfect Set"
   region: "NTSC-J"
 SLPM-62658:
-  name: "強襲機甲部隊 ～攻撃ヘリコプター戦記～ [TAITO The Best]"
-  name-sort: "きょうしゅうきこうぶたい こうげきへりこぷたーせんき [TAITO The Best]"
+  name: "強襲機甲部隊 ～攻撃ヘリコプター戦記～ [TAITO BEST]"
+  name-sort: "きょうしゅうきこうぶたい こうげきへりこぷたーせんき [TAITO BEST]"
   name-en: "Kyoushuu Kidou Butai - Kougeki Helicopter Senki [TAITO BEST]"
   region: "NTSC-J"
 SLPM-62660:
@@ -40886,8 +40892,8 @@ SLPM-62685:
   region: "NTSC-J"
   compat: 5
 SLPM-62686:
-  name: "彩京シューティングコレクション Vol.2 戦国エース&戦国ブレード [TAITO The Best]"
-  name-sort: "さいきょうしゅーてぃんぐこれくしょん Vol.2 せんごくえーす&せんごくぶれーど [TAITO The Best]"
+  name: "彩京シューティングコレクション Vol.2 戦国エース&戦国ブレード [TAITO BEST]"
+  name-sort: "さいきょうしゅーてぃんぐこれくしょん Vol.2 せんごくえーす&せんごくぶれーど [TAITO BEST]"
   name-en: "Psikyo Shooting Collection Vol.2 - Sengoku Ace & Sengoku Blade [TAITO BEST]"
   region: "NTSC-J"
 SLPM-62687:
@@ -41027,8 +41033,8 @@ SLPM-62712:
   region: "NTSC-J"
   compat: 5
 SLPM-62713:
-  name: "翼神 ギガウィング ジェネレーションズ [TAITO The Best]"
-  name-sort: "よくしん ぎがうぃんぐ じぇねれーしょんず [TAITO The Best]"
+  name: "翼神 ギガウィングジェネレーションズ [TAITO BEST]"
+  name-sort: "よくしん ぎがうぃんぐじぇねれーしょんず [TAITO BEST]"
   name-en: "Giga Wing Generations [TAITO BEST]"
   region: "NTSC-J"
 SLPM-62714:
@@ -41063,8 +41069,8 @@ SLPM-62719:
   name-en: "Pachi-Slot Nobunaga no Yabou - Tenka Sousei"
   region: "NTSC-J"
 SLPM-62720:
-  name: "ウィザードリィ サマナー [TAITO The Best]"
-  name-sort: "うぃざーどりぃ さまなー [TAITO The Best]"
+  name: "ウィザードリィ サマナー [TAITO BEST]"
+  name-sort: "うぃざーどりぃ さまなー [TAITO BEST]"
   name-en: "Wizardry Summoner [TAITO BEST]"
   region: "NTSC-J"
 SLPM-62721:
@@ -41314,8 +41320,8 @@ SLPM-62771:
   name-en: "Choro Q HG 3 [Atlus Best Collection]"
   region: "NTSC-J"
 SLPM-62772:
-  name: "麻雀覇王バトルロイヤル [MYCOM BEST]"
-  name-sort: "まーじゃんはおうばとるろいやる [MYCOM BEST]"
+  name: "麻雀覇王 バトルロイヤル [MYCOM BEST]"
+  name-sort: "まーじゃんはおう ばとるろいやる [MYCOM BEST]"
   name-en: "Mahjong Haoh - Battle Royal [Mycom Best]"
   region: "NTSC-J"
 SLPM-62773:
@@ -41728,13 +41734,13 @@ SLPM-65029:
   name-en: "Anime Eikaiwa - Tondemo Nezumi Daikatsuyaku"
   region: "NTSC-J"
 SLPM-65030:
-  name: "決戦&決戦Ⅱ スーパーバリューセット [決戦ディスク]"
-  name-sort: "けっせん&けっせん2 すーぱーばりゅーせっと [けっせんでぃすく]"
+  name: "決戦 [決戦&決戦Ⅱ スーパーバリューセット]"
+  name-sort: "けっせん [けっせん&けっせん2 すーぱーばりゅーせっと]"
   name-en: "Kesse & Kessen2 Super Value Set [Kessen Disc]"
   region: "NTSC-J"
 SLPM-65031:
-  name: "決戦&決戦Ⅱ スーパーバリューセット [決戦Ⅱディスク]"
-  name-sort: "けっせん&けっせん2 すーぱーばりゅーせっと [けっせん2でぃすく]"
+  name: "決戦Ⅱ [決戦&決戦Ⅱ スーパーバリューセット]"
+  name-sort: "けっせん2 [けっせん&けっせん2 すーぱーばりゅーせっと]"
   name-en: "Kesse & Kessen II Super Value Set [Kessen II Disc]"
   region: "NTSC-J"
   patches:
@@ -41833,9 +41839,9 @@ SLPM-65043:
     - "SLPM-65042"
     - "SLPM-65043"
 SLPM-65044:
-  name: "愛蔵版 アンジェリーク トロワ [KOEI The Best]"
-  name-sort: "あいぞうばん あんじぇりーく とろわ [KOEI The Best]"
-  name-en: "Angelique Trois - Aizouban [Koei The Best]"
+  name: "愛蔵版 アンジェリーク トロワ"
+  name-sort: "あいぞうばん あんじぇりーく とろわ"
+  name-en: "Angelique Trois - Aizouban"
   region: "NTSC-J"
 SLPM-65046:
   name: "五分後の世界"
@@ -41860,7 +41866,7 @@ SLPM-65049:
   region: "NTSC-J"
 SLPM-65050:
   name: "遊戯王 真デュエルモンスターズⅡ 継承されし記憶"
-  name-sort: "ゆうぎおう までゅえるもんすたーず2 けいしょうされしきおく"
+  name-sort: "ゆうぎおう しんでゅえるもんすたーず2 けいしょうされしきおく"
   name-en: "Yu-Gi-Oh! Shin Duel Monsters II"
   region: "NTSC-J"
   roundModes:
@@ -42045,7 +42051,7 @@ SLPM-65078:
     - "SLPM-65077"
 SLPM-65080:
   name: "ときめきメモリアル3 ～約束のあの場所で～"
-  name-sort: "ときめきめもりある3 ～やくそくのあのばしょで～"
+  name-sort: "ときめきめもりある3 やくそくのあのばしょで"
   name-en: "Tokimeki Memorial 3"
   region: "NTSC-J"
   compat: 5
@@ -42057,8 +42063,8 @@ SLPM-65081:
   name-en: "Grandia II"
   region: "NTSC-J"
 SLPM-65082:
-  name: "グランディア エクストリーム リミテッドボックス"
-  name-sort: "ぐらんでぃあ えくすとりーむ りみてっどぼっくす"
+  name: "グランディア エクストリーム [リミテッドボックス]"
+  name-sort: "ぐらんでぃあ えくすとりーむ [りみてっどぼっくす]"
   name-en: "Grandia Xtreme [Limited Edition]"
   region: "NTSC-J"
   gsHWFixes:
@@ -42446,14 +42452,14 @@ SLPM-65156:
   name-en: "Beatmania IIDX 6th Style - New Songs Collection"
   region: "NTSC-J"
 SLPM-65158:
-  name: "RS～ライディング スピリッツ～"
+  name: "RS ～ライディング スピリッツ～"
   name-sort: "らいでぃんぐ すぴりっつ"
   name-en: "Riding Spirits"
   region: "NTSC-J"
 SLPM-65159:
-  name: "愛蔵版 アンジェリーク トロワ [KOEI The Best]"
-  name-sort: "あいぞうばん あんじぇりーく とろわ [KOEI The Best]"
-  name-en: "Angelique Trois - Aizouban [KOEI The Best]"
+  name: "愛蔵版 アンジェリーク トロワ [コーエーサマーチャンス 2002]"
+  name-sort: "あいぞうばん あんじぇりーく とろわ [こーえーさまーちゃんす 2002]"
+  name-en: "Angelique Trois - Aizouban [KOEI Summer Chance 2002]"
   region: "NTSC-J"
 SLPM-65160: #serial used on printed labels only, internal serial is always SLPM-65012
   name: "ギタルマン [コーエーサマーチャンス 2002]"
@@ -42781,7 +42787,7 @@ SLPM-65211:
   name-en: "Houshin Engi 2 [Chou Battle Houshin & Houshin Engi 2 Premium Pack]"
   region: "NTSC-J"
 SLPM-65212:
-  name: "ロード・オブ・ザ リング / 二つの塔"
+  name: "ロード・オブ・ザ・リング / 二つの塔"
   name-sort: "ろーど おぶ ざ りんぐ ふたつのとう"
   name-en: "Lord of the Rings, The - The Two Towers"
   region: "NTSC-J"
@@ -42791,13 +42797,13 @@ SLPM-65212:
   clampModes:
     vuClampMode: 3 # Fixes white shiny weapons.
 SLPM-65213:
-  name: "Evolution Skateboarding"
+  name: "EVOLUTION SKATEBOARDING"
   name-sort: "えぼぉりゅーしょん すけーとぼーでぃんぐ"
   name-en: "Evolution Skateboarding"
   region: "NTSC-J"
 SLPM-65215:
-  name: "超・バトル封神&真・三國無双2 猛将伝 [プレミアムパック]"
-  name-sort: "ちょう・ばとるほうしん&しんさんごくむそう2 もうしょうでん [ぷれみあむぱっく]"
+  name: "超・バトル封神 [超・バトル封神&真・三國無双2 猛将伝 プレミアムパック]"
+  name-sort: "ちょう・ばとるほうしん [ちょう・ばとるほうしん&しんさんごくむそう2 もうしょうでん ぷれみあむぱっく]"
   name-en: "Chou Battle Houshin - Bundle #2"
   region: "NTSC-J"
 SLPM-65217:
@@ -42829,9 +42835,9 @@ SLPM-65221:
   gameFixes:
     - SoftwareRendererFMVHack # Fixes brightness and striped lines in FMVs.
 SLPM-65222:
-  name: "遊戯王真デュエルモンスターズⅡ 継承されし記憶 [KONAMI The BEST]"
-  name-sort: "ゆうぎおうしんでゅえるもんすたーず2 けいしょうされしきおく [KONAMI The BEST]"
-  name-en: "Yu-Gi-Oh!Shin Duel-Monsters 2 -Keishousaresshi Kioku [KONAMI The BEST]"
+  name: "遊戯王 真デュエルモンスターズⅡ 継承されし記憶 [KONAMI The BEST]"
+  name-sort: "ゆうぎおう しんでゅえるもんすたーず2 けいしょうされしきおく [KONAMI The BEST]"
+  name-en: "Yu-Gi-Oh! Shin Duel-Monsters 2 -Keishousaresshi Kioku [KONAMI The BEST]"
   region: "NTSC-J"
   roundModes:
     eeRoundMode: 2 # Partially fixes battle animation.
@@ -42885,7 +42891,7 @@ SLPM-65229:
   name-en: "Totsugeki! Army Men - Shijou Saishou no Sakusen"
   region: "NTSC-J"
 SLPM-65230:
-  name: "ときめきメモリアル3 約束のあの場所で [KONAMI The BEST]"
+  name: "ときめきメモリアル3 ～約束のあの場所で～ [KONAMI The BEST]"
   name-sort: "ときめきめもりある3 やくそくのあのばしょで [KONAMI The BEST]"
   name-en: "Tokimeki Memorial 3 [KONAMI The BEST]"
   region: "NTSC-J"
@@ -43102,17 +43108,17 @@ SLPM-65261:
   region: "NTSC-J"
 SLPM-65262:
   name: "ボボボーボ・ボーボボ ハジけ祭"
-  name-sort: "ぼぼぼーぼ・ぼーぼぼ はじけまつり"
+  name-sort: "ぼぼぼーぼ ぼーぼぼ はじけまつり"
   name-en: "Boboboubo Boubobo - Hajike Matsuri"
   region: "NTSC-J"
 SLPM-65263:
-  name: "真・三國無双2 & 真・三國無双2 猛将伝 [ディスク 1] [コーエーメガパック]"
-  name-sort: "しんさんごくむそう2 & しんさんごくむそう2 もうしょうでん [でぃすく 1] [こーえーめがぱっく]"
+  name: "真・三國無双2 [真・三國無双2 & 真・三國無双2 猛将伝 コーエーメガパック]"
+  name-sort: "しんさんごくむそう2 [しんさんごくむそう2 & しんさんごくむそう2 もうしょうでん こーえーめがぱっく]"
   name-en: "Shin Sangoku Musou 2 & Shin Sangoku Musou 2 - Moushouden [Disc 1] [Koei Mega Pack]"
   region: "NTSC-J"
 SLPM-65264:
-  name: "真・三國無双2 & 真・三國無双2 猛将伝 [ディスク 2] [コーエーメガパック]"
-  name-sort: "しんさんごくむそう2 & しんさんごくむそう2 もうしょうでん [でぃすく2] [こーえーめがぱっく]"
+  name: "真・三國無双2 猛将伝 [真・三國無双2 & 真・三國無双2 猛将伝 コーエーメガパック]"
+  name-sort: "しんさんごくむそう2 もうしょうでん [しんさんごくむそう2 & しんさんごくむそう2 もうしょうでん こーえーめがぱっく]"
   name-en: "Shin Sangoku Musou 2 & Shin Sangoku Musou 2 - Moushouden [Disc 2] [Koei Mega Pack]"
   region: "NTSC-J"
 SLPM-65266:
@@ -43181,7 +43187,7 @@ SLPM-65272:
   name-en: "Kyuuketsu-hime Yui - Sen'yashou"
   region: "NTSC-J"
 SLPM-65273:
-  name: "トライアングルアゲイン2"
+  name: "トライアングル・アゲイン2"
   name-sort: "とらいあんぐるあげいん2"
   name-en: "Triangle Again 2"
   region: "NTSC-J"
@@ -43256,7 +43262,7 @@ SLPM-65285:
   compat: 5
 SLPM-65286:
   name: "auto modellista U.S.-tuned"
-  name-sort: "あうともでりすた U.S.-tuned"
+  name-sort: "おーともでりすた U.S.-tuned"
   name-en: "Auto Modellista - U.S.-Tuned"
   region: "NTSC-J"
 SLPM-65287:
@@ -43485,8 +43491,8 @@ SLPM-65324:
   name-en: "Gregory Horror Show - Soul Collector"
   region: "NTSC-J"
 SLPM-65325:
-  name: "レスキューヘリ エアレンジャー2  [わくわくプライス]"
-  name-sort: "れすきゅーへり えあれんじゃー2  [わくわくプライス]"
+  name: "レスキューヘリ エアレンジャー2 [わくわくプライス]"
+  name-sort: "れすきゅーへり えあれんじゃー2 [わくわくプライス]"
   name-en: "Air Ranger 2 - Rescue Helicopter [WakuWaku Price]"
   region: "NTSC-J"
 SLPM-65326:
@@ -43535,9 +43541,9 @@ SLPM-65333:
   name-en: "Mahoromatic Automatic Maiden"
   region: "NTSC-J"
 SLPM-65334:
-  name: "新世紀エヴァンゲリオン 綾波育成計画 with アスカ補完計画"
-  name-sort: "しんせいきえゔぁんげりおん あやなみいくせいけいかく with あすかほかんけいかく"
-  name-en: "Shinseiki Evangelion - Ayanami Ikusei Keikaku with Asuka Hokan Keikaku"
+  name: "新世紀エヴァンゲリオン 綾波育成計画 with アスカ補完計画 [限定版]"
+  name-sort: "しんせいきえゔぁんげりおん あやなみいくせいけいかく with あすかほかんけいかく [げんていばん]"
+  name-en: "Shinseiki Evangelion - Ayanami Ikusei Keikaku with Asuka Hokan Keikaku [Limited Edition]"
   region: "NTSC-J"
   compat: 5
 SLPM-65335:
@@ -43569,9 +43575,9 @@ SLPM-65339:
   name-en: "Akudaikan [Global The Best]"
   region: "NTSC-J"
 SLPM-65340:
-  name: "新世紀エヴァンゲリオン 綾波育成計画 Withアスカ補完計画"
-  name-sort: "しんせいきえゔぁんげりおん あやなみいくせいけいかく Withあすかほかんけいかく"
-  name-en: "Shinseiki Evangelion - Ayanami Ikusai Keikaku with Asuka Hokan Keikaku"
+  name: "新世紀エヴァンゲリオン 綾波育成計画 with アスカ補完計画 [通常版]"
+  name-sort: "しんせいきえゔぁんげりおん あやなみいくせいけいかく with あすかほかんけいかく [つうじょうばん]"
+  name-en: "Shinseiki Evangelion - Ayanami Ikusai Keikaku with Asuka Hokan Keikaku [Standard Edition]"
   region: "NTSC-J"
 SLPM-65341:
   name: "サイレントヒル2 最期の詩 [KONAMI The BEST]"
@@ -43611,8 +43617,8 @@ SLPM-65346:
   name-en: "Winning Post 6"
   region: "NTSC-J"
 SLPM-65347:
-  name: "ビストロ・きゅーぴっと2 特別版"
-  name-sort: "びすとろ・きゅーぴっと2 とくべつばん"
+  name: "ビストロ・きゅーぴっと2 [特別版]"
+  name-sort: "びすとろ・きゅーぴっと2 [とくべつばん]"
   name-en: "Bistro Cupid 2 [Tokubetsu-ban]"
   region: "NTSC-J"
 SLPM-65348:
@@ -43667,8 +43673,8 @@ SLPM-65358:
   region: "NTSC-J"
   compat: 5
 SLPM-65359:
-  name: "ユーディーのアトリエ ～グラムナート の錬金術士～ [ガストBest Price]"
-  name-sort: "ゆーでぃーのあとりえ ～ぐらむなーとのれんきんじゅつし～ [がすとBest Price]"
+  name: "ユーディーのアトリエ ～グラムナート の錬金術士～ [Gust Best Price]"
+  name-sort: "ゆーでぃーのあとりえ ～ぐらむなーとのれんきんじゅつし～ [Gust Best Price]"
   name-en: "Judie no Atelier - Gramnad no Renkinjutsushi [Gust Best Price]"
   region: "NTSC-J"
 SLPM-65361:
@@ -43758,13 +43764,13 @@ SLPM-65374:
     - SLPM-65177 # Energy Airforce (previous title)
     - SLPM-65374 # aimStrike
 SLPM-65375:
-  name: "真・三國無双3 & 真・三國無双3 猛将伝 [ディスク 1] [プレミアムパック]"
-  name-sort: "しんさんごくむそう3 & しんさんごくむそう3 もうしょうでん [でぃすく 1] [ぷれみあむぱっく]"
+  name: "真・三國無双3 [真・三國無双3 & 真・三國無双3 猛将伝 プレミアムパック]"
+  name-sort: "しんさんごくむそう3 [しんさんごくむそう3 & しんさんごくむそう3 もうしょうでん ぷれみあむぱっく]"
   name-en: "Shin Sangoku Musou 3 & Shin Sangoku Musou 3 - [Disc 1] [Premium Pack]"
   region: "NTSC-J"
 SLPM-65376:
-  name: "真・三國無双3 & 真・三國無双3 猛将伝 [ディスク 2] [プレミアムパック]"
-  name-sort: "しんさんごくむそう3 & しんさんごくむそう3 もうしょうでん [でぃすく 2] [ぷれみあむぱっく]"
+  name: "真・三國無双3 猛将伝 [真・三國無双3 & 真・三國無双3 猛将伝 プレミアムパック]"
+  name-sort: "しんさんごくむそう3 もうしょうでん [しんさんごくむそう3 & しんさんごくむそう3 もうしょうでん ぷれみあむぱっく]"
   name-en: "Shin Sangoku Musou 3 & Shin Sangoku Musou 3 - [Disc 2] [Premium Pack]"
   region: "NTSC-J"
 SLPM-65377:
@@ -43835,7 +43841,7 @@ SLPM-65388:
   region: "NTSC-J"
 SLPM-65389:
   name: "Lost Passage ～失われた一節～ [通常版]"
-  name-sort: "Lost Passage うしなわれたいっせつ [つうじょうばん]"
+  name-sort: "ろすと ぱさーじゅ うしなわれたいっせつ [つうじょうばん]"
   name-en: "Lost Passage - Ushinawareta Issetsu [Standard Edition]"
   region: "NTSC-J"
 SLPM-65390:
@@ -43876,13 +43882,13 @@ SLPM-65396:
   name-en: "Di Gi Charat Fantasy Excellent"
   region: "NTSC-J"
 SLPM-65397:
-  name: "テニスの王子様 ～Kiss of Prince～ Ice version"
-  name-sort: "てにすのおうじさま Kiss of Prince Ice version"
+  name: "テニスの王子様 Kiss of Prince Ice"
+  name-sort: "てにすのおうじさま Kiss of Prince Ice"
   name-en: "Prince of Tennis - Kiss of Prince - Ice Version"
   region: "NTSC-J"
 SLPM-65398:
-  name: "テニスの王子様 ～Kiss of Prince～ Flame version"
-  name-sort: "てにすのおうじさま Kiss of Prince Flame version"
+  name: "テニスの王子様 Kiss of Prince Flame"
+  name-sort: "てにすのおうじさま Kiss of Prince Flame"
   name-en: "Prince of Tennis - Kiss of Prince - Flame Version"
   region: "NTSC-J"
 SLPM-65399:
@@ -44056,8 +44062,8 @@ SLPM-65426:
   name-en: "Pro Yakyuu Team wo Tsukuro! 2003"
   region: "NTSC-J"
 SLPM-65427:
-  name: "RSⅡ ～ライディング スピリッツII～"
-  name-sort: "RS2 らいでぃんぐ すぴりっつII"
+  name: "RSⅡ ～ライディング スピリッツⅡ～"
+  name-sort: "らいでぃんぐ すぴりっつⅡ"
   name-en: "Riding Spirits II"
   region: "NTSC-J"
 SLPM-65428:
@@ -44110,18 +44116,18 @@ SLPM-65435:
   name-en: "Kita he - Diamond Dust"
   region: "NTSC-J"
 SLPM-65436:
-  name: "真・三國無双3 猛将伝 & 三國志VⅧ & 決戦Ⅱ [スーパーバリューセット] [真・三國無双ディスク]"
-  name-sort: "しんさんごくむそう3 もうしょうでん [すーぱーばりゅーせっと] [しんさんごくむそうでぃすく]"
+  name: "真・三國無双3 猛将伝 [真・三國無双3 猛将伝 & 三國志Ⅷ & 決戦Ⅱ スーパーバリューセット]"
+  name-sort: "しんさんごくむそう3 もうしょうでん [しんさんごくむそう3 もうしょうでん & さんごくし8 & けっせん2 すーぱーばりゅーせっと]"
   name-en: "Shin Sangoku Musou 3 - Moushouden & Sangokusi VIII & Kessen II [Super Value Set] [Shin Sangoku Musou Disc]"
   region: "NTSC-J"
 SLPM-65437:
-  name: "真・三國無双3 猛将伝 & 三國志VⅧ & 決戦Ⅱ [スーパーバリューセット] [決戦Ⅱディスク]"
-  name-sort: "けっせん2 [すーぱーばりゅーせっと] [けっせん2でぃすく]"
+  name: "決戦Ⅱ [真・三國無双3 猛将伝 & 三國志Ⅷ & 決戦Ⅱ スーパーバリューセット]"
+  name-sort: "けっせん2 [しんさんごくむそう3 もうしょうでん & さんごくし8 & けっせん2 すーぱーばりゅーせっと]"
   name-en: "Shin Sangoku Musou 3 - Moushouden & Sangokusi VIII & Kessen II [Super Value Set] [Kessen2 Disc]"
   region: "NTSC-J"
 SLPM-65438:
-  name: "スターオーシャン Till the End of Time ディレクターズカット [ディスク1/2]"
-  name-sort: "すたーおーしゃん Till the End of Time でぃれくたーずかっと [でぃすく1/2]"
+  name: "スターオーシャン3 Till the End of Time ディレクターズカット [ディスク1/2]"
+  name-sort: "すたーおーしゃん3 Till the End of Time でぃれくたーずかっと [でぃすく1/2]"
   name-en: "Star Ocean 3 [Director's Cut] [Disc 1 of 2]"
   region: "NTSC-J"
   compat: 5
@@ -44133,8 +44139,8 @@ SLPM-65438:
     roundSprite: 1 # Fixes door transition vertical lines and mini-map artifacts.
     textureInsideRT: 1 # Fixes missing battle effects.
 SLPM-65439:
-  name: "スターオーシャン Till the End of Time ディレクターズカット [ディスク2/2]"
-  name-sort: "すたーおーしゃん Till the End of Time でぃれくたーずかっと [でぃすく2/2]"
+  name: "スターオーシャン3 Till the End of Time ディレクターズカット [ディスク2/2]"
+  name-sort: "すたーおーしゃん3 Till the End of Time でぃれくたーずかっと [でぃすく2/2]"
   name-en: "Star Ocean 3 [Director's Cut] [Disc 2 of 2]"
   region: "NTSC-J"
   compat: 5
@@ -44342,7 +44348,7 @@ SLPM-65471:
     halfPixelOffset: 2 # Fixes misaligned post-processing.
     drawBuffering: 1 # Reduces draws and improves performance.
 SLPM-65472:
-  name: "TrainSimulator＋電車でGO！ 東京急行編"
+  name: "Train Simulator＋電車でGO！ 東京急行編"
   name-sort: "とれいんしみゅれーたー＋でんしゃでごー とうきょうきゅうこうへん"
   name-en: "Train Simulator & Densha de Go! Tokyo Kyuukouhen"
   region: "NTSC-J"
@@ -44483,8 +44489,8 @@ SLPM-65498:
   name-en: "World Soccer Winning Eleven 7 - International"
   region: "NTSC-J"
 SLPM-65499:
-  name: "ブラッディ ロア 4"
-  name-sort: "ぶらっでぃ ろあ 4"
+  name: "ブラッディロア 4"
+  name-sort: "ぶらっでぃろあ 4"
   name-en: "Bloody Roar 4"
   region: "NTSC-J"
 SLPM-65500:
@@ -44623,8 +44629,8 @@ SLPM-65521:
   name-en: "Tentama 2 Wins [Standard Edition]"
   region: "NTSC-J"
 SLPM-65522:
-  name: "爆笑！！ 人生回道 NOVAうさぎが見てるぞ！！"
-  name-sort: "ばくしょう！！ じんせいかいどう NOVAうさぎがみているぞ！！"
+  name: "爆笑！！人生回道 NOVAうさぎが見てるぞ！！"
+  name-sort: "ばくしょう！！じんせいかいどう NOVAうさぎがみているぞ！！"
   name-en: "Bakushou!! Jinsei Kaidou - Nova Usagi ga Miteru zo!!"
   region: "NTSC-J"
 SLPM-65523:
@@ -44758,7 +44764,7 @@ SLPM-65547:
   region: "NTSC-J"
 SLPM-65548:
   name: "フリーダム・ファイターズ"
-  name-sort: "ふりーだむふぁいたーず"
+  name-sort: "ふりーだむ ふぁいたーず"
   name-en: "Freedom Fighters"
   region: "NTSC-J"
 SLPM-65549:
@@ -45044,7 +45050,7 @@ SLPM-65597:
 SLPM-65598:
   name: "転生學園 幻蒼録"
   name-sort: "てんしょうがくえん げんそうろく"
-  name-en: "Tenshou Gakuen Kensousoku"
+  name-en: "Tenshou Gakuen Gensouroku"
   region: "NTSC-J"
 SLPM-65599:
   name: "幻想水滸伝Ⅳ [限定版]"
@@ -45079,9 +45085,20 @@ SLPM-65603:
   name-en: "Run Like Hell"
   region: "NTSC-J"
 SLPM-65604:
-  name: "アニメバトル 烈火の炎 FINAL BURNING [初回生産限定仕様]"
-  name-sort: "あにめばとる れっかのほのお FINAL BURNING [しょかいせいさんげんていしよう]"
+  name: "アニメバトル 烈火の炎 FINAL BURNING [初回生産限定版]"
+  name-sort: "あにめばとる れっかのほのお FINAL BURNING [しょかいせいさんげんていばん]"
   name-en: "Anime Battle - Rekka no Honoo - Flame of Recca - Final Burning [Limited Edition]"
+  region: "NTSC-J"
+  compat: 5
+  patches:
+    9BDBA170:
+      content: |-
+        comment=Fixes IPU hang.
+        patch=0,EE,00115c00,word,24200001
+SLPM-65605:
+  name: "アニメバトル 烈火の炎 FINAL BURNING [通常版]"
+  name-sort: "あにめばとる れっかのほのお FINAL BURNING [つうじょうばん]"
+  name-en: "Anime Battle - Rekka no Honoo - Flame of Recca - Final Burning [Standard Edition]"
   region: "NTSC-J"
   compat: 5
   patches:
@@ -45150,8 +45167,8 @@ SLPM-65616:
   name-en: "Juunikoku-ki - Guren no Shirube Koujin no Michi [KONAMI The BEST]"
   region: "NTSC-J"
 SLPM-65617:
-  name: "冒険時代活劇ゴエモン [コナミ殿堂セレクション]"
-  name-sort: "ぼうけんじだいかつげきごえもん [こなみでんどうせれくしょん]"
+  name: "冒険時代活劇 ゴエモン [コナミ殿堂セレクション]"
+  name-sort: "ぼうけんじだいかつげき ごえもん [こなみでんどうせれくしょん]"
   name-en: "Bouken Jidai Katsugeki Goemon [Konami Collection]"
   region: "NTSC-J"
 SLPM-65618:
@@ -45203,7 +45220,7 @@ SLPM-65623:
   name-en: "Tantei Gakuen Q - Kiokan no Satsui [KONAMI The BEST]"
   region: "NTSC-J"
 SLPM-65624:
-  name: "DEAR BOYS-Fast Break！ [コナミ殿堂セレクション]"
+  name: "DEAR BOYS Fast Break！ [コナミ殿堂セレクション]"
   name-sort: "でぃあ ぼーいず ふぁすと ぶれいく！ [こなみでんどうせれくしょん]"
   name-en: "Dear Boys - Fast Break! [Konami Palace Collection]"
   region: "NTSC-J"
@@ -45324,9 +45341,9 @@ SLPM-65646:
   name-en: "Komorebi no Namikimichi - Utsurikawaru Kisetsu no Naka de"
   region: "NTSC-J"
 SLPM-65647:
-  name: "遊戯王真デュエルモンスターズⅡ 継承されし記憶 [コナミ殿堂セレクション]"
-  name-sort: "ゆうぎおうしんでゅえるもんすたーず2 けいしょうされしきおく [コナミ殿堂セレクション]"
-  name-en: "Yu-Gi-Oh!Shin Duel-Monsters 2 -Keishousaresshi Kioku [KONAMI Dendou Selection]"
+  name: "遊戯王 真デュエルモンスターズⅡ 継承されし記憶 [コナミ殿堂セレクション]"
+  name-sort: "ゆうぎおう しんでゅえるもんすたーず2 けいしょうされしきおく [コナミ殿堂セレクション]"
+  name-en: "Yu-Gi-Oh! Shin Duel-Monsters 2 -Keishousaresshi Kioku [KONAMI Dendou Selection]"
   region: "NTSC-J"
   roundModes:
     eeRoundMode: 2 # Partially fixes battle animation.
@@ -45378,9 +45395,9 @@ SLPM-65654:
   name-en: "Kaiketsu! Osabakiina"
   region: "NTSC-J"
 SLPM-65655:
-  name: "ファインディング・ニモ YUKE'S the BEST"
-  name-sort: "ふぁいんでぃんぐ にも YUKE'S the BEST"
-  name-en: "Finding Nemo [Yuke's The Best]"
+  name: "ファインディング・ニモ [YUKE'S the Best]"
+  name-sort: "ふぁいんでぃんぐ にも [YUKE'S the Best]"
+  name-en: "Finding Nemo [Yuke's the Best]"
   region: "NTSC-J"
   gsHWFixes:
     alignSprite: 1 # Fixes vertical lines.
@@ -45396,7 +45413,7 @@ SLPM-65657:
   region: "NTSC-J"
 SLPM-65660:
   name: "白中探検部 [TAITO BEST]"
-  name-sort: "Shira-Chu Tankenbu [TAITO BEST]"
+  name-sort: "しろちゅうたんけんぶ [TAITO BEST]"
   name-en: "Shirachuu Tankenbu [TAITO BEST]"
   region: "NTSC-J"
 SLPM-65661:
@@ -45519,8 +45536,8 @@ SLPM-65682:
   name-en: "Monochrome"
   region: "NTSC-J"
 SLPM-65683:
-  name: "ヴィオラートのアトリエ～グラムナートの錬金術士2～ [ガストBest Price]"
-  name-sort: "ゔぃおらーとのあとりえ ぐらむなーとのれんきんじゅつし2 [がすとBest Price]"
+  name: "ヴィオラートのアトリエ～グラムナートの錬金術士2～ [Gust Best Price]"
+  name-sort: "ゔぃおらーとのあとりえ ぐらむなーとのれんきんじゅつし2 [Gust Best Price]"
   name-en: "Violet no Atelier - Gramnad no Renkinjutsushi [Gust Best Price]"
   region: "NTSC-J"
   gameFixes:
@@ -45786,7 +45803,7 @@ SLPM-65724:
   region: "NTSC-J"
 SLPM-65725:
   name: "007 - エブリシング オア ナッシング [EA BEST HITS]"
-  name-sort: "007 - えぶりしんぐ おあ なっしんぐ [EA BEST HITS]"
+  name-sort: "007 えぶりしんぐ おあ なっしんぐ [EA BEST HITS]"
   name-en: "007 - Everything or Nothing [EA Best Hits]"
   region: "NTSC-J"
   gsHWFixes:
@@ -45861,9 +45878,9 @@ SLPM-65735:
   name-en: "Ao no Mamade [Treasure Box]"
   region: "NTSC-J"
 SLPM-65736:
-  name: "蒼のままで・・・・・・"
-  name-sort: "あおのままで"
-  name-en: "Ao no Mamade"
+  name: "蒼のままで・・・・・・ [通常版]"
+  name-sort: "あおのままで [つうじょうばん]"
+  name-en: "Ao no Mamade [Standard Edition]"
   region: "NTSC-J"
 SLPM-65737:
   name: "召しませ浪漫茶房"
@@ -45948,7 +45965,7 @@ SLPM-65746:
   gameFixes:
     - EETimingHack # Fixes broken rendering.
 SLPM-65747:
-  name: "鋼の錬金術師２ 赤きエリクシルの悪魔"
+  name: "鋼の錬金術師2 赤きエリクシルの悪魔"
   name-sort: "はがねのれんきんじゅつし2 あかきえりくしるのあくま"
   name-en: "Hagane no Renkinjutsushi 2 - Akaki Elixir no Akuma"
   region: "NTSC-J"
@@ -46099,8 +46116,8 @@ SLPM-65770:
   name-en: "Pop'n music 10"
   region: "NTSC-J"
 SLPM-65771:
-  name: "ナチュラル2 -DUO- 桜色の季節 DXパック"
-  name-sort: "なちゅらる2 -DUO- さくらいろのきせつ DXぱっく"
+  name: "ナチュラル2 -DUO- 桜色の季節 [DXパック]"
+  name-sort: "なちゅらる2 -DUO- さくらいろのきせつ [DXぱっく]"
   name-en: "Natural 2 Duo - Sakurairo no Kisetsu [Deluxe Pack]"
   region: "NTSC-J"
 SLPM-65772:
@@ -46156,9 +46173,9 @@ SLPM-65781:
   name-en: "Kessen III"
   region: "NTSC-J"
 SLPM-65783:
-  name: "信長の野望 Online ～飛龍の章～"
+  name: "信長の野望 Online 飛龍の章"
   name-sort: "のぶながのやぼう おんらいん ひりゅうのしょう"
-  name-en: "Nobunaga no Yabou Online - Tappi no Shou"
+  name-en: "Nobunaga no Yabou Online - Hiryuu no Shou"
   region: "NTSC-J"
 SLPM-65785:
   name: "なついろ ～星屑のメモリー～ [初回限定版]"
@@ -46304,7 +46321,7 @@ SLPM-65802:
     nativeScaling: 2 # Fixes remaining post misalignment.
 SLPM-65803:
   name: "フリーダム・ファイターズ [EA BEST HITS]"
-  name-sort: "ふりーだむ・ふぁいたーず [EA BEST HITS]"
+  name-sort: "ふりーだむ ふぁいたーず [EA BEST HITS]"
   name-en: "Freedom Fighters [EA Best Hits]"
   region: "NTSC-J"
 SLPM-65804:
@@ -46389,13 +46406,13 @@ SLPM-65818:
   name-en: "Tennis no Oji-Sama - Love of Prince Bitter [Konami Dendou Selection]"
   region: "NTSC-J"
 SLPM-65819:
-  name: "テニスの王子様 Kiss of Prince ICE [コナミ殿堂セレクション]"
-  name-sort: "てにすのおうじさま Kiss of Prince ICE [こなみでんどうせれくしょん]"
+  name: "テニスの王子様 Kiss of Prince Ice [コナミ殿堂セレクション]"
+  name-sort: "てにすのおうじさま Kiss of Prince Ice [こなみでんどうせれくしょん]"
   name-en: "Tennis no Oji-Sama - Kiss of Prince - Ice Version [Konami Dendou Selection]"
   region: "NTSC-J"
 SLPM-65820:
-  name: "テニスの王子様 Kiss of Prince FLAME [コナミ殿堂セレクション]"
-  name-sort: "てにすのおうじさま Kiss of Prince FLAME [こなみでんどうせれくしょん]"
+  name: "テニスの王子様 Kiss of Prince Flame [コナミ殿堂セレクション]"
+  name-sort: "てにすのおうじさま Kiss of Prince Flame [こなみでんどうせれくしょん]"
   name-en: "Tennis no Oji-Sama - Kiss of Prince - Flame Version [Konami Dendou Selection]"
   region: "NTSC-J"
 SLPM-65821:
@@ -46651,9 +46668,9 @@ SLPM-65866:
   name-en: "Doko he Iku no, Anohi - Hikaru Ashita e"
   region: "NTSC-J"
 SLPM-65867:
-  name: "新世紀エヴァンゲリオン 鋼鉄のガールフレンド2nd"
-  name-sort: "しんせいきえゔぁんげりおん こうてつのがーるふれんど2nd"
-  name-en: "Shinseiki Evangelion - Koutetsu no Girlfriend 2nd"
+  name: "新世紀エヴァンゲリオン 鋼鉄のガールフレンド2nd [通常版]"
+  name-sort: "しんせいきえゔぁんげりおん こうてつのがーるふれんど2nd [つうじょうばん]"
+  name-en: "Shinseiki Evangelion - Koutetsu no Girlfriend 2nd [Standard Edition]"
   region: "NTSC-J"
   compat: 5
 SLPM-65868:
@@ -46680,12 +46697,12 @@ SLPM-65869:
     - "SLPM-65869"
 SLPM-65870:
   name: "魔法先生ネギま！ 1時間目 お子ちゃま先生は魔法使い！～優等生版"
-  name-sort: "まほうせんせいねぎま 1じかんめ おこちゃませんせいはまほうつかい ゆうとうせいばん"
+  name-sort: "まほうせんせいねぎま！ 1じかんめ おこちゃませんせいはまほうつかい！ ゆうとうせいばん"
   name-en: "Magic Teacher Negima - Honor Version"
   region: "NTSC-J"
 SLPM-65871:
   name: "魔法先生ネギま！ 1時間目 お子ちゃま先生は魔法使い！～特待生版"
-  name-sort: "まほうせんせいねぎま 1じかんめ おこちゃませんせいはまほうつかい とくたいせいばん"
+  name-sort: "まほうせんせいねぎま！ 1じかんめ おこちゃませんせいはまほうつかい！ とくたいせいばん"
   name-en: "Magic Teacher Negima - Scholarship Version"
   region: "NTSC-J"
   compat: 5
@@ -46723,8 +46740,8 @@ SLPM-65878:
   name-en: "Galaxy Angel - Eternal Lovers"
   region: "NTSC-J"
 SLPM-65879:
-  name: "ラブひな ご～じゃす チラッとハプニング [コナミ殿堂セレクション]"
-  name-sort: "らぶひな ごーじゃす ちらっとはぷにんぐ [こなみでんどうせれくしょん]"
+  name: "ラブひな ご～じゃす ～チラッとハプニング～ [コナミ殿堂セレクション]"
+  name-sort: "らぶひな ごーじゃす ～ちらっとはぷにんぐ～ [こなみでんどうせれくしょん]"
   name-en: "Love Hina Gorgeous [KONAMI Dendou Selection]"
   region: "NTSC-J"
 SLPM-65880:
@@ -46984,7 +47001,7 @@ SLPM-65920:
   region: "NTSC-J"
   compat: 5
 SLPM-65921:
-  name: "Piaキャロットへようこそ！！3～round summer～ [ベスト版]"
+  name: "Piaキャロットへようこそ！！3 ～round summer～ [ベスト版]"
   name-sort: "ぴあきゃろっとへようこそ！！3 ～らうんど さまー～ [べすとばん]"
   name-en: "Welcome to Pia Carrot!! 3 - eound summer - [BEST Version]"
   region: "NTSC-J"
@@ -47016,7 +47033,7 @@ SLPM-65926:
   clampModes:
     eeClampMode: 3 # Fixes camera going off screen.
 SLPM-65927:
-  name: "DEMON STONE デーモンストーン"
+  name: "デーモンストーン"
   name-sort: "でーもんすとーん"
   name-en: "Forgotten Realms - Demon Stone"
   region: "NTSC-J"
@@ -47407,8 +47424,8 @@ SLPM-65991:
     halfPixelOffset: 4 # Aligns post effects.
     nativeScaling: 2 # Fixes post effects.
 SLPM-65994:
-  name: "SuperLite 2000 アドベンチャー Remember11 -the age of infinity-"
-  name-sort: "すーぱーらいと 2000 あどべんちゃー りめんばー11 -じ えいじ おぶ いんふぃにてぃ"
+  name: "SuperLite 2000 サスペンスアドベンチャー Remember11 -the age of infinity-"
+  name-sort: "すーぱーらいと 2000 さすぺんすあどべんちゃー りめんばー11 -じ えいじ おぶ いんふぃにてぃ"
   name-en: "Remember 11 - The Age of Infinity [Superlite 2000 Series]"
   region: "NTSC-J"
 SLPM-65995:
@@ -47571,7 +47588,7 @@ SLPM-66018:
     - "SLPM-65341"
     - "SLPM-65631"
 SLPM-66019:
-  name: "STUNTMAN スタントマン"
+  name: "スタントマン"
   name-sort: "すたんとまん"
   name-en: "Stuntman"
   region: "NTSC-J"
@@ -47670,7 +47687,7 @@ SLPM-66033:
     nativeScaling: 2 # Fixes post effects.
 SLPM-66034:
   name: "グランド・セフト・オート：Vice City [カプコレ]"
-  name-sort: "ぐらんど せふと おーと ばいすしてぃ [かぷこれ]"
+  name-sort: "ぐらんど・せふと・おーと3.1 ばいすしてぃ [かぷこれ]"
   name-en: "Grand Theft Auto - Vice City [CapColle]"
   region: "NTSC-J"
 SLPM-66035:
@@ -47740,8 +47757,8 @@ SLPM-66047:
   name-en: "FIFA Street"
   region: "NTSC-J"
 SLPM-66049:
-  name: "D.C.P.S. ～ダ・カーポ～ プラスシチュエーション KADOKAWA THE Best"
-  name-sort: "だかーぽ ぷらすしちゅえーしょん KADOKAWA THE Best"
+  name: "D.C.P.S. ～ダ・カーポ～ プラスシチュエーション [KADOKAWA THE Best]"
+  name-sort: "だかーぽ ぷらすしちゅえーしょん [KADOKAWA THE Best]"
   name-en: "D.C.P.S. - Da Capo Plus Situation [Kadokawa the Best]"
   region: "NTSC-J"
 SLPM-66050:
@@ -47764,9 +47781,9 @@ SLPM-66052:
   name-en: "Miko Mai - Eien no Omoi"
   region: "NTSC-J"
 SLPM-66053:
-  name: "アスミック得だねシリーズ ドカポンDX -わたる世界はオニだらけ-"
+  name: "ドカポンDX -わたる世界はオニだらけ- [アスミック得だねシリーズ]"
   name-sort: "どかぽんDX わたるせかいはおにだらけ [あすみっくとくだねしりーず]"
-  name-en: "Dokapon DX [Asmik Ace Best Series]"
+  name-en: "Dokapon DX [Asmik Tokudane Series]"
   region: "NTSC-J"
 SLPM-66054:
   name: "新天魔界 Generation of Chaos Ⅴ [限定版]"
@@ -47883,8 +47900,8 @@ SLPM-66072:
   name-en: "Fight Night Round 2"
   region: "NTSC-J"
 SLPM-66073:
-  name: "鋼の錬金術師3 −神を継ぐ少女−"
-  name-sort: "はがねのれんきんじゅつし3 -かみをつぐしょうじょ-"
+  name: "鋼の錬金術師3 神を継ぐ少女"
+  name-sort: "はがねのれんきんじゅつし3 かみをつぐしょうじょ"
   name-en: "Hagane no Renkinjutsushi 3 - Kami o Tsugu Shoujo"
   region: "NTSC-J"
 SLPM-66074:
@@ -47948,8 +47965,8 @@ SLPM-66080:
   name-en: "Generation of Chaos 3 [Idea Factory Collection]"
   region: "NTSC-J"
 SLPM-66081:
-  name: "イリスのアトリエ エターナルマナ Gust Best Price"
-  name-sort: "いりすのあとりえ えたーなるまな Gust Best Price"
+  name: "イリスのアトリエ エターナルマナ [Gust Best Price]"
+  name-sort: "いりすのあとりえ えたーなるまな [Gust Best Price]"
   name-en: "Iris no Atelier - Eternal Mana [Gust Best Price]"
   region: "NTSC-J"
   gameFixes:
@@ -47962,8 +47979,8 @@ SLPM-66082:
   name-en: "Fire Pro Wrestling Returns"
   region: "NTSC-J"
 SLPM-66083:
-  name: "ラムネ ～ガラスびんに映る海～ 初回限定版"
-  name-sort: "らむね がらすびんにうつるうみ しょかいげんていばん"
+  name: "ラムネ ～ガラスびんに映る海～ [初回限定版]"
+  name-sort: "らむね がらすびんにうつるうみ [しょかいげんていばん]"
   name-en: "Ramune - Garasu-Bin ni Utsuru Umi [First Print Limited Edition]"
   region: "NTSC-J"
   gsHWFixes:
@@ -48047,8 +48064,8 @@ SLPM-66096:
   name-en: "Shin Sangoku Musou 2 - Moushouden [Koei Selection Series]"
   region: "NTSC-J"
 SLPM-66097:
-  name: "新世紀エヴァンゲリオン 綾波育成計画withアスカ補完計画 [Broccoli Best Quality]"
-  name-sort: "しんせいきえゔぁんげりおん あやなみいくせいけいかくwithあすかほかんけいかく [Broccoli Best Quality]"
+  name: "新世紀エヴァンゲリオン 綾波育成計画 with アスカ補完計画 [Broccoli Best Quality]"
+  name-sort: "しんせいきえゔぁんげりおん あやなみいくせいけいかく with あすかほかんけいかく [Broccoli Best Quality]"
   name-en: "Shinseiki Evangelion - Ayanami Ikusai Keikaku with Asuka Hokan Keikaku [Broccoli Best Quality]"
   region: "NTSC-J"
 SLPM-66098:
@@ -48080,7 +48097,9 @@ SLPM-66101:
   gsHWFixes:
     autoFlush: 2 # Fixes sun luminosity.
 SLPM-66102:
-  name: "Zwei！！ [TAITO BEST]"
+  name: "ツヴァイ！！ [TAITO BEST]"
+  name-sort: "つゔぁい！！ [TAITO BEST]"
+  name-en: "Zwei!! [TAITO BEST]"
   region: "NTSC-J"
   gsHWFixes:
     recommendedBlendingLevel: 2
@@ -48160,7 +48179,9 @@ SLPM-66110:
   name-en: "Fushigi no Umi no Nadia - Inherit the Blue Water [Collector's Edition]"
   region: "NTSC-J"
 SLPM-66111:
-  name: "Fushigi no Umi no Nadia - Dennou Battle - Miss Nautilus Contest"
+  name: "ふしぎの海のナディア 電脳バトル ミス・ノーチラス コンテスト"
+  name-sort: "ふしぎのうみのなでぃあ でんのうばとる みす・のーちらす こんてすと"
+  name-en: "Fushigi no Umi no Nadia - Dennou Battle - Miss Nautilus Contest"
   region: "NTSC-J"
 SLPM-66112:
   name: "ふしぎの海のナディア [通常版]"
@@ -48337,9 +48358,9 @@ SLPM-66134:
   name-en: "Shuffle! On the Stage"
   region: "NTSC-J"
 SLPM-66135:
-  name: "WORLD TANK MUSEUM for GAME ワールド タンク ミュージアム フォー ゲーム"
-  name-sort: "WORLD TANK MUSEUM for GAME わーるど たんく みゅーじあむ ふぉー げーむ"
-  name-en: "World Tank Museum For Game - Toubu Sensen Success"
+  name: "WORLD TANK MUSEUM for GAME 東部戦線"
+  name-sort: "わーるど たんく みゅーじあむ ふぉー げーむ とうぶせんせん"
+  name-en: "World Tank Museum For Game - Toubu Sensen"
   region: "NTSC-J"
 SLPM-66136:
   name: "SuperLite 2000 アドベンチャー アカイイト"
@@ -48347,8 +48368,8 @@ SLPM-66136:
   name-en: "Akai Ito [SuperLite 2000 Series]"
   region: "NTSC-J"
 SLPM-66137:
-  name: "CloverHeart's [ベスト版]"
-  name-sort: "CloverHeart's [べすとばん]"
+  name: "クローバーハーツ ルッキングフォーハピネス [ベスト版]"
+  name-sort: "くろーばーはーつ るっきんぐふぉーはぴねす [べすとばん]"
   name-en: "Clover Heart's - Looking for Happiness [The Best]"
   region: "NTSC-J"
   gsHWFixes:
@@ -48501,7 +48522,9 @@ SLPM-66160:
     halfPixelOffset: 4 # Aligns post effects.
     nativeScaling: 2 # Fixes post-processing and lighting smoothness and position.
 SLPM-66161:
-  name: "Kokoro no Tobira"
+  name: "こころの扉 [BEST HIT セレクション]"
+  name-sort: "こころのとびら [BEST HIT セレクション]"
+  name-en: "Kokoro no Tobira [Best Hit Selection]"
   region: "NTSC-J"
 SLPM-66163:
   name: "風雨来記2"
@@ -48726,8 +48749,8 @@ SLPM-66192:
   name-en: "Izumo 2"
   region: "NTSC-J"
 SLPM-66193:
-  name: "Fahrenheit ファーレンハイト"
-  name-sort: "Fahrenheit ふぁーれんはいと"
+  name: "ファーレンハイト"
+  name-sort: "ふぁーれんはいと"
   name-en: "Fahrenheit"
   region: "NTSC-J"
   gsHWFixes:
@@ -48745,8 +48768,8 @@ SLPM-66195:
   region: "NTSC-J"
   compat: 5
 SLPM-66196:
-  name: "Sentimental Prelude [ベスト版]"
-  name-sort: "Sentimental Prelude [べすとばん]"
+  name: "センチメンタルプレリュード [ベスト版]"
+  name-sort: "せんちめんたるぷれりゅーど [べすとばん]"
   name-en: "Sentimental Prelude [Best Version]"
   region: "NTSC-J"
 SLPM-66197:
@@ -48756,7 +48779,7 @@ SLPM-66197:
   region: "NTSC-J"
 SLPM-66201:
   name: "フレンズ ～青春の輝き～ [ベスト版]"
-  name-sort: "ふれんず ～せいしゅんのかがやき～ [べすとばん]"
+  name-sort: "ふれんず せいしゅんのかがやき [べすとばん]"
   name-en: "Seishun no Kagayaki [Best Version]"
   region: "NTSC-J"
 SLPM-66202:
@@ -48832,7 +48855,7 @@ SLPM-66211:
     textureInsideRT: 1 # Fixes post-processing effects.
 SLPM-66212:
   name: "SEGA RALLY 2006"
-  name-sort: "せが らりー 2006"
+  name-sort: "せがらりー2006"
   name-en: "Sega Rally 2006"
   region: "NTSC-J"
   compat: 5
@@ -48856,7 +48879,7 @@ SLPM-66214:
   region: "NTSC-J"
 SLPM-66215:
   name: "WHITE CLARITY ～And The tears became you.～"
-  name-sort: "WHITE CLARITY And The tears became you."
+  name-sort: "ほわいと くらりてぃー ～And The tears became you.～"
   name-en: "White Clarity - And, the Tears Became You"
   region: "NTSC-J"
 SLPM-66217:
@@ -48955,7 +48978,7 @@ SLPM-66224:
   memcardFilters:
     - "SLPM-66117"
 SLPM-66225:
-  name: "D.C.F.S. ～ダ・カーポ～ フォーシーズンズ DXパック"
+  name: "D.C.F.S. ～ダ・カーポ～ フォーシーズンズ [DXパック]"
   name-sort: "だかーぽ ふぉーしーずんず [DXぱっく]"
   name-en: "Da Capo Four Seasons [Deluxe Pack]"
   region: "NTSC-J"
@@ -49032,7 +49055,7 @@ SLPM-66235:
   region: "NTSC-J"
   compat: 5
 SLPM-66237:
-  name: "乙女的恋革命★ラブレボ！！ラブレボックス"
+  name: "乙女的恋革命★ラブレボ！！ [ラブレボックス]"
   name-sort: "おとめてきこいかくめい らぶれぼ！！ [らぶれぼっくす]"
   name-en: "Otometeki Koi Kakumei Rabu Rebo!! [Love Revo Box]"
   region: "NTSC-J"
@@ -49113,8 +49136,8 @@ SLPM-66249:
   gsHWFixes:
     moveHandler: "MV_Growlanser" # Fixes precomputed depth buffer.
 SLPM-66250:
-  name: "チョロＱＨＧ4 [ATLUS BEST COLLECTION]"
-  name-sort: "ちょろQHG4 [ATLUS BEST COLLECTION]"
+  name: "チョロQ HG4 [ATLUS BEST COLLECTION]"
+  name-sort: "ちょろQ HG4 [ATLUS BEST COLLECTION]"
   name-en: "Choro Q HG 4 [Atlus Best Collection]"
   region: "NTSC-J"
 SLPM-66251:
@@ -49148,7 +49171,7 @@ SLPM-66255:
   name-en: "World Soccer Winning Eleven 9 [Bonus Pack]"
   region: "NTSC-J"
 SLPM-66256:
-  name: "NANA -ナナ- [KONAMI The BEST]"
+  name: "NANA [KONAMI The BEST]"
   name-sort: "なな [KONAMI The BEST]"
   name-en: "Nana [KONAMI The BEST]"
   region: "NTSC-J"
@@ -49167,13 +49190,13 @@ SLPM-66257:
   gameFixes:
     - SoftwareRendererFMVHack # Fixes upscale lines in FMVs.
 SLPM-66258:
-  name: "魔法先生ネギま！ 1時間目 お子ちゃま先生は魔法使い！ ～優等生版 [KONAMI The Best]"
-  name-sort: "まほうせんせいねぎま！ 1じかんめ おこちゃませんせいはまほうつかい！ ～ゆうとうせいばん [KONAMI The Best]"
+  name: "魔法先生ネギま！ 1時間目 お子ちゃま先生は魔法使い！～優等生版 [KONAMI The Best]"
+  name-sort: "まほうせんせいねぎま！ 1じかんめ おこちゃませんせいはまほうつかい！ ゆうとうせいばん [KONAMI The Best]"
   name-en: "Magic Teacher Negima - Honor Version [KONAMI The BEST]"
   region: "NTSC-J"
 SLPM-66259:
-  name: "魔法先生ネギま！ 2時間目 戦う乙女たち！麻帆良大運動会SP！ [KONAMI the Best]"
-  name-sort: "まほうせんせいねぎま！ 2じかんめ たたかうおとめたち！まほらだいうんどうかいSP！ [KONAMI The BEST]"
+  name: "魔法先生ネギま！ 2時間目 戦う乙女たち！ 麻帆良大運動会SP！ [KONAMI the Best]"
+  name-sort: "まほうせんせいねぎま！ 2じかんめ たたかうおとめたち！ まほらだいうんどうかいSP！ [KONAMI The BEST]"
   name-en: "Mahou Sensei Negima! Silver Medal [KONAMI The BEST]"
   region: "NTSC-J"
 SLPM-66260:
@@ -49296,7 +49319,7 @@ SLPM-66276:
     - "SLPM-66275"
 SLPM-66277:
   name: "Juiced～チューンドカー伝説～"
-  name-sort: "Juiced ちゅーんどかーでんせつ"
+  name-sort: "じゅーすど ちゅーんどかーでんせつ"
   name-en: "Juiced"
   region: "NTSC-J"
   speedHacks:
@@ -49320,8 +49343,8 @@ SLPM-66279:
   name-en: "Nobunaga no Yabou - Kakushin"
   region: "NTSC-J"
 SLPM-66280:
-  name: "モンスターハンター2（dos）"
-  name-sort: "もんすたーはんたー2" # 2 is pronounced "dos", but keep it for correct sorting
+  name: "モンスターハンター2"
+  name-sort: "もんすたーはんたー2"
   name-en: "Monster Hunter 2"
   region: "NTSC-J"
   compat: 5
@@ -49452,7 +49475,7 @@ SLPM-66299:
   region: "NTSC-J"
 SLPM-66300:
   name: "ウィザードリィ エクス2 ～無限の学徒～"
-  name-sort: "うぃざーどりぃ えくす2 ～むげんのがくと～"
+  name-sort: "うぃざーどりぃ えくす2 むげんのがくと"
   name-en: "Wizardry Xth - Mugen no Gakuto"
   region: "NTSC-J"
 SLPM-66301:
@@ -49610,7 +49633,7 @@ SLPM-66325:
     eeClampMode: 3 # Fixes cutscene freezes.
 SLPM-66326:
   name: "イース ～ナピシュテムの匣～ [KONAMI The BEST]"
-  name-sort: "いーす なぴしゅてむのはこ [KONAMI The BEST]"
+  name-sort: "いーす6 なぴしゅてむのはこ [KONAMI The BEST]"
   name-en: "Ys - The Ark of Napishtim [KONAMI The BEST]"
   region: "NTSC-J"
   gameFixes:
@@ -49694,13 +49717,13 @@ SLPM-66335:
   name-en: "Ichigo 100% Strawberry Diary [Tomy Best Collection]"
   region: "NTSC-J"
 SLPM-66336:
-  name: "新世紀エヴァンゲリオン 鋼鉄のガールフレンド [特別編]"
-  name-sort: "しんせいきえゔぁんげりおん こうてつのがーるふれんど [とくべつへん]"
-  name-en: "Shinseiki Evangelion - Koutetsu no Girlfriend [Special Edition]"
+  name: "新世紀エヴァンゲリオン 鋼鉄のガールフレンド 特別編"
+  name-sort: "しんせいきえゔぁんげりおん こうてつのがーるふれんど とくべつへん"
+  name-en: "Shinseiki Evangelion - Koutetsu no Girlfriend Special Version"
   region: "NTSC-J"
 SLPM-66337:
-  name: "イブ～ニュージェネレーション～ DXパック"
-  name-sort: "いぶ にゅーじぇねれーしょん DXぱっく"
+  name: "イブ～ニュージェネレーション～ [DXパック]"
+  name-sort: "いぶ にゅーじぇねれーしょん [DXぱっく]"
   name-en: "EVE New Generation [Deluxe Pack]"
   region: "NTSC-J"
 SLPM-66338:
@@ -49775,12 +49798,12 @@ SLPM-66351:
   region: "NTSC-J"
 SLPM-66352:
   name: "Memories Off ～それから again～ [限定版]"
-  name-sort: "めもりーず おふ ～それから again～ [げんていばん]"
+  name-sort: "めもりーず おふ それから again [げんていばん]"
   name-en: "Memories Off - Sorekara Again [Limited Edition]"
   region: "NTSC-J"
 SLPM-66353:
   name: "Memories Off ～それから again～ [通常版]"
-  name-sort: "めもりーず おふ ～それから again～ [つうじょうばん]"
+  name-sort: "めもりーず おふ それから again [つうじょうばん]"
   name-en: "Memories Off - Sorekara Again [Standard Edition]"
   region: "NTSC-J"
 SLPM-66354:
@@ -49815,8 +49838,8 @@ SLPM-66355:
   gsHWFixes:
     halfPixelOffset: 4 # Fixes distant offset blur.
 SLPM-66356:
-  name: "BALDR FORCE EXE [アルケベスト]"
-  name-sort: "ばるど ふぉーすえぐぜ [あるけべすと]"
+  name: "バルドフォース エグゼ [アルケベスト]"
+  name-sort: "ばるどふぉーす えぐぜ [あるけべすと]"
   name-en: "Baldr Force EXE [Alchemist Best]"
   region: "NTSC-J"
 SLPM-66357:
@@ -49873,7 +49896,7 @@ SLPM-66371:
   region: "NTSC-J"
 SLPM-66372:
   name: "DIGITAL DEVIL SAGA ～アバタール・チューナー～ [ATLUS BEST COLLECTION]"
-  name-sort: "でじたるでびるさーが あばたーるちゅーなー2 [ATLUS BEST COLLECTION]"
+  name-sort: "でじたるでびるさーが あばたーるちゅーなー [ATLUS BEST COLLECTION]"
   name-en: "Digital Devil Saga - Avatar Tuner [Atlus Best Collection]"
   region: "NTSC-J"
   gameFixes:
@@ -49925,8 +49948,8 @@ SLPM-66378:
   name-en: "Garfield - Saving Arleene"
   region: "NTSC-J"
 SLPM-66379:
-  name: "機神咆哮デモンベイン KADOKAWA The Best"
-  name-sort: "きしんほうこうでもんべいん KADOKAWA The Best"
+  name: "機神咆哮デモンベイン [KADOKAWA THE Best]"
+  name-sort: "きしんほうこうでもんべいん [KADOKAWA THE Best]"
   name-en: "Kishin Houkou Demon Bane [Kadokawa The Best]"
   region: "NTSC-J"
 SLPM-66380:
@@ -49947,9 +49970,9 @@ SLPM-66381:
         // This patch skips over the stack code, allowing the game to boot.
         patch=1,EE,00157318,word,10000003
 SLPM-66382:
-  name: "転生學園幻蒼録 [アスミック得だねシリーズ]"
-  name-sort: "てんしょうがくえんげんそうろく [あすみっくとくだねしりーず]"
-  name-en: "Tenshou Gakuen Gensouroku [Tokudane Price]"
+  name: "転生學園 幻蒼録 [アスミック得だねシリーズ]"
+  name-sort: "てんしょうがくえん げんそうろく [あすみっくとくだねしりーず]"
+  name-en: "Tenshou Gakuen Gensouroku [Asmik Tokudane Price]"
   region: "NTSC-J"
 SLPM-66383:
   name: "夏夢夜話 [2800 Collection]"
@@ -49962,8 +49985,8 @@ SLPM-66384:
   name-en: "Iris [2800 Collection]"
   region: "NTSC-J"
 SLPM-66385:
-  name: "想いのかけら-Close to- [2800 Collection]"
-  name-sort: "おもいのかけら-Close to- [2800 Collection]"
+  name: "想いのかけら ～Close to～ [2800 Collection]"
+  name-sort: "おもいのかけら Close to [2800 Collection]"
   name-en: "Omoi no Kakera - Close to [2800 Collection]"
   region: "NTSC-J"
 SLPM-66386:
@@ -50174,7 +50197,7 @@ SLPM-66419:
     autoFlush: 2 # Fixes shadow rendering in certain scenarios when using DirectX.
 SLPM-66420:
   name: "フロントミッション4 [Ultimate Hits]"
-  name-sort: "ふろんとみっしょん4 [Ultimate Hits]"
+  name-sort: "ふろんとみっしょん4 ふぉーす [Ultimate Hits]"
   name-en: "Front Mission 4 [Ultimate Hits]"
   region: "NTSC-J"
   gsHWFixes:
@@ -50353,7 +50376,7 @@ SLPM-66448:
   region: "NTSC-J"
 SLPM-66449:
   name: "We Are* [通常版]"
-  name-sort: "うぃー あー* [つうじょうばん]"
+  name-sort: "うぃー あー [つうじょうばん]"
   name-en: "We Are [Standard Edition]"
   region: "NTSC-J"
 SLPM-66450:
@@ -50407,9 +50430,9 @@ SLPM-66456:
         // This patch skips over the stack code, allowing the game to boot.
         patch=1,EE,001579D8,word,10000003
 SLPM-66457:
-  name: "あそびにいくヨ！ ～ちきゅうぴんちのこんやくせんげん～"
-  name-sort: "あそびにいくよ！ ちきゅうぴんちのこんやくせんげん"
-  name-en: "Asobi ni Iku yo! Chikyuu Pinch no Kon'yaku Sengen"
+  name: "あそびにいくヨ！ ～ちきゅうぴんちのこんやくせんげん～ [通常版]"
+  name-sort: "あそびにいくよ！ ちきゅうぴんちのこんやくせんげん [つうじょうばん]"
+  name-en: "Asobi ni Iku yo! Chikyuu Pinch no Kon'yaku Sengen [Standard Edition]"
   region: "NTSC-J"
   patches:
     87FFC318:
@@ -50431,7 +50454,7 @@ SLPM-66458:
         // Fixes hang before going ingame
         patch=1,EE,0023122c,word,00000000
 SLPM-66459:
-  name: "ゼロパイロット・零"
+  name: "ZERO PILOT ・零"
   name-sort: "ぜろぱいろっと ぜろ"
   name-en: "Zero Pilot - Zero"
   region: "NTSC-J"
@@ -50441,8 +50464,8 @@ SLPM-66460:
   name-en: "_summer ##"
   region: "NTSC-J"
 SLPM-66461:
-  name: "ゴーストリコン アドバンス ウォーファイター"
-  name-sort: "ごーすとりこん あどばんす うぉーふぁいたー"
+  name: "トム・クランシーシリーズ ゴーストリコン アドバンス ウォーファイター"
+  name-sort: "とむくらんしーしりーず ごーすとりこん あどばんす うぉーふぁいたー"
   name-en: "Tom Clancy's Ghost Recon - Advanced Warfighter"
   region: "NTSC-J"
   gsHWFixes:
@@ -50460,9 +50483,9 @@ SLPM-66462:
     halfPixelOffset: 4 # Aligns post effects.
     nativeScaling: 2 # Fixes post effects.
 SLPM-66463:
-  name: "デフジャム・ファイト・フォー・NY [PlayStation2 the Best]"
-  name-sort: "でふじゃむ・ふぁいと・ふぉー・NY [PlayStation2 the Best]"
-  name-en: "Def Jam - Fight for NY [PlayStation2 the Best]"
+  name: "Def Jam - FIGHT FOR NY [EA BEST HITS]"
+  name-sort: "でふじゃむ・ふぁいと・ふぉー・NY [EA BEST HITS]"
+  name-en: "Def Jam - Fight for NY [EA BEST HITS]"
   region: "NTSC-J"
   gsHWFixes:
     halfPixelOffset: 4 # Reduces post misalignment.
@@ -50557,8 +50580,8 @@ SLPM-66477:
   name-en: "Kamiwaza"
   region: "NTSC-J"
 SLPM-66478:
-  name: "スターオーシャン Till the End of Time ディレクターズカット [ディスク1/2] [Ultimate Hits]"
-  name-sort: "すたーおーしゃん Till the End of Time でぃれくたーずかっと [でぃすく1/2] [Ultimate Hits]"
+  name: "スターオーシャン3 Till the End of Time ディレクターズカット [Ultimate Hits] [ディスク1/2]"
+  name-sort: "すたーおーしゃん3 Till the End of Time でぃれくたーずかっと [Ultimate Hits] [でぃすく1/2]"
   name-en: "Star Ocean 3 - Till the End of Time [Ultimate Hits] [Disc 1 of 2]"
   region: "NTSC-J"
   compat: 5
@@ -50570,8 +50593,8 @@ SLPM-66478:
     roundSprite: 1 # Fixes door transition vertical lines and mini-map artifacts.
     textureInsideRT: 1 # Fixes missing battle effects.
 SLPM-66479:
-  name: "スターオーシャン Till the End of Time ディレクターズカット [ディスク2/2] [Ultimate Hits]"
-  name-sort: "すたーおーしゃん Till the End of Time でぃれくたーずかっと [でぃすく2/2] [Ultimate Hits]"
+  name: "スターオーシャン3 Till the End of Time ディレクターズカット [Ultimate Hits] [ディスク2/2]"
+  name-sort: "すたーおーしゃん3 Till the End of Time でぃれくたーずかっと [Ultimate Hits] [でぃすく2/2]"
   name-en: "Star Ocean 3 - Till the End of Time [Ultimate Hits] [Disc 2 of 2]"
   region: "NTSC-J"
   compat: 5
@@ -50626,8 +50649,8 @@ SLPM-66485:
   name-en: "State of Emergency - Revenge"
   region: "NTSC-J"
 SLPM-66486:
-  name: "てんたま-1st Sunny Sideー [2800 Collection]"
-  name-sort: "てんたま-1st Sunny Sideー [2800 Collection]"
+  name: "てんたま -1st Sunny Side- [2800 Collection]"
+  name-sort: "てんたま -1st Sunny Side- [2800 Collection]"
   name-en: "Tentama - 1st Sunny Side [2800 Collection]"
   region: "NTSC-J"
 SLPM-66487:
@@ -50782,17 +50805,17 @@ SLPM-66508:
   name-en: "Otome no Jijou [Standard Edition]"
   region: "NTSC-J"
 SLPM-66509:
-  name: "ラグビー06"
-  name-sort: "らぐびー06"
-  name-en: "Rugby 06"
+  name: "ラグビー06 [英語版]"
+  name-sort: "らぐびー06 [えいごばん]"
+  name-en: "Rugby 06 [English]"
   region: "NTSC-J"
   gsHWFixes:
     cpuSpriteRenderBW: 2 # Fixes mipmapping rendering.
     cpuSpriteRenderLevel: 2 # Needed for above.
 SLPM-66510:
-  name: "NHL 06"
-  name-sort: "NHL 06"
-  name-en: "NHL 06"
+  name: "NHL 06 [英語版]"
+  name-sort: "NHL 06 [えいごばん]"
+  name-en: "NHL 06 [English]"
   region: "NTSC-J"
 SLPM-66511:
   name: "九龍妖魔學園紀 再装填 -re:charge-"
@@ -50904,13 +50927,13 @@ SLPM-66528:
   name-en: "Nobunaga no Yabou - Tenka Sousei [with Power Up Kit] [KOEI the Best]"
   region: "NTSC-J"
 SLPM-66529:
-  name: "亡国のイージス 2035 ～ウォーシップガンナー～ [KOEI The Best]"
-  name-sort: "ぼうこくのいーじす 2035 ～うぉーしっぷがんなー～ [KOEI The Best]"
+  name: "亡国のイージス2035 ～ウォーシップガンナー～ [KOEI The Best]"
+  name-sort: "ぼうこくのいーじす2035 うぉーしっぷがんなー [KOEI The Best]"
   name-en: "Boukoku no Aegis 2035 - Warship Gunner [KOEI the Best]"
   region: "NTSC-J"
 SLPM-66530:
-  name: "Gift -prism- [通常版]"
-  name-sort: "Gift -prism- [つうじょうばん]"
+  name: "Gift -PriSm- [通常版]"
+  name-sort: "ぎふと-ぷりずむ- [つうじょうばん]"
   name-en: "Gift Prism [Standard Edition]"
   region: "NTSC-J"
 SLPM-66531:
@@ -50944,8 +50967,8 @@ SLPM-66536:
   name-en: "Aria - The Natural - Tooi Yume no Mirage"
   region: "NTSC-J"
 SLPM-66537:
-  name: "ガスト Best Price イリスのアトリエ エターナルマナ2"
-  name-sort: "いりすのあとりえ えたーなるまな2 [がすと Best Price]"
+  name: "イリスのアトリエ エターナルマナ2 [Gust Best Price]"
+  name-sort: "いりすのあとりえ えたーなるまな2 [Gust Best Price]"
   name-en: "Iris no Atelier - Eternal Mana 2 [Gust Best Price]"
   region: "NTSC-J"
   gameFixes:
@@ -50959,8 +50982,8 @@ SLPM-66538:
   name-en: "G1 Jockey 4 2006"
   region: "NTSC-J"
 SLPM-66539:
-  name: "信長の野望Online 破天の章"
-  name-sort: "のぶながのやぼうOnline やぶてんのしょう"
+  name: "信長の野望 Online 破天の章"
+  name-sort: "のぶながのやぼう おんらいん はてんのしょう"
   name-en: "Nobunaga no Yabou Online - Haten no Shou"
   region: "NTSC-J"
 SLPM-66542:
@@ -51049,7 +51072,7 @@ SLPM-66558:
     halfPixelOffset: 5 # Fixes offset post-processing.
 SLPM-66559:
   name: "Winning Post6 [コーエー定番シリーズ]"
-  name-sort: "うぃにんぐぽすと6 [こーえーていばんしりーず]"
+  name-sort: "ういにんぐぽすと6 [こーえーていばんしりーず]"
   name-en: "Winning Post 6 [KOEI Selection]"
   region: "NTSC-J"
 SLPM-66560:
@@ -51108,9 +51131,9 @@ SLPM-66565:
         // This patch skips over the stack code, allowing the game to boot.
         patch=1,EE,001BAA28,word,10000003
 SLPM-66566:
-  name: "転生學園月光録"
-  name-sort: "てんしょうがくえんげっこうろく"
-  name-en: "Tenshou Gakuen Gekkou Hasumi"
+  name: "転生學園 月光録"
+  name-sort: "てんしょうがくえん げっこうろく"
+  name-en: "Tenshou Gakuen Gekkouroku"
   region: "NTSC-J"
 SLPM-66567:
   name: "ドライバー パラレルラインズ"
@@ -51256,9 +51279,9 @@ SLPM-66587:
   name-en: "Karutagura - Tamashii no Kunou [Best Version]"
   region: "NTSC-J"
 SLPM-66588:
-  name: "White Princess the second[2800 Collection]"
-  name-sort: "White Princess the second[2800 Collection]"
-  name-en: "White Princess the Second [2800 Collection]"
+  name: "White Princess the second ～やはり一途にイってもそうじゃなくてもOKなご都合主義学園アドベンチャー～ [2800 Collection]"
+  name-sort: "ほわいと ぷりんせす ざ せかんど やはりいちずにいってもそうじゃなくてもOKなごつごうしゅぎがくえんあどべんちゃー [2800 Collection]"
+  name-en: "White Princess the Second - Yahari Ichizu ni Ittemo Soujanakutemo OK na Gotsugou-syugi Gakuen Adventure [2800 Collection]"
   region: "NTSC-J"
 SLPM-66589:
   name: "NBA LIVE 07"
@@ -51275,7 +51298,7 @@ SLPM-66590:
   region: "NTSC-J"
 SLPM-66591:
   name: "FLATOUT 2 GTR　-がんばれ！とびだせ！レーシング！！-"
-  name-sort: "FLATOUT 2 がんばれ！とびだせ！れーしんぐ！！"
+  name-sort: "ふらっとあうと 2 じーてぃーあーる がんばれ！とびだせ！れーしんぐ！！"
   name-en: "FlatOut 2 GTR - Ganbare Tobidase Racing"
   region: "NTSC-J"
   compat: 5
@@ -51313,7 +51336,9 @@ SLPM-66596:
   name-en: "Prince of Tennis - Gakuensai no Oji-sama [KONAMI The BEST]"
   region: "NTSC-J"
 SLPM-66597:
-  name: "Ya to Hime Zankiko - Tsurugi no Maki [Limited Edition]"
+  name: "夜刀姫斬鬼行 -剣の巻- [限定版]"
+  name-sort: "やとひめざんきこう けんのまき [げんていばん]"
+  name-en: "Yatohime Zankikou [Limited Edition]"
   region: "NTSC-J"
 SLPM-66598:
   name: "夜刀姫斬鬼行 -剣の巻-"
@@ -51327,9 +51352,9 @@ SLPM-66599:
   region: "NTSC-J"
   compat: 5
 SLPM-66600:
-  name: "MADDEN NFL 07"
-  name-sort: "まっでん NFL 07"
-  name-en: "Madden NFL '07"
+  name: "MADDEN NFL 07 [英語版]"
+  name-sort: "まっでん NFL 07 [えいごばん]"
+  name-en: "Madden NFL '07 [English]"
   region: "NTSC-J"
   clampModes:
     vuClampMode: 3 # Missing geometry with microVU.
@@ -51432,13 +51457,13 @@ SLPM-66614:
   name-en: "Medal of Honor - Rising Sun [Medal of Honor - Rising Sun & Frontline] [EA Best Hits]"
   region: "NTSC-J"
 SLPM-66615:
-  name: "007 - nightfire & 007 - エブリシング オア ナッシング [EA BEST HITS]"
-  name-sort: "007 - ないと ふぁいあ 007 - ないと ふぁいあ & 007 えぶりしんぐ おあ なっしんぐ [EA BEST HITS]"
+  name: "007 - nightfire [007 - nightfire & 007 - エブリシング オア ナッシング Pack] [EA BEST HITS]"
+  name-sort: "007 ないと ふぁいあ [007 ないと ふぁいあ & 007 えぶりしんぐ おあ なっしんぐぱっく] [EA BEST HITS]"
   name-en: "007 - Nightfire & 007 Everything or Nothing [EA Best Hits]"
   region: "NTSC-J"
 SLPM-66616:
-  name: "007 - nightfire & 007 - エブリシング オア ナッシング [EA Best HITS]"
-  name-sort: "007 - えぶりしんぐ おあ なっしんぐ - ないと ふぁいあ & 007 えぶりしんぐ おあ なっしんぐ [EA BEST HITS]"
+  name: "007 - エブリシング オア ナッシング [007 - nightfire & 007 - エブリシング オア ナッシング Pack] [EA BEST HITS]"
+  name-sort: "007 えぶりしんぐ おあ なっしんぐ [007 ないと ふぁいあ & 007 えぶりしんぐ おあ なっしんぐ ぱっく] [EA BEST HITS]"
   name-en: "007 - Nightfire & 007 Everything or Nothing [EA Best Hits]"
   region: "NTSC-J"
   gsHWFixes:
@@ -51507,8 +51532,8 @@ SLPM-66626:
   name-en: "Trouble Fortune Company - HapiCure [Standard Edition]"
   region: "NTSC-J"
 SLPM-66627:
-  name: "WWE 2007 SmackDown(R) vs Raw(R)"
-  name-sort: "WWE 2007 SmackDown(R) vs Raw(R)"
+  name: "WWE 2007 SmackDown vs Raw"
+  name-sort: "WWE 2007 SmackDown vs Raw"
   name-en: "WWE SmackDown! vs. RAW 2007"
   region: "NTSC-J"
   gsHWFixes:
@@ -51696,7 +51721,7 @@ SLPM-66654:
   name-en: "Harukanaru Toki no Naka de 2 [Koei Selection]"
   region: "NTSC-J"
 SLPM-66655:
-  name: "KOEI The Best 遙かなる時空の中で ～八葉抄～ [KOEI The Best]"
+  name: "遙かなる時空の中で ～八葉抄～ [KOEI The Best]"
   name-sort: "はるかなるときのなかで ～はちようしょう～ [KOEI The Best]"
   name-en: "Harukanaru Toki no Naka de - Hachiyou-shou [Koei the Best]"
   region: "NTSC-J"
@@ -51782,8 +51807,8 @@ SLPM-66669:
   name-en: "Prince of Tennis, The - Card Hunter [First Print Limited Edition]"
   region: "NTSC-J"
 SLPM-66670:
-  name: "STELLA DEUS [ATLUS BEST COLLECTION]"
-  name-sort: "STELLA DEUS [ATLUS BEST COLLECTION]"
+  name: "ステラデウス [ATLUS BEST COLLECTION]"
+  name-sort: "すてらでうす [ATLUS BEST COLLECTION]"
   name-en: "Stella Deus [Best Version]"
   region: "NTSC-J"
 SLPM-66671:
@@ -52000,9 +52025,9 @@ SLPM-66699:
   name-en: "Kin'iro no Corda 2 [Premium Box]"
   region: "NTSC-J"
 SLPM-66700:
-  name: "金色のコルダ2"
-  name-sort: "きんいろのこるだ2"
-  name-en: "Kin'iro no Corda 2"
+  name: "金色のコルダ2 [通常版]"
+  name-sort: "きんいろのこるだ2 [つうじょうばん]"
+  name-en: "Kin'iro no Corda 2 [Standard Edition]"
   region: "NTSC-J"
 SLPM-66701:
   name: "三國志11 with パワーアップキット"
@@ -52143,7 +52168,7 @@ SLPM-66724:
   region: "NTSC-J"
 SLPM-66725:
   name: "ZOIDS STRUGGLE [TOMY Best Collection]"
-  name-sort: "ぞいどす とらぐる [TOMY Best Collection]"
+  name-sort: "ぞいど すとらぐる [TOMY Best Collection]"
   name-en: "Zoids Struggle [Tomy Best Collection]"
   region: "NTSC-J"
 SLPM-66726:
@@ -52152,8 +52177,8 @@ SLPM-66726:
   name-en: "Ojousama Kumikyoku - Sweet Concert [Standard Edition]"
   region: "NTSC-J"
 SLPM-66727:
-  name: "らぶ☆どろ～LoveDrops～"
-  name-sort: "らぶ どろ LoveDrops"
+  name: "らぶ☆どろ ～LoveDrops～"
+  name-sort: "らぶ どろ らぶどろっぷす"
   name-en: "Love Doro - Love Drops"
   region: "NTSC-J"
 SLPM-66728:
@@ -52251,12 +52276,12 @@ SLPM-66739:
     getSkipCount: "GSC_BurnoutGames"
     beforeDraw: "OI_BurnoutGames"
 SLPM-66740:
-  name: "戦闘国家・改・レジェンド [DX版]"
-  name-sort: "せんとうこっか・かい・れじぇんど [DXばん]"
+  name: "戦闘国家・改 レジェンド [DX版]"
+  name-sort: "せんとうこっか かい れじぇんど [DXばん]"
   name-en: "Sentou Kokka Kai - Legend [DX Pack]"
   region: "NTSC-J"
 SLPM-66741:
-  name: "戦闘国家・改・レジェンド [通常版]"
+  name: "戦闘国家・改 レジェンド [通常版]"
   name-sort: "せんとうこっか かい れじぇんど [つうじょうばん]"
   name-en: "Sentou Kokka Kai - Legend [Standard Edition]"
   region: "NTSC-J"
@@ -52273,7 +52298,7 @@ SLPM-66743:
   region: "NTSC-J"
 SLPM-66744:
   name: "Killer7 [カプコレ]"
-  name-sort: "Killer7 [かぷこれ]"
+  name-sort: "きらー7 [かぷこれ]"
   name-en: "Killer7 [CapColle]"
   region: "NTSC-J"
 SLPM-66745:
@@ -52312,8 +52337,8 @@ SLPM-66748:
   gsHWFixes:
     roundSprite: 1 # Fixes misalignment of textures in the Pause Menu.
 SLPM-66749:
-  name: "ウィザードリィ エクス2 ～無限の学徒～ [ワンダープライス]"
-  name-sort: "うぃざーどりぃ えくす2 むげんのがくと [わんだーぷらいす]"
+  name: "ウィザードリィ エクス2 ～無限の学徒～ [Wonder Price]"
+  name-sort: "うぃざーどりぃ えくす2 むげんのがくと [Wonder Price]"
   name-en: "Wizardry X 2 - Mugen no Gakuto [Wonder Price]"
   region: "NTSC-J"
 SLPM-66750:
@@ -52384,13 +52409,13 @@ SLPM-66760:
   name-en: "Nobunaga no Yabou - Soutenroku with Power-Up Kit [Koei Selection]"
   region: "NTSC-J"
 SLPM-66761:
-  name: "Panic Palette [限定版]"
-  name-sort: "Panic Palette [げんていばん]"
+  name: "パニック パレット [限定版]"
+  name-sort: "ぱにっく ぱれっと [げんていばん]"
   name-en: "Panic Palette [Limited Edition]"
   region: "NTSC-J"
 SLPM-66762:
-  name: "Panic Palette [通常版]"
-  name-sort: "Panic Palette [つうじょうばん]"
+  name: "パニック パレット [通常版]"
+  name-sort: "ぱにっく ぱれっと [つうじょうばん]"
   name-en: "Panic Palette [Standard Edition]"
   region: "NTSC-J"
 SLPM-66763:
@@ -52400,8 +52425,8 @@ SLPM-66763:
   region: "NTSC-J"
   compat: 5
 SLPM-66764:
-  name: "IZUMO零 ～横濱あやかし絵巻～"
-  name-sort: "いずもぜろ ～よこはまあやかしえまき～"
+  name: "IZUMO零 横濱あやかし絵巻"
+  name-sort: "いずもぜろ よこはまあやかしえまき"
   name-en: "Izumo Zero"
   region: "NTSC-J"
 SLPM-66765:
@@ -52538,7 +52563,7 @@ SLPM-66785:
   name-en: "Idol Janshi Suchie-Pai IV [Standard Edition]"
   region: "NTSC-J"
 SLPM-66786:
-  name: "gift -prism- [Sweets So Sweet Best]"
+  name: "Gift -PriSm- [Sweets So Sweet Best]"
   name-sort: "ぎふと -ぷりずむ- [Sweets So Sweet Best]"
   name-en: "Gift - Prism [Sweets So Sweet Best]"
   region: "NTSC-J"
@@ -52672,8 +52697,8 @@ SLPM-66805:
   name-en: "Colorful Aquarium - My Little Mermaid [Standard Edition]"
   region: "NTSC-J"
 SLPM-66806:
-  name: "シャッフル！オン・ザ・ステージ KADOKAWA The BEST"
-  name-sort: "しゃっふる！おん・ざ・すてーじ KADOKAWA The BEST"
+  name: "シャッフル！オン・ザ・ステージ [KADOKAWA THE Best]"
+  name-sort: "しゃっふる！おん・ざ・すてーじ [KADOKAWA THE Best]"
   name-en: "Shuffle! On the Stage [Kadokawa the Best]"
   region: "NTSC-J"
 SLPM-66807:
@@ -52689,8 +52714,8 @@ SLPM-66807:
     forceEvenSpritePosition: 1 # Reduces blooming misalignment.
     autoFlush: 2 # Fixes glows.
 SLPM-66808:
-  name: "ゴーストリコン アドバンスウォーファイター [UBISOFT BEST]"
-  name-sort: "ごーすとりこん あどばんすうぉーふぁいたー [UBISOFT BEST]"
+  name: "トム・クランシーシリーズ ゴーストリコン アドバンス ウォーファイター [UBISOFT BEST]"
+  name-sort: "とむくらんしーしりーず ごーすとりこん あどばんす うぉーふぁいたー [UBISOFT BEST]"
   name-en: "Tom Clancy's Ghost Recon - Advanced Warfighter [Ubisoft Best]"
   region: "NTSC-J"
   gsHWFixes:
@@ -52724,7 +52749,7 @@ SLPM-66813:
   region: "NTSC-J"
 SLPM-66814:
   name: "Pure×Cure Re:covery"
-  name-sort: "Pure×Cure Re:covery"
+  name-sort: "ぴゅあきゅあ りかばりー"
   name-en: "Pure x Cure Re-covery"
   region: "NTSC-J"
 SLPM-66815:
@@ -52738,8 +52763,8 @@ SLPM-66816:
   name-en: "Chanter - Kimi no Uta ga Todoitara#"
   region: "NTSC-J"
 SLPM-66817:
-  name: "Palais de Reine"
-  name-sort: "Palais de Reine"
+  name: "パレドゥレーヌ"
+  name-sort: "ぱれどぅれーぬ"
   name-en: "Palais de Reine"
   region: "NTSC-J"
 SLPM-66818:
@@ -52748,8 +52773,8 @@ SLPM-66818:
   name-en: "Quiz & Variety SukuSuku Inufuku 2 - Motto SukuSuku"
   region: "NTSC-J"
 SLPM-66819:
-  name: "ビートダウン Best Price"
-  name-sort: "びーとだうん Best Price"
+  name: "ビートダウン [Best Price]"
+  name-sort: "びーとだうん [Best Price]"
   name-en: "Beat Down - Fists of Vengeance [Best Price]"
   region: "NTSC-J"
 SLPM-66820:
@@ -52826,17 +52851,17 @@ SLPM-66835:
   name-en: "Kin'iro no Corda 2 Anchor [Standard Edition]"
   region: "NTSC-J"
 SLPM-66836:
-  name: "EA SPORTS ラグビー08"
-  name-sort: "EA SPORTS らぐびー08"
-  name-en: "EA Sports Rugby 08"
+  name: "ラグビー08 [英語版]"
+  name-sort: "らぐびー08 [えいごばん]"
+  name-en: "Rugby 08 [English]"
   region: "NTSC-J"
   gsHWFixes:
     cpuSpriteRenderBW: 2 # Fixes mipmapping rendering.
     cpuSpriteRenderLevel: 2 # Needed for above.
 SLPM-66837:
-  name: "MADDEN NFL 08"
-  name-sort: "まっでん NFL 08"
-  name-en: "Madden NFL '08"
+  name: "MADDEN NFL 08 [英語版]"
+  name-sort: "まっでん NFL 08 [えいごばん]"
+  name-en: "Madden NFL '08 [English]"
   region: "NTSC-J"
   clampModes:
     vuClampMode: 3 # Missing geometry with microVU.
@@ -52847,7 +52872,7 @@ SLPM-66838:
   region: "NTSC-J"
 SLPM-66839:
   name: "We Are* [BEST HIT セレクション]"
-  name-sort: "We Are* [BEST HIT せれくしょん]"
+  name-sort: "うぃーあー [BEST HIT せれくしょん]"
   name-en: "We Are [Best Hit Selection]"
   region: "NTSC-J"
 SLPM-66840:
@@ -52896,8 +52921,8 @@ SLPM-66848:
   name-en: "Sengoku Basara 2 Heroes"
   region: "NTSC-J"
 SLPM-66849:
-  name: "イリスのアトリエ グランファンタズム [ガストBest Price]"
-  name-sort: "いりすのあとりえ ぐらんふぁんたずむ [がすとBest Price]"
+  name: "イリスのアトリエ グランファンタズム [Gust Best Price]"
+  name-sort: "いりすのあとりえ ぐらんふぁんたずむ [Gust Best Price]"
   name-en: "Iris no Atelier - Grand Fantasm [Gust Best Price]"
   region: "NTSC-J"
   gsHWFixes:
@@ -52930,7 +52955,7 @@ SLPM-66853:
   clampModes:
     vu1ClampMode: 3 # Fixes shading on Chapter 11-2's enemy.
 SLPM-66854:
-  name: "ストリートファイターゼロ ファイターズ ジェネレーション [Best Price]"
+  name: "ストリートファイターZERO ファイターズ ジェネレーション [Best Price]"
   name-sort: "すとりーとふぁいたーぜろ ふぁいたーず じぇねれーしょん [Best Price]"
   name-en: "Street Fighter Zero - Fighters Generation [Best Price]"
   region: "NTSC-J"
@@ -52977,8 +53002,8 @@ SLPM-66862:
   name-en: "Ayakashi Bito [Best Selection]"
   region: "NTSC-J"
 SLPM-66863:
-  name: "WWE2008 SmackDown! vs Raw"
-  name-sort: "WWE2008 SmackDown! vs Raw"
+  name: "WWE 2008 SmackDown vs Raw"
+  name-sort: "WWE 2008 SmackDown vs Raw"
   name-en: "WWE SmackDown! vs. Raw 2008"
   region: "NTSC-J"
 SLPM-66864:
@@ -53063,7 +53088,7 @@ SLPM-66875:
   name-en: "Jikkyou Powerful Major League 2"
   region: "NTSC-J"
 SLPM-66876:
-  name: "IZUMO2 -猛き剣の戦記- [ベスト版]"
+  name: "IZUMO2 猛き剣の戦記 [ベスト版]"
   name-sort: "いずも2 もうきけんのせんき [べすとばん]"
   name-en: "Izumo 2 [GN Software Best]"
   region: "NTSC-J"
@@ -53243,9 +53268,9 @@ SLPM-66905:
   gsHWFixes:
     roundSprite: 2 # Reduces sprite artifacts like in the menu.
 SLPM-66906:
-  name: "アスミック得だねシリーズ 転生學園月光録"
-  name-sort: "てんしょうがくえんげっこうろく [あすみっくとくだねしりーず]"
-  name-en: "Tenshou Gakuen Gekkouroku [Tokudane Price]"
+  name: "転生學園 月光録 [アスミック得だねシリーズ]"
+  name-sort: "てんしょうがくえん げっこうろく [あすみっくとくだねしりーず]"
+  name-en: "Tenshou Gakuen Gekkouroku [Asmik Tokudane Price]"
   region: "NTSC-J"
 SLPM-66907:
   name: "許婚 [プリンセスソフト コレクション]"
@@ -53278,8 +53303,8 @@ SLPM-66911:
   name-en: "Finalist [Princess Soft Collection]"
   region: "NTSC-J"
 SLPM-66912:
-  name: "ひぐらしのなく頃に祭 カケラ遊び アペンド版"
-  name-sort: "ひぐらしのなくころにまつり かけらあそび あぺんどばん"
+  name: "ひぐらしのなく頃に祭 カケラ遊び [アペンド版]"
+  name-sort: "ひぐらしのなくころにまつり かけらあそび [あぺんどばん]"
   name-en: "Higurashi no Naku Koro ni Matsuri - Kakera Asobi [Append Version]"
   region: "NTSC-J"
 SLPM-66913:
@@ -53293,9 +53318,9 @@ SLPM-66914:
   name-en: "Houkago ha Hakugin no Shirabe"
   region: "NTSC-J"
 SLPM-66915:
-  name: "遊戯王GX タッグフォース エヴォリューション"
-  name-sort: "ゆうぎおうGX たっぐふぉーす えゔぉりゅーしょん"
-  name-en: "Yu-Gi-Oh Duel Monsters GX - Tag Force Evolution"
+  name: "遊戯王GX デュエルモンスターズ タッグフォース エヴォリューション"
+  name-sort: "ゆうぎおうGX でゅえるもんすたーず たっぐふぉーす えゔぉりゅーしょん"
+  name-en: "Yu-Gi-Oh! Duel Monsters GX - Tag Force Evolution"
   region: "NTSC-J"
 SLPM-66916:
   name: "実況パワフルプロ野球14 決定版"
@@ -53332,23 +53357,23 @@ SLPM-66921:
   name-en: "H2O"
   region: "NTSC-J"
 SLPM-66922:
-  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション DXパック [ディスク1]"
-  name-sort: "だかーぽ2 ぷらすしちゅえーしょん DXぱっく [でぃすく1]"
+  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [DXパック] [ディスク 1]"
+  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [DXぱっく] [でぃすく 1]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [DX Pack] [Disc 1]"
   region: "NTSC-J"
 SLPM-66923:
-  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション DXパック [ディスク2]"
-  name-sort: "だかーぽ2 ぷらすしちゅえーしょん DXぱっく [でぃすく2]"
+  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [DXパック] [ディスク 2]"
+  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [DXぱっく] [でぃすく 2]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [DX Pack] [ディスク 2]"
   region: "NTSC-J"
 SLPM-66924:
-  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [ディスク1]"
-  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [でぃすく1]"
+  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [ディスク 1]"
+  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [でぃすく 1]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [Disc 1]"
   region: "NTSC-J"
 SLPM-66925:
-  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [ディスク2]"
-  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [でぃすく2]"
+  name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [ディスク 2]"
+  name-sort: "だかーぽ2 ぷらすしちゅえーしょん [でぃすく 2]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [Disc 2]"
   region: "NTSC-J"
 SLPM-66926:
@@ -53438,12 +53463,12 @@ SLPM-66939:
   name-en: "Boukoku no Aegis 2035 - Warship Gunner [Koei Selection]"
   region: "NTSC-J"
 SLPM-66940:
-  name: "ガンダム無双Special"
-  name-sort: "がんだむむそうSpecial"
+  name: "ガンダム無双 Special"
+  name-sort: "がんだむむそう Special"
   name-en: "Gundam Musou Special"
   region: "NTSC-J"
 SLPM-66941:
-  name: "北斗の拳 審判の双蒼星 拳豪列伝 [SEGA THE BEST]"
+  name: "北斗の拳 ～審判の双蒼星 拳豪列伝～ [SEGA THE BEST]"
   name-sort: "ほくとのけん しんぱんのそうそうせい けんごうれつでん [SEGA THE BEST]"
   name-en: "Hokuto no Ken [Sega the Best]"
   region: "NTSC-J"
@@ -53468,7 +53493,7 @@ SLPM-66945:
   name-en: "Petit Four"
   region: "NTSC-J"
 SLPM-66946:
-  name: "NBALIVE 07 [EA BEST HITS]"
+  name: "NBA LIVE 07 [EA BEST HITS]"
   name-sort: "NBA らいぶ07 [EA BEST HITS]"
   name-en: "NBA Live 07 [EA Best Hits]"
   region: "NTSC-J"
@@ -53545,7 +53570,7 @@ SLPM-66960:
     nativeScaling: 1 # Aligns post effects.
     drawBuffering: 1 # Reduces draws and improves performance.
 SLPM-66961:
-  name: "EA:SY！1980 BLACK"
+  name: "BLACK [EA:SY! 1980]"
   name-sort: "ブラック [EA:SY! 1980]"
   name-en: "Black [EA:SY! 1980]"
   region: "NTSC-J"
@@ -53601,12 +53626,12 @@ SLPM-66966:
     textureInsideRT: 1 # Required for complex offset shuffles.
     halfPixelOffset: 2 # Fixes center line in post-processing.
 SLPM-66967:
-  name: "ARIA the NATURAL ～遠い記憶のミラージュ～ [アルケベスト]"
+  name: "ARIA The NATURAL ～遠い記憶のミラージュ～ [アルケベスト]"
   name-sort: "ありあ ざ なちゅらる とおいきおくのみらーじゅ [あるけべすと]"
   name-en: "Aria - The Natural - Tooi Yume no Mirage [Alchemist Best Collection]"
   region: "NTSC-J"
 SLPM-66968:
-  name: "ACQUIRE THE BEST 神業"
+  name: "神業 [ACQUIRE THE BEST]"
   name-sort: "かみわざ [ACQUIRE THE BEST]"
   name-en: "Kamiwaza [Acquire the Best]"
   region: "NTSC-J"
@@ -53692,8 +53717,8 @@ SLPM-66987:
   name-en: "Kowloon Youma Gakuen Ki [Best Version]"
   region: "NTSC-J"
 SLPM-66988:
-  name: "Memories Off 6 ～T-Wave～ [通常版]"
-  name-sort: "めもりーず おふ 6 ～T-Wave～ [つうじょうばん]"
+  name: "Memories Off 6 T-Wave [通常版]"
+  name-sort: "めもりーず おふ 6 T-Wave [つうじょうばん]"
   name-en: "Memories Off 6 - T-Wave [Standard Edition]"
   region: "NTSC-J"
 SLPM-66989:
@@ -53724,9 +53749,9 @@ SLPM-66993:
   name-en: "Rim Runners [nice price!]"
   region: "NTSC-J"
 SLPM-66994:
-  name: "マナケミア ～学園の錬金術士たち～ [ガストBest Price]"
-  name-sort: "まなけみあ ～がくえんのれんきんじゅつしたち～ [がすとBest Price]"
-  name-en: "Mana-Khemia - Gakuen no Renkinjutsu Shitachi [Best Version]"
+  name: "マナケミア ～学園の錬金術士たち～ [Gust Best Price]"
+  name-sort: "まなけみあ ～がくえんのれんきんじゅつしたち～ [Gust Best Price]"
+  name-en: "Mana-Khemia - Gakuen no Renkinjutsu Shitachi [Gust Best Price]"
   region: "NTSC-J"
   roundModes:
     eeRoundMode: 0 # Fixes jump issue.
@@ -53800,7 +53825,7 @@ SLPM-67004:
   region: "NTSC-J"
 SLPM-67005:
   name: "ロード・オブ・ザ・リング / 二つの塔 [EA BEST HITS]"
-  name-sort: "ろーど おぶ ざ りんぐ / ふたつのとう [EA BEST HITS]"
+  name-sort: "ろーど おぶ ざ りんぐ ふたつのとう [EA BEST HITS]"
   name-en: "Lord of the Rings, The - The Two Towers [EA Best Hits]"
   region: "NTSC-J"
   gsHWFixes:
@@ -53810,12 +53835,12 @@ SLPM-67005:
     vuClampMode: 3 # Fix white shiny weapons.
 SLPM-67006:
   name: "Train Simulator 九州新幹線"
-  name-sort: "Train Simulator きゅうしゅうしんかんせん"
+  name-sort: "とれいんしみゅれーたー きゅうしゅうしんかんせん"
   name-en: "Train Simulator - Kyushu Shinkansen"
   region: "NTSC-J"
 SLPM-67007:
   name: "Train Simulator 京成・都営浅草・京急線"
-  name-sort: "Train Simulator けいせい・とえいあさくさ・けいきゅうせん"
+  name-sort: "とれいんしみゅれーたー けいせい・とえいあさくさ・けいきゅうせん"
   name-en: "Train Simulator - Keisei Toei Asakusa Keikyu Line"
   region: "NTSC-J"
 SLPM-67008:
@@ -54341,7 +54366,9 @@ SLPM-68524:
   name-en: "Metal Gear Online"
   region: "NTSC-J"
 SLPM-68525:
-  name: "Keshikyun Puzzle - Atori Mahiro vs. Saitou Hajime vs. Noel vs. Hakkai"
+  name: "消しキュンパズル♪ 鴉取真弘VS斎藤一VSノエルVS八戒"
+  name-sort: "けしきゅんぱずる あとりまひろぶいえすさいとうはじめぶいえすのえるぶいえすはっかい"
+  name-en: "Keshikyun Puzzle - Atori Mahiro vs. Saitou Hajime vs. Noel vs. Hakkai"
   region: "NTSC-J"
 SLPM-69001:
   name: "ピクチャーパラダイスクラブ [体験版]"
@@ -54349,7 +54376,7 @@ SLPM-69001:
   name-en: "PictureParadise Club Vol. 1 [Trial]"
   region: "NTSC-J"
 SLPM-69002:
-  name: "ネットフロント"
+  name: "NetFront"
   name-sort: "ねっとふろんと"
   name-en: "NetFront"
   region: "NTSC-J"
@@ -54476,7 +54503,7 @@ SLPM-74206:
   gameFixes:
     - SoftwareRendererFMVHack # Fixes FMVs.
 SLPM-74208:
-  name: "天外魔境II MANJI MARU [PlayStation2 the Best]"
+  name: "天外魔境Ⅱ MANJI MARU [PlayStation2 the Best]"
   name-sort: "てんがいまきょう2 MANJI MARU [PlayStation2 the Best]"
   name-en: "Tengai Makyou II - Manji Maru [PlayStation2 the Best]"
   region: "NTSC-J"
@@ -54563,7 +54590,9 @@ SLPM-74222:
   gameFixes:
     - EETimingHack # Stops crash after intro movie.
 SLPM-74223:
-  name: "Kessen III"
+  name: "決戦Ⅲ [PlayStation2 the Best]"
+  name-sort: "けっせん3 [PlayStation2 the Best]"
+  name-en: "Kessen III [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPM-74224:
   name: "戦国無双 猛将伝 [PlayStation2 the Best]"
@@ -54625,8 +54654,8 @@ SLPM-74231:
   name-en: "Kessen III [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPM-74232:
-  name: "新鬼武者 DAWN OF DREAMS [PlayStation2 the Best] [ディスク1/2]"
-  name-sort: "しんおにむしゃ DAWN OF DREAMS [PlayStation2 the Best] [でぃすく1/2]"
+  name: "新 鬼武者 DAWN OF DREAMS [PlayStation2 the Best] [ディスク1/2]"
+  name-sort: "しん おにむしゃ DAWN OF DREAMS [PlayStation2 the Best] [でぃすく1/2]"
   name-en: "Shin Onimusha - Dawn of Dreams [PlayStation2 the Best] [Disc 1 of 2]"
   region: "NTSC-J"
   gameFixes:
@@ -54639,8 +54668,8 @@ SLPM-74232:
   memcardFilters:
     - "SLPM-66275"
 SLPM-74233:
-  name: "新鬼武者 DAWN OF DREAMS [PlayStation2 the Best] [ディスク2/2]"
-  name-sort: "しんおにむしゃ DAWN OF DREAMS [PlayStation2 the Best] [でぃすく2/2]"
+  name: "新 鬼武者 DAWN OF DREAMS [PlayStation2 the Best] [ディスク2/2]"
+  name-sort: "しん おにむしゃ DAWN OF DREAMS [PlayStation2 the Best] [でぃすく2/2]"
   name-en: "Shin Onimusha - Dawn of Dreams [PlayStation2 the Best] [Disc 2 of 2]"
   region: "NTSC-J"
   gsHWFixes:
@@ -54691,13 +54720,13 @@ SLPM-74239:
     halfPixelOffset: 4 # Aligns post effects.
     nativeScaling: 2 # Fixes post effects.
 SLPM-74240:
-  name: "天外魔境III NAMIDA [PlayStation2 the Best]"
+  name: "天外魔境Ⅲ NAMIDA [PlayStation2 the Best]"
   name-sort: "てんがいまきょう3 NAMIDA [PlayStation2 the Best]"
   name-en: "Tengai Makyou III - Namida [Best Version]"
   region: "NTSC-J"
 SLPM-74241:
   name: "GOD HAND [PlayStation2 the Best]"
-  name-sort: "GOD HAND [PlayStation2 the Best]"
+  name-sort: "ごっどはんど [PlayStation2 the Best]"
   name-en: "God Hand [PlayStation2 the Best]"
   region: "NTSC-J"
   gsHWFixes:
@@ -54748,7 +54777,7 @@ SLPM-74245:
   gsHWFixes:
     maximumBlendingLevel: 0 # Fixes unnecessary load on the GPU.
 SLPM-74246:
-  name: "CAPCOM VS.SNK 2 MILLIONAIRE FIGHTING 2001 [PlayStation2 the Best]"
+  name: "CAPCOM VS. SNK 2 MILLIONAIRE FIGHTING 2001 [PlayStation2 the Best]"
   name-sort: "かぷこん VS. えすえぬけー 2 みりおねあ ふぁいてぃんぐ 2001 [PlayStation2 the Best]"
   name-en: "Capcom vs. SNK 2 - Millionaire Fighting 2001 [PlayStation 2 the Best - Reprint]"
   region: "NTSC-J"
@@ -54793,8 +54822,8 @@ SLPM-74250:
   gsHWFixes:
     autoFlush: 2 # Fixes sun luminosity.
 SLPM-74251:
-  name: "新鬼武者 [PlayStation2 the Best] [ディスク 1]"
-  name-sort: "しんおにむしゃ [PlayStation2 the Best] [でぃすく 2]"
+  name: "新 鬼武者 DAWN OF DREAMS [PlayStation2 the Best] [ディスク 1/2]"
+  name-sort: "しん おにむしゃ DAWN OF DREAMS [PlayStation2 the Best] [でぃすく 1/2]"
   name-en: "Shin Onimusha - Dawn of Dreams [PlayStation 2 the Best - Reprint Disc 1]"
   region: "NTSC-J"
   gsHWFixes:
@@ -54805,8 +54834,8 @@ SLPM-74251:
   memcardFilters:
     - "SLPM-66275"
 SLPM-74252:
-  name: "新鬼武者 [PlayStation2 the Best] [ディスク 2]"
-  name-sort: "しんおにむしゃ [PlayStation2 the Best] [でぃすく 2]"
+  name: "新 鬼武者 DAWN OF DREAMS [PlayStation2 the Best] [ディスク 2/2]"
+  name-sort: "しん おにむしゃ DAWN OF DREAMS [PlayStation2 the Best] [でぃすく 2/2]"
   name-en: "Shin Onimusha - Dawn of Dreams [PlayStation 2 the Best - Reprint Disc 2]"
   region: "NTSC-J"
   gsHWFixes:
@@ -54925,8 +54954,8 @@ SLPM-74266:
   name-en: "Sengoku Musou 2 - Empires [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPM-74267:
-  name: "ガンダム無双Special [PlayStation2 the Best]"
-  name-sort: "がんだむむそうSpecial [PlayStation2 the Best]"
+  name: "ガンダム無双 Special [PlayStation2 the Best]"
+  name-sort: "がんだむむそう Special [PlayStation2 the Best]"
   name-en: "Gundam Musou Special [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPM-74268:
@@ -55118,8 +55147,8 @@ SLPM-74409:
   name-en: "Gun Survivor 2 - BioHazard Code - Veronica [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPM-74410:
-  name: "ブレス オブ ファイアⅤ ドラゴン クォーター [PlayStation2 the Best]"
-  name-sort: "ぶれす おぶ ふぁいあ5 どらごん くぉーたー [PlayStation2 the Best]"
+  name: "ブレス オブ ファイアⅤ ドラゴンクォーター [PlayStation2 the Best]"
+  name-sort: "ぶれす おぶ ふぁいあ5 どらごんくぉーたー [PlayStation2 the Best]"
   name-en: "Breath of Fire V - Dragon Quarter [PlayStation2 the Best]"
   region: "NTSC-J"
   gsHWFixes:
@@ -55198,7 +55227,7 @@ SLPM-83770:
   region: "NTSC-J"
 SLPM-84075:
   name: "ANUBIS ZONE OF THE ENDERS -SPECIAL EDITION- [コナミ殿堂セレクション]"
-  name-sort: "ぞーん おぶ えんだーず あぬびす SPECIAL EDITION [こなみでんどうせれくしょん]"
+  name-sort: "あぬびす ぞーん おぶ えんだーず SPECIAL EDITION [こなみでんどうせれくしょん]"
   name-en: "Anubis - Zone of the Enders Special Edition [Konami Dendou Collection]"
   region: "NTSC-J"
   gsHWFixes:
@@ -55375,7 +55404,7 @@ SLPS-20021:
   region: "NTSC-J"
 SLPS-20022:
   name: "オールスター・プロレスリング"
-  name-sort: "おーるすたー・ぷろれすりんぐ"
+  name-sort: "おーるすたー ぷろれすりんぐ"
   name-en: "All Star Pro-Wrestling"
   region: "NTSC-J"
 SLPS-20023:
@@ -55407,7 +55436,7 @@ SLPS-20027:
   compat: 5
 SLPS-20028:
   name: "GAME SELECT 5 和"
-  name-sort: "げーむ せれくと 5 わ"
+  name-sort: "げーむ せれくと 5_01 わ"
   name-en: "Game Select 5 Wa"
   region: "NTSC-J"
 SLPS-20029:
@@ -55439,7 +55468,7 @@ SLPS-20034:
     gpuPaletteConversion: 2 # Reduces HC size.
 SLPS-20035:
   name: "プロ麻雀 極 NEXT"
-  name-sort: "ぷろまーじゃん きわめ NEXT"
+  name-sort: "ぷろまーじゃん きわめ ねくすと"
   name-en: "Pro Mahjong Kiwame Next"
   region: "NTSC-J"
   gameFixes:
@@ -55625,7 +55654,7 @@ SLPS-20070:
   region: "NTSC-J"
 SLPS-20071:
   name: "GAME SELECT 5 洋"
-  name-sort: "げーむ せれくと 5 よう"
+  name-sort: "げーむ せれくと 5_02 よう"
   name-en: "Game Select 5 You"
   region: "NTSC-J"
 SLPS-20072:
@@ -55664,9 +55693,9 @@ SLPS-20080:
   name-en: "Typing Namidabashi - Ashita no Joe Touda [with USB Keyboard]"
   region: "NTSC-J"
 SLPS-20081:
-  name: "タイピング泪橋 あしたのジョー 闘打 [通常版]"
-  name-sort: "たいぴんぐなみだばし あしたのじょー とうだ [つうじょうばん]"
-  name-en: "Typing Namidabashi - Ashita no Joe Touda [Standard Edition]"
+  name: "タイピング泪橋 あしたのジョー 闘打 [ソフト単体]"
+  name-sort: "たいぴんぐなみだばし あしたのじょー とうだ [そふとたんたい]"
+  name-en: "Typing Namidabashi - Ashita no Joe Touda [Soft only]"
   region: "NTSC-J"
 SLPS-20082:
   name: "最強 東大将棋3"
@@ -55834,8 +55863,8 @@ SLPS-20112:
   name-en: "Hissatsu Pachinko Station V2 - Tensai Bakabon"
   region: "NTSC-J"
 SLPS-20113:
-  name: "タイムクライシス2＋ガンコン2"
-  name-sort: "たいむくらいしす2＋がんこん2"
+  name: "タイムクライシス2 [ガンコン2同梱版]"
+  name-sort: "たいむくらいしす2 [がんこん2どうこんばん]"
   name-en: "Time Crisis II [with Guncon 2]"
   region: "NTSC-J"
   gsHWFixes:
@@ -55876,9 +55905,9 @@ SLPS-20121:
   name-en: "Kanon"
   region: "NTSC-J"
 SLPS-20122:
-  name: "タイムクライシス2"
-  name-sort: "たいむくらいしす2"
-  name-en: "Time Crisis II"
+  name: "タイムクライシス2 [ソフト単体]"
+  name-sort: "たいむくらいしす2 [そふとたんたい]"
+  name-en: "Time Crisis II [Soft only]"
   region: "NTSC-J"
   gsHWFixes:
     nativeScaling: 1 # Fixes post-processing.
@@ -55930,7 +55959,7 @@ SLPS-20132:
   region: "NTSC-J"
 SLPS-20133:
   name: "プロ麻雀 極 NEXT [廉価版]"
-  name-sort: "ぷろまーじゃん きわみ ねくすと [れんかばん]"
+  name-sort: "ぷろまーじゃん きわめ ねくすと [れんかばん]"
   name-en: "Pro Mahjong Kiwame Next [Value Price]"
   region: "NTSC-J"
 SLPS-20134:
@@ -55962,7 +55991,7 @@ SLPS-20138:
   region: "NTSC-J"
 SLPS-20139:
   name: "オールスター・プロレスリングⅡ"
-  name-sort: "おーるすたー・ぷろれすりんぐ2"
+  name-sort: "おーるすたー ぷろれすりんぐ2"
   name-en: "All Star Pro-Wrestling II"
   region: "NTSC-J"
 SLPS-20140:
@@ -56054,14 +56083,14 @@ SLPS-20161:
   region: "NTSC-J"
   compat: 5
 SLPS-20162:
-  name: "タイピング剣豪 六三四の剣（キーボード同梱版）"
-  name-sort: "たいぴんぐけんごう ろくさんよんのけん（きーぼーどどうこんばん）"
-  name-en: "Typing Kengo 634 [with Keyboard]"
+  name: "タイピング真剣勝負 六三四の剣 [USBキーボード同梱版]"
+  name-sort: "たいぴんぐしんけんしょうぶ むさしのけん [USBきーぼーどどうこんばん]"
+  name-en: "Typing Shinken Shoubu - Musashi no Ken [with USB Keyboard]"
   region: "NTSC-J"
 SLPS-20163:
-  name: "タイピング剣豪 六三四の剣"
-  name-sort: "たいぴんぐけんごう ろくさんよんのけん"
-  name-en: "Typing Kengo 634"
+  name: "タイピング真剣勝負 六三四の剣 [ソフト単体]"
+  name-sort: "たいぴんぐしんけんしょうぶ むさしのけん [そふとたんたい]"
+  name-en: "Typing Shinken Shoubu - Musashi no Ken [Soft only]"
   region: "NTSC-J"
 SLPS-20164:
   name: "プラレール ～夢がいっぱい!プラレールで行こう！～"
@@ -56112,14 +56141,14 @@ SLPS-20173:
   name-en: "Magical Sports - Hard Hitter 2"
   region: "NTSC-J"
 SLPS-20174:
-  name: "タイピング恋愛白書 BOYS BE・・・ [キーボード同梱版]"
-  name-sort: "たいぴんぐれんあいはくしょ BOYS BE・・・ [きーぼーどどうこんばん]"
-  name-en: "Typing Renai Hakusho - Boys Be... [with KeyBoard]"
+  name: "タイピング恋愛白書 BOYS BE・・・ [USBキーボード同梱版]"
+  name-sort: "たいぴんぐれんあいはくしょ BOYS BE・・・ [USBきーぼーどどうこんばん]"
+  name-en: "Typing Renai Hakusho - Boys Be... [with USB KeyBoard]"
   region: "NTSC-J"
 SLPS-20175:
-  name: "タイピング恋愛白書 BOYS BE・・・"
-  name-sort: "たいぴんぐれんあいはくしょ BOYS BE・・・"
-  name-en: "Typing Renai Hakusho - Boys Be..."
+  name: "タイピング恋愛白書 BOYS BE・・・ [ソフト単体]"
+  name-sort: "たいぴんぐれんあいはくしょ BOYS BE・・・ [そふとたんたい]"
+  name-en: "Typing Renai Hakusho - Boys Be... [Soft only]"
   region: "NTSC-J"
 SLPS-20177:
   name: "マイホームをつくろう！"
@@ -56187,7 +56216,9 @@ SLPS-20190:
         comment=fixes hang before ingame
         patch=1,EE,001022c0,word,00000000
 SLPS-20191:
-  name: "Knockout Kings 2002"
+  name: "ノックアウトキング2002"
+  name-sort: "のっくあうときんぐ2002"
+  name-en: "Knockout Kings 2002"
   region: "NTSC-J"
 SLPS-20192:
   name: "必殺パチンコステーションV3 出動！ミニスカポリス"
@@ -56352,8 +56383,8 @@ SLPS-20220:
   name-en: "Pachi-Slot Aruze Oukoku 7 [LCD Disc]"
   region: "NTSC-J"
 SLPS-20221:
-  name: "太鼓の達人 タタコンでドドンがドン [※タタコン同梱セット]"
-  name-sort: "たいこのたつじん たたこんでどどんがどん [たたこんどうこんせっと]"
+  name: "太鼓の達人 タタコンでドドンがドン [タタコン同梱版]"
+  name-sort: "たいこのたつじん たたこんでどどんがどん [たたこんどうこんばん]"
   name-en: "Taiko no Tatsujin - Tatacon de Dodon ga Don [with Tatacon]"
   region: "NTSC-J"
   compat: 5
@@ -56404,7 +56435,7 @@ SLPS-20230:
   region: "NTSC-J"
   compat: 5
 SLPS-20231:
-  name: "フリークスタイル モトクロス"
+  name: "FREEK STYLE モトクロス"
   name-sort: "ふりーくすたいる もとくろす"
   name-en: "Freekstyle Motocross"
   region: "NTSC-J"
@@ -56459,6 +56490,8 @@ SLPS-20241:
   region: "NTSC-J"
 SLPS-20242:
   name: "Tomak - Save the Earth - Love Story"
+  name-sort: "とまっく せーぶ じ あーす らぶすとーりー"
+  name-en: "Tomak - Save the Earth - Love Story"
   region: "NTSC-J"
 SLPS-20243:
   name: "マジカルスポーツ GoGoGolf [NewPrice]"
@@ -56658,12 +56691,15 @@ SLPS-20282:
   name-en: "Taiko no Tatsujin - Tatacon de Dodon ga Don"
   region: "NTSC-J"
 SLPS-20283:
-  name: "Chulip"
+  name: "チュウリップ [Victor the BEST]"
+  name-sort: "ちゅうりっぷ [Victor the BEST]"
+  name-en: "Chulip [Victor the BEST]"
   region: "NTSC-J"
+  compat: 5
 SLPS-20284:
-  name: "マールDEジグソー ～日本一ソフトウェア the Best～"
+  name: "マールDEジグソー [～日本一ソフトウェア the Best～]"
   name-sort: "まーるDEじぐそー [にっぽんいちそふとうぇあ the Best]"
-  name-en: "Marl de Jigsaw"
+  name-en: "Marl de Jigsaw [Nippon-ichi Software the Best]"
   region: "NTSC-J"
 SLPS-20285:
   name: "スロッターUPコア 炎打！巨人の星"
@@ -56757,7 +56793,7 @@ SLPS-20302:
   name-en: "Gokuraku-jong Premium"
   region: "NTSC-J"
 SLPS-20303:
-  name: "いなか暮らし～南の島の物語 [Best Collection]"
+  name: "いなか暮らし 南の島の物語 [Best Collection]"
   name-sort: "いなかぐらし みなみのしまのものがたり [Best Collection]"
   name-en: "Inaka Gurashi - Minami no Shima no Monogatari [Best Collection]"
   region: "NTSC-J"
@@ -56846,8 +56882,8 @@ SLPS-20318:
   name-en: "3D Fighter Maker 2 [ebKore]"
   region: "NTSC-J"
 SLPS-20320:
-  name: "太鼓の達人 あっぱれ三代目 太鼓型専用コントローラ『タタコン』同梱版"
-  name-sort: "たいこのたつじん あっぱれさんだいめ たいこがたせんようこんとろーら『たたこん』どうこんばん"
+  name: "太鼓の達人 あっぱれ三代目 [タタコン同梱版]"
+  name-sort: "たいこのたつじん あっぱれさんだいめ [たたこんどうこんばん]"
   name-en: "Taiko no Tatsujin - Appare Sandaime [with Tatacon]"
   region: "NTSC-J"
 SLPS-20321:
@@ -56889,8 +56925,8 @@ SLPS-20327:
   name-en: "Mahjong Haou - Jansou Battle [MYCOM BEST]"
   region: "NTSC-J"
 SLPS-20328:
-  name: "おとなのギャル雀 きみにハネ満！～"
-  name-sort: "おとなのぎゃるじゃん きみにはねまん！～"
+  name: "おとなのギャル雀 ～きみにハネ満！～"
+  name-sort: "おとなのぎゃるじゃん きみにはねまん！"
   name-en: "Otona no Gal Jan - Kimi ni Hane Man"
   region: "NTSC-J"
 SLPS-20329:
@@ -57134,8 +57170,8 @@ SLPS-20381:
   name-en: "Monkey Turn V"
   region: "NTSC-J"
 SLPS-20382:
-  name: "太鼓の達人 あつまれ！祭りだ！！四代目 [タタコン同梱セット]"
-  name-sort: "たいこのたつじん あつまれ！まつりだ！！よんだいめ [たたこんどうこんせっと]"
+  name: "太鼓の達人 あつまれ！祭りだ！！四代目 [タタコン同梱版]"
+  name-sort: "たいこのたつじん あつまれ！まつりだ！！よんだいめ [たたこんどうこんばん]"
   name-en: "Taiko no Tatsujin - Atsumare! Matsuri da!! Yondaime [with Tatacon]"
   region: "NTSC-J"
   gsHWFixes:
@@ -57211,12 +57247,12 @@ SLPS-20397:
   region: "NTSC-J"
 SLPS-20398:
   name: "ラ・ピュセル 光の聖女伝説 2周目はじめました。"
-  name-sort: "ら ぴゅせる ひかりのせいじょでんせつ 2しゅうめはじめました"
+  name-sort: "ら・ぴゅせる ひかりのせいじょでんせつ 2しゅうめはじめました"
   name-en: "La Pucelle - Hikari no Seijo Densetsu - 2-shuume Hajimemashita"
   region: "NTSC-J"
 SLPS-20399:
-  name: "太鼓の達人 ゴー！ゴー！五代目 [タタコン同梱セット]"
-  name-sort: "たいこのたつじん ごー！ごー！ごだいめ [たたこんどうこんせっと]"
+  name: "太鼓の達人 ゴー！ゴー！五代目 [タタコン同梱版]"
+  name-sort: "たいこのたつじん ごー！ごー！ごだいめ [たたこんどうこんばん]"
   name-en: "Taiko no Tatsujin - Go! Go! Godaime [with Tatacon]"
   region: "NTSC-J"
   gsHWFixes:
@@ -57276,7 +57312,7 @@ SLPS-20408:
   compat: 5
 SLPS-20409:
   name: "ファントム・キングダム [初回限定版]"
-  name-sort: "ふぁんとむ・きんぐだむ [しょかいげんていばん]"
+  name-sort: "ふぁんとむ きんぐだむ [しょかいげんていばん]"
   name-en: "Phantom Kingdom [First Limited Edition]"
   region: "NTSC-J"
 SLPS-20410:
@@ -57361,8 +57397,8 @@ SLPS-20423:
   clampModes:
     vuClampMode: 3 # Fixes bad coordinate spam.
 SLPS-20424:
-  name: "太鼓の達人 とびっきり！アニメスペシャル [「タタコン」同梱版]"
-  name-sort: "たいこのたつじん とびっきり！あにめすぺしゃる [「たたこん」どうこんばん]"
+  name: "太鼓の達人 とびっきり！アニメスペシャル [タタコン同梱版]"
+  name-sort: "たいこのたつじん とびっきり！あにめすぺしゃる [たたこんどうこんばん]"
   name-en: "Taiko no Tatsujin - Tobikkiri! Anime Special [with Tatacon]"
   region: "NTSC-J"
   gsHWFixes:
@@ -57492,8 +57528,8 @@ SLPS-20449:
   region: "NTSC-J"
   compat: 5
 SLPS-20450:
-  name: "太鼓の達人 わいわいハッピー！六代目 タタコン同梱版"
-  name-sort: "たいこのたつじん わいわいはっぴー！ろくだいめ たたこんどうこんばん"
+  name: "太鼓の達人 わいわいハッピー！六代目 [タタコン同梱版]"
+  name-sort: "たいこのたつじん わいわいはっぴー！ろくだいめ [たたこんどうこんばん]"
   name-en: "Taiko no Tatsujin - Wai Wai Happy! Rokudaime [with Tatacon]"
   region: "NTSC-J"
   gsHWFixes:
@@ -57631,6 +57667,7 @@ SLPS-20471:
   name-sort: "ちゅうりっぷ [Super Best Collection]"
   name-en: "Chulip [Super Best Collection]"
   region: "NTSC-J"
+  compat: 5
 SLPS-20472:
   name: "大都技研公式パチスロシミュレーター 秘宝伝"
   name-sort: "だいとぎけんこうしきぱちすろしみゅれーたー ひほうでん"
@@ -57706,8 +57743,8 @@ SLPS-20484:
   name-en: "Simple 2000 Series Ultimate Vol. 34 - Sakigake!! Otokojuku"
   region: "NTSC-J"
 SLPS-20485:
-  name: "太鼓の達人 ドカッ！と大盛り七代目 [タタコン同梱]"
-  name-sort: "たいこのたつじん どかっ！とおおもりななだいめ [たたこんどうこん]"
+  name: "太鼓の達人 ドカッ！と大盛り七代目 [タタコン同梱版]"
+  name-sort: "たいこのたつじん どかっ！とおおもりななだいめ [たたこんどうこんばん]"
   name-en: "Taiko no Tatsujin - Doka! to Oomori Nanadaime [with Tatacon]"
   region: "NTSC-J"
   gsHWFixes:
@@ -57781,8 +57818,8 @@ SLPS-20497:
   name-en: "Simple 2000 Series Vol. 119 - The Survival Game 2"
   region: "NTSC-J"
 SLPS-20499:
-  name: "いなか暮らし 南の島の物語 Super Best Collection"
-  name-sort: "いなかぐらし みなみのしまのものがたり Super Best Collection"
+  name: "いなか暮らし 南の島の物語 [Super Best Collection]"
+  name-sort: "いなかぐらし みなみのしまのものがたり [Super Best Collection]"
   name-en: "Inaka Gurashi - Minami no Shima no Monogatari [Super Best Collection]"
   region: "NTSC-J"
 SLPS-20500:
@@ -57922,7 +57959,7 @@ SLPS-25008:
   region: "NTSC-J"
 SLPS-25009:
   name: "G-SAVIOUR"
-  name-sort: "G-せいヴぃあ"
+  name-sort: "G-せいばー"
   name-en: "G-Saviour"
   region: "NTSC-J"
 SLPS-25010:
@@ -58012,7 +58049,9 @@ SLPS-25023:
   name-en: "The Bouncer"
   region: "NTSC-J"
 SLPS-25024:
-  name: "Disney's Dinosaur"
+  name: "ダイナソー"
+  name-sort: "だいなそー"
+  name-en: "Disney's Dinosaur"
   region: "NTSC-J"
 SLPS-25025:
   name: "7(セブン) ～モールモースの騎兵隊～"
@@ -59011,9 +59050,9 @@ SLPS-25182:
   name-en: "Idol Janshi R - Jan-Guru Project [Limited Edition]"
   region: "NTSC-J"
 SLPS-25183:
-  name: "アイドル雀士R 雀ぐる★プロジェクト"
-  name-sort: "あいどるじゃんしR じゃんぐるぷろじぇくと"
-  name-en: "Idol Janshi R - Jan-Guru Project"
+  name: "アイドル雀士R 雀ぐる★プロジェクト [通常版]"
+  name-sort: "あいどるじゃんしR じゃんぐるぷろじぇくと [つうじょうばん]"
+  name-en: "Idol Janshi R - Jan-Guru Project [Standard Edition]"
   region: "NTSC-J"
 SLPS-25184:
   name: "GUILTY GEAR XX THE MIDNIGHT CARNIVAL"
@@ -59067,7 +59106,9 @@ SLPS-25193:
   name-en: "My Merry May"
   region: "NTSC-J"
 SLPS-25194:
-  name: "Herdy Gerdy"
+  name: "ハーディーガーディー"
+  name-sort: "はーでぃーがーでぃー"
+  name-en: "Herdy Gerdy"
   region: "NTSC-J"
 SLPS-25195:
   name: "ヴィーナス&ブレイブス ～魔女と女神と滅びの予言～ [プレミアムボックス]"
@@ -59118,8 +59159,8 @@ SLPS-25200:
     roundSprite: 1 # Fixes some text upscaling artefacts.
     gpuPaletteConversion: 1 # Reduces hashcache size and improves performance.
 SLPS-25201:
-  name: "リーヴェルファンタジア マリエルと妖精物語"
-  name-sort: "りーゔぇるふぁんたじあ まりえるとようせいものがたり"
+  name: "リーヴェルファンタジア ～マリエルと妖精物語～ [Victor the BEST]"
+  name-sort: "りーゔぇるふぁんたじあ まりえるとようせいものがたり [Victor the BEST]"
   name-en: "Reveal Fantasia"
   region: "NTSC-J"
   gameFixes:
@@ -59144,7 +59185,7 @@ SLPS-25202:
     - "SLPS-73233"
 SLPS-25203:
   name: "007 - nightfire"
-  name-sort: "007 ないとふぁいあー"
+  name-sort: "007 ないとふぁいあ"
   name-en: "007 - Nightfire"
   region: "NTSC-J"
   gsHWFixes:
@@ -59255,7 +59296,7 @@ SLPS-25225:
   region: "NTSC-J"
 SLPS-25226:
   name: "Memories Off Duet ～1st & 2nd Stories～"
-  name-sort: "めもりーずおふ でゅえっと 1st & 2ndすとーりーず"
+  name-sort: "めもりーず おふ でゅえっと 1st & 2nd すとーりーず"
   name-en: "Memories Off - Duet"
   region: "NTSC-J"
 SLPS-25227:
@@ -59376,8 +59417,8 @@ SLPS-25244:
   clampModes:
     eeClampMode: 3 # Fixes crashes.
 SLPS-25245:
-  name: "トゥルーラブストーリー サマーデイズ アンド イエット..."
-  name-sort: "とぅるーらぶすとーりー さまーでいず あんど いえっと..."
+  name: "トゥルーラブストーリー Summer Days,and yet..."
+  name-sort: "とぅるーらぶすとーりー Summer Days,and yet..."
   name-en: "True Love Story - Summer Days, and Yet..."
   region: "NTSC-J"
 SLPS-25246:
@@ -59389,7 +59430,7 @@ SLPS-25246:
     autoFlush: 2 # Fixes lava effect.
 SLPS-25247:
   name: "R-TYPE FINAL"
-  name-sort: "Rたいぷ ふぁいなる"
+  name-sort: "あーるたいぷ ふぁいなる"
   name-en: "R-Type Final"
   region: "NTSC-J"
   compat: 5
@@ -59423,8 +59464,8 @@ SLPS-25251:
   clampModes:
     vuClampMode: 3 # Fixes missing environment.
 SLPS-25252:
-  name: "スター・ウォーズ - ジャンゴフェット -"
-  name-sort: "すたーうぉーず じゃんごふぇっと"
+  name: "スター・ウォーズ - ジャンゴ・フェット -"
+  name-sort: "すたーうぉーず じゃんご ふぇっと"
   name-en: "Star Wars - Jango Fett"
   region: "NTSC-J"
   compat: 5
@@ -59552,7 +59593,7 @@ SLPS-25271:
   compat: 5
 SLPS-25272:
   name: "HULK"
-  name-sort: "HULK"
+  name-sort: "はるく"
   name-en: "Hulk, The"
   region: "NTSC-J"
 SLPS-25274:
@@ -59622,8 +59663,8 @@ SLPS-25288:
   name-en: "D-A - Black [First Limited Edition]"
   region: "NTSC-J"
 SLPS-25289:
-  name: "タイムクライシス3 [ガンコン2同梱]"
-  name-sort: "たいむくらいしす3 [がんこん2どうこん]"
+  name: "タイムクライシス3 [ガンコン2同梱版]"
+  name-sort: "たいむくらいしす3 [がんこん2どうこんばん]"
   name-en: "Time Crisis 3 [with Guncon 2]"
   region: "NTSC-J"
   gsHWFixes:
@@ -59701,7 +59742,7 @@ SLPS-25299:
   region: "NTSC-J"
 SLPS-25300:
   name: "R:RACING EVOLUTION"
-  name-sort: "Rれーしんぐえぼりゅーしょん"
+  name-sort: "あーる れーしんぐえぼりゅーしょん"
   name-en: "R:Racing Evolution"
   region: "NTSC-J"
   gsHWFixes:
@@ -59734,8 +59775,8 @@ SLPS-25305:
   name-en: "Mobile Suit Z Gundam - AEUG vs. Titans"
   region: "NTSC-J"
 SLPS-25307:
-  name: "新世紀GPXサイバーフォーミュラ The Road To THE INFINITY"
-  name-sort: "しんせいきGPXさいばーふぉーみゅら The Road To THE INFINITY"
+  name: "新世紀GPX サイバーフォーミュラ Road To THE INFINITY"
+  name-sort: "しんせいきGPX さいばーふぉーみゅら Road To THE INFINITY"
   name-en: "New Century GPX Cyber Formula - Road to the Infinity"
   region: "NTSC-J"
 SLPS-25308:
@@ -59763,8 +59804,8 @@ SLPS-25311:
   name-en: "Spy Fiction"
   region: "NTSC-J"
 SLPS-25312:
-  name: "ZERO PIROT ～孤空の奇蹟～"
-  name-sort: "ZERO PIROT こくうのきせき"
+  name: "ZERO PILOT ～孤空の奇蹟～"
+  name-sort: "ぜろぱいろっと こくうのきせき"
   name-en: "Zero Pilot - The Miracle in Lonely Air"
   region: "NTSC-J"
 SLPS-25313:
@@ -59877,7 +59918,7 @@ SLPS-25330:
     nativeScaling: 2 # Fixes post-processing and lighting smoothness and position.
 SLPS-25332:
   name: "SNOW [初回限定版]"
-  name-sort: "SNOW [しょかいげんていばん]"
+  name-sort: "すのー [しょかいげんていばん]"
   name-en: "Snow [First Limited Edition]"
   region: "NTSC-J"
   gsHWFixes:
@@ -60326,7 +60367,7 @@ SLPS-25395:
   name-en: "Sentimental Prelude"
   region: "NTSC-J"
 SLPS-25396:
-  name: "ファンタスティックフォーチュン2 ☆☆☆"
+  name: "ファンタスティックフォーチュン2☆☆☆"
   name-sort: "ふぁんたすてぃっくふぉーちゅん2 とりぷるすたー"
   name-en: "Fantastic Fortune 2 - Triple Star"
   region: "NTSC-J"
@@ -60476,8 +60517,8 @@ SLPS-25416:
   region: "NTSC-J"
 SLPS-25417:
   name: "PANZER FRONT Ausf.B [eb!コレ]"
-  name-sort: "eb！これ PANZER FRONT Ausf.B [eb!コレ]"
-  name-en: "Panzer Front Ausf.B [ebKore]"
+  name-sort: "ぱんつぁー ふろんと Ausf.B [eb!コレ]"
+  name-en: "Panzer Front - Ausf.B [ebkore]"
   region: "NTSC-J"
 SLPS-25418:
   name: "エースコンバット5 ジ・アンサング・ウォー"
@@ -60513,7 +60554,7 @@ SLPS-25420:
   region: "NTSC-J"
 SLPS-25421:
   name: "牧場物語 Oh！ ワンダフルライフ [初回版]"
-  name-sort: "ぼくじょうものがたり Oh わんだふるらいふ [しょかいばん]"
+  name-sort: "ぼくじょうものがたり Oh！ わんだふるらいふ [しょかいばん]"
   name-en: "Bokujou Monogatari - Oh! Wonderful Life [First Limited Edition]"
   region: "NTSC-J"
   patches:
@@ -60844,9 +60885,9 @@ SLPS-25470:
   name-en: "Bouken-ou Beet - Darkness Century"
   region: "NTSC-J"
 SLPS-25471:
-  name: "学校をつくろう Happy Days！！"
-  name-sort: "がっこうをつくろう Happy Days！！"
-  name-en: "Gakkou o Tsukurou - Happy Days!!"
+  name: "学校をつくろう！！ Happy Days"
+  name-sort: "がっこうをつくろう！！ Happy Days"
+  name-en: "Gakkou o Tsukurou!! - Happy Days"
   region: "NTSC-J"
 SLPS-25472:
   name: "XIII - サーティーン - 大統領を殺した男 [Best Collection]"
@@ -60950,7 +60991,7 @@ SLPS-25493:
   name-en: "Backyard Wrestling 2 - There Goes the Neighborhood"
   region: "NTSC-J"
 SLPS-25494:
-  name: "Fragrance Tale ～フレグランス テイル～"
+  name: "フレグランス テイル"
   name-sort: "ふれぐらんす ている"
   name-en: "Fragrance Tale"
   region: "NTSC-J"
@@ -60961,8 +61002,8 @@ SLPS-25495:
   region: "NTSC-J"
   compat: 5
 SLPS-25496:
-  name: "ティアリングサーガシリーズ ベルウィックサーガ DXパック"
-  name-sort: "てぃありんぐさーがしりーず べるうぃっくさーが DXぱっく"
+  name: "ティアリングサーガシリーズ ベルウィックサーガ [DXパック]"
+  name-sort: "てぃありんぐさーがしりーず べるうぃっくさーが [DXぱっく]"
   name-en: "TearRing Saga Series - Berwick Saga [Deluxe Pack]"
   region: "NTSC-J"
 SLPS-25497:
@@ -61022,9 +61063,9 @@ SLPS-25506:
   name-en: "For Symphony - With All One's Heart"
   region: "NTSC-J"
 SLPS-25507:
-  name: "舞-HiME 運命の系統樹 DXパック"
-  name-sort: "まいひめ うんめいのけいとうじゅ DXぱっく"
-  name-en: "Mai-Hime [Limited Edition]"
+  name: "舞-HiME 運命の系統樹 [DXパック]"
+  name-sort: "まいひめ うんめいのけいとうじゅ [DXぱっく]"
+  name-en: "Mai-Hime [Deluxe Pack]"
   region: "NTSC-J"
 SLPS-25508:
   name: "舞-HiME 運命の系統樹"
@@ -61169,7 +61210,7 @@ SLPS-25533:
   gsHWFixes:
     getSkipCount: "GSC_TalesOfLegendia"
 SLPS-25534:
-  name: "ティンクルスタースプライツーLa Petite Princesse-"
+  name: "ティンクルスタースプライツ ～La Petite Princesse～"
   name-sort: "てぃんくるすたーすぷらいつ La Petite Princesse"
   name-en: "Twinkle Star Sprites - La Petite Princesse"
   region: "NTSC-J"
@@ -61191,8 +61232,8 @@ SLPS-25538:
   name-en: "Super Robot Wars - Alpha [Premium Pack]"
   region: "NTSC-J"
 SLPS-25539:
-  name: "スクールランブル ねる娘は育つ。 DXパック"
-  name-sort: "すくーるらんぶる ねるこはそだつ DXぱっく"
+  name: "スクールランブル ねる娘は育つ。 [DXパック]"
+  name-sort: "すくーるらんぶる ねるこはそだつ [DXぱっく]"
   name-en: "School Rumble [Limited Edition]"
   region: "NTSC-J"
 SLPS-25540:
@@ -61201,8 +61242,8 @@ SLPS-25540:
   name-en: "School Rumble"
   region: "NTSC-J"
 SLPS-25541:
-  name: "新世紀GPXサイバーフォーミュラ ROAD TO THE INFINITY 2"
-  name-sort: "しんせいきGPXさいばーふぉーみゅら ROAD TO THE INFINITY 2"
+  name: "新世紀GPX サイバーフォーミュラ ROAD TO THE INFINITY 2"
+  name-sort: "しんせいきGPX さいばーふぉーみゅら ROAD TO THE INFINITY 2"
   name-en: "New Century GPX Cyber Formula - Road to the Infinity 2"
   region: "NTSC-J"
 SLPS-25542:
@@ -61271,7 +61312,7 @@ SLPS-25551:
     eeClampMode: 0 # Fixes HUD going black.
   compat: 5
 SLPS-25552:
-  name: "犬夜叉～呪詛の仮面～ [BANDAI THE BEST]"
+  name: "犬夜叉 呪詛の仮面 [BANDAI THE BEST]"
   name-sort: "いぬやしゃ じゅそのかめん [BANDAI THE BEST]"
   name-en: "InuYasha - Juso no Kamen [Bandai the Best]"
   region: "NTSC-J"
@@ -61571,9 +61612,9 @@ SLPS-25597:
   name-en: "Kawa no Nushi Tsuri - Wonderful Journey [Best Collection]"
   region: "NTSC-J"
 SLPS-25598:
-  name: "学校をつくろう！！Happy Days Best Collection"
-  name-sort: "がっこうをつくろう！！Happy Days Best Collection"
-  name-en: "Gakkou o Tsukurou - Happy Days!! [Best Collection]"
+  name: "学校をつくろう！！ Happy Days [Best Collection]"
+  name-sort: "がっこうをつくろう！！ Happy Days [Best Collection]"
+  name-en: "Gakkou o Tsukurou!! - Happy Days [Best Collection]"
   region: "NTSC-J"
 SLPS-25599:
   name: "灼眼のシャナ"
@@ -61598,8 +61639,8 @@ SLPS-25602:
   gameFixes:
     - EETimingHack # Fixes FMV hanging.
 SLPS-25603:
-  name: "天星 SWORDS OF DESTINY Best Collection"
-  name-sort: "てんせい SWORDS OF DESTINY Best Collection"
+  name: "天星 ソード オブ デスティニー [Best Collection]"
+  name-sort: "てんせい そーど おぶ ですてぃにー [Best Collection]"
   name-en: "Tensei - Swords of Destiny [Best Collection]"
   region: "NTSC-J"
 SLPS-25604:
@@ -61660,13 +61701,13 @@ SLPS-25612:
   name-en: "Strawberry Panic [Standard Edition]"
   region: "NTSC-J"
 SLPS-25613:
-  name: "マイホームをつくろう2！ 匠 Best Collection"
-  name-sort: "まいほーむをつくろう2！ たくみ Best Collection"
+  name: "マイホームをつくろう2！匠 [Best Collection]"
+  name-sort: "まいほーむをつくろう2！たくみ [Best Collection]"
   name-en: "My Home o Tsukurou 2! Takumi [Best Collection]"
   region: "NTSC-J"
 SLPS-25614:
-  name: "舞-HiME 運命の系統樹 Best Collection"
-  name-sort: "まいひめ うんめいのけいとうじゅ Best Collection"
+  name: "舞-HiME 運命の系統樹 [Best Collection]"
+  name-sort: "まいひめ うんめいのけいとうじゅ [Best Collection]"
   name-en: "Mai-Hime - Unmei no Keitouju [Best Collection]"
   region: "NTSC-J"
 SLPS-25615:
@@ -61702,14 +61743,14 @@ SLPS-25620:
   gameFixes:
     - EETimingHack # Fixes FMV hanging.
 SLPS-25621:
-  name: "かしまし ～ガールミーツガール～「初めての夏物語。」限定版"
-  name-sort: "かしまし がーるみーつがーる「はじめてのなつものがたり」げんていばん"
+  name: "かしまし ～ガールミーツガール～「初めての夏物語。」 [限定版]"
+  name-sort: "かしまし がーるみーつがーる「はじめてのなつものがたり」 [げんていばん]"
   name-en: "Kashimashi! - Girl Meets Girl [Limited Edition]"
   region: "NTSC-J"
 SLPS-25622:
-  name: "かしまし ～ガールミーツガール～「初めての夏物語。」通常版"
-  name-sort: "かしまし がーるみーつがーる「はじめてのなつものがたり」つうじょうばん"
-  name-en: "Kashimashi! - Girl Meets Girl"
+  name: "かしまし ～ガールミーツガール～「初めての夏物語。」 [通常版]"
+  name-sort: "かしまし がーるみーつがーる「はじめてのなつものがたり」 [つうじょうばん]"
+  name-en: "Kashimashi! - Girl Meets Girl [Standard Edition]"
   region: "NTSC-J"
 SLPS-25623:
   name: "Another Century's Episode 2"
@@ -62074,8 +62115,8 @@ SLPS-25670:
   name-en: "School Rumble 2nd Term"
   region: "NTSC-J"
 SLPS-25671:
-  name: "SchoolRumble スクールランブル ねる娘は育つ。Best Collection"
-  name-sort: "すくーるらんぶる ねるこはそだつ Best Collection"
+  name: "スクールランブル ねる娘は育つ。 [Best Collection]"
+  name-sort: "すくーるらんぶる ねるこはそだつ [Best Collection]"
   name-en: "School Rumble [Best Collection]"
   region: "NTSC-J"
 SLPS-25672:
@@ -62222,8 +62263,8 @@ SLPS-25694:
   name-en: "Princess Princess [Standard Edition]"
   region: "NTSC-J"
 SLPS-25695:
-  name: "新世紀GPXサイバーフォーミュラ ROAD TO THE INFINITY 3"
-  name-sort: "しんせいきGPXさいばーふぉーみゅら ROAD TO THE INFINITY 3"
+  name: "新世紀GPX サイバーフォーミュラ ROAD TO THE INFINITY 3"
+  name-sort: "しんせいきGPX さいばーふぉーみゅら ROAD TO THE INFINITY 3"
   name-en: "New Century GPX Cyber Formula - Road to the Infinity 3"
   region: "NTSC-J"
 SLPS-25696:
@@ -62252,8 +62293,8 @@ SLPS-25699:
   gameFixes:
     - EETimingHack # Fixes FMV hanging.
 SLPS-25700:
-  name: "蒼い海のトリスティア ～ナノカ・フランカ発明工房記～ The Best Price"
-  name-sort: "あおいうみのとりすてぃあ なのかふらんかはつめいこうぼうき The Best Price"
+  name: "蒼い海のトリスティア ～ナノカ・フランカ発明工房記～ [The Best Price]"
+  name-sort: "あおいうみのとりすてぃあ なのかふらんかはつめいこうぼうき [The Best Price]"
   name-en: "Aoi no Tristia [The Best Price]"
   region: "NTSC-J"
 SLPS-25701:
@@ -62320,8 +62361,8 @@ SLPS-25710:
         patch=1,EE,004574B0,word,0000948c
         patch=1,EE,004574D8,word,0000948c
 SLPS-25711:
-  name: "かしまし ～ガールミーツガール「初めての夏物語。」Best Collection"
-  name-sort: "かしまし がーるみーつがーる はじめてのなつものがたり Best Collection"
+  name: "かしまし ～ガールミーツガール～「初めての夏物語。」 [Best Collection]"
+  name-sort: "かしまし がーるみーつがーる はじめてのなつものがたり [Best Collection]"
   name-en: "Kashimashi! Girl Meets Girl [Best Collection]"
   region: "NTSC-J"
 SLPS-25712:
@@ -62332,8 +62373,8 @@ SLPS-25712:
   gsHWFixes:
     limit24BitDepth: 2 # Fixes flickering and missing textures.
 SLPS-25713:
-  name: "ティンクルスタースプライツーLa Petite Princesse- [SNK BEST COLLECTION]"
-  name-sort: "てぃんくるすたーすぷらいつーLa Petite Princesse- [SNK BEST COLLECTION]"
+  name: "ティンクルスタースプライツ ～La Petite Princesse～ [SNK BEST COLLECTION]"
+  name-sort: "てぃんくるすたーすぷらいつ La Petite Princesse [SNK BEST COLLECTION]"
   name-en: "Twinkle Star Sprites - La Petite Princesse [SNK Best Collection]"
   region: "NTSC-J"
 SLPS-25714:
@@ -62415,7 +62456,7 @@ SLPS-25725:
   region: "NTSC-J"
 SLPS-25726:
   name: "SNKスロットパニック 球児"
-  name-sort: "SNKすろっとぱにっく きゅうじ"
+  name-sort: "えすえぬけー すろっとぱにっく きゅうじ"
   name-en: "SNK Slot Panic Vol.1"
   region: "NTSC-J"
 SLPS-25727:
@@ -62519,7 +62560,7 @@ SLPS-25738:
   region: "NTSC-J"
   compat: 5
 SLPS-25739:
-  name: "SOUL CRADLE(ソウルクレイドル) 世界を喰らう者"
+  name: "SOUL CRADLE 世界を喰らう者"
   name-sort: "そうるくれいどる せかいをくらうもの"
   name-en: "Soul Cradle Sekai o Kurau Mono"
   region: "NTSC-J"
@@ -62628,7 +62669,7 @@ SLPS-25756:
     - "SLPS-25656"
     - "SLPS-25756"
 SLPS-25757:
-  name: "ななついろ★ドロップスPure！！ [初回限定版]"
+  name: "ななついろ★ドロップス Pure！！ [初回限定版]"
   name-sort: "ななついろどろっぷす ぴゅあ！！ [しょかいげんていばん]"
   name-en: "Nanatsu Iro - Drops Pure!! [First Limited Edition]"
   region: "NTSC-J"
@@ -62897,7 +62938,7 @@ SLPS-25802:
 SLPS-25803:
   name: "xxx HOLiC～四月一日の十六夜草話～"
   name-sort: "ほりっく わたぬきのいざよいそうわ"
-  name-en: "xxxHolic - Shigatsu Tsuitachi no Izayoi Sowa"
+  name-en: "xxxHolic - Watanuki no Izayoi Sowa"
   region: "NTSC-J"
 SLPS-25804:
   name: "DEAR My SUN！！ ～ムスコ★育成★狂騒曲～ [限定版]"
@@ -62933,8 +62974,8 @@ SLPS-25810:
   name-en: "Dear My Sun - Musuko Ikusei Kyousoukyoku [Standard Edition]"
   region: "NTSC-J"
 SLPS-25811:
-  name: "はぴねす！ でらっくす Best Collection"
-  name-sort: "はぴねす！ でらっくす Best Collection"
+  name: "はぴねす！でらっくす [Best Collection]"
+  name-sort: "はぴねす！でらっくす [Best Collection]"
   name-en: "Happiness! Deluxe [Best Collection]"
   region: "NTSC-J"
 SLPS-25812:
@@ -62971,9 +63012,9 @@ SLPS-25816:
   gsHWFixes:
     alignSprite: 1 # Fixes vertical lines.
 SLPS-25817:
-  name: "幕末恋華・花柳剣士伝 雅の玉手箱"
-  name-sort: "ばくまつれんか かりゅうけんしでん みやびのたまてばこ"
-  name-en: "Bakumatsu Renka - Karyuu Kenshiden [Genteiban]"
+  name: "幕末恋華・花柳剣士伝 雅の玉手箱 [限定版]"
+  name-sort: "ばくまつれんか かりゅうけんしでん みやびのたまてばこ [げんていばん]"
+  name-en: "Bakumatsu Renka - Karyuu Kenshiden Miyabi no Tamatebako [Limited Edition]"
   region: "NTSC-J"
 SLPS-25818:
   name: "幕末恋華・花柳剣士伝"
@@ -63037,8 +63078,8 @@ SLPS-25825:
   name-en: "Zero no Tsukaima [Best Collection]"
   region: "NTSC-J"
 SLPS-25826:
-  name: "マイホームをつくろう2 充実！簡単設計！！ Best Collection"
-  name-sort: "まいほーむをつくろう2 じゅうじつ！かんたんせっけい！！ Best Collection"
+  name: "マイホームをつくろう2 充実！簡単設計！！ [Best Collection]"
+  name-sort: "まいほーむをつくろう2 じゅうじつ！かんたんせっけい！！ [Best Collection]"
   name-en: "My Home o Tsukurou 2! Easy Design [Best Collection]"
   region: "NTSC-J"
 SLPS-25827:
@@ -63202,8 +63243,8 @@ SLPS-25850:
   gsHWFixes:
     roundSprite: 1 # Fixes textboxes and character portraits.
 SLPS-25851:
-  name: "絶体絶命都市2-凍てついた記憶たち- [Irem COLLECTION]"
-  name-sort: "ぜったいぜつめいとし2-いてついたきおくたち- [Irem COLLECTION]"
+  name: "絶体絶命都市2 -凍てついた記憶たち- [Irem COLLECTION]"
+  name-sort: "ぜったいぜつめいとし2 -いてついたきおくたち- [Irem COLLECTION]"
   name-en: "Zettai Zetsumei Toshi 2 - Itetsuita Kioku Tachi [Irem Collection]"
   region: "NTSC-J"
   gsHWFixes:
@@ -63295,7 +63336,7 @@ SLPS-25864:
   name-en: "Fatal Fury - Battle Archives 2 [SNK the Best]"
   region: "NTSC-J"
 SLPS-25865:
-  name: "NEOGEOオンラインコレクション THE BEST THE KING OF FIGHTERS  ～ネスツ編～"
+  name: "NEOGEOオンラインコレクション THE BEST THE KING OF FIGHTERS ～ネスツ編～"
   name-sort: "ねおじおおんらいんこれくしょん THE BEST ざ きんぐ おぶ ふぁいたーず ねすつへん"
   name-en: "King of Fighters, The - Nests [SNK the Best]"
   region: "NTSC-J"
@@ -63342,9 +63383,9 @@ SLPS-25874:
   name-en: "Simple 2000 Series Vol. 123 - The Office Love Jikenbo - Reijou Tantei"
   region: "NTSC-J"
 SLPS-25875:
-  name: "xxxHolic - Shigatsu Tsuitachi no Izayoi Sowa [Best Collection]"
+  name: "xxx HOLiC～四月一日の十六夜草話～ [Best Collection]"
   name-sort: "ほりっく わたぬきのいざよいそうわ [Best Collection]"
-  name-en: "xxxHolic - Shigatsu Tsuitachi no Izayoi Sowa [Best Collection]"
+  name-en: "xxxHolic - Watanuki no Izayoi Sowa [Best Collection]"
   region: "NTSC-J"
 SLPS-25876:
   name: "新牧場物語 ピュア イノセントライフ [Best Collection]"
@@ -63422,7 +63463,7 @@ SLPS-25886:
     nativeScaling: 1 # Fixes post-processing smoothness and position.
     getSkipCount: "GSC_GuitarHero"
 SLPS-25887:
-  name: "スーパーロボット大戦Ｚ"
+  name: "スーパーロボット大戦Z"
   name-sort: "すーぱーろぼっとたいせんZ"
   name-en: "Super Robot Taisen Z"
   region: "NTSC-J"
@@ -63489,7 +63530,7 @@ SLPS-25893:
 SLPS-25894:
   name: "ああっ女神さまっ [Best Collection]"
   name-sort: "ああっめがみさまっ [Best Collection]"
-  name-en: "Aa Megami-sama [PlayStation2 the Best]"
+  name-en: "Aa Megami-sama [Best Collection]"
   region: "NTSC-J"
 SLPS-25896:
   name: "萌え萌え2次大戦（略）☆デラックス"
@@ -63585,7 +63626,7 @@ SLPS-25910:
     roundSprite: 2 # Reduces font artifacts but characters still have major artifacts.
 SLPS-25911:
   name: "必勝パチンコ★パチスロ攻略シリーズ Vol.11 新世紀エヴァンゲリオン～まごころを、君に～ [スペシャルプライス版]"
-  name-sort: "ひっしょうぱちんこぱちすろこうりゃくしりーず Vol.11 しんせいきえゔぁんげりおん まごころを、きみに [すぺしゃるぷらいすばん]"
+  name-sort: "ひっしょうぱちんこぱちすろこうりゃくしりーず Vol.11 しんせいきえゔぁんげりおん まごころをきみに [すぺしゃるぷらいすばん]"
   name-en: "Hisshou Pachinko Pachi-Slot Kouryaku Series Vol.11 - Shinseiki Evangelion - Magokoro wo, Kimi ni [Special Price Edition]"
   region: "NTSC-J"
   gameFixes:
@@ -63669,9 +63710,9 @@ SLPS-25924:
   name-en: "NBA 2K9"
   region: "NTSC-J"
 SLPS-25925:
-  name: "NHL 2K9"
-  name-sort: "NHL 2K9"
-  name-en: "NHL 2K9"
+  name: "NHL 2K9 [英語版]"
+  name-sort: "NHL 2K9 [えいごばん]"
+  name-en: "NHL 2K9 [English]"
   region: "NTSC-J"
 SLPS-25927:
   name: "トゥームレイダー アンダーワールド"
@@ -63730,7 +63771,7 @@ SLPS-25936:
   name-en: "NeoGeo Online Collection Vol. 11 - Sunsoft Collection"
   region: "NTSC-J"
 SLPS-25937:
-  name: "メタルスラッグ  コンプリート [SNK BEST Collection]"
+  name: "メタルスラッグ コンプリート [SNK BEST Collection]"
   name-sort: "めたるすらっぐ こんぷりーと [SNK BEST Collection]"
   name-en: "Metal Slug Complete [SNK Best Collection]"
   region: "NTSC-J"
@@ -63745,8 +63786,8 @@ SLPS-25939:
   name-en: "Himehibi - New Princess Days!! Zoku! Nigakki"
   region: "NTSC-J"
 SLPS-25940:
-  name: "現代大戦略～一触即発・軍事バランス崩壊"
-  name-sort: "げんだいだいせんりゃく ～いっしょくそくはつ・ぐんじばらんすほうかい"
+  name: "現代大戦略 ～一触即発・軍事バランス崩壊～"
+  name-sort: "げんだいだいせんりゃく いっしょくそくはつ・ぐんじばらんすほうかい"
   name-en: "Gendai Daisenryaku - Isshoku Sokuhatsu Gunji Balance Houkai"
   region: "NTSC-J"
 SLPS-25941:
@@ -63808,8 +63849,8 @@ SLPS-25948:
   name-en: "Zero no Tsukaima - Maigo no Period to Ikusen no Symphony [Best Collection]"
   region: "NTSC-J"
 SLPS-25950:
-  name: "Bully [Best of Bethesda]"
-  name-sort: "ぶりー [Best of Bethesda]"
+  name: "Bully [BEST OF BETHESDA]"
+  name-sort: "ぶりー [BEST OF BETHESDA]"
   name-en: "Bully [Best of Bethesda]"
   region: "NTSC-J"
   clampModes:
@@ -63818,9 +63859,9 @@ SLPS-25950:
     minimumBlendingLevel: 2 # Fixes door transitions.
     halfPixelOffset: 5 # Reduces ghosting.
 SLPS-25953:
-  name: "大戦略Ⅶ エクシード"
-  name-sort: "だいせんりゃく7 えくしーど"
-  name-en: "Dai Senryaku VII - Exceed"
+  name: "大戦略Ⅶ エクシード [システムソフトセレクション]"
+  name-sort: "だいせんりゃく7 えくしーど [しすてむそふとせれくしょん]"
+  name-en: "Dai Senryaku VII - Exceed [SystemSoft Selection]"
   region: "NTSC-J"
 SLPS-25954:
   name: "太平洋の嵐 ～戦艦大和、暁に出撃す～ [システムソフトセレクション]"
@@ -63913,7 +63954,7 @@ SLPS-25972:
   name-en: "NegGeo Online Collection Complete Box 02 The King of Fighters - Orochi Collection"
   region: "NTSC-J"
 SLPS-25973:
-  name: "NEOGEOオンラインコレクション COMPLETE BOX 下巻 THE KING OF FIGHTERS  ～ネスツ編～"
+  name: "NEOGEOオンラインコレクション COMPLETE BOX 下巻 THE KING OF FIGHTERS ～ネスツ編～"
   name-sort: "ねおじおおんらいんこれくしょん こんぷりーとぼっくす 02 げかん ざ きんぐ おぶ ふぁいたーず ねすつへん"
   name-en: "NegGeo Online Collection Complete Box 02 King of Fighters, The - Nests"
   region: "NTSC-J"
@@ -64138,7 +64179,7 @@ SLPS-73002:
   name-en: "Kengō [PlayStation 2 the Best]"
   region: "NTSC-J"
 SLPS-73003:
-  name: "牧場物語3 ハートに火をつけて [PlayStation2 the Best]"
+  name: "牧場物語3 ～ ハートに火をつけて [PlayStation2 the Best]"
   name-sort: "ぼくじょうものがたり3 はーとにひをつけて [PlayStation2 the Best]"
   name-en: "Farms Story 3 [PlayStation2 the Best]"
   region: "NTSC-J"
@@ -64428,8 +64469,8 @@ SLPS-73221:
     halfPixelOffset: 2 # Aligns post effects.
     nativeScaling: 2 # Fixes post effects.
 SLPS-73222:
-  name: "牧場物語 Oh！ワンダフルライフ [PlayStation2 the Best]"
-  name-sort: "ぼくじょうものがたり Oh！わんだふるらいふ [PlayStation2 the Best]"
+  name: "牧場物語 Oh！ ワンダフルライフ [PlayStation2 the Best]"
+  name-sort: "ぼくじょうものがたり Oh！ わんだふるらいふ [PlayStation2 the Best]"
   name-en: "Harvest Moon - A Wonderful Life [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPS-73223:
@@ -64606,8 +64647,8 @@ SLPS-73237:
     halfPixelOffset: 5 # Helps align post effects.
     autoFlush: 2 # Fixes missing effects.
 SLPS-73238:
-  name: "第3次スーパーロボット大戦α -終焉の銀河へー [PlayStation2 the Best]"
-  name-sort: "だい3じすーぱーろぼっとたいせんあるふぁ -しゅうえんのぎんがへー [PlayStation2 the Best]"
+  name: "第3次スーパーロボット大戦α ～終焉の銀河へ～ [PlayStation2 the Best]"
+  name-sort: "だい3じすーぱーろぼっとたいせんあるふぁ しゅうえんのぎんがへ [PlayStation2 the Best]"
   name-en: "Super Robot Wars - Alpha 3 [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPS-73239:
@@ -64664,8 +64705,8 @@ SLPS-73243:
   name-en: "Namco X Capcom [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPS-73244:
-  name: "R・TYPE FINAL [PlayStation2 the Best]"
-  name-sort: "Rたいぷ ふぁいなる [PlayStation2 the Best]"
+  name: "R-TYPE FINAL [PlayStation2 the Best]"
+  name-sort: "あーるたいぷ ふぁいなる [PlayStation2 the Best]"
   name-en: "R-Type Final [PlayStation2 the Best]"
   region: "NTSC-J"
   compat: 5
@@ -64716,8 +64757,8 @@ SLPS-73249:
   gsHWFixes:
     roundSprite: 1 # Fixes vertical lines in FMVs, character portraits and other sprites.
 SLPS-73250:
-  name: "エースコンバット・ゼロ・ザ・ベルカン・ウォー [PlayStation2 the Best]"
-  name-sort: "えーすこんばっと・ぜろ・ざ・べるかん・うぉー [PlayStation2 the Best]"
+  name: "エースコンバット・ゼロ ザ・ベルカン・ウォー [PlayStation2 the Best]"
+  name-sort: "えーすこんばっと・ぜろ ざ・べるかん・うぉー [PlayStation2 the Best]"
   name-en: "Ace Combat Zero - The Belkan War [PlayStation2 the Best]"
   region: "NTSC-J"
   gameFixes:
@@ -64853,7 +64894,7 @@ SLPS-73269:
     eeRoundMode: 1 # Fixes camera issue.
     eeDivRoundMode: 1 # Fixes target loss issue.
 SLPS-73270:
-  name: "スーパーロボット大戦Ｚ [PlayStation2 the Best]"
+  name: "スーパーロボット大戦Z [PlayStation2 the Best]"
   name-sort: "すーぱーろぼっとたいせんZ [PlayStation2 the Best]"
   name-en: "Super Robot Taisen Z [PlayStation2 the Best]"
   region: "NTSC-J"
@@ -64883,7 +64924,7 @@ SLPS-73403:
     drawBuffering: 1 # Reduces draws and improves performance.
     halfPixelOffset: 2 # Fixes misaligned blur.
 SLPS-73404:
-  name: "風のクロノア2 ～世界が望んだ忘れもの～PlayStation 2 the Best"
+  name: "風のクロノア2 ～世界が望んだ忘れもの～ [PlayStation2 the Best]"
   name-sort: "かぜのくろのあ2 せかいがのぞんだわすれもの [PlayStation2 the Best]"
   name-en: "Klonoa 2 [PlayStation2 the Best]"
   region: "NTSC-J"
