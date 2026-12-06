@@ -2859,13 +2859,12 @@ bool GSDevice12::CreateRootSignatures()
 	rsb.AddCBVParameter(1, D3D12_SHADER_VISIBILITY_PIXEL);
 	rsb.AddSRVParameter(0, D3D12_SHADER_VISIBILITY_VERTEX);
 	rsb.AddSRVParameter(5, D3D12_SHADER_VISIBILITY_VERTEX);
-	rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, 2, D3D12_SHADER_VISIBILITY_PIXEL); // Source (t0) / Palette (t2)
+	rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 0, 2, D3D12_SHADER_VISIBILITY_PIXEL); // Source (t0) / Palette (t1)
 	rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SAMPLER, 0, NUM_TFX_SAMPLERS, D3D12_SHADER_VISIBILITY_PIXEL);
-	// RT (t2) / PrimID (t3) / Depth (t4) / RT UAV (u0) / Depth UAV (u1)
-	D3D12_DESCRIPTOR_RANGE_TYPE rt_types[2] = { D3D12_DESCRIPTOR_RANGE_TYPE_SRV, D3D12_DESCRIPTOR_RANGE_TYPE_UAV };
-	u32 rt_start_regs[2] = { 2, 0 };
-	u32 rt_num_regs[2] = { 3, 2 };
-	rsb.AddDescriptorTableMultiRange(2, rt_types, rt_start_regs, rt_num_regs, D3D12_SHADER_VISIBILITY_PIXEL);
+	// RT(t2) / PrimID(t3) / Depth(t4)
+	rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_SRV, 2, 3, D3D12_SHADER_VISIBILITY_PIXEL);
+	// RT UAV (u0) / Depth UAV (u1)
+	rsb.AddDescriptorTable(D3D12_DESCRIPTOR_RANGE_TYPE_UAV, 0, 2, D3D12_SHADER_VISIBILITY_PIXEL);
 	rsb.Add32BitConstants(2, sizeof(m_vs_pc_cache) / sizeof(u32), D3D12_SHADER_VISIBILITY_VERTEX);
 	if (!(m_tfx_root_signature = rsb.Create()))
 		return false;
@@ -3611,6 +3610,7 @@ void GSDevice12::InvalidateCachedState()
 	m_tfx_textures_handle_gpu.Clear();
 	m_tfx_samplers_handle_gpu.Clear();
 	m_tfx_rt_textures_handle_gpu.Clear();
+	m_tfx_uav_textures_handle_gpu.Clear();
 }
 
 void GSDevice12::SetVertexBuffer(D3D12_GPU_VIRTUAL_ADDRESS buffer, size_t size, size_t stride)
@@ -3697,7 +3697,9 @@ void GSDevice12::PSSetShaderResource(int i, GSTexture* sr, bool check_state, Res
 		return;
 
 	m_tfx_textures[i] = handle;
-	m_dirty_flags |= (i < NUM_TFX_TEXTURES) ? DIRTY_FLAG_TFX_TEXTURES : DIRTY_FLAG_TFX_RT_TEXTURES;
+	m_dirty_flags |= (i < NUM_TFX_TEXTURES) ? DIRTY_FLAG_TFX_TEXTURES :
+		(i < NUM_TFX_TEXTURES + NUM_TFX_RT_TEXTURES) ? DIRTY_FLAG_TFX_RT_TEXTURES :
+		DIRTY_FLAG_TFX_UAV_TEXTURES;
 }
 
 void GSDevice12::PSSetSampler(GSHWDrawConfig::SamplerSelector sel)
@@ -3855,7 +3857,7 @@ void GSDevice12::UnbindTexture(GSTexture12* tex)
 		if (m_tfx_textures[i] == tex->GetUAVDescriptor())
 		{
 			m_tfx_textures[i] = m_null_texture->GetUAVDescriptor();
-			m_dirty_flags |= DIRTY_FLAG_TFX_RT_TEXTURES;
+			m_dirty_flags |= DIRTY_FLAG_TFX_UAV_TEXTURES;
 		}
 	}
 
@@ -4239,13 +4241,27 @@ bool GSDevice12::ApplyTFXState(bool already_execed)
 
 	if (flags & DIRTY_FLAG_TFX_RT_TEXTURES)
 	{
-		if (!GetTextureGroupDescriptors(&m_tfx_rt_textures_handle_gpu, m_tfx_textures.data() + 2, NUM_TFX_RT_TEXTURES + NUM_TFX_UAV_TEXTURES))
+		if (!GetTextureGroupDescriptors(&m_tfx_rt_textures_handle_gpu,
+			m_tfx_textures.data() + NUM_TFX_TEXTURES, NUM_TFX_RT_TEXTURES))
 		{
-			ExecuteCommandListAndRestartRenderPass(false, "Ran out of TFX RT descriptor descriptor groups");
+			ExecuteCommandListAndRestartRenderPass(false, "Ran out of TFX RT descriptor groups");
 			return ApplyTFXState(true);
 		}
 
 		flags |= DIRTY_FLAG_TEXTURES_DESCRIPTOR_TABLE_2;
+	}
+
+	if (flags & DIRTY_FLAG_TFX_UAV_TEXTURES)
+	{
+		if (!GetTextureGroupDescriptors(&m_tfx_uav_textures_handle_gpu,
+			m_tfx_textures.data() + NUM_TFX_TEXTURES + NUM_TFX_RT_TEXTURES,
+			NUM_TFX_UAV_TEXTURES))
+		{
+			ExecuteCommandListAndRestartRenderPass(false, "Ran out of TFX UAV descriptor groups");
+			return ApplyTFXState(true);
+		}
+
+		flags |= DIRTY_FLAG_TEXTURES_DESCRIPTOR_TABLE_3;
 	}
 
 	ID3D12GraphicsCommandList* cmdlist = GetCommandList().list4.get();
@@ -4279,6 +4295,8 @@ bool GSDevice12::ApplyTFXState(bool already_execed)
 		cmdlist->SetGraphicsRootDescriptorTable(TFX_ROOT_SIGNATURE_PARAM_PS_SAMPLERS, m_tfx_samplers_handle_gpu);
 	if (flags & DIRTY_FLAG_TEXTURES_DESCRIPTOR_TABLE_2)
 		cmdlist->SetGraphicsRootDescriptorTable(TFX_ROOT_SIGNATURE_PARAM_PS_RT_TEXTURES, m_tfx_rt_textures_handle_gpu);
+	if (flags & DIRTY_FLAG_TEXTURES_DESCRIPTOR_TABLE_3)
+		cmdlist->SetGraphicsRootDescriptorTable(TFX_ROOT_SIGNATURE_PARAM_PS_UAV_TEXTURES, m_tfx_uav_textures_handle_gpu);
 
 	ApplyBaseState(flags, cmdlist);
 	return true;
