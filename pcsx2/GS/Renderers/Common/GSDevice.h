@@ -1313,7 +1313,6 @@ struct alignas(16) GSHWDrawConfig
 	struct BlendMultiPass
 	{
 		BlendState blend;
-		bool enable : 1;
 		u8 no_color1 : 1;
 		u8 blend_hw : 3; // HWBlendType
 		u8 dither : 2;
@@ -1342,7 +1341,7 @@ struct alignas(16) GSHWDrawConfig
 	
 	bool IsBlending()
 	{
-		return blend.enable || blend_multi_pass.enable || ps.IsSWBlending();
+		return blend.enable || blend_multi_pass.blend.enable || ps.IsSWBlending();
 	}
 
 	// Dumping

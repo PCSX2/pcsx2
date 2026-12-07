@@ -3347,7 +3347,7 @@ void GSDeviceOGL::RenderHW(GSHWDrawConfig& config)
 		config.require_one_barrier, config.require_full_barrier);
 
 	// Blend multi pass.
-	if (config.blend_multi_pass.enable && config.blend_multi_pass.blend.IsEffective(config.colormask))
+	if (config.blend_multi_pass.blend.IsEffective(config.colormask))
 	{
 		OMSetBlendState(config.blend_multi_pass.blend.enable, s_gl_blend_factors[config.blend_multi_pass.blend.src_factor],
 			s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor], s_gl_blend_ops[config.blend_multi_pass.blend.op],
@@ -3391,7 +3391,7 @@ void GSDeviceOGL::RenderHW(GSHWDrawConfig& config)
 			one_barrier, config.alpha_second_pass.require_full_barrier);
 
 		// Blend multi pass with alpha second pass.
-		if (config.blend_multi_pass.enable && config.blend_multi_pass.blend.IsEffective(config.alpha_second_pass.colormask))
+		if (config.blend_multi_pass.blend.IsEffective(config.alpha_second_pass.colormask))
 		{
 			OMSetBlendState(config.blend_multi_pass.blend.enable, s_gl_blend_factors[config.blend_multi_pass.blend.src_factor],
 				s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor], s_gl_blend_ops[config.blend_multi_pass.blend.op],

@@ -6666,7 +6666,7 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 			config.require_one_barrier, config.require_full_barrier);
 
 	// Blend multi pass.
-	if (config.blend_multi_pass.enable && config.blend_multi_pass.blend.IsEffective(config.colormask))
+	if (config.blend_multi_pass.blend.IsEffective(config.colormask))
 	{
 		if (config.blend_multi_pass.blend.constant_enable)
 			SetBlendConstants(config.blend_multi_pass.blend.constant);
@@ -6701,7 +6701,7 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 		}
 
 		// Blend multi pass with alpha second pass.
-		if (config.blend_multi_pass.enable && config.blend_multi_pass.blend.IsEffective(config.alpha_second_pass.colormask))
+		if (config.blend_multi_pass.blend.IsEffective(config.alpha_second_pass.colormask))
 		{
 			if (config.blend_multi_pass.blend.constant_enable)
 				SetBlendConstants(config.blend_multi_pass.blend.constant);

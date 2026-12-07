@@ -3284,7 +3284,7 @@ void GSDevice11::RenderHW(GSHWDrawConfig& config)
 		config.require_one_barrier, config.require_full_barrier, rtsize);
 
 	// Blend multi pass.
-	if (config.blend_multi_pass.enable && config.blend_multi_pass.blend.IsEffective(config.colormask))
+	if (config.blend_multi_pass.blend.IsEffective(config.colormask))
 	{
 		config.ps.no_color1 = config.blend_multi_pass.no_color1;
 		config.ps.blend_hw = config.blend_multi_pass.blend_hw;
@@ -3314,7 +3314,7 @@ void GSDevice11::RenderHW(GSHWDrawConfig& config)
 			one_barrier, config.alpha_second_pass.require_full_barrier, rtsize);
 
 		// Blend multi pass with alpha second pass.
-		if (config.blend_multi_pass.enable && config.blend_multi_pass.blend.IsEffective(config.alpha_second_pass.colormask))
+		if (config.blend_multi_pass.blend.IsEffective(config.alpha_second_pass.colormask))
 		{
 			config.alpha_second_pass.ps.no_color1 = config.blend_multi_pass.no_color1;
 			config.alpha_second_pass.ps.blend_hw = config.blend_multi_pass.blend_hw;
