@@ -3283,7 +3283,8 @@ void GSDevice11::RenderHW(GSHWDrawConfig& config)
 	SendHWDraw(config, rt_feedbackloop_pass1 ? draw_rt_clone : nullptr, draw_rt, ds_feedbackloop_pass1 ? draw_ds_clone : nullptr, draw_ds_as_rt ? draw_ds_as_rt : draw_ds,
 		config.require_one_barrier, config.require_full_barrier, rtsize);
 
-	if (config.blend_multi_pass.enable)
+	// Blend multi pass.
+	if (config.blend_multi_pass.enable && config.blend_multi_pass.blend.IsEffective(config.colormask))
 	{
 		config.ps.no_color1 = config.blend_multi_pass.no_color1;
 		config.ps.blend_hw = config.blend_multi_pass.blend_hw;
@@ -3293,6 +3294,7 @@ void GSDevice11::RenderHW(GSHWDrawConfig& config)
 		Draw(config);
 	}
 
+	// Alpha second pass.
 	if (config.alpha_second_pass.enable)
 	{
 		if (config.cb_ps.FogColor_AREF.a != config.alpha_second_pass.ps_aref)
@@ -3311,7 +3313,8 @@ void GSDevice11::RenderHW(GSHWDrawConfig& config)
 		SendHWDraw(config, rt_feedbackloop_pass2 ? draw_rt_clone : nullptr, draw_rt, ds_feedbackloop_pass2 ? draw_ds_clone : nullptr, draw_ds_as_rt ? draw_ds_as_rt : draw_ds,
 			one_barrier, config.alpha_second_pass.require_full_barrier, rtsize);
 
-		if (config.blend_multi_pass.enable)
+		// Blend multi pass with alpha second pass.
+		if (config.blend_multi_pass.enable && config.blend_multi_pass.blend.IsEffective(config.alpha_second_pass.colormask))
 		{
 			config.alpha_second_pass.ps.no_color1 = config.blend_multi_pass.no_color1;
 			config.alpha_second_pass.ps.blend_hw = config.blend_multi_pass.blend_hw;
