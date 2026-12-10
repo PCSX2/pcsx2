@@ -45,9 +45,16 @@
 #define MAT_GET(MAT, X, Y) MAT[Y][X]
 #define frac(X) fract(X)
 #define lerp mix
-#define splat2(X) (X).xx
-#define splat3(X) (X).xxx
-#define splat4(X) (X).xxxx
+// TEMP/AI GENERATED: Use constructors instead of scalar swizzles for old GL drivers. Needs proper testing.
+vec2 splat2(float x) { return vec2(x); }
+vec3 splat3(float x) { return vec3(x); }
+vec4 splat4(float x) { return vec4(x); }
+ivec2 splat2(int x) { return ivec2(x); }
+ivec3 splat3(int x) { return ivec3(x); }
+ivec4 splat4(int x) { return ivec4(x); }
+uvec2 splat2(uint x) { return uvec2(x); }
+uvec3 splat3(uint x) { return uvec3(x); }
+uvec4 splat4(uint x) { return uvec4(x); }
 #define IN_PARAM(TYPE, NAME) TYPE NAME
 #define IN_OUT_PARAM(TYPE, NAME) inout TYPE NAME
 #define IS_NAN_OR_INF_4(X) bool4(int4(isinf(X)) | int4(isnan(X)))
@@ -463,7 +470,7 @@ float read_primid(uvec2 pos)
 #if PS_DATE == 3
 	return texelFetch(PrimMinTexture, int2(pos), 0).r;
 #else
-	return 0;
+	return 0.0f;
 #endif
 }
 
@@ -495,11 +502,11 @@ PSInputGeneric ps_in = PSInputGeneric(
 	vec4(0, 0, 0, 0), // t
 	vec4(0, 0, 0, 0), // ti
 	vec4(0, 0, 0, 0), // c
-	0,                // inv_cov
+	0.0f,             // inv_cov
 	0u                // interior
 );
 vec4 current_color = vec4(0, 0, 0, 0);
-float current_depth = 0;
+float current_depth = 0.0f;
 uint prim_id = 0u;
 bool color_discarded = false;
 bool depth_discarded = false;
@@ -510,7 +517,10 @@ bool depth_discarded = false;
 void main()
 {
 	ps_in = GetPSInput();
-	prim_id = uint(gl_PrimitiveID);
+	// TEMP/AI GENERATED: Only read gl_PrimitiveID when needed (old Intel drivers). Needs proper testing.
+	#if NEED_PRIMID
+		prim_id = uint(gl_PrimitiveID);
+	#endif
 
 	ivec2 coord = ivec2(ps_in.p.xy);
 
