@@ -214,7 +214,7 @@ private:
 		QueryState pipeline_statistics_query = QueryState::None;
 	};
 
-	void LoadAgilitySDK();
+	void LoadAgilitySDK(bool& debug_layer_version_mismatch);
 
 	bool CreateDevice(u32& vendor_id);
 	HRESULT CheckFeatureSupport(D3D12_FEATURE feature, void* data, UINT size) const;
