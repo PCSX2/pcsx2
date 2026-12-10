@@ -70253,7 +70253,7 @@ SLUS-20993:
     nativeScaling: 1 # Fixes lighting positioning.
     autoFlush: 1 # Aligns ghosting.
 SLUS-20994:
-  name: "Full Metal Alchemist and The Broken Angel"
+  name: "Fullmetal Alchemist and the Broken Angel"
   region: "NTSC-U"
   compat: 5
 SLUS-20995:
@@ -71307,7 +71307,7 @@ SLUS-21165:
     nativeScaling: 1 # Fixes depth blur intensity.
     textureInsideRT: 1 # Fixes on screen garbage.
 SLUS-21166:
-  name: "Full Metal Alchemist 2 - Curse of the Crimson Elixir"
+  name: "Fullmetal Alchemist 2 - Curse of the Crimson Elixir"
   region: "NTSC-U"
   compat: 5
 SLUS-21168:
