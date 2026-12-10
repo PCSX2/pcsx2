@@ -116,27 +116,48 @@ void Vulkan::LogVulkanResult(const char* func_name, VkResult res, const char* ms
 }
 
 void Vulkan::RenderPassBuilder::SetColorFeedbackBarrier(
-	VkPipelineStageFlags src_stage, VkAccessFlags src_access,
-	VkPipelineStageFlags dst_stage, VkAccessFlags dst_access,
+	VkPipelineStageFlags2 src_stage, VkAccessFlags2 src_access,
+	VkPipelineStageFlags2 dst_stage, VkAccessFlags2 dst_access,
 	VkDependencyFlags dependency)
 {
-	m_feedback_barriers.color_src_stage = src_stage;
-	m_feedback_barriers.color_src_access = src_access;
-	m_feedback_barriers.color_dst_stage = dst_stage;
-	m_feedback_barriers.color_dst_access = dst_access;
+	m_feedback_barriers.color_barrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER_2, nullptr, src_stage, src_access, dst_stage, dst_access};
 	m_feedback_barriers.color_dependency = dependency;
 }
 
 void Vulkan::RenderPassBuilder::SetDepthFeedbackBarrier(
-	VkPipelineStageFlags src_stage, VkAccessFlags src_access,
-	VkPipelineStageFlags dst_stage, VkAccessFlags dst_access,
+	VkPipelineStageFlags2 src_stage, VkAccessFlags2 src_access,
+	VkPipelineStageFlags2 dst_stage, VkAccessFlags2 dst_access,
 	VkDependencyFlags dependency)
 {
-	m_feedback_barriers.depth_src_stage = src_stage;
-	m_feedback_barriers.depth_src_access = src_access;
-	m_feedback_barriers.depth_dst_stage = dst_stage;
-	m_feedback_barriers.depth_dst_access = dst_access;
+	m_feedback_barriers.depth_barrier = {VK_STRUCTURE_TYPE_MEMORY_BARRIER_2, nullptr, src_stage, src_access, dst_stage, dst_access};
 	m_feedback_barriers.depth_dependency = dependency;
+}
+
+void Vulkan::RenderPassBuilder::AddAttachment(
+	VkImageLayout layout, VkFormat format, VkAttachmentLoadOp load_op, VkAttachmentStoreOp store_op,
+	VkAttachmentLoadOp stencil_load_op, VkAttachmentStoreOp stencil_store_op, VkImageAspectFlags aspect,
+	bool feedback_loop, bool input_reference, bool subpass_self_dependency,
+	VkAttachmentReference2& reference, const VkMemoryBarrier2& barrier, VkDependencyFlags dependency)
+{
+	pxAssert(m_num_attachments < std::size(m_attachments));
+
+	m_attachments[m_num_attachments] = {VK_STRUCTURE_TYPE_ATTACHMENT_DESCRIPTION_2, nullptr, 0, format,
+		VK_SAMPLE_COUNT_1_BIT, load_op, store_op, stencil_load_op, stencil_store_op, layout, layout};
+
+	reference = {VK_STRUCTURE_TYPE_ATTACHMENT_REFERENCE_2, nullptr, m_num_attachments++, layout, aspect};
+
+	if (feedback_loop)
+	{
+		if (input_reference)
+			m_input_reference[m_num_subpass_inputs++] = reference;
+
+		if (subpass_self_dependency)
+		{
+			pxAssert(barrier.sType == VK_STRUCTURE_TYPE_MEMORY_BARRIER_2);
+			m_subpass_dependency[m_num_subpass_dependencies++] = {
+				VK_STRUCTURE_TYPE_SUBPASS_DEPENDENCY_2, &barrier, 0, 0, 0, 0, 0, 0, dependency, 0};
+		}
+	}
 }
 
 void Vulkan::RenderPassBuilder::AddColorAttachment(
@@ -144,44 +165,9 @@ void Vulkan::RenderPassBuilder::AddColorAttachment(
 	bool feedback_loop, bool input_reference, bool subpass_self_dependency)
 {
 	pxAssert(m_num_color_attachments < MAX_COLOR_ATTACHMENTS);
-
-	m_attachments[m_num_attachments].flags = 0;
-	m_attachments[m_num_attachments].format = format;
-	m_attachments[m_num_attachments].samples = VK_SAMPLE_COUNT_1_BIT;
-	m_attachments[m_num_attachments].loadOp = load_op;
-	m_attachments[m_num_attachments].storeOp = store_op;
-	m_attachments[m_num_attachments].stencilLoadOp = VK_ATTACHMENT_LOAD_OP_DONT_CARE;
-	m_attachments[m_num_attachments].stencilStoreOp = VK_ATTACHMENT_STORE_OP_DONT_CARE;
-	m_attachments[m_num_attachments].initialLayout = layout;
-	m_attachments[m_num_attachments].finalLayout = layout;
-
-	m_color_reference[m_num_color_attachments].attachment = m_num_attachments;
-	m_color_reference[m_num_color_attachments].layout = layout;
-	m_num_color_attachments++;
-
-	if (feedback_loop)
-	{
-		if (input_reference)
-		{
-			m_input_reference[m_num_subpass_inputs].attachment = m_num_attachments;
-			m_input_reference[m_num_subpass_inputs].layout = layout;
-			m_num_subpass_inputs++;
-		}
-
-		if (subpass_self_dependency)
-		{
-			m_subpass_dependency[m_num_subpass_dependencies].srcSubpass = 0;
-			m_subpass_dependency[m_num_subpass_dependencies].dstSubpass = 0;
-			m_subpass_dependency[m_num_subpass_dependencies].srcStageMask = m_feedback_barriers.color_src_stage;
-			m_subpass_dependency[m_num_subpass_dependencies].dstStageMask = m_feedback_barriers.color_dst_stage;
-			m_subpass_dependency[m_num_subpass_dependencies].srcAccessMask = m_feedback_barriers.color_src_access;
-			m_subpass_dependency[m_num_subpass_dependencies].dstAccessMask = m_feedback_barriers.color_dst_access;
-			m_subpass_dependency[m_num_subpass_dependencies].dependencyFlags = m_feedback_barriers.color_dependency;
-			m_num_subpass_dependencies++;
-		}
-	}
-
-	m_num_attachments++;
+	AddAttachment(layout, format, load_op, store_op, VK_ATTACHMENT_LOAD_OP_DONT_CARE, VK_ATTACHMENT_STORE_OP_DONT_CARE,
+		VK_IMAGE_ASPECT_COLOR_BIT, feedback_loop, input_reference, subpass_self_dependency,
+		m_color_reference[m_num_color_attachments++], m_feedback_barriers.color_barrier, m_feedback_barriers.color_dependency);
 }
 
 void Vulkan::RenderPassBuilder::AddDepthStencilAttachment(
@@ -189,46 +175,11 @@ void Vulkan::RenderPassBuilder::AddDepthStencilAttachment(
 	VkAttachmentLoadOp stencil_load_op, VkAttachmentStoreOp stencil_store_op,
 	bool feedback_loop, bool input_reference, bool subpass_self_dependency)
 {
-	pxAssert(m_num_attachments < std::size(m_attachments));
-
-	m_attachments[m_num_attachments].flags = 0;
-	m_attachments[m_num_attachments].format = depth_format;
-	m_attachments[m_num_attachments].samples = VK_SAMPLE_COUNT_1_BIT;
-	m_attachments[m_num_attachments].loadOp = depth_load_op;
-	m_attachments[m_num_attachments].storeOp = depth_store_op;
-	m_attachments[m_num_attachments].stencilLoadOp = stencil_load_op;
-	m_attachments[m_num_attachments].stencilStoreOp = stencil_store_op;
-	m_attachments[m_num_attachments].initialLayout = layout;
-	m_attachments[m_num_attachments].finalLayout = layout;
-
 	pxAssert(!m_has_depth_attachment);
-	m_depth_reference.attachment = m_num_attachments;
-	m_depth_reference.layout = layout;
+	AddAttachment(layout, depth_format, depth_load_op, depth_store_op, stencil_load_op, stencil_store_op,
+		VK_IMAGE_ASPECT_DEPTH_BIT, feedback_loop, input_reference, subpass_self_dependency,
+		m_depth_reference, m_feedback_barriers.depth_barrier, m_feedback_barriers.depth_dependency);
 	m_has_depth_attachment = true;
-
-	if (feedback_loop)
-	{
-		if (input_reference)
-		{
-			m_input_reference[m_num_subpass_inputs].attachment = m_num_attachments;
-			m_input_reference[m_num_subpass_inputs].layout = layout;
-			m_num_subpass_inputs++;
-		}
-
-		if (subpass_self_dependency)
-		{
-			m_subpass_dependency[m_num_subpass_dependencies].srcSubpass = 0;
-			m_subpass_dependency[m_num_subpass_dependencies].dstSubpass = 0;
-			m_subpass_dependency[m_num_subpass_dependencies].srcStageMask = m_feedback_barriers.depth_src_stage;
-			m_subpass_dependency[m_num_subpass_dependencies].dstStageMask = m_feedback_barriers.depth_dst_stage;
-			m_subpass_dependency[m_num_subpass_dependencies].srcAccessMask = m_feedback_barriers.depth_src_access;
-			m_subpass_dependency[m_num_subpass_dependencies].dstAccessMask = m_feedback_barriers.depth_dst_access;
-			m_subpass_dependency[m_num_subpass_dependencies].dependencyFlags = m_feedback_barriers.depth_dependency;
-			m_num_subpass_dependencies++;
-		}
-	}
-
-	m_num_attachments++;
 }
 
 void Vulkan::RenderPassBuilder::AddSubpassFlags(VkSubpassDescriptionFlags subpass_flags)
@@ -238,7 +189,7 @@ void Vulkan::RenderPassBuilder::AddSubpassFlags(VkSubpassDescriptionFlags subpas
 
 VkRenderPass Vulkan::RenderPassBuilder::Create(VkDevice device)
 {
-	VkSubpassDescription subpass = {};
+	VkSubpassDescription2 subpass = {VK_STRUCTURE_TYPE_SUBPASS_DESCRIPTION_2};
 	subpass.flags = m_subpass_flags;
 	subpass.pipelineBindPoint = VK_PIPELINE_BIND_POINT_GRAPHICS;
 	subpass.inputAttachmentCount = m_num_subpass_inputs;
@@ -247,7 +198,7 @@ VkRenderPass Vulkan::RenderPassBuilder::Create(VkDevice device)
 	subpass.pColorAttachments = m_color_reference.data();
 	subpass.pDepthStencilAttachment = m_has_depth_attachment ? &m_depth_reference : nullptr;
 
-	VkRenderPassCreateInfo pass_info = {VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};
+	VkRenderPassCreateInfo2 pass_info = {VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO_2};
 	pass_info.attachmentCount = m_num_attachments;
 	pass_info.pAttachments = m_attachments.data();
 	pass_info.subpassCount = 1u;
@@ -255,11 +206,11 @@ VkRenderPass Vulkan::RenderPassBuilder::Create(VkDevice device)
 	pass_info.dependencyCount = m_num_subpass_dependencies;
 	pass_info.pDependencies = m_subpass_dependency.data();
 
-	VkRenderPass pass;
-	const VkResult res = vkCreateRenderPass(device, &pass_info, nullptr, &pass);
+	VkRenderPass pass = VK_NULL_HANDLE;
+	const VkResult res = vkCreateRenderPass2KHR(device, &pass_info, nullptr, &pass);
 	if (res != VK_SUCCESS)
 	{
-		LOG_VULKAN_ERROR(res, "vkCreateRenderPass() failed: ");
+		LOG_VULKAN_ERROR(res, "vkCreateRenderPass2KHR() failed: ");
 	}
 
 	return pass;
