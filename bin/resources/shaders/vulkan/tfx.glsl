@@ -708,7 +708,7 @@ layout(set = 1, binding = 1) uniform texture2D Palette;
 layout(set = 1, binding = 4) uniform texture2D PrimMinTexture;
 #endif
 
-#if ZWRITE && !PS_FEEDBACK_LOOP_IS_NEEDED_DEPTH
+#if ZWRITE && !PS_FEEDBACK_LOOP_IS_NEEDED_DEPTH && PS_HAS_CONSERVATIVE_DEPTH
 layout(depth_less) out float gl_FragDepth;
 #endif
 

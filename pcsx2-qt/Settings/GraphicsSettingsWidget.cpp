@@ -243,6 +243,11 @@ GraphicsSettingsWidget::GraphicsSettingsWidget(SettingsWindow* settings_dialog, 
 	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_advanced.spinCPUDuringReadbacks, "EmuCore/GS", "HWSpinCPUForReadbacks", false);
 	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_advanced.spinGPUDuringReadbacks, "EmuCore/GS", "HWSpinGPUForReadbacks", false);
 	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_advanced.rovBarriersVK, "EmuCore/GS", "HWROVBarriersVK", false);
+	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_advanced.disableShaderDepthWrite, "EmuCore/GS", "DisableShaderDepthWrite", false);
+	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_advanced.disableDualSourceBlend, "EmuCore/GS", "DisableDualSourceBlend", false);
+	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_advanced.disableConservativeDepth, "EmuCore/GS", "DisableConservativeDepth", false);
+	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_advanced.disableBarriers, "EmuCore/GS", "DisableBarriers", false);
+	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_advanced.disableTestAndSampleDepth, "EmuCore/GS", "DisableTestAndSampleDepth", false);
 	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_advanced.texturePreloading, "EmuCore/GS", "texture_preloading", static_cast<int>(TexturePreloadingLevel::Off));
 	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_advanced.depthFeedback, "EmuCore/GS", "DepthFeedbackMode", static_cast<int>(GSDepthFeedbackMode::Auto));
 

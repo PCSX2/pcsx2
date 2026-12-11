@@ -124,6 +124,41 @@
           </property>
          </widget>
         </item>
+        <item row="4" column="0">
+         <widget class="QCheckBox" name="disableShaderDepthWrite">
+          <property name="text">
+           <string>Disable Shader Depth Write</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QCheckBox" name="disableDualSourceBlend">
+          <property name="text">
+           <string>Disable Dual Source Blend</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="0">
+         <widget class="QCheckBox" name="disableConservativeDepth">
+          <property name="text">
+           <string>Disable Conservative Depth</string>
+          </property>
+         </widget>
+        </item>
+        <item row="5" column="1">
+         <widget class="QCheckBox" name="disableBarriers">
+          <property name="text">
+           <string>Disable Barriers</string>
+          </property>
+         </widget>
+        </item>
+        <item row="6" column="0">
+         <widget class="QCheckBox" name="disableTestAndSampleDepth">
+          <property name="text">
+           <string>Disable Test and Sample Depth</string>
+          </property>
+         </widget>
+        </item>
         <item row="3" column="1">
          <widget class="QCheckBox" name="disableMailboxPresentation">
           <property name="text">
