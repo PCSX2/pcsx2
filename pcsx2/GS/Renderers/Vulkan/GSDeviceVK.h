@@ -47,6 +47,7 @@ public:
 		bool vk_khr_driver_properties : 1;
 		bool vk_khr_shader_non_semantic_info : 1;
 		bool vk_khr_synchronization2 : 1;
+		bool vk_khr_create_renderpass2 : 1;
 		bool vk_ext_attachment_feedback_loop_layout : 1;
 		bool vk_ext_fragment_shader_interlock : 1;
 	};
@@ -82,6 +83,9 @@ public:
 
 	/// Returns true if running on an AMD GPU.
 	__fi bool IsDeviceAMD() const { return (m_device_properties.vendorID == 0x1002); }
+
+	/// Returns true if running on an Intel GPU.
+	__fi bool IsDeviceIntel() const { return (m_device_properties.vendorID == 0x8086); }
 
 	// Creates a simple render pass.
 	VkRenderPass GetRenderPass(
@@ -654,8 +658,8 @@ public:
 	void UploadHWDrawVerticesAndIndices(GSHWDrawConfig& config);
 	VkImageLayout GetFeedbackLoopLayout() const;
 	VkDependencyFlags GetFeedbackBarrierDependencyFlags(bool by_region) const;
-	VkAccessFlags2 GetFeedbackLoopInputAccessFlags() const;
-	void FeedbackBarrier(GSTextureVK* rt, GSTextureVK* ds, bool by_region);
+	VkAccessFlags2 GetFeedbackLoopInputAccessFlags(bool in_render_pass = true) const;
+	void FeedbackBarrier(GSTextureVK* rt, GSTextureVK* ds, bool in_render_pass);
 	void SendHWDraw(const GSHWDrawConfig& config, GSTextureVK* draw_rt, GSTextureVK* draw_ds,
 		bool one_barrier, bool full_barrier);
 

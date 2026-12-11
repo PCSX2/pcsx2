@@ -69,7 +69,13 @@ namespace ReplaceVK
 	static VkAccessFlags TranslateAccessFlags(VkAccessFlags2 flags2)
 	{
 		VkAccessFlags flags = static_cast<VkAccessFlags>(flags2);
-		assert(!(flags2 & ~static_cast<VkAccessFlags2>(VK_ACCESS_FLAG_BITS_MAX_ENUM)));
+		static constexpr VkAccessFlags2 shader_read = VK_ACCESS_2_SHADER_SAMPLED_READ_BIT | VK_ACCESS_2_SHADER_STORAGE_READ_BIT;
+		static constexpr VkAccessFlags2 shader_write = VK_ACCESS_2_SHADER_STORAGE_WRITE_BIT;
+		if (flags2 & shader_read)
+			flags |= VK_ACCESS_SHADER_READ_BIT;
+		if (flags2 & shader_write)
+			flags |= VK_ACCESS_SHADER_WRITE_BIT;
+		assert(!(flags2 & ~(shader_read | shader_write) & ~static_cast<VkAccessFlags2>(VK_ACCESS_FLAG_BITS_MAX_ENUM)));
 		return flags;
 	}
 
@@ -112,6 +118,91 @@ namespace ReplaceVK
 			vkCmdPipelineBarrier(commandBuffer, TranslateStageFlags(barrier2.srcStageMask), TranslateStageFlags(barrier2.dstStageMask),
 			                     dependencyFlags, 0, nullptr, 0, nullptr, 1, &barrier);
 		}
+	}
+
+	static VkResult VKAPI_CALL CreateRenderPass2(VkDevice device, const VkRenderPassCreateInfo2* pCreateInfo,
+		const VkAllocationCallbacks* pAllocator, VkRenderPass* pRenderPass)
+	{
+		assert(!pCreateInfo->pNext && !pCreateInfo->correlatedViewMaskCount);
+
+		std::vector<VkAttachmentDescription> attachments;
+		attachments.reserve(pCreateInfo->attachmentCount);
+		for (const VkAttachmentDescription2& a : std::span(pCreateInfo->pAttachments, pCreateInfo->attachmentCount))
+		{
+			assert(!a.pNext);
+			attachments.push_back({a.flags, a.format, a.samples, a.loadOp, a.storeOp,
+				a.stencilLoadOp, a.stencilStoreOp, a.initialLayout, a.finalLayout});
+		}
+
+		u32 total_refs = 0;
+		for (const VkSubpassDescription2& s : std::span(pCreateInfo->pSubpasses, pCreateInfo->subpassCount))
+		{
+			assert(!s.pNext && !s.viewMask);
+			total_refs += s.inputAttachmentCount + s.colorAttachmentCount +
+			              (s.pResolveAttachments ? s.colorAttachmentCount : 0) + (s.pDepthStencilAttachment ? 1 : 0);
+		}
+
+		std::vector<VkAttachmentReference> references;
+		references.reserve(total_refs);
+		auto PushRefs = [&references](const VkAttachmentReference2* src, u32 count) -> const VkAttachmentReference* {
+			if (!src || !count)
+				return nullptr;
+			const VkAttachmentReference* dst = references.data() + references.size();
+			for (u32 i = 0; i < count; i++)
+			{
+				assert(!src[i].pNext);
+				references.push_back({src[i].attachment, src[i].layout});
+			}
+			return dst;
+		};
+
+		std::vector<VkSubpassDescription> subpasses;
+		subpasses.reserve(pCreateInfo->subpassCount);
+		for (const VkSubpassDescription2& s : std::span(pCreateInfo->pSubpasses, pCreateInfo->subpassCount))
+		{
+			subpasses.push_back({s.flags, s.pipelineBindPoint,
+				s.inputAttachmentCount, PushRefs(s.pInputAttachments, s.inputAttachmentCount),
+				s.colorAttachmentCount, PushRefs(s.pColorAttachments, s.colorAttachmentCount),
+				PushRefs(s.pResolveAttachments, s.colorAttachmentCount),
+				PushRefs(s.pDepthStencilAttachment, 1),
+				s.preserveAttachmentCount, s.pPreserveAttachments});
+		}
+
+		std::vector<VkSubpassDependency> dependencies;
+		dependencies.reserve(pCreateInfo->dependencyCount);
+		for (const VkSubpassDependency2& d : std::span(pCreateInfo->pDependencies, pCreateInfo->dependencyCount))
+		{
+			assert(!d.viewOffset);
+			VkSubpassDependency& dep = dependencies.emplace_back();
+			dep.srcSubpass = d.srcSubpass;
+			dep.dstSubpass = d.dstSubpass;
+			dep.dependencyFlags = d.dependencyFlags;
+			if (const VkMemoryBarrier2* barrier2 = static_cast<const VkMemoryBarrier2*>(d.pNext))
+			{
+				assert(barrier2->sType == VK_STRUCTURE_TYPE_MEMORY_BARRIER_2 && !barrier2->pNext);
+				dep.srcStageMask = TranslateStageFlags(barrier2->srcStageMask);
+				dep.dstStageMask = TranslateStageFlags(barrier2->dstStageMask);
+				dep.srcAccessMask = TranslateAccessFlags(barrier2->srcAccessMask);
+				dep.dstAccessMask = TranslateAccessFlags(barrier2->dstAccessMask);
+			}
+			else
+			{
+				dep.srcStageMask = d.srcStageMask;
+				dep.dstStageMask = d.dstStageMask;
+				dep.srcAccessMask = d.srcAccessMask;
+				dep.dstAccessMask = d.dstAccessMask;
+			}
+		}
+
+		VkRenderPassCreateInfo info = {VK_STRUCTURE_TYPE_RENDER_PASS_CREATE_INFO};
+		info.flags = pCreateInfo->flags;
+		info.attachmentCount = static_cast<u32>(attachments.size());
+		info.pAttachments = attachments.data();
+		info.subpassCount = static_cast<u32>(subpasses.size());
+		info.pSubpasses = subpasses.data();
+		info.dependencyCount = static_cast<u32>(dependencies.size());
+		info.pDependencies = dependencies.data();
+		return vkCreateRenderPass(device, &info, pAllocator, pRenderPass);
 	}
 } // namespace ReplaceVK
 
@@ -484,6 +575,7 @@ bool GSDeviceVK::SelectDeviceExtensions(ExtensionList* extension_list, bool enab
 	m_optional_extensions.vk_ext_calibrated_timestamps =
 		SupportsExtension(VK_EXT_CALIBRATED_TIMESTAMPS_EXTENSION_NAME, false);
 	m_optional_extensions.vk_khr_synchronization2 = SupportsExtension(VK_KHR_SYNCHRONIZATION_2_EXTENSION_NAME, false);
+	m_optional_extensions.vk_khr_create_renderpass2 = SupportsExtension(VK_KHR_CREATE_RENDERPASS_2_EXTENSION_NAME, false);
 
 	if (m_optional_extensions.vk_swapchain_maintenance1)
 	{
@@ -720,6 +812,7 @@ bool GSDeviceVK::CreateDevice(VkSurfaceKHR surface, bool enable_validation_layer
 	// With the device created, we can fill the remaining entry points.
 	if (!Vulkan::LoadVulkanDeviceFunctions(m_device))
 		return false;
+	m_optional_extensions.vk_khr_create_renderpass2 &= (vkCreateRenderPass2KHR != nullptr);
 
 	// Grab the graphics and present queues.
 	vkGetDeviceQueue(m_device, m_graphics_queue_family_index, 0, &m_graphics_queue);
@@ -752,6 +845,10 @@ bool GSDeviceVK::CreateDevice(VkSurfaceKHR surface, bool enable_validation_layer
 	if (!m_optional_extensions.vk_khr_synchronization2)
 	{
 		vkCmdPipelineBarrier2KHR = ReplaceVK::CmdPipelineBarrier2;
+	}
+	if (!m_optional_extensions.vk_khr_create_renderpass2 || !m_optional_extensions.vk_khr_synchronization2)
+	{
+		vkCreateRenderPass2KHR = ReplaceVK::CreateRenderPass2;
 	}
 
 	if (m_spinning_supported)
@@ -885,6 +982,8 @@ bool GSDeviceVK::ProcessDeviceExtensions()
 		m_optional_extensions.vk_ext_full_screen_exclusive ? "supported" : "NOT supported");
 	Console.WriteLn("VK_KHR_synchronization2 is %s",
 		m_optional_extensions.vk_khr_synchronization2 ? "supported" : "NOT supported");
+	Console.WriteLn("VK_KHR_create_renderpass2 is %s",
+		m_optional_extensions.vk_khr_create_renderpass2 ? "supported" : "NOT supported");
 	Console.WriteLn(
 		"VK_EXT_provoking_vertex is %s", m_optional_extensions.vk_ext_provoking_vertex ? "supported" : "NOT supported");
 	Console.WriteLn("VK_EXT_line_rasterization is %s",
@@ -1747,7 +1846,7 @@ VkRenderPass GSDeviceVK::CreateCachedRenderPass(RenderPassCacheKey key)
 	{
 		rpb.SetColorFeedbackBarrier(
 			s_color_feedback_src_stage, s_color_feedback_src_access,
-			VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT, static_cast<VkAccessFlags>(GetFeedbackLoopInputAccessFlags()),
+			VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT, GetFeedbackLoopInputAccessFlags(),
 			feedback_dependency);
 		if (m_features.framebuffer_fetch)
 			rpb.AddSubpassFlags(VK_SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_COLOR_ACCESS_BIT_EXT);
@@ -1757,7 +1856,7 @@ VkRenderPass GSDeviceVK::CreateCachedRenderPass(RenderPassCacheKey key)
 	{
 		rpb.SetDepthFeedbackBarrier(
 			s_depth_feedback_src_stage, s_depth_feedback_src_access,
-			VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT, static_cast<VkAccessFlags>(GetFeedbackLoopInputAccessFlags()),
+			VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT, GetFeedbackLoopInputAccessFlags(),
 			feedback_dependency);
 		if (m_features.framebuffer_fetch_depth())
 			rpb.AddSubpassFlags(VK_SUBPASS_DESCRIPTION_RASTERIZATION_ORDER_ATTACHMENT_DEPTH_ACCESS_BIT_EXT);
@@ -6833,16 +6932,22 @@ VkDependencyFlags GSDeviceVK::GetFeedbackBarrierDependencyFlags(bool by_region) 
 	return flags;
 }
 
-VkAccessFlags2 GSDeviceVK::GetFeedbackLoopInputAccessFlags() const
+VkAccessFlags2 GSDeviceVK::GetFeedbackLoopInputAccessFlags(bool in_render_pass) const
 {
-	return UseFeedbackLoopLayout() ? VK_ACCESS_2_SHADER_READ_BIT : VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT;
+	if (IsDeviceIntel())
+		return UseFeedbackLoopLayout() ? VK_ACCESS_2_SHADER_READ_BIT : VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT;
+	if (in_render_pass && !UseFeedbackLoopLayout())
+		return VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT;
+	if (!in_render_pass || (m_optional_extensions.vk_khr_create_renderpass2 && m_optional_extensions.vk_khr_synchronization2))
+		return VK_ACCESS_2_SHADER_SAMPLED_READ_BIT;
+	return VK_ACCESS_2_SHADER_READ_BIT;
 }
 
-void GSDeviceVK::FeedbackBarrier(GSTextureVK* rt, GSTextureVK* ds, bool by_region)
+void GSDeviceVK::FeedbackBarrier(GSTextureVK* rt, GSTextureVK* ds, bool in_render_pass)
 {
 	VkImageMemoryBarrier2 barrier_template = {VK_STRUCTURE_TYPE_IMAGE_MEMORY_BARRIER_2};
 	barrier_template.dstStageMask = VK_PIPELINE_STAGE_2_FRAGMENT_SHADER_BIT;
-	barrier_template.dstAccessMask = GetFeedbackLoopInputAccessFlags();
+	barrier_template.dstAccessMask = GetFeedbackLoopInputAccessFlags(in_render_pass);
 	barrier_template.oldLayout = GetFeedbackLoopLayout();
 	barrier_template.newLayout = GetFeedbackLoopLayout();
 	barrier_template.subresourceRange.levelCount = 1;
@@ -6879,7 +6984,7 @@ void GSDeviceVK::FeedbackBarrier(GSTextureVK* rt, GSTextureVK* ds, bool by_regio
 	}
 
 	VkDependencyInfo dependency = {VK_STRUCTURE_TYPE_DEPENDENCY_INFO};
-	dependency.dependencyFlags = GetFeedbackBarrierDependencyFlags(by_region);
+	dependency.dependencyFlags = GetFeedbackBarrierDependencyFlags(in_render_pass);
 	dependency.imageMemoryBarrierCount = num_barriers;
 	dependency.pImageMemoryBarriers = barriers.data();
 

@@ -137,7 +137,8 @@ static VkAccessFlags2 GetAccessFlags(GSTextureVK::Layout layout, bool color)
 			flags = VK_ACCESS_2_COLOR_ATTACHMENT_READ_BIT | VK_ACCESS_2_COLOR_ATTACHMENT_WRITE_BIT;
 		else
 			flags = VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_READ_BIT | VK_ACCESS_2_DEPTH_STENCIL_ATTACHMENT_WRITE_BIT;
-		return flags | GSDeviceVK::GetInstance()->GetFeedbackLoopInputAccessFlags();
+		return flags | GSDeviceVK::GetInstance()->GetFeedbackLoopInputAccessFlags(false) |
+		       (GSDeviceVK::GetInstance()->UseFeedbackLoopLayout() ? 0 : VK_ACCESS_2_INPUT_ATTACHMENT_READ_BIT);
 	}
 	else
 	{
