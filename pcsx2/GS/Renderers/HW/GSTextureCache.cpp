@@ -8127,6 +8127,12 @@ void GSTextureCache::Target::RearrangeTarget(u32 new_bw, bool recycle)
 		const int new_y_size = ((new_valid.w + page_masks.y) & ~page_masks.y);
 		const GSVector2i new_scaled_size = {new_x_size * static_cast<int>(m_scale), new_y_size * static_cast<int>(m_scale)};
 
+		if (new_scaled_size.x > g_gs_device->GetMaxTextureSize() || new_scaled_size.y > g_gs_device->GetMaxTextureSize())
+		{
+			DbgCon.Warning("Rearrange would exceed device texture size limit of %d in one or more directions, aborting", g_gs_device->GetMaxTextureSize());
+			return;
+		}
+
 		GSTexture* tex = g_gs_device->CreateCompatible(m_texture, new_scaled_size, false);
 
 		if (!tex)
