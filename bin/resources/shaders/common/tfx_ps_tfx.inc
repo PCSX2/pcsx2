@@ -3,6 +3,9 @@
 
 PS_STATIC float4 tfx(float4 T, float4 C)
 {
+#if TFX_STUB_TFX
+	return float4(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	float4 C_out;
 	float4 FxT = trunc((C * T) / 128.f);
 	__IF__ (PS_TFX == 0)
@@ -27,4 +30,5 @@ PS_STATIC float4 tfx(float4 T, float4 C)
 	__ENDIF__
 
 	return C_out;
+#endif
 }

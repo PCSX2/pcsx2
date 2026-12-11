@@ -3,6 +3,9 @@
 
 PS_STATIC float4 ps_color()
 {
+#if TFX_STUB_COLOR
+	return float4(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	float2 st, st_int;
 	__IF__ (PS_FST == 0)
 	{
@@ -64,4 +67,5 @@ PS_STATIC float4 ps_color()
 	fog(C, ps_in.t.z);
 
 	return C;
+#endif
 }

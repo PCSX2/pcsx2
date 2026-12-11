@@ -5,6 +5,25 @@
 	ERROR: Exactly one of PCSX2_VULKAN or PCSX2_OPENGL should be defined.
 #endif
 
+// TEMP/AI GENERATED: Debug stub switches for narrowing down GL driver crashes.
+// Set a switch to 1 to replace every function body in that file with a dummy return.
+// Rendering will be wrong; this is only for finding which code crashes the driver.
+// Shaders are read from resources/shaders at runtime unless BAKE_SHADERS_IN_CPP is on,
+// so these can be edited without rebuilding. Disable the shader cache while testing.
+#define TFX_STUB_SAMPLE_AF  0 // tfx_ps_sample_af.inc: software anisotropic filtering
+#define TFX_STUB_FETCH      0 // tfx_ps_fetch.inc: channel shuffle fetches
+#define TFX_STUB_SAMPLE     0 // tfx_ps_sample.inc: texture/palette/depth sampling
+#define TFX_STUB_TFX        0 // tfx_ps_tfx.inc: texture function
+#define TFX_STUB_ATST       0 // tfx_ps_atst.inc: alpha test
+#define TFX_STUB_FOG        0 // tfx_ps_fog.inc: fog
+#define TFX_STUB_COLOR      0 // tfx_ps_color.inc: ps_color()
+#define TFX_STUB_POST       0 // tfx_ps_post.inc: fbmask, dither, clamp/wrap, alpha correct
+#define TFX_STUB_BLEND      0 // tfx_ps_blend.inc: software/hardware blend
+#define TFX_STUB_SHUFFLE    0 // tfx_ps_main.inc: ps_shuffle()
+#define TFX_STUB_PS_MAIN    0 // tfx_ps_main.inc: ps_main_impl() (stubs out the whole common PS)
+#define TFX_STUB_VS         0 // tfx_vs.inc: vs_main_impl(), load_vertex(), load_index()
+#define TFX_STUB_VS_EXPAND  0 // tfx_vs.inc: vertex expand (points/lines/sprites/AA1)
+
 /// Start helper macros for shared shader code
 
 #define PCSX2_GLSL

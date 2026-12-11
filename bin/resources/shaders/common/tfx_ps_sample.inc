@@ -3,16 +3,23 @@
 
 PS_STATIC float manual_lod(float uv_w)
 {
+#if TFX_STUB_SAMPLE
+	return 0.0f;
+#else
 	float K = cb.lod_params.x;
 	float L = cb.lod_params.y;
 	float bias = cb.lod_params.z;
 	float max_lod = cb.lod_params.w;
 	float gs_lod = K - log2(abs(uv_w)) * L;
 	return min(gs_lod, max_lod) - bias;
+#endif
 }
 
 PS_STATIC float4 sample_c(float2 uv)
 {
+#if TFX_STUB_SAMPLE
+	return float4(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	__IF__ (PS_TEX_IS_FB != 0)
 		return current_color;
 	__ENDIF__
@@ -57,15 +64,23 @@ PS_STATIC float4 sample_c(float2 uv)
 	__ELSE__
 		return sample_tex_lod(uv, 0);
 	__ENDIF__
+#endif
 }
 
 PS_STATIC float4 sample_p_norm(float u)
 {
+#if TFX_STUB_SAMPLE
+	return float4(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	return sample_p(uint(u * 255.5f));
+#endif
 }
 
 PS_STATIC float4 clamp_wrap_uv(float4 uv)
 {
+#if TFX_STUB_SAMPLE
+	return float4(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	float4 tex_size = cb.wh.xyxy;
 
 	__IF__ (PS_WMS == PS_WMT)
@@ -150,20 +165,28 @@ PS_STATIC float4 clamp_wrap_uv(float4 uv)
 	__ENDIF__
 
 	return uv;
+#endif
 }
 
 PS_STATIC float4x4 sample_4c(float4 uv)
 {
+#if TFX_STUB_SAMPLE
+	return float4x4(float4(0.0f, 0.0f, 0.0f, 0.0f), float4(0.0f, 0.0f, 0.0f, 0.0f), float4(0.0f, 0.0f, 0.0f, 0.0f), float4(0.0f, 0.0f, 0.0f, 0.0f));
+#else
 	return float4x4(
 		sample_c(uv.xy),
 		sample_c(uv.zy),
 		sample_c(uv.xw),
 		sample_c(uv.zw)
 	);
+#endif
 }
 
 PS_STATIC uint4 sample_4_index(float4 uv)
 {
+#if TFX_STUB_SAMPLE
+	return uint4(0u, 0u, 0u, 0u);
+#else
 	float4 c;
 
 	// Either GS will send a texture that contains a single alpha channel
@@ -196,20 +219,28 @@ PS_STATIC uint4 sample_4_index(float4 uv)
 	__ENDIF__
 
 	return i;
+#endif
 }
 
 PS_STATIC float4x4 sample_4p(uint4 u)
 {
+#if TFX_STUB_SAMPLE
+	return float4x4(float4(0.0f, 0.0f, 0.0f, 0.0f), float4(0.0f, 0.0f, 0.0f, 0.0f), float4(0.0f, 0.0f, 0.0f, 0.0f), float4(0.0f, 0.0f, 0.0f, 0.0f));
+#else
 	return float4x4(
 		sample_p(u.x),
 		sample_p(u.y),
 		sample_p(u.z),
 		sample_p(u.w)
 	);
+#endif
 }
 
 PS_STATIC float4 sample_color(float2 st)
 {
+#if TFX_STUB_SAMPLE
+	return float4(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	__IF__ (PS_TCOFFSETHACK != 0)
 		st += cb.tc_offset;
 	__ENDIF__
@@ -277,10 +308,14 @@ PS_STATIC float4 sample_color(float2 st)
 	// interpolation could be slightly below the correct one.
 	
 	return trunc(t * 255.f + 0.05f);
+#endif
 }
 
 PS_STATIC ushort2 clamp_wrap_uv_depth(ushort2 uv)
 {
+#if TFX_STUB_SAMPLE
+	return ushort2(0u, 0u);
+#else
 	ushort2 uv_out = uv;
 	// Keep the full precision
 	// It allow to multiply the ScalingFactor before the 1/16 coeff
@@ -312,10 +347,14 @@ PS_STATIC ushort2 clamp_wrap_uv_depth(ushort2 uv)
 	__ENDIF__
 
 	return uv_out;
+#endif
 }
 
 PS_STATIC float4 sample_depth(float2 st)
 {
+#if TFX_STUB_SAMPLE
+	return float4(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	float2 uv_f = float2(clamp_wrap_uv_depth(ushort2(st))) * splat2(cb.scale_factor.x);
 
 	__IF__ (PS_REGION_RECT != 0)
@@ -375,4 +414,5 @@ PS_STATIC float4 sample_depth(float2 st)
 	__ENDIF__
 
 	return t;
+#endif
 }

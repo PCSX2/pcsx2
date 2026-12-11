@@ -5,6 +5,8 @@
 
 PS_STATIC void ps_blend(IN_OUT_PARAM(float4, Color), IN_OUT_PARAM(float4, As_rgba))
 {
+#if TFX_STUB_BLEND
+#else
 	float As = As_rgba.a;
 	
 	__IF__ (SW_BLEND)
@@ -170,6 +172,7 @@ PS_STATIC void ps_blend(IN_OUT_PARAM(float4, Color), IN_OUT_PARAM(float4, As_rgb
 		__ENDIF__
 	}
 	__ENDIF__
+#endif
 }
 
 #undef PICK3

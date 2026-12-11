@@ -8,6 +8,8 @@
 
 PS_STATIC void ps_shuffle(IN_OUT_PARAM(float4, C))
 {
+#if TFX_STUB_SHUFFLE
+#else
 	__IF__ (PS_SHUFFLE != 0)
 	{
 		__IF__ ((PS_SHUFFLE_SAME == 0) && (PS_READ16_SRC == 0) && !(PS_PROCESS_BA == SHUFFLE_READWRITE && PS_PROCESS_RG == SHUFFLE_READWRITE))
@@ -69,10 +71,18 @@ PS_STATIC void ps_shuffle(IN_OUT_PARAM(float4, C))
 		__ENDIF__
 	}
 	__ENDIF__
+#endif
 }
 
 PS_STATIC PSOutputGeneric ps_main_impl()
 {
+#if TFX_STUB_PS_MAIN
+	PSOutputGeneric stub_out;
+	stub_out.c0 = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.c1 = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.depth = 0.0f;
+	return stub_out;
+#else
 	PSOutputGeneric psout;
 	psout.c0 = splat4(0.0f);
 	psout.c1 = splat4(0.0f);
@@ -241,4 +251,5 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 	psout.depth = input_z;
 
 	return psout;
+#endif
 }

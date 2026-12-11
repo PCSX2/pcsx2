@@ -3,6 +3,9 @@
 
 PS_STATIC float4 sample_c_af(float2 uv, float uv_w)
 {
+#if TFX_STUB_SAMPLE_AF
+	return float4(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	// HW sampler will reject bad UVs, match that here.
 	uv = any(IS_NAN_OR_INF_4(float4(uv, 0, 0))) ? splat2(0.0f) : uv;
 
@@ -127,4 +130,5 @@ PS_STATIC float4 sample_c_af(float2 uv, float uv_w)
 		colour = num / aniso_ratio;
 	}
 	return colour;
+#endif
 }

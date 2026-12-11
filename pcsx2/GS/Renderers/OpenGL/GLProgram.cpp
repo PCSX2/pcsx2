@@ -35,8 +35,32 @@ GLProgram::~GLProgram()
 	Destroy();
 }
 
+// TEMP/AI GENERATED: Write the shader source and current stage to the logs folder before
+// handing it to the driver, so the input is on disk if the driver crashes. Needs proper testing.
+static void DebugDumpShaderStage(const char* stage)
+{
+	std::ofstream ofs(Path::Combine(EmuFolders::Logs, "pcsx2_last_shader_stage.txt"),
+		std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
+	if (ofs.is_open())
+		ofs << stage << "\n";
+}
+
+static void DebugDumpShaderSource(GLenum type, const std::string_view source)
+{
+	const char* name = (type == GL_VERTEX_SHADER) ? "pcsx2_last_vertex_shader.txt" : "pcsx2_last_fragment_shader.txt";
+	{
+		std::ofstream ofs(Path::Combine(EmuFolders::Logs, name),
+			std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
+		if (ofs.is_open())
+			ofs.write(source.data(), source.size());
+	}
+	DebugDumpShaderStage((type == GL_VERTEX_SHADER) ? "compiling vertex shader" : "compiling fragment shader");
+}
+
 GLuint GLProgram::CompileShader(GLenum type, const std::string_view source)
 {
+	DebugDumpShaderSource(type, source);
+
 	GLuint id = glCreateShader(type);
 
 	std::array<const GLchar*, 1> sources = {{source.data()}};
@@ -214,7 +238,9 @@ void GLProgram::BindFragDataIndexed(GLuint color_number /*= 0*/, const char* nam
 
 bool GLProgram::Link()
 {
+	DebugDumpShaderStage("linking program");
 	glLinkProgram(m_program_id);
+	DebugDumpShaderStage("link returned");
 
 	if (m_vertex_shader_id != 0)
 		glDeleteShader(m_vertex_shader_id);

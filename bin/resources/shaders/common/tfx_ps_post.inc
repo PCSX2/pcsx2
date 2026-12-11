@@ -3,6 +3,8 @@
 
 PS_STATIC void ps_fbmask(IN_OUT_PARAM(float4, C))
 {
+#if TFX_STUB_POST
+#else
 	__IF__ (PS_FBMASK != 0)
 	{
 		float multi_rgb = (PS_COLCLIP_HW != 0) ? 65535.f : 255.f;
@@ -13,10 +15,13 @@ PS_STATIC void ps_fbmask(IN_OUT_PARAM(float4, C))
 		C = float4((uint4(int4(C)) & ~cb.fbmask) | (uint4(RT) & cb.fbmask));
 	}
 	__ENDIF__
+#endif
 }
 
 PS_STATIC void ps_dither(IN_OUT_PARAM(float4, C), float As)
 {
+#if TFX_STUB_POST
+#else
 	__IF__ (PS_DITHER == 0 || PS_DITHER == 3)
 		return;
 	__ENDIF__
@@ -42,10 +47,13 @@ PS_STATIC void ps_dither(IN_OUT_PARAM(float4, C), float As)
 	__ELSE__
 		C.rgb += value;
 	__ENDIF__
+#endif
 }
 
 PS_STATIC void ps_color_clamp_wrap(IN_OUT_PARAM(float4, C))
 {
+#if TFX_STUB_POST
+#else
 	// When dithering the bottom 3 bits become meaningless and cause lines in the picture
 	// so we need to limit the color depth on dithered items
 	__IF__ (SW_BLEND || (PS_DITHER > 0 && PS_DITHER < 3) || PS_FBMASK != 0)
@@ -75,10 +83,13 @@ PS_STATIC void ps_color_clamp_wrap(IN_OUT_PARAM(float4, C))
 	__ELIF__ (PS_DST_FMT == FMT_16 && PS_DITHER != 3 && PS_BLEND_MIX == 0 && PS_BLEND_HW == 0)
 		C.rgb = float3(short3(C.rgb) & short(0xF8));
 	__ENDIF__
+#endif
 }
 
 PS_STATIC void ps_alpha_correct(IN_OUT_PARAM(float4, C))
 {
+#if TFX_STUB_POST
+#else
 	__IF__ (PS_DST_FMT == FMT_16)
 	{
 		float A_one = 128.f;
@@ -90,4 +101,5 @@ PS_STATIC void ps_alpha_correct(IN_OUT_PARAM(float4, C))
 			C.a += 128.f;
 	}
 	__ENDIF__
+#endif
 }

@@ -3,6 +3,9 @@
 
 PS_STATIC bool atst(float4 C)
 {
+#if TFX_STUB_ATST
+	return true;
+#else
 	float a = C.a;
 
 	__IF__ (PS_ATST == PS_ATST_NONE)
@@ -26,4 +29,5 @@ PS_STATIC bool atst(float4 C)
 	__ENDIF__
 
 	return true;
+#endif
 }

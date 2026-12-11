@@ -5,6 +5,9 @@
 // Non-Metal backends can only define buffers with u32 elements, but PCSX2 indices are u16.
 uint load_index(uint i)
 {
+#if TFX_STUB_VS
+	return 0u;
+#else
 	#if VS_NEEDS_EXPAND
 		i += BaseIndex;
 		// i is even => load lower 16 bits; i odd => load upper 16 bits.
@@ -14,10 +17,22 @@ uint load_index(uint i)
 		// Don't reference the index buffer unless we really need to.
 		return 0u;
 	#endif
+#endif
 }
 
 VSInput load_vertex(uint index)
 {
+#if TFX_STUB_VS
+	VSInput stub_in;
+	stub_in.st = float2(0.0f, 0.0f);
+	stub_in.c = uint4(0u, 0u, 0u, 0u);
+	stub_in.q = 0.0f;
+	stub_in.p = uint2(0u, 0u);
+	stub_in.z = 0u;
+	stub_in.uv = uint2(0u, 0u);
+	stub_in.f = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	return stub_in;
+#else
 	VSInput vert;
 	#if VS_NEEDS_EXPAND
 		VSRawVertex raw = VS_LOAD_VERTEX(BaseVertex + index);
@@ -39,21 +54,36 @@ VSInput load_vertex(uint index)
 		vert.f = splat4(0.0f);
 	#endif
 	return vert;
+#endif
 }
 #endif
 
 static void vs_broken_shader_depth(IN_OUT_PARAM(VSOutputGeneric, vout))
 {
+#if TFX_STUB_VS
+#else
 	// Apple GPUs use slightly different algorithms to calculate the Z they send to the shader vs the Z they use in hardware.
 	// This breaks a lot of things (the most common is conservative depth rejecting pixels that should have depth equal to current depth but now don't).
 	// Work around by always routing depth through the shader, and never using hardware depth values.
 	// To allow us to continue to use [[depth(less)]] optimizations, add a bit in the VS and subtract it off in the FS,
 	// so that "equal" depth doesn't ever fail a hardware depth test.
 	vout.p.z += EXP2_NEG_32;
+#endif
 }
 
 VSOutputGeneric vs_main_impl(IN_PARAM(VSInput, v))
 {
+#if TFX_STUB_VS
+	VSOutputGeneric stub_out;
+	stub_out.p = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.t = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.ti = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.c = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.inv_cov = 0.0f;
+	stub_out.interior = 0u;
+	stub_out.point_size = 0.0f;
+	return stub_out;
+#else
 	VSOutputGeneric vout;
 	// Clamp to max depth, GS doesn't wrap
 	uint z = min(v.z, cb.max_depth_vs);
@@ -103,21 +133,30 @@ VSOutputGeneric vs_main_impl(IN_PARAM(VSInput, v))
 	vout.interior = 0u;
 
 	return vout;
+#endif
 }
 
 // Convert XY from NDC to GS pixel coordinates (i.e. 1.0 = 1 GS pixel).
 float2 get_xy_unscaled(float2 xy)
 {
+#if TFX_STUB_VS_EXPAND
+	return float2(0.0f, 0.0f);
+#else
 	return round(xy / cb.vertex_scale) / 16.0f;
+#endif
 }
 
 // Get the XY deltas in GS pixel coordinates, using first vertex as the origin.
 float2x2 get_xy_deltas_unscaled(IN_PARAM(VSOutputGeneric, v0), IN_PARAM(VSOutputGeneric, v1), IN_PARAM(VSOutputGeneric, v2))
 {
+#if TFX_STUB_VS_EXPAND
+	return float2x2(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	float2 xy0 = get_xy_unscaled(v0.p.xy);
 	float2 xy1 = get_xy_unscaled(v1.p.xy);
 	float2 xy2 = get_xy_unscaled(v2.p.xy);
 	return float2x2(xy1 - xy0, xy2 - xy0);
+#endif
 }
 
 // Get the AA1 outward expand direction to the edge formed by the first two vertices.
@@ -126,6 +165,9 @@ float2x2 get_xy_deltas_unscaled(IN_PARAM(VSOutputGeneric, v0), IN_PARAM(VSOutput
 // expand on on the side towards the outside of the triangle.
 float2 get_aa1_triangle_expand_dir(IN_PARAM(VSOutputGeneric, v0), IN_PARAM(VSOutputGeneric, v1), IN_PARAM(VSOutputGeneric, v2))
 {
+#if TFX_STUB_VS_EXPAND
+	return float2(0.0f, 0.0f);
+#else
 	float2x2 xy_deltas = get_xy_deltas_unscaled(v0, v1, v2);
 	float2 line_delta = xy_deltas[0];
 	float2 line_opposite = xy_deltas[1];
@@ -140,12 +182,17 @@ float2 get_aa1_triangle_expand_dir(IN_PARAM(VSOutputGeneric, v0), IN_PARAM(VSOut
 	}
 
 	return line_expand;
+#endif
 }
 
 // This works for GLSL, HLSL, MSL in spite of different row/column ordering.
 static float2x2 get_inverse(IN_PARAM(float2x2, mat), float det)
 {
+#if TFX_STUB_VS_EXPAND
+	return float2x2(0.0f, 0.0f, 0.0f, 0.0f);
+#else
 	return float2x2(mat[1][1], -mat[0][1], -mat[1][0], mat[0][0]) * (1 / det);
+#endif
 }
 
 // Extrapolate triangle attributes from the first vertex along the given direction.
@@ -153,6 +200,8 @@ static float2x2 get_inverse(IN_PARAM(float2x2, mat), float det)
 void extrapolate_aa1_triangle_edge(IN_OUT_PARAM(VSOutputGeneric, v0), IN_PARAM(VSOutputGeneric, v1), IN_PARAM(VSOutputGeneric, v2),
 	IN_PARAM(float2x2, dp_mat), float2 dp)
 {
+#if TFX_STUB_VS_EXPAND
+#else
 	// Get texture deltas
 	float2x2 dt;
 	__IF__ (VS_FST != 0)
@@ -219,25 +268,61 @@ void extrapolate_aa1_triangle_edge(IN_OUT_PARAM(VSOutputGeneric, v0), IN_PARAM(V
 	v0.p.z += dot(dz, weights); // Extrapolate depth
 
 	v0.t.z += dot(df, weights); // Extrapolate fog
+#endif
 }
 
 VSOutputGeneric vs_expand_none_impl(uint vid)
 {
+#if TFX_STUB_VS_EXPAND
+	VSOutputGeneric stub_out;
+	stub_out.p = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.t = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.ti = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.c = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.inv_cov = 0.0f;
+	stub_out.interior = 0u;
+	stub_out.point_size = 0.0f;
+	return stub_out;
+#else
 	return vs_main_impl(load_vertex(vid));
+#endif
 }
 
 VSOutputGeneric vs_expand_point_impl(uint vid)
 {
+#if TFX_STUB_VS_EXPAND
+	VSOutputGeneric stub_out;
+	stub_out.p = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.t = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.ti = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.c = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.inv_cov = 0.0f;
+	stub_out.interior = 0u;
+	stub_out.point_size = 0.0f;
+	return stub_out;
+#else
 	VSOutputGeneric vout = vs_main_impl(load_vertex(vid));
 	if ((vid & 1u) != 0u)
 		vout.p.x += cb.point_size.x;
 	if ((vid & 2u) != 0u)
 		vout.p.y += cb.point_size.y;
 	return vout;
+#endif
 }
 
 VSOutputGeneric vs_expand_line_impl(uint vid)
 {
+#if TFX_STUB_VS_EXPAND
+	VSOutputGeneric stub_out;
+	stub_out.p = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.t = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.ti = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.c = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.inv_cov = 0.0f;
+	stub_out.interior = 0u;
+	stub_out.point_size = 0.0f;
+	return stub_out;
+#else
 	uint vid_base = vid >> 2;
 	bool is_bottom = (vid & 2u) != 0u;
 	bool is_right = (vid & 1u) != 0u;
@@ -267,10 +352,22 @@ VSOutputGeneric vs_expand_line_impl(uint vid)
 	// So we don't have to do anything for !IIP
 
 	return vout;
+#endif
 }
 
 VSOutputGeneric vs_expand_sprite_impl(uint vid)
 {
+#if TFX_STUB_VS_EXPAND
+	VSOutputGeneric stub_out;
+	stub_out.p = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.t = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.ti = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.c = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.inv_cov = 0.0f;
+	stub_out.interior = 0u;
+	stub_out.point_size = 0.0f;
+	return stub_out;
+#else
 	uint vid_base = vid >> 1;
 	bool is_bottom = (vid & 2u) != 0u;
 	bool is_right = (vid & 1u) != 0u;
@@ -297,10 +394,22 @@ VSOutputGeneric vs_expand_sprite_impl(uint vid)
 	}
 
 	return vout;
+#endif
 }
 
 VSOutputGeneric vs_expand_triangle_aa1_impl(uint vid)
 {
+#if TFX_STUB_VS_EXPAND
+	VSOutputGeneric stub_out;
+	stub_out.p = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.t = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.ti = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.c = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.inv_cov = 0.0f;
+	stub_out.interior = 0u;
+	stub_out.point_size = 0.0f;
+	return stub_out;
+#else
 	// Triangles with AA1 are expanded as follows:
 	// - Vertices 0-2: Interior of triangle (1 triangle).
 	// - Vertices 3-8: First edge expanded (2 triangles).
@@ -396,10 +505,22 @@ VSOutputGeneric vs_expand_triangle_aa1_impl(uint vid)
 	}
 
 	return vout;
+#endif
 }
 
 VSOutputGeneric vs_expand_impl(uint vid)
 {
+#if TFX_STUB_VS_EXPAND
+	VSOutputGeneric stub_out;
+	stub_out.p = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.t = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.ti = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.c = float4(0.0f, 0.0f, 0.0f, 0.0f);
+	stub_out.inv_cov = 0.0f;
+	stub_out.interior = 0u;
+	stub_out.point_size = 0.0f;
+	return stub_out;
+#else
 	__IF__ (VS_EXPAND_TYPE == VS_EXPAND_NONE)
 		return vs_expand_none_impl(vid);
 	__ENDIF__
@@ -419,4 +540,5 @@ VSOutputGeneric vs_expand_impl(uint vid)
 	__IF__ (VS_EXPAND_TYPE == VS_EXPAND_TRIANGLE_AA1)
 		return vs_expand_triangle_aa1_impl(vid);
 	__ENDIF__
+#endif
 }

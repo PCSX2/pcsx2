@@ -1,6 +1,47 @@
 // SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
 // SPDX-License-Identifier: GPL-3.0+
 
+// TEMP/AI GENERATED: Debug stub switches (see vulkan_opengl/tfx.glsl). Default off for all backends.
+#ifndef TFX_STUB_SAMPLE_AF
+	#define TFX_STUB_SAMPLE_AF 0
+#endif
+#ifndef TFX_STUB_FETCH
+	#define TFX_STUB_FETCH 0
+#endif
+#ifndef TFX_STUB_SAMPLE
+	#define TFX_STUB_SAMPLE 0
+#endif
+#ifndef TFX_STUB_TFX
+	#define TFX_STUB_TFX 0
+#endif
+#ifndef TFX_STUB_ATST
+	#define TFX_STUB_ATST 0
+#endif
+#ifndef TFX_STUB_FOG
+	#define TFX_STUB_FOG 0
+#endif
+#ifndef TFX_STUB_COLOR
+	#define TFX_STUB_COLOR 0
+#endif
+#ifndef TFX_STUB_POST
+	#define TFX_STUB_POST 0
+#endif
+#ifndef TFX_STUB_BLEND
+	#define TFX_STUB_BLEND 0
+#endif
+#ifndef TFX_STUB_SHUFFLE
+	#define TFX_STUB_SHUFFLE 0
+#endif
+#ifndef TFX_STUB_PS_MAIN
+	#define TFX_STUB_PS_MAIN 0
+#endif
+#ifndef TFX_STUB_VS
+	#define TFX_STUB_VS 0
+#endif
+#ifndef TFX_STUB_VS_EXPAND
+	#define TFX_STUB_VS_EXPAND 0
+#endif
+
 // Allows certain branches to be made either either dynamic or static.
 #define __IF__(...)   if (__VA_ARGS__) {
 #define __ELIF__(...) } else if (__VA_ARGS__) {
