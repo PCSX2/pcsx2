@@ -1,6 +1,11 @@
 // SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
 // SPDX-License-Identifier: GPL-3.0+
 
+// TEMP/AI GENERATED: Allow backends to override how a full discard is done. Needs proper testing.
+#ifndef PS_DISCARD_ALL
+	#define PS_DISCARD_ALL() discard_all()
+#endif
+
 PS_STATIC void ps_shuffle(IN_OUT_PARAM(float4, C))
 {
 	__IF__ (PS_SHUFFLE != 0)
@@ -87,11 +92,11 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 	{
 		__IF__ (PS_ZTST == ZTST_GEQUAL)
 			if (input_z < current_depth)
-				discard_all();
+				PS_DISCARD_ALL();
 		__ENDIF__
 		__IF__ (PS_ZTST == ZTST_GREATER)
 			if (input_z <= current_depth)
-				discard_all();
+				PS_DISCARD_ALL();
 		__ENDIF__
 	}
 	__ENDIF__
@@ -99,7 +104,7 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 	__IF__ ((PS_SCANMSK & 2) != 0)
 	{
 		if ((uint(ps_in.p.y) & 1u) == (uint(PS_SCANMSK) & 1u))
-			discard_all();
+			PS_DISCARD_ALL();
 	}
 	__ENDIF__
 
@@ -112,7 +117,7 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 			((uint(PS_DATE) & 3u) == 1u ? (rt_a > 0.5) : (rt_a < 0.5));
 
 		if (bad)
-			discard_all();
+			PS_DISCARD_ALL();
 	}
 	__ENDIF__
 
@@ -122,7 +127,7 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 		// Note prim_id == stencil_ceil will be the primitive that will update
 		// the bad alpha value so we must keep it.
 		if (float(prim_id) > stencil_ceil)
-			discard_all();
+			PS_DISCARD_ALL();
 	}
 	__ENDIF__
 
@@ -149,7 +154,7 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 	__IF__ (PS_AFAIL == AFAIL_KEEP)
 	{
 		if (!atst_pass)
-			discard_all();
+			PS_DISCARD_ALL();
 	}
 	__ENDIF__
 

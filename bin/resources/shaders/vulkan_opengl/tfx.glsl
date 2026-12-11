@@ -497,19 +497,20 @@ PSInputGeneric GetPSInput()
 }
 
 // Pixel shader global state
-PSInputGeneric ps_in = PSInputGeneric(
-	vec4(0, 0, 0, 0), // p
-	vec4(0, 0, 0, 0), // t
-	vec4(0, 0, 0, 0), // ti
-	vec4(0, 0, 0, 0), // c
-	0.0f,             // inv_cov
-	0u                // interior
-);
+// TEMP/AI GENERATED: No initializer for the global struct (old GL drivers); main() sets it first. Needs proper testing.
+PSInputGeneric ps_in;
 vec4 current_color = vec4(0, 0, 0, 0);
 float current_depth = 0.0f;
 uint prim_id = 0u;
 bool color_discarded = false;
 bool depth_discarded = false;
+
+#if PCSX2_OPENGL
+	// TEMP/AI GENERATED: Do the actual discard in main() instead of a helper function (old GL drivers).
+	// ps_main_impl() returns early and main() discards. Needs proper testing.
+	bool ps_discard_all = false;
+	#define PS_DISCARD_ALL() { ps_discard_all = true; return psout; }
+#endif
 
 // Include the common PS implementation code
 #include "tfx_ps.inc"
@@ -533,6 +534,11 @@ void main()
 	current_color = RtLoad(coord);
 
 	PSOutputGeneric psout = ps_main_impl();
+
+	#if PCSX2_OPENGL
+		if (ps_discard_all)
+			discard;
+	#endif
 
 	#if PS_RETURN_COLOR
 		o_col0 = psout.c0;

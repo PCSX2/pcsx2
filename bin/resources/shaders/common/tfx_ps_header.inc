@@ -4,14 +4,17 @@
 #ifndef __METAL_VERSION__
 
 // Utils
+// TEMP/AI GENERATED: OpenGL defines the texture helpers before this header and does
+// not use discard_all(), so skip redeclaring them there (old GL drivers). Needs proper testing.
+#if !defined(PCSX2_OPENGL)
 PS_STATIC void discard_all();
-PS_STATIC void discard_color(IN_OUT_PARAM(float4, color));
-PS_STATIC void discard_depth(IN_OUT_PARAM(float, depth));
 PS_STATIC float4 sample_tex_lod(float2 uv, float lod);
 PS_STATIC float4 sample_tex(float2 uv);
-PS_STATIC float4 read_tex(uint2 pos, uint lod);
 PS_STATIC float4 read_tex(uint2 pos);
 PS_STATIC uint2 get_tex_dims();
+#endif
+PS_STATIC void discard_color(IN_OUT_PARAM(float4, color));
+PS_STATIC void discard_depth(IN_OUT_PARAM(float, depth));
 
 // Sample anisotropic filtering
 PS_STATIC float4 sample_c_af(float2 uv, float uv_w);
@@ -30,7 +33,9 @@ PS_STATIC float4 fetch_gXbY();
 // Sampling
 PS_STATIC float manual_lod(float uv_w);
 PS_STATIC float4 sample_c(float2 uv);
+#if !defined(PCSX2_OPENGL)
 PS_STATIC float4 sample_p(uint idx);
+#endif
 PS_STATIC float4 sample_p_norm(float u);
 PS_STATIC float4 clamp_wrap_uv(float4 uv);
 PS_STATIC float4x4 sample_4c(float4 uv);
