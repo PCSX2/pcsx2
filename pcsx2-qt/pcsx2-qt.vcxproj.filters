@@ -98,6 +98,15 @@
     <ClCompile Include="GameList\GameListModel.cpp">
       <Filter>GameList</Filter>
     </ClCompile>
+    <ClCompile Include="SaveStateManager\SaveStateDetailsWidget.cpp">
+      <Filter>SaveStateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="SaveStateManager\SaveStateManagerWindow.cpp">
+      <Filter>SaveStateManager</Filter>
+    </ClCompile>
+    <ClCompile Include="SaveStateManager\SaveStatesWidget.cpp">
+      <Filter>SaveStateManager</Filter>
+    </ClCompile>
     <ClCompile Include="Settings\ControllerSettingsWindow.cpp">
       <Filter>Settings</Filter>
     </ClCompile>
@@ -358,6 +367,18 @@
     </QtMoc>
     <QtMoc Include="GameList\GameListRefreshThread.h">
       <Filter>GameList</Filter>
+    </QtMoc>
+    <QtMoc Include="SaveStateManager\SaveStateDetailsWidget.h">
+      <Filter>SaveStateManager</Filter>
+    </QtMoc>
+    <QtMoc Include="SaveStateManager\SaveStateManagerWindow.h">
+      <Filter>SaveStateManager</Filter>
+    </QtMoc>
+    <QtMoc Include="SaveStateManager\SaveStateModel.h">
+      <Filter>SaveStateManager</Filter>
+    </QtMoc>
+    <QtMoc Include="SaveStateManager\SaveStatesWidget.h">
+      <Filter>SaveStateManager</Filter>
     </QtMoc>
     <QtMoc Include="Settings\ControllerSettingsWindow.h">
       <Filter>Settings</Filter>
@@ -808,6 +829,9 @@
     </QtUi>
     <QtUi Include="Debugger\ModuleView.ui">
       <Filter>Debugger</Filter>
+    </QtUi>
+    <QtUi Include="SaveStateManager\SaveStateManagerWindow.ui">
+      <Filter>SaveStateManager</Filter>
     </QtUi>
   </ItemGroup>
   <ItemGroup>
