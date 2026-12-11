@@ -351,7 +351,7 @@ void RSQRT_S() {
 	}
 	else
 	{
-		_FdValf_ = fpuDouble( _FsValUl_ ) / sqrt( fabs( fpuDouble( _FtValUl_ ) ) );
+		_FdValf_ = fpuDouble( _FsValUl_ ) / sqrtf( fabs( fpuDouble( _FtValUl_ ) ) );
 	}
 
 	if (checkOverflow( _FdValUl_, 0)) return;
@@ -367,7 +367,7 @@ void SQRT_S() {
 	if ( ( _FtValUl_ & 0x7F800000 ) == 0 ) // If Ft = +/-0
 		_FdValUl_ = 0; // result is 0
 	else
-		_FdValf_ = sqrt( fabs( fpuDouble( _FtValUl_ ) ) );
+		_FdValf_ = sqrtf( fabs( fpuDouble( _FtValUl_ ) ) );
 }
 
 void SUB_S() {
