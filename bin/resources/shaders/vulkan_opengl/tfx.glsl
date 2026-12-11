@@ -497,8 +497,15 @@ PSInputGeneric GetPSInput()
 }
 
 // Pixel shader global state
-// TEMP/AI GENERATED: No initializer for the global struct (old GL drivers); main() sets it first. Needs proper testing.
-PSInputGeneric ps_in;
+// TEMP/AI GENERATED: Initializer restored (Mesa warns about ps_in being used uninitialized without it). Needs proper testing.
+PSInputGeneric ps_in = PSInputGeneric(
+	vec4(0.0f), // p
+	vec4(0.0f), // t
+	vec4(0.0f), // ti
+	vec4(0.0f), // c
+	0.0f,       // inv_cov
+	0u          // interior
+);
 vec4 current_color = vec4(0, 0, 0, 0);
 float current_depth = 0.0f;
 uint prim_id = 0u;
