@@ -291,6 +291,7 @@ private:
 	void FinishSplitClear();
 
 	bool NeedsBlending();
+	bool IsSpriteDirectCopy();
 	bool IsRTWritten();
 	bool IsDepthAlwaysPassing();
 	bool IsUsingCsInBlend();
@@ -306,6 +307,7 @@ private:
 
 	bool m_process_texture = false;
 	bool m_downscale_source = false;
+	bool m_source_draw_overlap = false;
 
 	TextureShuffleInfo m_texture_shuffle;
 

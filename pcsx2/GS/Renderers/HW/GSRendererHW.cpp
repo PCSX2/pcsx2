@@ -2152,6 +2152,65 @@ bool GSRendererHW::NeedsBlending()
 	return PRIM->ABE && !FBMASK_skip;
 }
 
+bool GSRendererHW::IsSpriteDirectCopy()
+{
+	if (m_vt.m_primclass != GS_SPRITE_CLASS || m_prim_overlap == PRIM_OVERLAP_YES)
+		return false;
+
+	GSVertex* v = &m_vertex->buff[0];
+	GSIndexBuff& idx_buff = *m_index;
+	const GSVector2i ofxy = GSVector2i(m_context->XYOFFSET.OFX, m_context->XYOFFSET.OFY);
+
+	if (PRIM->FST)
+	{
+		for (u32 i = 0; i < idx_buff.tail; i += 2)
+		{
+			const u32 index_first = idx_buff.buff[i];
+			const u32 index_last = idx_buff.buff[i + 1];
+
+			// if the draw is ahead of the read, it's going to be a problem.
+			if ((static_cast<int>(v[index_first].U >> 4) - (static_cast<int>(v[index_first].XYZ.X) - ofxy.x) / 16) < 0)
+				return false;
+			if ((static_cast<int>(v[index_last].U >> 4) - (static_cast<int>(v[index_last].XYZ.X) - ofxy.x) / 16) < 0)
+				return false;
+			if ((static_cast<int>(v[index_first].V >> 4) - (static_cast<int>(v[index_first].XYZ.Y) - ofxy.y) / 16) < 0)
+				return false;
+			if ((static_cast<int>(v[index_last].V >> 4) - (static_cast<int>(v[index_last].XYZ.Y) - ofxy.y) / 16) < 0)
+				return false;
+		}
+	}
+	else
+	{
+		for (u32 i = 0; i < idx_buff.tail; i += 2)
+		{
+			const u32 index_first = idx_buff.buff[i];
+			const u32 index_last = idx_buff.buff[i + 1];
+
+			const int first_u = static_cast<int>((v[index_first].ST.S / v[index_last].RGBAQ.Q) * (1 << m_cached_ctx.TEX0.TW));
+
+			if ((first_u - (static_cast<int>(v[index_first].XYZ.X) - ofxy.x) / 16) < 0)
+				return false;
+
+			const int second_u = static_cast<int>((v[index_last].ST.S / v[index_last].RGBAQ.Q) * (1 << m_cached_ctx.TEX0.TW));
+
+			if ((second_u - (static_cast<int>(v[index_last].XYZ.X) - ofxy.x) / 16) < 0)
+				return false;
+
+			const int first_v = static_cast<int>((v[index_first].ST.T / v[index_last].RGBAQ.Q) * (1 << m_cached_ctx.TEX0.TH));
+
+			if ((first_v - (static_cast<int>(v[index_first].XYZ.Y) - ofxy.y) / 16) < 0)
+				return false;
+
+			const int second_v = static_cast<int>((v[index_last].ST.T / v[index_last].RGBAQ.Q) * (1 << m_cached_ctx.TEX0.TH));
+
+			if ((second_v - (static_cast<int>(v[index_last].XYZ.Y) - ofxy.y) / 16) < 0)
+				return false;
+		}
+	}
+
+	return true;
+}
+
 bool GSRendererHW::IsRTWritten()
 {
 	const GIFRegTEST TEST = m_cached_ctx.TEST;
@@ -3386,6 +3445,10 @@ void GSRendererHW::Draw()
 	TextureMinMaxResult tmm;
 	bool possible_shuffle = false;
 	bool draw_uses_target = false;
+	m_source_draw_overlap = false;
+	bool req_color = true;
+	bool req_alpha = true;
+
 	// Disable texture mapping if the blend is black and using alpha from vertex.
 	if (m_process_texture)
 	{
@@ -3585,8 +3648,8 @@ void GSRendererHW::Draw()
 		const bool texture_function_alpha = m_cached_ctx.TEX0.TFX != TFX_MODULATE || (color_mask & 0xF000);
 		const bool color_used = (is_possible_channel_shuffle && channel_shuffle_targets != ChannelFetch_ALPHA) || (!is_possible_channel_shuffle && ((texture_function_color && (!PRIM->ABE || (NeedsBlending() && IsUsingCsInBlend())) && ((m_cached_ctx.FRAME.FBMSK & (fm_mask & 0x00FFFFFF)) != (fm_mask & 0x00FFFFFF))) || need_aem_color));
 		const bool alpha_used = (is_possible_channel_shuffle && channel_shuffle_targets == ChannelFetch_ALPHA) || (!is_possible_channel_shuffle && (m_context->TEX0.TCC && texture_function_alpha) && ((NeedsBlending() && IsUsingAsInBlend()) || (m_cached_ctx.TEST.ATE && m_cached_ctx.TEST.ATST > ATST_ALWAYS) || (m_cached_ctx.FRAME.FBMSK & (fm_mask & 0xFF000000)) != (fm_mask & 0xFF000000)));
-		const bool req_color = (GSUtil::GetChannelMask(m_context->TEX0.PSM) & 0x7) && color_used;
-		const bool req_alpha = (GSUtil::GetChannelMask(m_context->TEX0.PSM) == 0x8 && (color_used || alpha_used)) || ((GSUtil::GetChannelMask(m_context->TEX0.PSM) & 0x8) && alpha_used);
+		req_color = (GSUtil::GetChannelMask(m_context->TEX0.PSM) & 0x7) && color_used;
+		req_alpha = (GSUtil::GetChannelMask(m_context->TEX0.PSM) == 0x8 && (color_used || alpha_used)) || ((GSUtil::GetChannelMask(m_context->TEX0.PSM) & 0x8) && alpha_used);
 
 		// TODO: Be able to send an alpha of 1.0 (blended with vertex alpha maybe?) so we can avoid sending the texture, since we don't always need it.
 		// Example games: Evolution Snowboarding, Final Fantasy Dirge of Cerberus, Red Dead Revolver, Stuntman, Tony Hawk's Underground 2, Ultimate Spider-Man.
@@ -4483,6 +4546,12 @@ void GSRendererHW::Draw()
 
 		if (rt)
 		{
+			if (src && src->m_from_target && src->m_target_direct && src->m_from_target == rt)
+			{
+				if (IsRTWritten() && ((req_color == true && (m_cached_ctx.FRAME.FBMSK & 0xFFFFFF) != 0xFFFFFF) || (req_alpha && (GSUtil::GetChannelMask(m_cached_ctx.FRAME.PSM) & 0x8) != 0 && (m_cached_ctx.FRAME.FBMSK & 0xFF00000) != 0xFF00000)))
+					m_source_draw_overlap = true;
+			}
+
 			if (m_texture_shuffle)
 			{
 				if (IsSplitTextureShuffle(rt->m_TEX0, rt->m_valid))
@@ -4496,6 +4565,12 @@ void GSRendererHW::Draw()
 					return;
 				}
 			}
+		}
+
+		if (ds && (src && src->m_from_target && src->m_target_direct && src->m_from_target == ds) && !m_cached_ctx.ZBUF.ZMSK)
+		{
+			if (m_cached_ctx.DepthWrite() && (req_color == true || (req_alpha && GSUtil::GetChannelMask(m_cached_ctx.ZBUF.PSM) & 0x8) != 0))
+				m_source_draw_overlap = true;
 		}
 
 		if ((src->m_target || (m_cached_ctx.FRAME.Block() == m_cached_ctx.TEX0.TBP0)) && IsPossibleChannelShuffle())
@@ -8569,11 +8644,21 @@ __ri void GSRendererHW::HandleTextureHazards(const GSTextureCache::Target* rt, c
 
 			if (!m_channel_shuffle)
 			{
-				const GSVector4i src_box_rect = GSVector4i(m_vt.m_min.t.x, m_vt.m_min.t.y, m_vt.m_max.t.x, m_vt.m_max.t.y);
+				const GSVector4i src_box_rect = tmm.coverage;
 				const GSVector4i src_rect = src_box_rect + source_region.GetRect(rt->GetUnscaledSize().x, rt->GetUnscaledSize().y).xyxy();
+				const bool can_read_direct = m_r.rintersect(src_rect).rempty() ? true : IsSpriteDirectCopy();
 
 				// If the two don't overlap, there's no need to copy.
-				if (m_r.rintersect(src_rect).rempty())
+				if (can_read_direct)
+				{
+					if (HandleBarrierHazard(true))
+					{
+						unscaled_size = rt->GetUnscaledSize();
+						scale = rt->GetScale();
+						return;
+					}
+				}
+				else if (!m_source_draw_overlap || !IsRTWritten())
 				{
 					if (HandleBarrierHazard(true))
 					{
@@ -8583,6 +8668,7 @@ __ri void GSRendererHW::HandleTextureHazards(const GSTextureCache::Target* rt, c
 					}
 				}
 			}
+
 			GL_CACHE("HW: Source is render target, taking copy.");
 			src_target = rt;
 		}
@@ -8605,11 +8691,21 @@ __ri void GSRendererHW::HandleTextureHazards(const GSTextureCache::Target* rt, c
 
 			if (!m_channel_shuffle)
 			{
-				const GSVector4i src_box_rect = GSVector4i(m_vt.m_min.t.x, m_vt.m_min.t.y, m_vt.m_max.t.x, m_vt.m_max.t.y);
-				const GSVector4i src_rect = src_box_rect + source_region.GetRect(rt->GetUnscaledSize().x, rt->GetUnscaledSize().y).xyxy();
+				const GSVector4i src_box_rect = tmm.coverage;
+				const GSVector4i src_rect = src_box_rect + source_region.GetRect(ds->GetUnscaledSize().x, ds->GetUnscaledSize().y).xyxy();
+				const bool can_read_direct = m_r.rintersect(src_rect).rempty() ? true : IsSpriteDirectCopy();
 
 				// If the two don't overlap, there's no need to copy.
-				if (m_r.rintersect(src_rect).rempty())
+				if (can_read_direct)
+				{
+					if (HandleBarrierHazard(true))
+					{
+						unscaled_size = ds->GetUnscaledSize();
+						scale = ds->GetScale();
+						return;
+					}
+				}
+				else if (!m_source_draw_overlap || !m_cached_ctx.DepthWrite())
 				{
 					if (HandleBarrierHazard(true))
 					{
@@ -8855,6 +8951,7 @@ __ri void GSRendererHW::HandleTextureHazards(const GSTextureCache::Target* rt, c
 
 		g_gs_device->StretchRectAuto(src_target->m_texture, src_rect, src_copy.get(), dst_rect, Nearest);
 	}
+
 	m_conf.tex = src_copy.get();
 }
 
