@@ -6665,8 +6665,8 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 			pipe.IsDepthFeedbackLoop() ? depth_for_barrier : nullptr,
 			config.require_one_barrier, config.require_full_barrier);
 
-	// blend second pass
-	if (config.blend_multi_pass.enable)
+	// Blend multi pass.
+	if (config.blend_multi_pass.blend.IsEffective(config.colormask))
 	{
 		if (config.blend_multi_pass.blend.constant_enable)
 			SetBlendConstants(config.blend_multi_pass.blend.constant);
@@ -6676,13 +6676,10 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 		pipe.ps.blend_hw = config.blend_multi_pass.blend_hw;
 		pipe.ps.dither = config.blend_multi_pass.dither;
 		if (BindDrawPipeline(pipe))
-		{
-			// TODO: This probably should have barriers, in case we want to use it conditionally.
 			Draw(config);
-		}
 	}
 
-	// and the alpha pass
+	// Alpha second pass.
 	if (config.alpha_second_pass.enable)
 	{
 		// cbuffer will definitely be dirty if aref changes, no need to check it
@@ -6701,6 +6698,20 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 			SendHWDraw(config, pipe.IsRTFeedbackLoop() ? fb.rt : nullptr,
 				pipe.IsDepthFeedbackLoop() ? depth_for_barrier : nullptr,
 				config.alpha_second_pass.require_one_barrier, config.alpha_second_pass.require_full_barrier);
+		}
+
+		// Blend multi pass with alpha second pass.
+		if (config.blend_multi_pass.blend.IsEffective(config.alpha_second_pass.colormask))
+		{
+			if (config.blend_multi_pass.blend.constant_enable)
+				SetBlendConstants(config.blend_multi_pass.blend.constant);
+
+			pipe.bs = config.blend_multi_pass.blend;
+			pipe.ps.no_color1 = config.blend_multi_pass.no_color1;
+			pipe.ps.blend_hw = config.blend_multi_pass.blend_hw;
+			pipe.ps.dither = config.blend_multi_pass.dither;
+			if (BindDrawPipeline(pipe))
+				Draw(config);
 		}
 	}
 
