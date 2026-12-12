@@ -3747,9 +3747,6 @@ void GSDevice12::PSSetROVs(GSTexture* rt, GSTexture* ds, bool write_rt, bool wri
 	{
 		PSSetShaderResource(TEXTURE_RT_UAV, d12Rt, true, ResourceType::UAV);
 
-		// Unbind conflicting RT texture
-		PSSetShaderResource(TEXTURE_RT, nullptr, false);
-
 		// Unbind conflicting source texture
 		if (m_tfx_textures[TEXTURE_TEXTURE] == d12Rt->GetSRVDescriptor() ||
 			m_tfx_textures[TEXTURE_TEXTURE] == d12Rt->GetFBLDescriptor())
@@ -3762,18 +3759,10 @@ void GSDevice12::PSSetROVs(GSTexture* rt, GSTexture* ds, bool write_rt, bool wri
 			d12Rt->SetState(GSTexture::State::Dirty);
 		}
 	}
-	else
-	{
-		// Unbind to avoid conflicts with OM targets.
-		PSSetShaderResource(TEXTURE_RT_UAV, nullptr, false, ResourceType::UAV);
-	}
 
 	if (d12Ds)
 	{
 		PSSetShaderResource(TEXTURE_DEPTH_UAV, d12Ds, true, ResourceType::UAV);
-
-		// Unbind conflicting depth texture
-		PSSetShaderResource(TEXTURE_DEPTH, nullptr, false);
 
 		// Unbind conflicting source texture
 		if (m_tfx_textures[TEXTURE_TEXTURE] == d12Ds->GetSRVDescriptor())
@@ -3785,11 +3774,6 @@ void GSDevice12::PSSetROVs(GSTexture* rt, GSTexture* ds, bool write_rt, bool wri
 		{
 			d12Ds->SetState(GSTexture::State::Dirty);
 		}
-	}
-	else
-	{
-		// Unbind to avoid conflicts with OM targets.
-		PSSetShaderResource(TEXTURE_DEPTH_UAV, nullptr, false, ResourceType::UAV);
 	}
 }
 
