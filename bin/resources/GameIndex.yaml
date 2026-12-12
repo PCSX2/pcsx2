@@ -40200,12 +40200,6 @@ SLPM-62552:
   name-en: "Super Shanghai 2005"
   region: "NTSC-J"
   compat: 5
-  patches:
-    default:
-      content: |-
-        // Sets CD Read command to blocking to prevent CDVD Reset collision on boot
-        comment=patch by kr_ps2
-        patch=1,IOP,000760B0,word,24040001
 SLPM-62553:
   name: "SEGA AGES 2500シリーズ Vol.17 PHANTASY STAR generation:2"
   name-sort: "せが えいじす 2500しりーず Vol.17 PHANTASY STAR generation:2"
@@ -42718,42 +42712,6 @@ SLPM-65209:
     nativeScaling: 2 # Fixes post effects.
     roundSprite: 1 # Fixes door transition vertical lines and mini-map artifacts.
     textureInsideRT: 1 # Fixes missing battle effects.
-  patches:
-    BEC32D49:
-      content: |-
-        author=kr_ps2
-        //Patch custom CDVDMAN to behave like normal one, properly synced.
-        //Increase stack so iReferEventFlagStatus does not corrupt $ra.
-        patch=1,IOP,0002511C,word,27BDFFA0
-        patch=1,IOP,0002524C,word,27BD0060
-        //Save a0
-        patch=1,IOP,00025150,word,AFA40040
-        patch=1,IOP,0002523C,word,8FA40040
-        //Patch out PowerOff checks.
-        patch=1,IOP,000251A0,word,00000000
-        patch=1,IOP,000251A4,word,00000000
-        patch=1,IOP,000251A8,word,00000000
-        patch=1,IOP,000251AC,word,00000000
-        patch=1,IOP,000251B0,word,00000000
-        //Execute removed iReferEventFlagStatus
-        patch=1,IOP,000251B4,word,3C040003    //lui    a0,0x0003
-        patch=1,IOP,000251B8,word,8C84D368    //lw    a0,-0x2C98(a0)
-        patch=1,IOP,000251BC,word,0C00AFD3    //jal    pos_0002BF4C iReferEventFlagStatus
-        patch=1,IOP,000251C0,word,27A50018    //addiu   $a1, $sp, 0x18
-        patch=1,IOP,000251C4,word,8FA20024    //lw      $v0, 0x24($sp)
-        patch=1,IOP,000251C8,word,30420020    //andi    $v0, 0x20
-        patch=1,IOP,000251CC,word,1440001A    //bnez    v0,pos_00025238
-        patch=1,IOP,000251D0,word,00000000    //nop
-        //Check event flags.
-        //Clear flag if needed.
-        patch=1,IOP,000251D4,word,8FA40040 //lw $a0, 0x40($sp)
-        patch=1,IOP,000251D8,word,90820001 //lbu $v0, 1($a0)
-        patch=1,IOP,000251DC,word,14400016 //bnez $v0, 0x5c
-        patch=1,IOP,000251E0,word,24020001 //addiu $v0, $zero, 1
-        patch=1,IOP,000251E4,word,08009480 //j 0x25200
-        patch=1,IOP,000251E8,word,AC8200BC //nop
-        //Force jump to execute iReferEventFlagStatus
-        patch=1,IOP,00025198,word,0800946D
 SLPM-65210:
   name: "超・バトル封神 [超・バトル封神 & 封神演義2 プレミアムパック]"
   name-sort: "ちょう・ばとるほうしん [ちょう・ばとるほうしん&ほうしんえんぎ2 ぷれみあむぱっく]"
@@ -55439,8 +55397,6 @@ SLPS-20035:
   name-sort: "ぷろまーじゃん きわめ ねくすと"
   name-en: "Pro Mahjong Kiwame Next"
   region: "NTSC-J"
-  gameFixes:
-    - SkipMPEGHack # Fixes black screen.
 SLPS-20036:
   name: "マジカルスポーツ 2000 甲子園"
   name-sort: "まじかるすぽーつ 2000 こうしえん"
