@@ -1488,7 +1488,9 @@ bool GSDeviceOGL::SetGPUPipelineStatisticsEnabled(bool enabled)
 void GSDeviceOGL::DrawPrimitive()
 {
 	g_perfmon.Put(GSPerfMon::DrawCalls, 1);
+	GLProgram::DebugBeforeDraw(); // TEMP/AI GENERATED
 	glDrawArrays(m_draw_topology, m_vertex.start, m_vertex.count);
+	GLProgram::DebugAfterDraw(); // TEMP/AI GENERATED
 }
 
 void GSDeviceOGL::DrawIndexedPrimitive()
@@ -1499,14 +1501,17 @@ void GSDeviceOGL::DrawIndexedPrimitive()
 void GSDeviceOGL::DrawIndexedPrimitive(int offset, int count)
 {
 	g_perfmon.Put(GSPerfMon::DrawCalls, 1);
+	GLProgram::DebugBeforeDraw(); // TEMP/AI GENERATED
 	glDrawElementsBaseVertex(m_draw_topology, count, GL_UNSIGNED_SHORT,
 		reinterpret_cast<void*>((static_cast<u32>(m_index.start) + static_cast<u32>(offset)) * sizeof(u16)),
 		static_cast<GLint>(m_vertex.start));
+	GLProgram::DebugAfterDraw(); // TEMP/AI GENERATED
 }
 
 void GSDeviceOGL::DrawIndexedPrimitiveVSExpand(int offset, int count, bool vs_indexing, int vs_indexing_expansion)
 {
 	g_perfmon.Put(GSPerfMon::DrawCalls, 1);
+	GLProgram::DebugBeforeDraw(); // TEMP/AI GENERATED
 	if (vs_indexing)
 	{
 		VSSetPushConstants(m_vertex.start, m_index.start + offset);
@@ -1518,6 +1523,7 @@ void GSDeviceOGL::DrawIndexedPrimitiveVSExpand(int offset, int count, bool vs_in
 		glDrawElementsBaseVertex(m_draw_topology, count, GL_UNSIGNED_SHORT,
 			reinterpret_cast<void*>((static_cast<u32>(m_index.start) + static_cast<u32>(offset)) * sizeof(u16)), 0);
 	}
+	GLProgram::DebugAfterDraw(); // TEMP/AI GENERATED
 }
 
 void GSDeviceOGL::Draw(const GSHWDrawConfig& config, int offset, int count)

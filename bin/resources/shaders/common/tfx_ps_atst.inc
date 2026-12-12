@@ -1,33 +1,25 @@
 // SPDX-FileCopyrightText: 2002-2026 PCSX2 Dev Team
 // SPDX-License-Identifier: GPL-3.0+
 
+// TEMP/AI GENERATED: Restructured to avoid early returns (old GL drivers). Needs proper testing.
 PS_STATIC bool atst(float4 C)
 {
 #if TFX_STUB_ATST
 	return true;
 #else
 	float a = C.a;
-
-	__IF__ (PS_ATST == PS_ATST_NONE)
-		return true; // Nothing to do
-	__ENDIF__
+	bool pass = true;
 
 	__IF__ (PS_ATST == PS_ATST_LEQUAL)
-		return a <= cb.aref;
+		pass = a <= cb.aref;
+	__ELIF__ (PS_ATST == PS_ATST_GEQUAL)
+		pass = a >= cb.aref;
+	__ELIF__ (PS_ATST == PS_ATST_EQUAL)
+		pass = abs(a - cb.aref) <= 0.5f;
+	__ELIF__ (PS_ATST == PS_ATST_NOTEQUAL)
+		pass = abs(a - cb.aref) >= 0.5f;
 	__ENDIF__
 
-	__IF__ (PS_ATST == PS_ATST_GEQUAL)
-		return a >= cb.aref;
-	__ENDIF__
-
-	__IF__ (PS_ATST == PS_ATST_EQUAL)
-		return abs(a - cb.aref) <= 0.5f;
-	__ENDIF__
-
-	__IF__ (PS_ATST == PS_ATST_NOTEQUAL)
-		return abs(a - cb.aref) >= 0.5f;
-	__ENDIF__
-
-	return true;
+	return pass;
 #endif
 }

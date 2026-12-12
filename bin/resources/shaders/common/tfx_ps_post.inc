@@ -18,34 +18,36 @@ PS_STATIC void ps_fbmask(IN_OUT_PARAM(float4, C))
 #endif
 }
 
+// TEMP/AI GENERATED: Restructured to avoid early returns (old GL drivers). Needs proper testing.
 PS_STATIC void ps_dither(IN_OUT_PARAM(float4, C), float As)
 {
 #if TFX_STUB_POST
 #else
-	__IF__ (PS_DITHER == 0 || PS_DITHER == 3)
-		return;
-	__ENDIF__
-	ushort2 fpos;
-	__IF__ (PS_DITHER == 2)
-		fpos = ushort2(ps_in.p.xy);
-	__ELSE__
-		fpos = ushort2(ps_in.p.xy * splat2(cb.scale_factor.y));
-	__ENDIF__
-	float value = MAT_GET(cb.dither_matrix, fpos.x & 3u, fpos.y & 3u);
-
-	// The idea here is we add on the dither amount adjusted by the alpha before it goes to the hw blend
-	// so after the alpha blend the resulting value should be the same as (Cs - Cd) * As + Cd + Dither.
-	__IF__ (PS_DITHER_ADJUST != 0)
+	__IF__ (PS_DITHER != 0 && PS_DITHER != 3)
 	{
-		float Alpha = PS_BLEND_C == 2 ? cb.alpha_fix : As;
-		value *= Alpha > 0.f ? min(1.f / Alpha, 1.f) : 1.f;
-	}
-	__ENDIF__
+		ushort2 fpos;
+		__IF__ (PS_DITHER == 2)
+			fpos = ushort2(ps_in.p.xy);
+		__ELSE__
+			fpos = ushort2(ps_in.p.xy * splat2(cb.scale_factor.y));
+		__ENDIF__
+		float value = MAT_GET(cb.dither_matrix, fpos.x & 3u, fpos.y & 3u);
 
-	__IF__ (PS_ROUND_INV != 0)
-		C.rgb -= value;
-	__ELSE__
-		C.rgb += value;
+		// The idea here is we add on the dither amount adjusted by the alpha before it goes to the hw blend
+		// so after the alpha blend the resulting value should be the same as (Cs - Cd) * As + Cd + Dither.
+		__IF__ (PS_DITHER_ADJUST != 0)
+		{
+			float Alpha = PS_BLEND_C == 2 ? cb.alpha_fix : As;
+			value *= Alpha > 0.f ? min(1.f / Alpha, 1.f) : 1.f;
+		}
+		__ENDIF__
+
+		__IF__ (PS_ROUND_INV != 0)
+			C.rgb -= value;
+		__ELSE__
+			C.rgb += value;
+		__ENDIF__
+	}
 	__ENDIF__
 #endif
 }

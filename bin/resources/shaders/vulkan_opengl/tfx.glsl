@@ -533,9 +533,9 @@ bool depth_discarded = false;
 
 #if PCSX2_OPENGL
 	// TEMP/AI GENERATED: Do the actual discard in main() instead of a helper function (old GL drivers).
-	// ps_main_impl() returns early and main() discards. Needs proper testing.
+	// ps_main_impl() only sets a flag (no early return) and main() discards. Needs proper testing.
 	bool ps_discard_all = false;
-	#define PS_DISCARD_ALL() { ps_discard_all = true; return psout; }
+	#define PS_DISCARD_ALL() { ps_discard_all = true; }
 #endif
 
 // Include the common PS implementation code
