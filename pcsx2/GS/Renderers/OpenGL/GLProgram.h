@@ -42,6 +42,11 @@ public:
 
 	void Bind() const;
 
+	// TEMP/AI GENERATED: Debug stage markers for narrowing down GL driver crashes. Needs proper testing.
+	static void DebugDumpStage(const char* stage);
+	static void DebugBeforeDraw();
+	static void DebugAfterDraw();
+
 	void Destroy();
 
 	int RegisterUniform(const char* name);

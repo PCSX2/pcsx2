@@ -13,6 +13,7 @@
 
 #include <array>
 #include <fstream>
+#include <unordered_set>
 
 static u32 s_last_program_id = 0;
 static GLuint s_next_bad_shader_id = 1;
@@ -35,8 +36,32 @@ GLProgram::~GLProgram()
 	Destroy();
 }
 
+// TEMP/AI GENERATED: Write the shader source and current stage to the logs folder before
+// handing it to the driver, so the input is on disk if the driver crashes. Needs proper testing.
+void GLProgram::DebugDumpStage(const char* stage)
+{
+	std::ofstream ofs(Path::Combine(EmuFolders::Logs, "pcsx2_last_shader_stage.txt"),
+		std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
+	if (ofs.is_open())
+		ofs << stage << "\n";
+}
+
+static void DebugDumpShaderSource(GLenum type, const std::string_view source)
+{
+	const char* name = (type == GL_VERTEX_SHADER) ? "pcsx2_last_vertex_shader.txt" : "pcsx2_last_fragment_shader.txt";
+	{
+		std::ofstream ofs(Path::Combine(EmuFolders::Logs, name),
+			std::ofstream::out | std::ofstream::binary | std::ofstream::trunc);
+		if (ofs.is_open())
+			ofs.write(source.data(), source.size());
+	}
+	GLProgram::DebugDumpStage((type == GL_VERTEX_SHADER) ? "compiling vertex shader" : "compiling fragment shader");
+}
+
 GLuint GLProgram::CompileShader(GLenum type, const std::string_view source)
 {
+	DebugDumpShaderSource(type, source);
+
 	GLuint id = glCreateShader(type);
 
 	std::array<const GLchar*, 1> sources = {{source.data()}};
@@ -129,7 +154,9 @@ bool GLProgram::CompileCompute(const std::string_view glsl)
 bool GLProgram::CreateFromBinary(const void* data, u32 data_length, u32 data_format)
 {
 	GLuint prog = glCreateProgram();
+	DebugDumpStage("loading program binary (glProgramBinary)");
 	glProgramBinary(prog, static_cast<GLenum>(data_format), data, data_length);
+	DebugDumpStage("glProgramBinary returned");
 
 	GLint link_status;
 	glGetProgramiv(prog, GL_LINK_STATUS, &link_status);
@@ -147,7 +174,9 @@ bool GLProgram::CreateFromBinary(const void* data, u32 data_length, u32 data_for
 bool GLProgram::GetBinary(std::vector<u8>* out_data, u32* out_data_format)
 {
 	GLint binary_size = 0;
+	DebugDumpStage("getting program binary length (glGetProgramiv GL_PROGRAM_BINARY_LENGTH)");
 	glGetProgramiv(m_program_id, GL_PROGRAM_BINARY_LENGTH, &binary_size);
+	DebugDumpStage("glGetProgramiv GL_PROGRAM_BINARY_LENGTH returned");
 	if (binary_size == 0)
 	{
 		Console.Warning("glGetProgramiv(GL_PROGRAM_BINARY_LENGTH) returned 0");
@@ -156,7 +185,9 @@ bool GLProgram::GetBinary(std::vector<u8>* out_data, u32* out_data_format)
 
 	GLenum format = 0;
 	out_data->resize(static_cast<size_t>(binary_size));
+	DebugDumpStage("getting program binary (glGetProgramBinary)");
 	glGetProgramBinary(m_program_id, binary_size, &binary_size, &format, out_data->data());
+	DebugDumpStage("glGetProgramBinary returned");
 	if (binary_size == 0)
 	{
 		Console.Warning("glGetProgramBinary() failed");
@@ -214,7 +245,9 @@ void GLProgram::BindFragDataIndexed(GLuint color_number /*= 0*/, const char* nam
 
 bool GLProgram::Link()
 {
+	DebugDumpStage("linking program");
 	glLinkProgram(m_program_id);
+	DebugDumpStage("link returned");
 
 	if (m_vertex_shader_id != 0)
 		glDeleteShader(m_vertex_shader_id);
@@ -255,13 +288,46 @@ bool GLProgram::Link()
 	return true;
 }
 
+// TEMP/AI GENERATED: Track programs that have not been bound/drawn with yet, so only the
+// first bind and first draw with each program are recorded (writing a file every draw would be too slow).
+static std::unordered_set<GLuint> s_debug_bound_programs;
+static GLuint s_debug_first_draw_program = 0;
+
 void GLProgram::Bind() const
 {
 	if (s_last_program_id == m_program_id)
 		return;
 
+	const bool first_bind = s_debug_bound_programs.insert(m_program_id).second;
+	if (first_bind)
+		DebugDumpStage(fmt::format("first bind of program {} (glUseProgram)", m_program_id).c_str());
+
 	glUseProgram(m_program_id);
 	s_last_program_id = m_program_id;
+
+	if (first_bind)
+	{
+		DebugDumpStage(fmt::format("first bind of program {} returned", m_program_id).c_str());
+		s_debug_first_draw_program = m_program_id;
+	}
+}
+
+void GLProgram::DebugBeforeDraw()
+{
+	if (s_debug_first_draw_program != 0 && s_debug_first_draw_program == s_last_program_id)
+		DebugDumpStage(fmt::format("first draw with program {}", s_debug_first_draw_program).c_str());
+}
+
+void GLProgram::DebugAfterDraw()
+{
+	if (s_debug_first_draw_program != 0 && s_debug_first_draw_program == s_last_program_id)
+	{
+		// Draws are asynchronous; glFinish() makes the driver do the work now so a crash
+		// shows up here rather than later.
+		glFinish();
+		DebugDumpStage(fmt::format("first draw with program {} returned (after glFinish)", s_debug_first_draw_program).c_str());
+		s_debug_first_draw_program = 0;
+	}
 }
 
 void GLProgram::Destroy()
