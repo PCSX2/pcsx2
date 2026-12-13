@@ -93,9 +93,8 @@ void ipuReset()
 	std::memset(&ipuRegs, 0, sizeof(ipuRegs));
 	std::memset(&g_BP, 0, sizeof(g_BP));
 	std::memset(&decoder, 0, sizeof(decoder));
-	IPUCoreStatus.DataRequested = false;
-	IPUCoreStatus.WaitingOnIPUFrom= false;
-	IPUCoreStatus.WaitingOnIPUTo = false;
+	IPUCoreStatus = {};
+	IPUCoreStatus.FromIPUDrainEnd = cpuRegs.cycle;
 
 	decoder.picture_structure = FRAME_PICTURE;      //default: progressive...my guess:P
 
@@ -324,6 +323,9 @@ void ipuSoftReset()
 	ipuRegs.ctrl.reset();
 	ipuRegs.top = 0;
 	ipu_cmd.clear();
+	IPUCoreStatus.OutProcessing = false;
+	IPUCoreStatus.OutHasMacroBlock = false;
+	IPUCoreStatus.Draining = false;
 	ipuRegs.cmd.BUSY = 0;
 	ipuRegs.cmd.DATA = 0; // required for Enthusia - Professional Racing after fix, or will freeze at start of next video.
 
@@ -457,6 +459,24 @@ static void ipuSETTH(u32 val)
 //  IPU Worker / Dispatcher
 // --------------------------------------------------------------------------------------
 
+// Set up the output timing for a new command (see IPUTiming in IPU.h).
+static void ipuTimingBegin(u32 first_output, u32 processing_cycles, u32 idle)
+{
+	IPUCoreStatus.OutProcessing = false;
+	IPUCoreStatus.OutHasMacroBlock = false;
+	IPUCoreStatus.Draining = false;
+	IPUCoreStatus.NextOutputCycle = cpuRegs.cycle + first_output;
+	IPUCoreStatus.OutProcessingStartCycle = cpuRegs.cycle;
+	IPUCoreStatus.OutMBCycles = processing_cycles;
+	IPUCoreStatus.OutMBQW = 0;
+	IPUCoreStatus.OutIdle = idle;
+
+	// Don't carry a stale drain time over from an earlier command.
+	const s64 drain_left = static_cast<s64>(IPUCoreStatus.FromIPUDrainEnd - cpuRegs.cycle);
+	if (drain_left < 0 || drain_left > 0x100000)
+		IPUCoreStatus.FromIPUDrainEnd = cpuRegs.cycle;
+}
+
 // When a command is written, we set some various busy flags and clear some other junk.
 // The actual decoding will be handled by IPUworker.
 __fi void IPUCMD_WRITE(u32 val)
@@ -467,6 +487,7 @@ __fi void IPUCMD_WRITE(u32 val)
 	ipuRegs.ctrl.SCD = 0;
 	ipu_cmd.clear();
 	ipu_cmd.current = val;
+	ipuTimingBegin(0, 0, 0);
 
 	switch (ipu_cmd.CMD)
 	{
@@ -487,12 +508,15 @@ __fi void IPUCMD_WRITE(u32 val)
 		case SCE_IPU_IDEC:
 			g_BP.Advance(val & 0x3F);
 			ipuIDEC(val);
+			ipuTimingBegin(IPUTiming::IDECFirstOutputCycles,
+				decoder.ofm ? IPUTiming::IDECCyclesRGB16 : IPUTiming::IDECCyclesRGB32, IPUTiming::IDECIdleCycles);
 			ipuRegs.SetTopBusy();
 			break;
 
 		case SCE_IPU_BDEC:
 			g_BP.Advance(val & 0x3F);
 			ipuBDEC(val);
+			ipuTimingBegin(IPUTiming::BDECFirstOutputCycles, 0, 0);
 			ipuRegs.SetTopBusy();
 			break;
 
@@ -517,7 +541,13 @@ __fi void IPUCMD_WRITE(u32 val)
 			break;
 
 		case SCE_IPU_CSC:
+		{
+			const tIPU_CMD_CSC csc(val);
+			ipuTimingBegin(IPUTiming::CSCFirstOutputCycles,
+				csc.OFM ? IPUTiming::CSCCyclesRGB16 : IPUTiming::CSCCyclesRGB32,
+				csc.OFM ? IPUTiming::CSCIdleCyclesRGB16 : IPUTiming::CSCIdleCyclesRGB32);
 			break;
+		}
 
 		case SCE_IPU_PACK:
 			break;
@@ -527,14 +557,8 @@ __fi void IPUCMD_WRITE(u32 val)
 
 	ipuRegs.ctrl.BUSY = 1;
 
-	// Have a short delay immitating the time it takes to run IDEC/BDEC, other commands are near instant.
-	// Mana Khemia/Metal Saga start IDEC then change IPU0 expecting there to be a delay before IDEC sends data.
-	if (ipu_cmd.CMD == SCE_IPU_IDEC || ipu_cmd.CMD == SCE_IPU_BDEC)
-	{
-		IPUCoreStatus.WaitingOnIPUFrom = false;
-		IPUCoreStatus.WaitingOnIPUTo = false;
-		IPU_INT_PROCESS(64);
-	}
-	else
-		IPUWorker();
+	// Start parsing straight away. Output is delayed by the timing set up above.
+	IPUCoreStatus.WaitingOnIPUFrom = false;
+	IPUCoreStatus.WaitingOnIPUTo = false;
+	IPUWorker();
 }

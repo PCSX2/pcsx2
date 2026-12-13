@@ -953,6 +953,105 @@ __ri static bool slice_non_intra_DCT(s16 * const dest, const int stride, const b
 	return true;
 }
 
+// Hold the IPU core until the given EE cycle. Returns true if it has to wait (the worker is rescheduled).
+static bool ipuWaitUntil(u64 target)
+{
+	if (CHECK_INSTANTDMAHACK)
+		return false;
+
+	// Anything under 4 cycles counts as reached: CPU_INT reruns those within the same
+	// interrupt scan without the clock advancing, which would never let the wait end.
+	const s64 remaining = static_cast<s64>(target - cpuRegs.cycle);
+	if (remaining < 4 || remaining > 0x100000) // (nearly) passed, or stale
+		return false;
+
+	CPU_INT(IPU_PROCESS, static_cast<u32>(remaining));
+	return true;
+}
+
+// How many more QWs of the current macroblock (beyond `written`) the core has produced by now.
+// 0 means not yet: the worker has been rescheduled, or is waiting for ipu_fifo.out to drain.
+static uint ipuOutputTransferWaiting(uint written)
+{
+	IPUStatus& status = IPUCoreStatus;
+	const uint total = status.OutMBQW;
+
+	// Begin processing.
+	if (!status.OutProcessing)
+	{
+		if (status.OutHasMacroBlock)
+		{
+			// A macroblock's output only starts once the previous one has completely left ipu_fifo.out,
+			// then the core idles for a while before the first QW appears.
+			if (ipuRegs.ctrl.OFC)
+			{
+				status.WaitingOnIPUFrom = true;
+				return 0;
+			}
+
+			u64 processing_end = status.OutProcessingStartCycle + status.OutMBCycles;
+			const s64 drain_after = static_cast<s64>(status.FromIPUDrainEnd - processing_end);
+
+			// Wait for the IPU0 drain if it ends later (and isn't a stale value).
+			if (drain_after > 0 && drain_after < 0x100000)
+				processing_end = status.FromIPUDrainEnd;
+
+			status.NextOutputCycle = processing_end + status.OutIdle;
+			status.OutHasMacroBlock = false;
+		}
+
+		if (ipuWaitUntil(status.NextOutputCycle))
+			return 0;
+
+		status.OutProcessing = true;
+		status.OutProcessingStartCycle = cpuRegs.cycle;
+	}
+
+	if (written >= total)
+		return 0;
+
+	// Unpaced (BDEC): the whole macroblock is ready at once, the IPU0 DMA sets the rate.
+	if (!status.OutMBCycles || CHECK_INSTANTDMAHACK)
+		return total - written;
+
+	// Paced (IDEC/CSC): the macroblock's output appears at a steady rate over OutMBCycles cycles,
+	// so release it 8 QW at a time as each block becomes due (RGB32: 64 QW over 563 cycles, a new
+	// 8 QW about every 70 cycles).
+	const u64 elapsed = cpuRegs.cycle - status.OutProcessingStartCycle;
+	const uint chunks_ready = static_cast<uint>(elapsed * total / (8ull * status.OutMBCycles)) + 1;
+	const uint can_transfer = std::min<uint>(total, chunks_ready * 8);
+
+	if (can_transfer > written)
+		return can_transfer - written;
+
+	const u64 scaled = written * status.OutMBCycles;
+	const u32 due_after = static_cast<u32>((scaled + total - 1) / total); // cycles scaled / total, rounded up
+	const u64 ready_cycle = status.OutProcessingStartCycle + due_after;
+
+	if (ipuWaitUntil(ready_cycle))
+		return 0;
+
+	return std::min<uint>(8, total - written);
+}
+
+static void ipuOutputEndMB()
+{
+	IPUCoreStatus.OutProcessing = false;
+	IPUCoreStatus.OutHasMacroBlock = true;
+}
+
+// A command only completes (BUSY clears) once all of its output has left ipu_fifo.out.
+static bool ipuOutputDrained()
+{
+	if (ipuRegs.ctrl.OFC)
+	{
+		IPUCoreStatus.WaitingOnIPUFrom = true;
+		return false;
+	}
+
+	return !ipuWaitUntil(IPUCoreStatus.FromIPUDrainEnd);
+}
+
 __fi static void finishmpeg2sliceIDEC()
 {
 	ipuRegs.ctrl.SCD = 0;
@@ -962,7 +1061,6 @@ __fi static void finishmpeg2sliceIDEC()
 __ri static bool mpeg2sliceIDEC()
 {
 	u16 code;
-	static bool ready_to_decode = true;
 	switch (ipu_cmd.pos[0])
 	{
 	case 0:
@@ -1100,43 +1198,43 @@ __ri static bool mpeg2sliceIDEC()
 					ipu_dither(rgb32, rgb16, decoder.dte);
 					decoder.SetOutputTo(rgb16);
 				}
+				IPUCoreStatus.OutMBQW = decoder.ipu0_data;
 				ipu_cmd.pos[1] = 2;
 				[[fallthrough]];
 			case 2:
 			{
-				if (ready_to_decode == true)
-				{
-					ready_to_decode = false;
-					IPUCoreStatus.WaitingOnIPUFrom = false;
-					IPUCoreStatus.WaitingOnIPUTo = false;
-					IPU_INT_PROCESS( 64); // Should probably be much higher, but myst 3 doesn't like it right now.
-					ipu_cmd.pos[1] = 2;
-					return false;
-				}
 				pxAssert(decoder.ipu0_data > 0);
-				uint read = ipu_fifo.out.write((u32*)decoder.GetIpuDataPtr(), decoder.ipu0_data);
-				decoder.AdvanceIpuDataBy(read);
-
-				if (decoder.ipu0_data != 0)
+				while (decoder.ipu0_data != 0)
 				{
-					// IPU FIFO filled up -- Will have to finish transferring later.
-					IPUCoreStatus.WaitingOnIPUFrom = true;
-					ipu_cmd.pos[1] = 2;
-					return false;
+					// Hold the output back until the core would have produced it.
+					const uint can_transfer = ipuOutputTransferWaiting(IPUCoreStatus.OutMBQW - decoder.ipu0_data);
+					if (!can_transfer)
+					{
+						ipu_cmd.pos[1] = 2;
+						return false;
+					}
+
+					const uint trans_qwc = std::min<uint>(can_transfer, decoder.ipu0_data);
+					const uint read_qwc = ipu_fifo.out.write((u32*)decoder.GetIpuDataPtr(), trans_qwc);
+					decoder.AdvanceIpuDataBy(read_qwc);
+
+					if (read_qwc < trans_qwc)
+					{
+						// FIFO full.
+						IPUCoreStatus.WaitingOnIPUFrom = true;
+						ipu_cmd.pos[1] = 2;
+						return false;
+					}
 				}
 
+				// The next macroblock is parsed while this one drains.
+				// Output will stall until this transfer finishes.
+				ipuOutputEndMB();
 				mbaCount = 0;
-				if (read)
-				{
-					IPUCoreStatus.WaitingOnIPUFrom = true;
-					ipu_cmd.pos[1] = 3;
-					return false;
-				}
 			}
 				[[fallthrough]];
 
 			case 3:
-				ready_to_decode = true;
 				while (1)
 				{
 					if (!GETWORD())
@@ -1262,7 +1360,6 @@ finish_idec:
 __fi static bool mpeg2_slice()
 {
 	int DCT_offset, DCT_stride;
-	static bool ready_to_decode = true;
 
 	macroblock_8& mb8 = decoder.mb8;
 	macroblock_16& mb16 = decoder.mb16;
@@ -1509,38 +1606,36 @@ __fi static bool mpeg2_slice()
 		coded_block_pattern = decoder.coded_block_pattern;
 
 		decoder.SetOutputTo(mb16);
+		IPUCoreStatus.OutMBQW = decoder.ipu0_data;
 		[[fallthrough]];
 	case 3:
 	{
-		if (ready_to_decode == true)
-		{
-			ipu_cmd.pos[0] = 3;
-			ready_to_decode = false;
-			IPUCoreStatus.WaitingOnIPUFrom = false;
-			IPUCoreStatus.WaitingOnIPUTo = false;
-			IPU_INT_PROCESS( 64); // Should probably be much higher, but myst 3 doesn't like it right now.
-			return false;
-		}
-
 		pxAssert(decoder.ipu0_data > 0);
-		uint read = ipu_fifo.out.write((u32*)decoder.GetIpuDataPtr(), decoder.ipu0_data);
-		decoder.AdvanceIpuDataBy(read);
-
-		if (decoder.ipu0_data != 0)
+		while (decoder.ipu0_data != 0)
 		{
-			// IPU FIFO filled up -- Will have to finish transferring later.
-			IPUCoreStatus.WaitingOnIPUFrom = true;
-			ipu_cmd.pos[0] = 3;
-			return false;
+			// Hold the output back until the core would have produced it.
+			const uint can_transfer = ipuOutputTransferWaiting(IPUCoreStatus.OutMBQW - decoder.ipu0_data);
+			if (!can_transfer)
+			{
+				ipu_cmd.pos[0] = 3;
+				return false;
+			}
+
+			const uint trans_qwc = std::min<uint>(can_transfer, decoder.ipu0_data);
+			const uint read_qwc = ipu_fifo.out.write((u32*)decoder.GetIpuDataPtr(), trans_qwc);
+			decoder.AdvanceIpuDataBy(read_qwc);
+
+			if (read_qwc < trans_qwc)
+			{
+				// FIFO full.
+				IPUCoreStatus.WaitingOnIPUFrom = true;
+				ipu_cmd.pos[0] = 3;
+				return false;
+			}
 		}
 
+		ipuOutputEndMB();
 		mbaCount = 0;
-		if (read)
-		{
-			IPUCoreStatus.WaitingOnIPUFrom = true;
-			ipu_cmd.pos[0] = 4;
-			return false;
-		}
 	}
 		[[fallthrough]];
 
@@ -1594,7 +1689,6 @@ __fi static bool mpeg2_slice()
 		break;
 	}
 
-	ready_to_decode = true;
 	return true;
 }
 
@@ -1828,25 +1922,30 @@ __ri static bool ipuCSC(tIPU_CMD_CSC csc)
 		ipu_csc(decoder.mb8, decoder.rgb32, 0);
 		if (csc.OFM) ipu_dither(decoder.rgb32, decoder.rgb16, csc.DTE);
 
-		if (csc.OFM)
+		const uint total = csc.OFM ? 32 : 64;
+		const u32* src = csc.OFM ? (const u32*)&decoder.rgb16 : (const u32*)&decoder.rgb32;
+		IPUCoreStatus.OutMBQW = total;
+
+		while (static_cast<uint>(ipu_cmd.pos[1]) < total)
 		{
-			ipu_cmd.pos[1] += ipu_fifo.out.write(((u32*) & decoder.rgb16) + 4 * ipu_cmd.pos[1], 32 - ipu_cmd.pos[1]);
-			if (ipu_cmd.pos[1] < 32)
-			{
-				IPUCoreStatus.WaitingOnIPUFrom = true;
+			// Hold the output back until the core would have produced it.
+			const uint can_transfer = ipuOutputTransferWaiting(ipu_cmd.pos[1]);
+			if (!can_transfer)
 				return false;
-			}
-		}
-		else
-		{
-			ipu_cmd.pos[1] += ipu_fifo.out.write(((u32*) & decoder.rgb32) + 4 * ipu_cmd.pos[1], 64 - ipu_cmd.pos[1]);
-			if (ipu_cmd.pos[1] < 64)
+
+			const uint trans_qwc = std::min<uint>(can_transfer, total - ipu_cmd.pos[1]);
+			const uint read_qwc = ipu_fifo.out.write(src + 4 * ipu_cmd.pos[1], trans_qwc);
+			ipu_cmd.pos[1] += read_qwc;
+
+			if (read_qwc < trans_qwc)
 			{
+				// FIFO full.
 				IPUCoreStatus.WaitingOnIPUFrom = true;
 				return false;
 			}
 		}
 
+		ipuOutputEndMB();
 		ipu_cmd.pos[0] = 0;
 		ipu_cmd.pos[1] = 0;
 	}
@@ -1973,19 +2072,31 @@ __noinline void IPUWorker()
 			//break;
 
 		case SCE_IPU_IDEC:
-			if (!mpeg2sliceIDEC()) return;
+			if (!IPUCoreStatus.Draining)
+			{
+				if (!mpeg2sliceIDEC()) return;
 
-			//ipuRegs.ctrl.OFC = 0;
-			ipuRegs.topbusy = 0;
-			ipuRegs.cmd.BUSY = 0;
+				ipuRegs.topbusy = 0;
+				ipuRegs.cmd.BUSY = 0;
+				IPUCoreStatus.Draining = true;
+			}
+
+			// BUSY only clears once the output has left ipu_fifo.out.
+			if (!ipuOutputDrained()) return;
 			break;
 
 		case SCE_IPU_BDEC:
-			if (!mpeg2_slice()) return;
+			if (!IPUCoreStatus.Draining)
+			{
+				if (!mpeg2_slice()) return;
 
-			ipuRegs.topbusy = 0;
-			ipuRegs.cmd.BUSY = 0;
+				ipuRegs.topbusy = 0;
+				ipuRegs.cmd.BUSY = 0;
+				IPUCoreStatus.Draining = true;
+			}
 
+			// BUSY only clears once the output has left ipu_fifo.out.
+			if (!ipuOutputDrained()) return;
 			//if (ipuRegs.ctrl.SCD || ipuRegs.ctrl.ECD) hwIntcIrq(INTC_IPU);
 			break;
 
@@ -2012,7 +2123,14 @@ __noinline void IPUWorker()
 			break;
 
 		case SCE_IPU_CSC:
-			if (!ipuCSC(ipu_cmd.current)) return;
+			if (!IPUCoreStatus.Draining)
+			{
+				if (!ipuCSC(ipu_cmd.current)) return;
+				IPUCoreStatus.Draining = true;
+			}
+
+			// BUSY only clears once the output has left ipu_fifo.out.
+			if (!ipuOutputDrained()) return;
 			break;
 
 		case SCE_IPU_PACK:
@@ -2024,6 +2142,7 @@ __noinline void IPUWorker()
 
 	// success
 	IPU_LOG("IPU Command finished");
+	IPUCoreStatus.Draining = false;
 	ipuRegs.ctrl.BUSY = 0;
 	//ipu_cmd.current = 0xffffffff;
 	hwIntcIrq(INTC_IPU);

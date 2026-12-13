@@ -187,8 +187,11 @@ void IPU0dma()
 		dmacRegs.stadr.ADDR = ipu0ch.madr;
 	}
 
-	if (!ipu0ch.qwc)
-		IPU_INT_FROM(readsize * BIAS);
+	// The DMA moves ~1 QW per 8 EE cycles, so it can't take the next burst until this one has been written out.
+	// ipu_fifo.out is only empty on hardware once that burst completes.
+	const u32 transfer_cycles = readsize * IPUTiming::FromIPUCyclesPerQW;
+	IPUCoreStatus.FromIPUDrainEnd = cpuRegs.cycle + transfer_cycles;
+	IPU_INT_FROM(transfer_cycles);
 
 	CPU_SET_DMASTALL(DMAC_FROM_IPU, true);
 
@@ -207,18 +210,12 @@ __fi void dmaIPU0() // fromIPU
 		dmacRegs.stadr.ADDR = ipu0ch.madr;
 
 	CPU_SET_DMASTALL(DMAC_FROM_IPU, false);
-	// Note: This should probably be a very small value, however anything lower than this will break Mana Khemia
-	// This is because the game sends bad DMA information, starts an IDEC, then sets it to the correct values
-	// but because our IPU is too quick, it messes up the sync between the DMA and IPU.
-	// So this will do until (if) we sort the timing out of IPU, shouldn't cause any problems for games for now.
-	//IPU_INT_FROM( 160 );
-	// Update 22/12/2021 - Doesn't seem to need this now after fixing some FIFO/DMA behaviour
 	IPU0dma();
 
 	// Explanation of this:
 	// The DMA logic on a NORMAL transfer is generally a "transfer first, ask questions later" so when it's sent
 	// QWC == 0 (which we change to 0x10000) it transfers, causing an underflow, then asks if it's reached 0
-	// since IPU_FROM is beholden to the OUT FIFO, if there's nothing to transfer, it will stay at 0 and won't underflow
+	// since IPU_FROM is beholden to ipu_fifo.out, if there's nothing to transfer, it will stay at 0 and won't underflow
 	// so the DMA will end.
 	if (ipu0ch.qwc == 0x10000)
 	{
