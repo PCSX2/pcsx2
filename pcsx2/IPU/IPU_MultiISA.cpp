@@ -1629,7 +1629,29 @@ __fi static bool ipuVDEC(u32 val)
 				case 1://Macroblock Type
 					decoder.frame_pred_frame_dct = 1;
 					decoder.coding_type = ipuRegs.ctrl.PCT > 0 ? ipuRegs.ctrl.PCT : 1; // Kaiketsu Zorro Mezase doesn't set a Picture type, seems happy with I
-					ipuRegs.cmd.DATA = GetMacroblockModes();
+					{
+						// Hardware returns the code length in the upper 16 bits, like MBAI
+						// (I '1' -> 0x00010001, P '000001' -> 0x00060011). GetMacroblockModes()
+						// already does this for B/D types; I/P are added here so IDEC's use is unchanged.
+						u32 len = 0;
+						if (decoder.coding_type == I_TYPE)
+						{
+							const u32 code = UBITS(2);
+							if (code)
+								len = MB_I[code >> 1].len;
+						}
+						else if (decoder.coding_type == P_TYPE)
+						{
+							const u32 code = UBITS(6);
+							if (code)
+								len = MB_P[code >> 1].len;
+						}
+
+						u32 modes = GetMacroblockModes();
+						if (modes && len)
+							modes = (modes & 0xFFFF) | (len << 16);
+						ipuRegs.cmd.DATA = modes;
+					}
 					break;
 
 				case 2://Motion Code
