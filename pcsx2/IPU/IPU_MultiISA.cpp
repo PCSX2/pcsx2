@@ -986,12 +986,6 @@ __ri static bool mpeg2sliceIDEC()
 		ipu_cmd.pos[0] = 2;
 		while (1)
 		{
-			// IPU0 isn't ready for data, so let's wait for it to be
-			if ((!ipu0ch.chcr.STR || ipuRegs.ctrl.OFC || ipu0ch.qwc == 0) && ipu_cmd.pos[1] <= 2)
-			{
-				IPUCoreStatus.WaitingOnIPUFrom = true;
-				return false;
-			}
 			macroblock_8& mb8 = decoder.mb8;
 			macroblock_rgb16& rgb16 = decoder.rgb16;
 			macroblock_rgb32& rgb32 = decoder.rgb32;
@@ -1003,6 +997,16 @@ __ri static bool mpeg2sliceIDEC()
 			{
 			case 0:
 				decoder.macroblock_modes = GetMacroblockModes();
+
+				// Invalid macroblock_type (e.g. a stray address increment before a start code): set ECD and end
+				// the command. Hardware doesn't search for a start code here: SCD stays clear and IPU_TOP holds
+				// the next 32 bits from where decoding stopped (idec_stray.elf).
+				if (!decoder.macroblock_modes)
+				{
+					ipuRegs.ctrl.ECD = 1;
+					finishmpeg2sliceIDEC();
+					goto idec_load_top;
+				}
 
 				if (decoder.macroblock_modes & MACROBLOCK_QUANT) //only IDEC
 				{
@@ -1239,6 +1243,7 @@ finish_idec:
 		[[fallthrough]];
 
 	case 4:
+	idec_load_top:
 		if (!getBits32((u8*)&ipuRegs.top, 0))
 		{
 			ipu_cmd.pos[0] = 4;
@@ -1288,13 +1293,6 @@ __fi static bool mpeg2_slice()
 
 	case 2:
 		ipu_cmd.pos[0] = 2;
-
-		// IPU0 isn't ready for data, so let's wait for it to be
-		if ((!ipu0ch.chcr.STR || ipuRegs.ctrl.OFC || ipu0ch.qwc == 0) && ipu_cmd.pos[0] <= 3)
-		{
-			IPUCoreStatus.WaitingOnIPUFrom = true;
-			return false;
-		}
 
 		if (decoder.macroblock_modes & DCT_TYPE_INTERLACED)
 		{
