@@ -126,7 +126,8 @@ int IPU_Fifo_Output::write(const u32 *value, uint size)
 
 	ipuRegs.ctrl.OFC += transfer_size;
 
-	if(ipu0ch.chcr.STR)
+	// Kick the IPU0 DMA if needed.
+	if (ipu0ch.chcr.STR && !(cpuRegs.interrupt & (1 << DMAC_FROM_IPU)))
 		IPU_INT_FROM(1);
 
 	return transfer_size;
@@ -161,6 +162,13 @@ void ReadFIFO_IPUout(mem128_t* out)
 
 	// Games should always check the fifo before reading from it -- so if the FIFO has no data
 	// its either some glitchy game or a bug in pcsx2.
+
+	// If the IPU was waiting for output to finish draining, tell it that it can resume.
+	if (ipuRegs.ctrl.BUSY && IPUCoreStatus.WaitingOnIPUFrom)
+	{
+		IPUCoreStatus.WaitingOnIPUFrom = false;
+		IPU_INT_PROCESS(2 * BIAS);
+	}
 }
 
 void WriteFIFO_IPUin(const mem128_t* value)
