@@ -942,7 +942,7 @@ ControllerBindingWidget_DualShock1::~ControllerBindingWidget_DualShock1()
 
 QIcon ControllerBindingWidget_DualShock1::getIcon() const
 {
-	return QIcon::fromTheme("controller-line");
+	return QIcon::fromTheme("controller-fill");
 }
 
 ControllerBindingWidget_Base* ControllerBindingWidget_DualShock1::createInstance(ControllerBindingWidget* parent)
