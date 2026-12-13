@@ -172,68 +172,68 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 	{
 		// DATM == 0, Pixel with alpha equal to 1 will failed (128-255)
 		psout.c0 = splat4(C.a > 127.5f ? float(prim_id) : float(PRIMID_MAX));
-		return psout;
 	}
 	_ELIF_ (PS_DATE == 2)
 	{
 		// DATM == 1, Pixel with alpha equal to 0 will failed (0-127)
 		psout.c0 = splat4(C.a < 127.5f ? float(prim_id) : float(PRIMID_MAX));
-		return psout;
 	}
-	_ENDIF_
-
-	ps_blend(C, alpha_blend);
-
-	ps_shuffle(C);
-
-	ps_dither(C, alpha_blend.a);
-
-	// Color clamp/wrap needs to be done after sw blending and dithering
-	ps_color_clamp_wrap(C);
-
-	ps_fbmask(C);
-
-	// Use alpha blend factor to determine whether to update A.
-	_IF_ (PS_AFAIL == AFAIL_RGB_ONLY_DSB)
-		alpha_blend.a = float(atst_pass);
-	_ENDIF_
-
-	_IF_ (PS_NO_COLOR == 0)
+	_ELSE_
 	{
-		psout.c0.a = PS_RTA_CORRECTION != 0 ? C.a / 128.f : C.a / 255.f;
-		psout.c0.rgb = PS_COLCLIP_HW != 0 ? float3(C.rgb / 65535.f) : C.rgb / 255.f;
-	}
-	_ENDIF_
+		ps_blend(C, alpha_blend);
 
-	_IF_ (PS_NO_COLOR1 == 0)
-		psout.c1 = alpha_blend;
-	_ENDIF_
+		ps_shuffle(C);
 
-	_IF_ (PS_ZCLAMP != 0)
-		input_z = min(input_z, cb.max_depth_ps);
-	_ENDIF_
+		ps_dither(C, alpha_blend.a);
 
-	_IF_ (PS_AA1 == PS_AA1_TRIANGLE_SW_Z)
-	{
-		if (ps_in.interior == 0u)
-			discard_depth(input_z); // No depth update for triangle edges.
-	}
-	_ENDIF_
+		// Color clamp/wrap needs to be done after sw blending and dithering
+		ps_color_clamp_wrap(C);
 
-	if (!atst_pass)
-	{
-		_IF_ (PS_AFAIL == AFAIL_RGB_ONLY_SW_Z || PS_AFAIL == AFAIL_RGB_ONLY)
-			psout.c0.a = current_color.a; // discard alpha
-		_ELIF_ (PS_AFAIL == AFAIL_ZB_ONLY)
-			discard_color(psout.c0);
+		ps_fbmask(C);
+
+		// Use alpha blend factor to determine whether to update A.
+		_IF_ (PS_AFAIL == AFAIL_RGB_ONLY_DSB)
+			alpha_blend.a = float(atst_pass);
 		_ENDIF_
 
-		_IF_ (PS_AFAIL == AFAIL_RGB_ONLY_SW_Z || PS_AFAIL == AFAIL_FB_ONLY)
-			discard_depth(input_z);
+		_IF_ (PS_NO_COLOR == 0)
+		{
+			psout.c0.a = PS_RTA_CORRECTION != 0 ? C.a / 128.f : C.a / 255.f;
+			psout.c0.rgb = PS_COLCLIP_HW != 0 ? float3(C.rgb / 65535.f) : C.rgb / 255.f;
+		}
 		_ENDIF_
-	}
 
-	psout.depth = input_z;
+		_IF_ (PS_NO_COLOR1 == 0)
+			psout.c1 = alpha_blend;
+		_ENDIF_
+
+		_IF_ (PS_ZCLAMP != 0)
+			input_z = min(input_z, cb.max_depth_ps);
+		_ENDIF_
+
+		_IF_ (PS_AA1 == PS_AA1_TRIANGLE_SW_Z)
+		{
+			if (ps_in.interior == 0u)
+				discard_depth(input_z); // No depth update for triangle edges.
+		}
+		_ENDIF_
+
+		if (!atst_pass)
+		{
+			_IF_ (PS_AFAIL == AFAIL_RGB_ONLY_SW_Z || PS_AFAIL == AFAIL_RGB_ONLY)
+				psout.c0.a = current_color.a; // discard alpha
+			_ELIF_ (PS_AFAIL == AFAIL_ZB_ONLY)
+				discard_color(psout.c0);
+			_ENDIF_
+
+			_IF_ (PS_AFAIL == AFAIL_RGB_ONLY_SW_Z || PS_AFAIL == AFAIL_FB_ONLY)
+				discard_depth(input_z);
+			_ENDIF_
+		}
+
+		psout.depth = input_z;
+	}
+	_ENDIF_
 
 	return psout;
 }
