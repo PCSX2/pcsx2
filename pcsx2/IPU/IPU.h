@@ -13,6 +13,30 @@
 #define IPU_INT_TO( cycles )  if (!(cpuRegs.interrupt & (1<<4))) CPU_INT( DMAC_TO_IPU, cycles )
 #define IPU_INT_FROM( cycles )  CPU_INT( DMAC_FROM_IPU, cycles )
 #define IPU_INT_PROCESS( cycles ) if (!(cpuRegs.interrupt & (1 << IPU_PROCESS))) CPU_INT( IPU_PROCESS, cycles )
+
+// IPU timing in EE cycles, measured on hardware.
+// FirstOutput: Time from command write to the first QW appearing in the IPU output FIFO.
+// IDEC/CSC produces each macroblock's output over IDEC/CSC Cycles, then idle before the next one,
+// and the next macroblock doesn't start until the previous one has finished draining out of the IPU output FIFO.
+// BDEC only ever makes one macroblock, so the "FirstOutput" is the decoding time, the rest of the command time is based on IPU from FIFO drain speed.
+namespace IPUTiming
+{
+	static constexpr u32 FromIPUCyclesPerQW = 8; // IPU0 (fromIPU) DMA drain rate
+
+	static constexpr u32 BDECFirstOutputCycles = 946;
+
+	static constexpr u32 IDECFirstOutputCycles = 1190;
+	static constexpr u32 IDECCyclesRGB32 = 563; // 64 QW
+	static constexpr u32 IDECCyclesRGB16 = 523; // 32 QW
+	static constexpr u32 IDECIdleCycles = 267;
+
+	static constexpr u32 CSCFirstOutputCycles = 516;
+	static constexpr u32 CSCCyclesRGB32 = 610; // 64 QW
+	static constexpr u32 CSCCyclesRGB16 = 544; // 32 QW
+	static constexpr u32 CSCIdleCyclesRGB32 = 120;
+	static constexpr u32 CSCIdleCyclesRGB16 = 140;
+}
+
 //
 // Bitfield Structures
 //
