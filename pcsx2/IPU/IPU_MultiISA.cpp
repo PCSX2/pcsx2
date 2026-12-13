@@ -1654,7 +1654,9 @@ __fi static bool ipuVDEC(u32 val)
 							const int sign = SBITS(1);
 							DUMPBITS(1);
 
-							ipuRegs.cmd.DATA = (((delta ^ sign) - sign) | (tab->len << 16));
+							// Length is data + sign bit read.
+							// Be sure to mask the data value in case it's negative, otherwise it tries to share space with the length.
+							ipuRegs.cmd.DATA = ((((delta ^ sign) - sign) & 0xFFFF) | ((tab->len + 1) << 16));
 						}
 					}
 					break;
