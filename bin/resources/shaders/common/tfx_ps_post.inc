@@ -17,30 +17,31 @@ PS_STATIC void ps_fbmask(IN_OUT_PARAM(float4, C))
 
 PS_STATIC void ps_dither(IN_OUT_PARAM(float4, C), float As)
 {
-	_IF_ (PS_DITHER == 0 || PS_DITHER == 3)
-		return;
-	_ENDIF_
-	ushort2 fpos;
-	_IF_ (PS_DITHER == 2)
-		fpos = ushort2(ps_in.p.xy);
-	_ELSE_
-		fpos = ushort2(ps_in.p.xy * splat2(cb.scale_factor.y));
-	_ENDIF_
-	float value = MAT_GET(cb.dither_matrix, fpos.x & 3u, fpos.y & 3u);
-
-	// The idea here is we add on the dither amount adjusted by the alpha before it goes to the hw blend
-	// so after the alpha blend the resulting value should be the same as (Cs - Cd) * As + Cd + Dither.
-	_IF_ (PS_DITHER_ADJUST != 0)
+	_IF_ (PS_DITHER != 0 && PS_DITHER != 3)
 	{
-		float Alpha = PS_BLEND_C == 2 ? cb.alpha_fix : As;
-		value *= Alpha > 0.f ? min(1.f / Alpha, 1.f) : 1.f;
-	}
-	_ENDIF_
+		ushort2 fpos;
+		_IF_ (PS_DITHER == 2)
+			fpos = ushort2(ps_in.p.xy);
+		_ELSE_
+			fpos = ushort2(ps_in.p.xy * splat2(cb.scale_factor.y));
+		_ENDIF_
+		float value = MAT_GET(cb.dither_matrix, fpos.x & 3u, fpos.y & 3u);
 
-	_IF_ (PS_ROUND_INV != 0)
-		C.rgb -= value;
-	_ELSE_
-		C.rgb += value;
+		// The idea here is we add on the dither amount adjusted by the alpha before it goes to the hw blend
+		// so after the alpha blend the resulting value should be the same as (Cs - Cd) * As + Cd + Dither.
+		_IF_ (PS_DITHER_ADJUST != 0)
+		{
+			float Alpha = PS_BLEND_C == 2 ? cb.alpha_fix : As;
+			value *= Alpha > 0.f ? min(1.f / Alpha, 1.f) : 1.f;
+		}
+		_ENDIF_
+
+		_IF_ (PS_ROUND_INV != 0)
+			C.rgb -= value;
+		_ELSE_
+			C.rgb += value;
+		_ENDIF_
+	}
 	_ENDIF_
 }
 

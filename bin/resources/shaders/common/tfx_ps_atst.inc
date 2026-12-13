@@ -5,25 +5,15 @@ PS_STATIC bool atst(float4 C)
 {
 	float a = C.a;
 
-	_IF_ (PS_ATST == PS_ATST_NONE)
-		return true; // Nothing to do
-	_ENDIF_
-
 	_IF_ (PS_ATST == PS_ATST_LEQUAL)
 		return a <= cb.aref;
-	_ENDIF_
-
-	_IF_ (PS_ATST == PS_ATST_GEQUAL)
+	_ELIF_ (PS_ATST == PS_ATST_GEQUAL)
 		return a >= cb.aref;
-	_ENDIF_
-
-	_IF_ (PS_ATST == PS_ATST_EQUAL)
+	_ELIF_ (PS_ATST == PS_ATST_EQUAL)
 		return abs(a - cb.aref) <= 0.5f;
-	_ENDIF_
-
-	_IF_ (PS_ATST == PS_ATST_NOTEQUAL)
+	_ELIF_ (PS_ATST == PS_ATST_NOTEQUAL)
 		return abs(a - cb.aref) >= 0.5f;
+	_ELSE_
+		return true;
 	_ENDIF_
-
-	return true;
 }

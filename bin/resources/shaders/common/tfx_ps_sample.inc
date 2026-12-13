@@ -13,50 +13,54 @@ PS_STATIC float manual_lod(float uv_w)
 
 PS_STATIC float4 sample_c(float2 uv)
 {
+	float4 result;
 	_IF_ (PS_TEX_IS_FB != 0)
-		return current_color;
-	_ENDIF_
-	_IF_ (PS_REGION_RECT != 0)
-		return read_tex(uint2(uv));
-	_ENDIF_
-	_IF_ (PS_POINT_SAMPLER != 0)
-	{
-		// Weird issue with ATI/AMD cards on DX,
-		// it looks like they add 127/128 of a texel to sampling coordinates
-		// occasionally causing point sampling to erroneously round up.
-		// I'm manually adjusting coordinates to the centre of texels here,
-		// though the centre is just paranoia, the top left corner works fine.
-		// As of 2018 this issue is still present.
-		uv = (trunc(uv * cb.wh.zw) + float2(0.5, 0.5)) / cb.wh.zw;
-	}
-	_ENDIF_
-
-	_IF_ (PS_ADJS == 0 && PS_ADJT == 0)
-	{
-		uv *= cb.st_scale;
-	}
+		result = current_color;
+	_ELIF_ (PS_REGION_RECT != 0)
+		result = read_tex(uint2(uv));
 	_ELSE_
 	{
-		if (PS_ADJS != 0)
-			uv.x = (uv.x - cb.st_range.x) * cb.st_range.z;
-		else
-			uv.x = uv.x * cb.st_scale.x;
-		if (PS_ADJT != 0)
-			uv.y = (uv.y - cb.st_range.y) * cb.st_range.w;
-		else
-			uv.y = uv.y * cb.st_scale.y;
+		_IF_ (PS_POINT_SAMPLER != 0)
+		{
+			// Weird issue with ATI/AMD cards on DX,
+			// it looks like they add 127/128 of a texel to sampling coordinates
+			// occasionally causing point sampling to erroneously round up.
+			// I'm manually adjusting coordinates to the centre of texels here,
+			// though the centre is just paranoia, the top left corner works fine.
+			// As of 2018 this issue is still present.
+			uv = (trunc(uv * cb.wh.zw) + float2(0.5, 0.5)) / cb.wh.zw;
+		}
+		_ENDIF_
+
+		_IF_ (PS_ADJS == 0 && PS_ADJT == 0)
+		{
+			uv *= cb.st_scale;
+		}
+		_ELSE_
+		{
+			if (PS_ADJS != 0)
+				uv.x = (uv.x - cb.st_range.x) * cb.st_range.z;
+			else
+				uv.x = uv.x * cb.st_scale.x;
+			if (PS_ADJT != 0)
+				uv.y = (uv.y - cb.st_range.y) * cb.st_range.w;
+			else
+				uv.y = uv.y * cb.st_scale.y;
+		}
+		_ENDIF_
+
+		_IF_ (PS_SW_ANISO > 1)
+			result = sample_c_af(uv, ps_in.t.w);
+		_ELIF_ (PS_AUTOMATIC_LOD != 0)
+			result = sample_tex(uv);
+		_ELIF_ (PS_MANUAL_LOD != 0)
+			result = sample_tex_lod(uv, manual_lod(ps_in.t.w));
+		_ELSE_
+			result = sample_tex_lod(uv, 0);
+		_ENDIF_
 	}
 	_ENDIF_
-
-	_IF_ (PS_SW_ANISO > 1)
-		return sample_c_af(uv, ps_in.t.w);
-	_ELIF_ (PS_AUTOMATIC_LOD != 0)
-		return sample_tex(uv);
-	_ELIF_ (PS_MANUAL_LOD != 0)
-		return sample_tex_lod(uv, manual_lod(ps_in.t.w));
-	_ELSE_
-		return sample_tex_lod(uv, 0);
-	_ENDIF_
+	return result;
 }
 
 PS_STATIC float4 sample_p_norm(float u)
@@ -189,10 +193,9 @@ PS_STATIC uint4 sample_4_index(float4 uv)
 	_ENDIF_
 	
 	_IF_ (PS_PAL_FMT == 1)
-		return i & 0xFu;
-	_ENDIF_
-	_IF_ (PS_PAL_FMT == 2)
-		return i >> 4;
+		i = i & 0xFu;
+	_ELIF_ (PS_PAL_FMT == 2)
+		i = i >> 4;
 	_ENDIF_
 
 	return i;
