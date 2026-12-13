@@ -14985,12 +14985,6 @@ SLES-50212:
 SLES-50213:
   name: "NFL Quarterback Club 2002"
   region: "PAL-E"
-  patches:
-    F64D1146:
-      content: |-
-        // Fix freezes caused by sceipusync.
-        patch=1,EE,0026918c,word,00000000
-        patch=1,EE,002690d4,word,00000000
 SLES-50214:
   name: "18 Wheeler - American Pro Trucker"
   region: "PAL-M4"
@@ -48531,13 +48525,6 @@ SLPM-66163:
   name-sort: "ふううらいき2"
   name-en: "Fuuraiki 2"
   region: "NTSC-J"
-  patches:
-    FDF6D8C2:
-      content: |-
-        author=Prafull
-        // Skip sceipusync
-        // Fixes hang before going ingame
-        patch=1,EE,002324dc,word,00000000
 SLPM-66164:
   name: "魔砲使い黒姫"
   name-sort: "まほうつかいくろひめ"
@@ -50446,13 +50433,6 @@ SLPM-66458:
   name-sort: "ふううらいき"
   name-en: "Fuuraiki"
   region: "NTSC-J"
-  patches:
-    37CA944E:
-      content: |-
-        author=Prafull
-        // Skip sceipusync
-        // Fixes hang before going ingame
-        patch=1,EE,0023122c,word,00000000
 SLPM-66459:
   name: "ZERO PILOT ・零"
   name-sort: "ぜろぱいろっと ぜろ"
@@ -65747,12 +65727,6 @@ SLUS-20153:
 SLUS-20154:
   name: "NFL Quarterback Club 2002"
   region: "NTSC-U"
-  patches:
-    F3773B92:
-      content: |-
-        // Fix freezes caused by sceipusync.
-        patch=1,EE,0026918c,word,00000000
-        patch=1,EE,002690d4,word,00000000
 SLUS-20158:
   name: "Heroes of Might and Magic - Quest for the DragonBone Staff"
   region: "NTSC-U"
