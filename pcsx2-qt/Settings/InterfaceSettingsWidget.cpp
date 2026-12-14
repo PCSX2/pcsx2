@@ -153,6 +153,7 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 	if (!dialog()->isPerGameSettings())
 	{
 		SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.pauseOnStart, "UI", "StartPaused", false);
+		SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.allowMouseWheelChanges, "UI", "AllowMouseWheelChanges", QtUtils::DEFAULT_ALLOW_WHEEL);
 	}
 
 	if (!dialog()->isPerGameSettings() && AutoUpdaterDialog::isSupported())
@@ -186,6 +187,7 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 
 		// start paused doesn't make sense, because settings are applied after ELF load.
 		m_ui.pauseOnStart->setEnabled(false);
+		m_ui.allowMouseWheelChanges->hide();
 	}
 
 	dialog()->registerWidgetHelp(
@@ -250,6 +252,8 @@ InterfaceSettingsWidget::InterfaceSettingsWidget(SettingsWindow* settings_dialog
 
 	if (!dialog()->isPerGameSettings())
 	{
+		dialog()->registerWidgetHelp(m_ui.allowMouseWheelChanges, tr("Allow Setting Changes On Scroll"), QtUtils::DEFAULT_ALLOW_WHEEL ? tr("Checked") : tr("Unchecked"),
+			tr("Allows you to change settings with the mouse wheel."));
 		dialog()->registerWidgetHelp(m_ui.theme, tr("Theme"), tr("N/A"),
 			tr("Selects the color theme and styling for the PCSX2 user interface."));
 		dialog()->registerWidgetHelp(m_ui.language, tr("Language"), tr("System Default"),

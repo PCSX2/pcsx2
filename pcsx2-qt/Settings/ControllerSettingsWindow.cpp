@@ -500,7 +500,7 @@ void ControllerSettingsWindow::createWidgets()
 		m_ui.settingsContainer->addWidget(m_hotkey_settings);
 	}
 
-	QtUtils::IgnoreWheelUnlessFocused(m_ui.settingsContainer);
+	QtUtils::InstallSettingsWheelFilter(m_ui.settingsContainer);
 
 	m_ui.applyProfile->setEnabled(isEditingProfile());
 	m_ui.renameProfile->setEnabled(isEditingProfile());

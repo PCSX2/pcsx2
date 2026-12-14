@@ -46,6 +46,13 @@ namespace QtUtils
 	/// Wheel delta is 120 as in winapi.
 	static constexpr float MOUSE_WHEEL_DELTA = 120.0f;
 
+	// Prevent accidental changes when scrolling through settings on macOS.
+#ifdef __APPLE__
+	static constexpr bool DEFAULT_ALLOW_WHEEL = false;
+#else
+	static constexpr bool DEFAULT_ALLOW_WHEEL = true;
+#endif
+
 	/// Marks an action as the "default" - i.e. makes the text bold.
 	void MarkActionAsDefault(QAction* action);
 
@@ -102,8 +109,8 @@ namespace QtUtils
 	/// Binds a label to a slider's value.
 	void BindLabelToSlider(QSlider* slider, QLabel* label, float range = 1.0f);
 
-	/// Stops spin boxes, combo boxes and sliders from changing on scroll unless they have focus.
-	void IgnoreWheelUnlessFocused(QWidget* widget);
+	/// Prevents accidental setting changes while scrolling when enabled.
+	void InstallSettingsWheelFilter(QWidget* widget);
 
 	/// Changes whether a window is resizable.
 	void SetWindowResizeable(QWidget* widget, bool resizeable);

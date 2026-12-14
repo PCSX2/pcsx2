@@ -92,6 +92,13 @@
         </property>
        </widget>
       </item>
+      <item row="5" column="0" colspan="2">
+       <widget class="QCheckBox" name="allowMouseWheelChanges">
+        <property name="text">
+         <string>Allow Setting Changes On Scroll</string>
+        </property>
+       </widget>
+      </item>
       <item row="4" column="1">
        <widget class="QCheckBox" name="mouseLock">
         <property name="text">
