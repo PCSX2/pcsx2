@@ -371,7 +371,7 @@ void SettingsWindow::addWidget(QWidget* widget, QString title, QString icon, QSt
 
 	m_category_help_text[index] = std::move(help_text);
 
-	QtUtils::IgnoreWheelUnlessFocused(widget);
+	QtUtils::InstallSettingsWheelFilter(widget);
 }
 
 void SettingsWindow::registerWidgetHelp(QObject* object, QString title, QString recommended_value, QString text)
