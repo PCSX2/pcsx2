@@ -15,6 +15,7 @@
 struct GS_Packet;
 extern void Gif_MTGS_Wait(bool isMTVU);
 extern void Gif_FinishIRQ();
+extern void Gif_FlushPartialPacketMTVU();
 extern bool Gif_HandlerAD(u8* pMem);
 extern void Gif_HandlerAD_MTVU(u8* pMem);
 extern bool Gif_HandlerAD_Debug(u8* pMem);
@@ -163,10 +164,11 @@ struct GS_Packet
 	// PERF note: this struct is copied various time in hot path. Don't add
 	// new field
 
-	u32 offset;     // Path buffer offset for start of packet
-	u32 size;       // Full size of GS-Packet
-	s32 cycles;     // EE Cycles taken to process this GS packet
-	s32 readAmount; // Dummy read-amount data needed for proper buffer calculations
+	u32 offset;       // Path buffer offset for start of packet
+	u32 size;         // Full size of GS-Packet
+	u32 cycles  : 31; // EE Cycles taken to process this GS packet
+	u32 partial : 1;  // Marks packet as partial when MTVU is trying to send more than fits in the ring buffer
+	s32 readAmount;   // Dummy read-amount data needed for proper buffer calculations
 	GS_Packet() { Reset(); }
 	void Reset() { std::memset(this, 0, sizeof(*this)); }
 };
@@ -282,6 +284,13 @@ struct Gif_Path
 	void RealignPacket()
 	{
 		GUNIT_LOG("Path Buffer: Realigning packet!");
+
+		// MTVU: We've run out of room, so send MTGS what this VU program has processed so far.
+		// MTGS can't free up space used by a packet which hasn't been completed, so if the program sends enough to
+		// fill the buffer by itself, it will deadlock the two threads. (Transformers [2004] loading screen, 7MB+)
+		if (isMTVU() && gsPack.size)
+			Gif_FlushPartialPacketMTVU();
+
 		s32 offset = curOffset - gsPack.size;
 		s32 sizeToAdd = curSize - offset;
 		s32 intersect = sizeToAdd - offset;
@@ -484,9 +493,11 @@ struct Gif_Path
 		gifTag.isValid = false;
 	}
 
-	// MTVU: Gets called after VU1 execution on MTVU thread
-	void FinishGSPacketMTVU()
+	// MTVU: Gets called after VU1 execution on MTVU thread, or part way through it when partial is set.
+	void FinishGSPacketMTVU(bool partial = false)
 	{
+		gsPack.partial = partial; // Make sure it has at least 1 cycle so it kicks.
+
 		// Performance note: fetch_add atomic operation might create some stall for atomic
 		// operation in gsPack.push
 		readAmount.fetch_add(gsPack.size + gsPack.readAmount, std::memory_order_acq_rel);

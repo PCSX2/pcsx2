@@ -172,6 +172,13 @@ bool Gif_HandlerAD_Debug(u8* pMem)
 	return 0;
 }
 
+// Gets called on the MTVU thread, sends what the current VU program has kicked so far to MTGS.
+void Gif_FlushPartialPacketMTVU()
+{
+	gifUnit.gifPath[GIF_PATH_1].FinishGSPacketMTVU(true);
+	vu1Thread.semaXGkick.Post();
+}
+
 void Gif_FinishIRQ()
 {
 	if (gifUnit.gsFINISH.gsFINISHPending)
@@ -188,7 +195,6 @@ void Gif_FinishIRQ()
 
 bool SaveStateBase::gifPathFreeze(u32 path)
 {
-
 	Gif_Path& gifPath = gifUnit.gifPath[path];
 	pxAssertMsg(!gifPath.readAmount, "Gif Path readAmount should be 0!");
 	pxAssertMsg(!gifPath.gsPack.readAmount, "GS Pack readAmount should be 0!");
@@ -210,6 +216,7 @@ bool SaveStateBase::gifPathFreeze(u32 path)
 	{
 		gifPath.readAmount = 0;
 		gifPath.gsPack.readAmount = 0;
+		gifPath.gsPack.partial = 0;
 	}
 
 	return IsOkay();
