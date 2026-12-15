@@ -216,12 +216,8 @@ __ri void VU_Thread::WaitOnSize(s32 size)
 		s32 readPos = GetReadPos();
 		if (readPos <= m_write_pos)
 			break; // MTVU is reading in back of write_pos
-		// FIXME greg: there is a bug somewhere in the queue pointer
-		// management. It creates a deadlock/corruption in SotC intro (before
-		// the first menu). I added a 4KB safety net which seem to avoid to
-		// trigger the bug.
-		// Note: a wait lock instead of a yield also helps to avoid the bug.
-		if (readPos > m_write_pos + size + _4kb)
+
+		if (readPos > m_write_pos + size)
 			break; // Enough free front space
 		{          // Let MTVU run to free up buffer space
 			KickStart();
@@ -244,7 +240,19 @@ void VU_Thread::ReserveSpace(s32 size)
 
 	if (m_write_pos + size > (buffer_size - 1))
 	{
-		WaitOnSize(1); // Size of MTVU_NULL_PACKET
+		// If the read position is 0 or ahead of the write position
+		// it could be pending data to be read off before we write anything.
+		// This will make sure everything infront of the old + new write position
+		// has been processed.
+		for (;;)
+		{
+			const s32 readPos = GetReadPos();
+			if (readPos > 0 && readPos <= m_write_pos)
+				break;
+			KickStart();
+			std::this_thread::yield();
+		}
+
 		Write(MTVU_NULL_PACKET);
 		// Reset local write pointer/position
 		m_write_pos = 0;
