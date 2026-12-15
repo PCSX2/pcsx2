@@ -459,20 +459,25 @@ void MTGS::MainLoop()
 
 				case Command::MTVUGSPacket:
 				{
-					MTVU_LOG("MTGS - Waiting on semaXGkick!");
-					if (!vu1Thread.semaXGkick.TryWait())
-					{
-						mtvu_lock.unlock();
-						// Wait for MTVU to complete vu1 program
-						vu1Thread.semaXGkick.Wait();
-						mtvu_lock.lock();
-					}
 					Gif_Path& path = gifUnit.gifPath[GIF_PATH_1];
-					GS_Packet gsPack = path.GetGSPacketMTVU(); // Get vu1 program's xgkick packet(s)
-					if (gsPack.size)
-						GSgifTransfer((u8*)&path.buffer[gsPack.offset], gsPack.size / 16);
-					path.readAmount.fetch_sub(gsPack.size + gsPack.readAmount, std::memory_order_acq_rel);
-					path.PopGSPacketMTVU(); // Should be done last, for proper Gif_MTGS_Wait()
+					bool partial;
+					// Deal with MTVU flushing early due to running out of ring buffer space (Transformers 2004 triggers this).
+					do
+					{
+						MTVU_LOG("MTGS - Waiting on semaXGkick!");
+						if (!vu1Thread.semaXGkick.TryWait())
+						{
+							mtvu_lock.unlock();
+							vu1Thread.semaXGkick.Wait();
+							mtvu_lock.lock();
+						}
+						GS_Packet gsPack = path.GetGSPacketMTVU();
+						if (gsPack.size)
+							GSgifTransfer((u8*)&path.buffer[gsPack.offset], gsPack.size / 16);
+						partial = gsPack.partial;
+						path.readAmount.fetch_sub(gsPack.size + gsPack.readAmount, std::memory_order_acq_rel);
+						path.PopGSPacketMTVU();
+					} while (partial);
 					break;
 				}
 
