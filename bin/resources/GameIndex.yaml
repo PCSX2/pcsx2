@@ -13891,8 +13891,6 @@ SLED-52441:
   region: "PAL-E"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -13903,8 +13901,6 @@ SLED-52473:
   region: "PAL-E"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -13915,8 +13911,6 @@ SLED-52474:
   region: "PAL-E"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -20306,8 +20300,6 @@ SLES-52388:
   compat: 5
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -23053,8 +23045,6 @@ SLES-53309:
   region: "PAL-M5"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -32068,8 +32058,6 @@ SLKA-25175:
   region: "NTSC-K"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -68360,8 +68348,6 @@ SLUS-20668:
   compat: 5
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -76089,8 +76075,6 @@ SLUS-28040:
   region: "NTSC-U"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
@@ -76545,8 +76529,6 @@ SLUS-29107:
   region: "NTSC-U"
   gameFixes:
     - VIFFIFOHack
-  speedHacks:
-    mtvu: 0
   gsHWFixes:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
