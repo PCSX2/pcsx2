@@ -6778,35 +6778,35 @@ Do you want to overwrite?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1623"/>
-        <location filename="../QtHost.cpp" line="1643"/>
-        <location filename="../QtHost.cpp" line="1651"/>
-        <location filename="../QtHost.cpp" line="1685"/>
+        <location filename="../QtHost.cpp" line="1624"/>
+        <location filename="../QtHost.cpp" line="1644"/>
+        <location filename="../QtHost.cpp" line="1652"/>
+        <location filename="../QtHost.cpp" line="1686"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1623"/>
+        <location filename="../QtHost.cpp" line="1624"/>
         <source>Failed to create HTTPDownloader.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1631"/>
+        <location filename="../QtHost.cpp" line="1632"/>
         <source>Downloading %1...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1644"/>
+        <location filename="../QtHost.cpp" line="1645"/>
         <source>Download failed with HTTP status code %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1652"/>
+        <location filename="../QtHost.cpp" line="1653"/>
         <source>Download failed: Data is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1686"/>
+        <location filename="../QtHost.cpp" line="1687"/>
         <source>Failed to write downloaded data to file &apos;%1&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -19741,201 +19741,207 @@ Right click to clear binding</source>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="42"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="200"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="202"/>
         <source>Pause On Focus Loss</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="35"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="192"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="194"/>
         <source>Inhibit Screensaver</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="70"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="198"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="200"/>
         <source>Pause On Start</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="49"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="195"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="197"/>
         <source>Confirm Shutdown</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="63"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="222"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="224"/>
         <source>Enable Discord Presence</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="98"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="225"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="105"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="227"/>
         <source>Enable Mouse Lock</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="77"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="203"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="205"/>
         <source>Pause On Controller Disconnection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="84"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="205"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="207"/>
         <source>Prompt On State Load/Save Failure</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="56"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="213"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="215"/>
         <source>Use Save State Selector</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../Settings/InterfaceSettingsWidget.ui" line="91"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="207"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="209"/>
         <source>Prefer English Game Titles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="108"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="98"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="255"/>
+        <source>Allow Setting Changes On Scroll</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="115"/>
         <source>Game Display</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="114"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="209"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="121"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="211"/>
         <source>Start Fullscreen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="121"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="228"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="128"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="230"/>
         <source>Double-Click Toggles Fullscreen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="128"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="216"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="135"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="218"/>
         <source>Render To Separate Window</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="135"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="219"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="142"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="221"/>
         <source>Hide Main Window When Running</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="142"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="231"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="149"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="233"/>
         <source>Disable Window Resizing</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="149"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="211"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="156"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="213"/>
         <source>Hide Cursor In Fullscreen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="156"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="234"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="163"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="236"/>
         <source>Start In Big Picture Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="166"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="173"/>
         <source>Appearance</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="175"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="182"/>
         <source>Language:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="188"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="195"/>
         <source>Theme:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="198"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="205"/>
         <source>Game List Background:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="216"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="223"/>
         <source>Browse...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="223"/>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="274"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="230"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="281"/>
         <source>Reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="239"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="246"/>
         <source>Opacity:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="290"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="297"/>
         <source>Scaling:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="307"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="247"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="314"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="249"/>
         <source>Fit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="312"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="319"/>
         <source>Fill</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="317"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="324"/>
         <source>Stretch</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="322"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="329"/>
         <source>Center</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="327"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="334"/>
         <source>Tile</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="340"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="347"/>
         <source>Automatic Updater</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="346"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="353"/>
         <source>Update Channel:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="366"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="373"/>
         <source>Current Version:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="375"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="161"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="382"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="162"/>
         <source>Enable Automatic Update Check</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.ui" line="382"/>
+        <location filename="../Settings/InterfaceSettingsWidget.ui" line="389"/>
         <source>Check for Updates...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20040,195 +20046,202 @@ Right click to clear binding</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="161"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="192"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="195"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="206"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="213"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="228"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="162"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="194"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="197"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="208"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="215"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="230"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="255"/>
         <source>Checked</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="162"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="163"/>
         <source>Automatically checks for updates to the program on startup. Updates can be deferred until later or skipped entirely.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="168"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="169"/>
         <source>Update Channel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="168"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="169"/>
         <source>stable</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="169"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="170"/>
         <source>Selects whether the automatic updater checks for stable or nightly builds.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="172"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="173"/>
         <source>%1 (%2)</source>
         <extracomment>Variable %1 shows the version number and variable %2 shows a timestamp.</extracomment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="193"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="195"/>
         <source>Prevents the screen saver from activating and the host from sleeping while emulation is running.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="196"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="198"/>
         <source>Determines whether a prompt will be displayed to confirm shutting down the virtual machine when the hotkey is pressed.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="204"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="206"/>
         <source>Pauses the emulator when a controller with bindings is disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="208"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="210"/>
         <source>For games with both a title in the game&apos;s native language and one in English, prefer the English title. Affects how game titles are displayed on the game list, window title and Discord Presence</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="214"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="216"/>
         <source>Show a save state selector UI when switching slots instead of showing a notification bubble.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="217"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="219"/>
         <source>Renders the game to a separate window, instead of the main window. If unchecked, the game will display over the game list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="220"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="222"/>
         <source>Hides the main window (with the game list) when a game is running. Requires Render To Separate Window to be enabled.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="229"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="231"/>
         <source>Allows switching in and out of fullscreen mode by double-clicking the game window.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="232"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="234"/>
         <source>Prevents the main window from being resized.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="235"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="237"/>
         <source>Automatically starts Big Picture Mode instead of the regular Qt interface when PCSX2 launches.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="237"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="239"/>
         <source>Game List Background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="237"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="241"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="239"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="243"/>
         <source>None</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="238"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="240"/>
         <source>Enable an animated/static background on the game list (where you launch your games).&lt;br&gt;This background is only visible in the library and will be hidden once a game is launched. It will also be paused when it&apos;s not in focus.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="247"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="249"/>
         <source>Background Image Scaling</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="248"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="250"/>
         <source>Select how to display the background image: &lt;br&gt;&lt;br&gt;Fit (Preserve aspect ratio, fit to screen)&lt;br&gt;Fill (Preserve aspect ratio, fill the screen) &lt;br&gt;Stretch (Ignore aspect ratio) &lt;br&gt;Center (Centers the image without any scaling) &lt;br&gt;Tile (Repeat the image to fill the screen)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="241"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="243"/>
         <source>Disable/Reset Game List Background</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="226"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="228"/>
         <source>Locks the mouse cursor to the windows when PCSX2 is in focus and all other windows are closed.&lt;br&gt;&lt;b&gt;Unavailable on Linux Wayland.&lt;/b&gt;&lt;br&gt;&lt;b&gt;Requires accessibility permissions on macOS.&lt;/b&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="242"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="244"/>
         <source>Disable and reset the currently applied game list background.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="244"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="246"/>
         <source>Game List Background Opacity</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="244"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="246"/>
         <source>100%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="245"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="247"/>
         <source>Sets the opacity of the custom background.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="253"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="256"/>
+        <source>Allows you to change settings with the mouse wheel.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="257"/>
         <source>Theme</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="253"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="257"/>
         <source>N/A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="254"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="258"/>
         <source>Selects the color theme and styling for the PCSX2 user interface.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="255"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="259"/>
         <source>Language</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="255"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="259"/>
         <source>System Default</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="256"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="260"/>
         <source>Selects the display language for the PCSX2 interface, menus, and setting descriptions.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="296"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="300"/>
         <source>Select Background Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="198"/>
         <location filename="../Settings/InterfaceSettingsWidget.cpp" line="200"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="204"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="207"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="202"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="206"/>
         <location filename="../Settings/InterfaceSettingsWidget.cpp" line="209"/>
         <location filename="../Settings/InterfaceSettingsWidget.cpp" line="211"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="216"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="219"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="222"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="225"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="231"/>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="234"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="213"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="218"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="221"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="224"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="227"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="233"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="236"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="255"/>
         <source>Unchecked</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20244,32 +20257,32 @@ Right click to clear binding</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="199"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="201"/>
         <source>Pauses the emulator when a game is started.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="201"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="203"/>
         <source>Pauses the emulator when you minimize the window or switch to another application, and unpauses when you switch back.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="206"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="208"/>
         <source>Displays a modal dialog when a save state load/save operation fails.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="210"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="212"/>
         <source>Automatically switches to fullscreen mode when a game is started.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="212"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="214"/>
         <source>Hides the mouse pointer/cursor when the emulator is in fullscreen mode.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="223"/>
+        <location filename="../Settings/InterfaceSettingsWidget.cpp" line="225"/>
         <source>Shows the game you are currently playing as part of your profile in Discord.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24596,40 +24609,40 @@ Ejecting {2} and replacing it with {3}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1591"/>
-        <location filename="../QtHost.cpp" line="1604"/>
+        <location filename="../QtHost.cpp" line="1592"/>
+        <location filename="../QtHost.cpp" line="1605"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1605"/>
+        <location filename="../QtHost.cpp" line="1606"/>
         <source>An error occurred while deleting empty game settings:
 {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1592"/>
+        <location filename="../QtHost.cpp" line="1593"/>
         <source>An error occurred while saving game settings:
 {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1768"/>
+        <location filename="../QtHost.cpp" line="1769"/>
         <source>Controller {} connected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1781"/>
+        <location filename="../QtHost.cpp" line="1782"/>
         <source>System paused because controller {} was disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1794"/>
+        <location filename="../QtHost.cpp" line="1795"/>
         <source>Controller {} disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="2037"/>
+        <location filename="../QtHost.cpp" line="2038"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
