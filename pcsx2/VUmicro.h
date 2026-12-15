@@ -17,7 +17,7 @@ static const uint VU0_PROGMASK	= VU0_PROGSIZE-1;
 static const uint VU1_MEMMASK	= VU1_MEMSIZE-1;
 static const uint VU1_PROGMASK	= VU1_PROGSIZE-1;
 
-#define vu1RunCycles (3000000) // mVU1 uses this for inf loop detection on dev builds
+#define vu1RunCycles (9000000) // mVU1 uses this for inf loop detection on dev builds
 
 
 // --------------------------------------------------------------------------------------
