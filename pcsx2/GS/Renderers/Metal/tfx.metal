@@ -407,7 +407,7 @@ vertex MainVSOut vs_main_expand(
 			if (vid & 1)
 				point.p.x += cb.point_size.x;
 			if (vid & 2)
-				point.p.y += cb.point_size.y;
+				point.p.y -= cb.point_size.y; // -Y is down on Metal
 			return point;
 		}
 		case VSExpand::Line:
