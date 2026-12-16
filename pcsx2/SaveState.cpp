@@ -1126,7 +1126,7 @@ bool SaveState_CheckVersion(const std::string& filename, Error* error)
 	auto zf = zip_open_managed(filename.c_str(), ZIP_RDONLY, &ze);
 	if (!zf)
 	{
-		Console.Error("Failed to open zip file '%s' for save state load: %s", filename.c_str(), zip_error_strerror(&ze));
+		Console.Error("Failed to open zip file '%s' for save state: %s", filename.c_str(), zip_error_strerror(&ze));
 		if (zip_error_code_zip(&ze) == ZIP_ER_NOENT)
 			Error::SetString(error, "Savestate file does not exist.");
 		else

@@ -31,10 +31,12 @@ private Q_SLOTS:
 
 private:
 	bool m_prefer_english = false;
+	bool m_skip_next_reload_content = false;
 
 	Ui::SaveStateManagerWindow m_ui;
 	std::map<std::string, SaveStatesWidget*> m_save_states;
 
+	void reloadWindowContent();
 	void reloadGameList();
 	void openSaveStatesFolder();
 

@@ -21,28 +21,30 @@ SaveStateManagerWindow::SaveStateManagerWindow()
 {
 	m_ui.setupUi(this);
 
-	// Init config
-	m_prefer_english = Host::GetBaseBoolSettingValue("UI", "PreferEnglishGameList", false);
-
-	// Init window
 	m_ui.gameList->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
 	connect(m_ui.gameList, &QListWidget::currentRowChanged, this, &SaveStateManagerWindow::onCategoryCurrentRowChanged);
 
 	connect(m_ui.reload, &QPushButton::clicked, this, &SaveStateManagerWindow::reloadGameList);
 	connect(m_ui.saveStatesOpen, &QPushButton::clicked, this, &SaveStateManagerWindow::openSaveStatesFolder);
 	connect(m_ui.buttonBox, &QDialogButtonBox::rejected, this, &SaveStateManagerWindow::close);
+
+	reloadWindowContent();
 }
 
 SaveStateManagerWindow::~SaveStateManagerWindow() = default;
 
 bool SaveStateManagerWindow::event(QEvent *e)
 {
-	// Instead of loading game list in constructor, we do it here
-	// so it is reloaded every time main manager window is shown
-	// or restored after minimizing (QEvent::Show) or regain focus
-	// (QEvent::WindowActivate).
-	if (e->type() == QEvent::Show || e->type() == QEvent::WindowActivate)
-		reloadGameList();
+	switch (e->type()) {
+	case QEvent::WindowActivate:
+		reloadWindowContent();
+		break;
+	case QEvent::WindowBlocked:
+		// Window is blocked by modal pop-up. There is no need to
+		// reload the content after closing this modal window.
+		m_skip_next_reload_content = true;
+		break;
+	}
 
 	return QWidget::event(e);
 }
@@ -50,6 +52,18 @@ bool SaveStateManagerWindow::event(QEvent *e)
 void SaveStateManagerWindow::onCategoryCurrentRowChanged(int row)
 {
 	m_ui.saveStatesContainer->setCurrentIndex(row);
+}
+
+void SaveStateManagerWindow::reloadWindowContent()
+{
+	if (m_skip_next_reload_content)
+	{
+		m_skip_next_reload_content = false;
+		return;
+	}
+
+	m_prefer_english = Host::GetBaseBoolSettingValue("UI", "PreferEnglishGameList", false);
+	reloadGameList();
 }
 
 void SaveStateManagerWindow::reloadGameList()

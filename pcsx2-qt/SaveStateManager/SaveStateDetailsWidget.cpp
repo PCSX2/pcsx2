@@ -56,9 +56,11 @@ SaveStateDetailsWidget::SaveStateDetailsWidget(QWidget* parent, const GameList::
 
 	// Title
 	{
-		QString title = tr("Save State Slot %1").arg(std::to_string(m_save_state.slot));
+		QString title;
 		if (m_save_state.is_backup)
-			title = "Backup " + title;
+			title = tr("Backup Slot %1").arg(std::to_string(m_save_state.slot));
+		else
+			title = tr("Slot %1").arg(std::to_string(m_save_state.slot));
 		QLabel* label = new QLabel(title, this);
 		QFont label_font(label->font());
 		label_font.setPointSizeF(14.0f);
@@ -94,30 +96,34 @@ SaveStateDetailsWidget::SaveStateDetailsWidget(QWidget* parent, const GameList::
 	// Fill remaining space.
 	details->addStretch(1);
 
+	QHBoxLayout* buttons_layout = new QHBoxLayout();
+	buttons_layout->setAlignment(Qt::AlignRight);
+
 	// Load save state button
 	{
-		QPushButton *button = new QPushButton(tr("Load Save State"), this);
+		QPushButton *button = new QPushButton(tr("Load"), this);
 		if (m_game_list_entry == nullptr)
 		{
 			button->setEnabled(false);
-			button->setToolTip(tr("This game is not in Game List."));
+			button->setToolTip(tr("This game is not in the game list."));
 		}
 		else if (!m_compatible)
 		{
 			button->setEnabled(false);
 			button->setToolTip(QString::fromStdString(compatibility_error.GetDescription()));
 		}
-		details->addWidget(button, 0, Qt::AlignRight);
+		buttons_layout->addWidget(button, 0, Qt::AlignRight);
 		connect(button, &QPushButton::clicked, this, &SaveStateDetailsWidget::loadSaveState);
 	}
 
 	// Delete button
 	{
-		QPushButton *button = new QPushButton(tr("Delete Save State"), this);
-		details->addWidget(button, 0, Qt::AlignRight);
+		QPushButton *button = new QPushButton(tr("Delete"), this);
+		buttons_layout->addWidget(button, 0, Qt::AlignRight);
 		connect(button, &QPushButton::clicked, this, &SaveStateDetailsWidget::deleteSaveState);
 	}
 
+	details->addLayout(buttons_layout);
 	layout->addLayout(details);
 }
 
@@ -127,7 +133,7 @@ void SaveStateDetailsWidget::loadSaveState()
 {
 	if (m_game_list_entry == nullptr)
 	{
-		QMessageBox::critical(this, tr("Error"), tr("Failed to load save state. Game is not in Game List.")); // TODO
+		QMessageBox::critical(this, tr("Error"), tr("Failed to load save state. This game is not in the game list."));
 		return;
 	}
 
