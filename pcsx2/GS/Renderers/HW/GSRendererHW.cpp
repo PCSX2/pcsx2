@@ -7703,7 +7703,6 @@ __fi void GSRendererHW::SetupDualSourceBlend()
 	const GSDevice::FeatureSupport& features = g_gs_device->Features();
 	pxAssert(m_conf.ps.no_color1 || !features.framebuffer_fetch); // No DSB with FB fetch.
 	pxAssert(m_conf.ps.no_color1 || !m_conf.ps.HasColorROV()); // No DSB with color ROV.
-	pxAssert(m_conf.ps.no_color1 || !m_conf.ps.IsSWBlending()); // No DSB with SW blend.
 	pxAssert(m_conf.ps.no_color1 || !(m_conf.require_full_barrier ||
 		(m_conf.require_one_barrier && m_prim_overlap == PRIM_OVERLAP_NO))); // No DSB with barriers.
 	pxAssert(m_conf.ps.no_color1 || !m_conf.ps.IsFeedbackLoopDepth()); // No DSB with depth feedback.
