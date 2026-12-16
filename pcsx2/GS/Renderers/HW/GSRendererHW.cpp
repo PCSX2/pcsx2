@@ -7704,7 +7704,8 @@ __fi void GSRendererHW::SetupDualSourceBlend()
 	pxAssert(m_conf.ps.no_color1 || !features.framebuffer_fetch); // No DSB with FB fetch.
 	pxAssert(m_conf.ps.no_color1 || !m_conf.ps.HasColorROV()); // No DSB with color ROV.
 	pxAssert(m_conf.ps.no_color1 || !m_conf.ps.IsSWBlending()); // No DSB with SW blend.
-	pxAssert(m_conf.ps.no_color1 || !m_conf.require_full_barrier); // No DSB with barriers.
+	pxAssert(m_conf.ps.no_color1 || !(m_conf.require_full_barrier ||
+		(m_conf.require_one_barrier && m_prim_overlap == PRIM_OVERLAP_NO))); // No DSB with barriers.
 	pxAssert(m_conf.ps.no_color1 || !m_conf.ps.IsFeedbackLoopDepth()); // No DSB with depth feedback.
 }
 
@@ -9200,16 +9201,8 @@ void GSRendererHW::EmulateAlphaTest(DATEOptions& date_options)
 	else if (simple_rgb_only)
 	{
 		// First pass is to update color; second pass is to update Z.
-		if (features.framebuffer_fetch)
-		{
-			GL_INS("Alpha test: RGBA (A with FB fetch feedback), then Z (accurate)");
-			m_conf.ps.afail = PS_AFAIL::RGB_ONLY;
-		}
-		else
-		{
-			GL_INS("Alpha test: RGBA (A with dual source blend), then Z (accurate)");
-			m_conf.ps.afail = PS_AFAIL::RGB_ONLY_DSB;
-		}
+		GL_INS("HW: Alpha test: RGBA (A with dual source blend), then Z (accurate)");
+		m_conf.ps.afail = PS_AFAIL::RGB_ONLY_DSB;
 		
 		// Tells shader to use dual source blending AFAIL on first pass.
 		GetAlphaTestConfigPS(atst, aref, false, ps_atst, ps_aref);
@@ -9284,6 +9277,14 @@ void GSRendererHW::EmulateAlphaTestSecondPass()
 			m_conf.alpha_second_pass.ps.atst = ps_atst;
 			m_conf.alpha_second_pass.ps_aref = ps_aref;
 			m_conf.alpha_second_pass.ps.afail = PS_AFAIL::KEEP;
+		}
+
+		if (m_conf.require_full_barrier ||
+			(m_conf.require_one_barrier && m_prim_overlap == PRIM_OVERLAP_NO) ||
+			g_gs_device->Features().framebuffer_fetch)
+		{
+			GL_INS("HW: Alpha test: RGB_ONLY_DSB => RGB_ONLY due to FB fetch or barriers.");
+			m_conf.ps.afail = PS_AFAIL::RGB_ONLY;
 		}
 
 		// Setup for RBG_ONLY dual source blend selection
