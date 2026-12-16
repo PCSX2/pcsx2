@@ -8,20 +8,20 @@ PS_STATIC uint fetch_raw_depth()
 
 PS_STATIC float4 fetch_raw_color()
 {
-	__IF__ (PS_TEX_IS_FB != 0)
+	_IF_ (PS_TEX_IS_FB != 0)
 		return current_color;
-	__ELSE__
+	_ELSE_
 		return read_tex(uint2(ps_in.p.xy + cb.channel_shuffle_offset));
-	__ENDIF__
+	_ENDIF_
 }
 
 PS_STATIC float4 fetch_c(uint2 uv)
 {
-	__IF__ (PS_TEX_IS_FB != 0)
+	_IF_ (PS_TEX_IS_FB != 0)
 		return current_color;
-	__ELSE__
+	_ELSE_
 		return read_tex(uv);
-	__ENDIF__
+	_ENDIF_
 }
 
 PS_STATIC float4 fetch_red()
@@ -55,18 +55,18 @@ PS_STATIC float4 fetch_rgb()
 
 PS_STATIC float4 fetch_gXbY()
 {
-	__IF__ (PS_TEX_IS_DEPTH)
+	_IF_ (PS_TEX_IS_DEPTH)
 	{
 		uint depth = fetch_raw_depth();
 		uint bg = (depth >> (8u + cb.channel_shuffle_green_shift)) & 0xFFu;
 		return splat4(float(bg));
 	}
-	__ELSE__
+	_ELSE_
 	{
 		uint4 rt = uint4(fetch_raw_color() * 255.0f);
 		uint green = (rt.g >> cb.channel_shuffle_green_shift) & cb.channel_shuffle_green_mask;
 		uint blue  = (rt.b << cb.channel_shuffle_blue_shift)  & cb.channel_shuffle_blue_mask;
 		return splat4(float(green | blue));
 	}
-	__ENDIF__
+	_ENDIF_
 }

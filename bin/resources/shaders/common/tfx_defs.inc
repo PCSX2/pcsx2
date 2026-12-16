@@ -2,10 +2,10 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 // Allows certain branches to be made either either dynamic or static.
-#define __IF__(X)   if (X) {
-#define __ELIF__(X) } else if (X) {
-#define __ELSE__    } else {
-#define __ENDIF__   }
+#define _IF_(X)   if (X) {
+#define _ELIF_(X) } else if (X) {
+#define _ELSE_    } else {
+#define _ENDIF_   }
 
 #if !defined(PCSX2_MSL)
 	// Constants for non-Metal backends (Metal defines them separately).
