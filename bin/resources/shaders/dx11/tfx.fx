@@ -1870,7 +1870,7 @@ VS_OUTPUT vs_main_expand(uint vid : SV_VertexID)
 	VS_OUTPUT vtx = vs_main(load_vertex(vid >> 2));
 
 	vtx.p.x += ((vid & 1u) != 0u) ? PointSize.x : 0.0f;
-	vtx.p.y += ((vid & 2u) != 0u) ? PointSize.y : 0.0f;
+	vtx.p.y -= ((vid & 2u) != 0u) ? PointSize.y : 0.0f; // -Y is down on DX
 
 	return vtx;
 
