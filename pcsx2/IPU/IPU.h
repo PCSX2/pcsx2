@@ -35,6 +35,14 @@ namespace IPUTiming
 	static constexpr u32 CSCCyclesRGB16 = 544; // 32 QW
 	static constexpr u32 CSCIdleCyclesRGB32 = 120;
 	static constexpr u32 CSCIdleCyclesRGB16 = 140;
+
+	// PACK (ROMVER 0160EC20020319): output comes 8 QW at a time, each 8 QW taking the same time and
+	// starting once the previous 8 QW are in ipu_fifo.out. The first 8 QW are timed from the first input QW.
+	// Dither makes no difference. BUSY clears once the output is all in ipu_fifo.out.
+	static constexpr u32 PACKFirstOutputCyclesRGB16 = 277;
+	static constexpr u32 PACKFirstOutputCyclesINDX4 = 2207;
+	static constexpr u32 PACKChunkCyclesRGB16 = 198; // per 8 QW, 32 QW per MB
+	static constexpr u32 PACKChunkCyclesINDX4 = 2056; // per 8 QW, 8 QW per MB
 }
 
 //

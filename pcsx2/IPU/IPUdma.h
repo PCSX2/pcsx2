@@ -19,6 +19,7 @@ struct IPUStatus {
 	bool OutProcessing;         // The current macroblock's output is being produced.
 	bool OutHasMacroBlock;      // A macroblock has already been output by this command.
 	bool Draining;              // Decoding is done, waiting for ipu_fifo.out to empty before BUSY clears.
+	bool OutChunkLate;          // PACK: the current 8 QW couldn't all go into ipu_fifo.out when due.
 	u64 NextOutputCycle;        // Earliest cycle the next macroblock's output may start.
 	u64 OutProcessingStartCycle;// Cycle the current macroblock's output started.
 	u32 OutMBCycles;            // Cycles the core takes to produce one macroblock of output (0 = unpaced).
