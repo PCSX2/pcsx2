@@ -12,7 +12,7 @@
 struct SaveState
 {
 	s32 slot;
-	bool is_backup;
+	bool is_backup = false;
 	std::string path;
 	std::time_t modified;
 };
@@ -23,6 +23,8 @@ struct Game
 	std::string title_sort;
 	std::string serial;
 	std::string crc;
+
+	bool is_in_game_list = false;
 
 	std::map<std::string, SaveState> save_states;
 };

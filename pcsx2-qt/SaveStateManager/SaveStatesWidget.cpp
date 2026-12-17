@@ -12,8 +12,6 @@ SaveStatesWidget::SaveStatesWidget(QWidget* parent, Game game)
 	: QWidget(parent)
 	, m_game(game)
 {
-	m_game_list_entry = GameList::GetEntryBySerialAndCRC(m_game.serial, std::stoul(m_game.crc, nullptr, 16));
-
 	QGridLayout* layout = new QGridLayout(this);
 	layout->setContentsMargins(0, 0, 0, 0);
 
@@ -48,7 +46,7 @@ void SaveStatesWidget::createSaveStatesList()
 {
 	for (const auto& [slot, save_state] : m_game.save_states)
 	{
-		SaveStateDetailsWidget* save_state_details = new SaveStateDetailsWidget(this, m_game_list_entry, save_state);
+		SaveStateDetailsWidget* save_state_details = new SaveStateDetailsWidget(this, m_game, save_state);
 		save_state_details->setMinimumWidth(300);
 		m_layout->addWidget(save_state_details);
 	}

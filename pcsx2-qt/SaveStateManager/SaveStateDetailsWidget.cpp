@@ -7,6 +7,7 @@
 #include "common/Path.h"
 #include "common/Pcsx2Defs.h"
 #include "pcsx2/SaveState.h"
+#include "GameList.h"
 #include "QtHost.h"
 #include "QtUtils.h"
 
@@ -23,9 +24,9 @@
 #include <sstream>
 #include <string>
 
-SaveStateDetailsWidget::SaveStateDetailsWidget(QWidget* parent, const GameList::Entry* game_list_entry, SaveState save_state)
+SaveStateDetailsWidget::SaveStateDetailsWidget(QWidget* parent, Game game, SaveState save_state)
 	: QWidget(parent)
-	, m_game_list_entry(game_list_entry)
+	, m_game(game)
 	, m_save_state(save_state)
 {
 	QHBoxLayout* layout = new QHBoxLayout(this);
@@ -102,7 +103,7 @@ SaveStateDetailsWidget::SaveStateDetailsWidget(QWidget* parent, const GameList::
 	// Load save state button
 	{
 		QPushButton *button = new QPushButton(tr("Load"), this);
-		if (m_game_list_entry == nullptr)
+		if (!m_game.is_in_game_list)
 		{
 			button->setEnabled(false);
 			button->setToolTip(tr("This game is not in the game list."));
@@ -131,18 +132,21 @@ SaveStateDetailsWidget::~SaveStateDetailsWidget() = default;
 
 void SaveStateDetailsWidget::loadSaveState()
 {
-	if (m_game_list_entry == nullptr)
+	auto lock = GameList::GetLock();
+	const GameList::Entry* game_list_entry = GameList::GetEntryBySerialAndCRC(m_game.serial, std::stoul(m_game.crc, nullptr, 16));
+
+	if (game_list_entry == nullptr)
 	{
 		QMessageBox::critical(this, tr("Error"), tr("Failed to load save state. This game is not in the game list."));
 		return;
 	}
 
 	std::shared_ptr<VMBootParameters> params = std::make_shared<VMBootParameters>();
-
-	GameList::FillBootParametersForEntry(params.get(), m_game_list_entry);
-
+	GameList::FillBootParametersForEntry(params.get(), game_list_entry);
 	params->save_state = m_save_state.path;
 	g_emu_thread->startVM(std::move(params));
+
+	window()->close();
 }
 
 void SaveStateDetailsWidget::deleteSaveState()

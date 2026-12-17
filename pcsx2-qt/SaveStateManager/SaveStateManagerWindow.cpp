@@ -6,6 +6,7 @@
 #include "common/FileSystem.h"
 #include "common/Path.h"
 #include "pcsx2/GameDatabase.h"
+#include "GameList.h"
 #include "Host.h"
 #include "QtUtils.h"
 
@@ -36,13 +37,15 @@ SaveStateManagerWindow::~SaveStateManagerWindow() = default;
 bool SaveStateManagerWindow::event(QEvent *e)
 {
 	switch (e->type()) {
-	case QEvent::WindowActivate:
+	case QEvent::WindowActivate: // Window was activated.
 		reloadWindowContent();
 		break;
-	case QEvent::WindowBlocked:
-		// Window is blocked by modal pop-up. There is no need to
-		// reload the content after closing this modal window.
+	case QEvent::Move: // Widget's position changed.
+	case QEvent::Resize: // Widget's size changed.
+	case QEvent::WindowBlocked: // The window is blocked by a modal dialog.
 		m_skip_next_reload_content = true;
+		break;
+	default:
 		break;
 	}
 
@@ -124,6 +127,11 @@ void SaveStateManagerWindow::reloadGameList()
 				}
 				new_game.serial = serial;
 				new_game.crc = crc;
+
+				auto lock = GameList::GetLock();
+				const GameList::Entry* game_list_entry = GameList::GetEntryBySerialAndCRC(serial, std::stoul(crc, nullptr, 16));
+				new_game.is_in_game_list = game_list_entry ? true : false;
+
 				it = games.emplace(key, std::move(new_game)).first;
 			}
 

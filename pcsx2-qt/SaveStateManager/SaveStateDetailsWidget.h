@@ -5,8 +5,6 @@
 
 #include "SaveStateManager/SaveStateModel.h"
 
-#include "GameList.h"
-
 #include <QtWidgets/QWidget>
 #include <QtWidgets/QHBoxLayout>
 
@@ -17,13 +15,13 @@ class SaveStateDetailsWidget : public QWidget
 	Q_OBJECT
 
 public:
-	SaveStateDetailsWidget(QWidget* parent, const GameList::Entry* game_list_entry, SaveState save_state);
+	SaveStateDetailsWidget(QWidget* parent, Game game, SaveState save_state);
 	~SaveStateDetailsWidget();
 
 private:
-	const GameList::Entry* m_game_list_entry;
+	Game m_game;
 	SaveState m_save_state;
-	bool m_compatible;
+	bool m_compatible = false;
 
 	QHBoxLayout* m_layout = nullptr;
 

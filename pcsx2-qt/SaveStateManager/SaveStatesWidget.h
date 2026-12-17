@@ -5,8 +5,6 @@
 
 #include "SaveStateManager/SaveStateModel.h"
 
-#include "GameList.h"
-
 #include <QtWidgets/QWidget>
 
 #include <map>
@@ -31,7 +29,6 @@ protected:
 private:
 	bool m_initialized = false;
 	Game m_game;
-	const GameList::Entry* m_game_list_entry;
 
 	QScrollArea* m_scroll_area = nullptr;
 	QWidget* m_container = nullptr;
