@@ -6452,7 +6452,7 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 		{
 			ExternalFeedbackBarrier(static_cast<GSTextureVK*>(config.ds));
 
-			if (!(config.rt && config.IsFeedbackLoopDepth(config.ps)))
+			if (!(config.rt && config.IsFeedbackLoopRT(config.ps)))
 				config.require_one_barrier = false; // We don't need another barrier for RT.
 		}
 	}
