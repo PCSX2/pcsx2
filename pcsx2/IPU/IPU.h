@@ -40,6 +40,10 @@ namespace IPUTiming
 	static constexpr u32 PACKFirstOutputCyclesINDX4 = 2207;
 	static constexpr u32 PACKChunkCyclesRGB16 = 198; // per 8 QW, 32 QW per MB
 	static constexpr u32 PACKChunkCyclesINDX4 = 2056; // per 8 QW, 8 QW per MB
+
+	// SETIQ/SETVQ Per QW. TableTail is end of command delay.
+	static constexpr u32 TableCyclesPerQW = 38;
+	static constexpr u32 TableTailCycles = 51;
 }
 
 //
