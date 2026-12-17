@@ -46,7 +46,7 @@ union tIPU_CMD
 	struct
 	{
 		u32 DATA;
-		u32 BUSY;
+		u32 BUSY; // Busy during actual processing of the command (draining at end not included)
 	};
 	u64 _u64;
 
@@ -72,7 +72,7 @@ union tIPU_CTRL {
 		u32 PCT : 3;	// Picture Type
 		u32 resv1 : 3;
 		u32 RST : 1;	// Reset
-		u32 BUSY : 1;	// Busy
+		u32 BUSY : 1;	// Busy until command and draining complete
 	};
 	u32 _u32;
 
