@@ -6948,7 +6948,7 @@ void GSDeviceVK::UpdateHWPipelineSelector(GSHWDrawConfig& config, PipelineSelect
 		if (config.IsFeedbackLoopDepth(config.ps))
 			flags |= FeedbackLoopFlags::ReadAndWriteDepth;
 	}
-	if (pipe.ds && !(pipe.feedback_loop_flags & FeedbackLoopFlags::ReadAndWriteDepth) &&
+	if (pipe.ds && !(flags & FeedbackLoopFlags::ReadAndWriteDepth) &&
 		config.tex && config.tex == config.ds)
 	{
 		// Depth sampling with no depth write (otherwise would need barrier).
