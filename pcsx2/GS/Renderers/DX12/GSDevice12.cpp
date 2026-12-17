@@ -3890,7 +3890,7 @@ void GSDevice12::UnbindTexture(GSTexture12* tex)
 	if (m_current_depth_render_target == tex)
 	{
 		EndRenderPass();
-		m_current_render_target = nullptr;
+		m_current_depth_render_target = nullptr;
 	}
 	if (m_current_depth_target == tex)
 	{
