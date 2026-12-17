@@ -326,6 +326,7 @@ void ipuSoftReset()
 	IPUCoreStatus.OutProcessing = false;
 	IPUCoreStatus.OutHasMacroBlock = false;
 	IPUCoreStatus.Draining = false;
+	IPUCoreStatus.TableTailCycles = false;
 	decoder.ipu0_data = 0;
 	ipuRegs.cmd.BUSY = 0;
 	ipuRegs.cmd.DATA = 0; // required for Enthusia - Professional Racing after fix, or will freeze at start of next video.
@@ -465,6 +466,7 @@ static void ipuTimingBegin(u32 first_output, u32 processing_cycles, u32 idle)
 	IPUCoreStatus.OutProcessing = false;
 	IPUCoreStatus.OutHasMacroBlock = false;
 	IPUCoreStatus.Draining = false;
+	IPUCoreStatus.TableTailCycles = false;
 	IPUCoreStatus.NextOutputCycle = cpuRegs.cycle + first_output;
 	IPUCoreStatus.OutProcessingStartCycle = cpuRegs.cycle;
 	IPUCoreStatus.OutMBCycles = processing_cycles;
@@ -492,6 +494,10 @@ static bool ipuAcceptWhileBusy(u32 cmd)
 		case SCE_IPU_CSC:
 			return cmd == SCE_IPU_CSC;
 
+		case SCE_IPU_SETIQ:
+		case SCE_IPU_SETVQ:
+			return true;
+
 		// Accepted earlier alongside an IDEC/BDEC's output, which is still draining.
 		case SCE_IPU_VDEC:
 		case SCE_IPU_FDEC:
@@ -505,12 +511,15 @@ static bool ipuAcceptWhileBusy(u32 cmd)
 // The actual decoding will be handled by IPUworker.
 __fi void IPUCMD_WRITE(u32 val)
 {
-	const bool alongside = ipuRegs.ctrl.BUSY;
-	if (alongside && !ipuAcceptWhileBusy(val >> 28))
+	const bool cmd_busy = ipuRegs.ctrl.BUSY;
+	if (cmd_busy && !ipuAcceptWhileBusy(val >> 28))
 	{
 		IPU_LOG("IPU_CMD 0x%08X dropped, 0x%08X busy", val, ipu_cmd.current);
 		return;
 	}
+
+	// A SETIQ/SETVQ tail delay has no output to keep, but new command can be issued.
+	const bool synchronous_cmd = cmd_busy && !IPUCoreStatus.TableTailCycles;
 
 	ipuRegs.ctrl.ECD = 0;
 	ipuRegs.ctrl.SCD = 0;
@@ -518,7 +527,7 @@ __fi void IPUCMD_WRITE(u32 val)
 	ipu_cmd.current = val;
 
 	// Commands issued while one is busy keeps earlier command's timing.
-	if (!alongside)
+	if (!synchronous_cmd)
 		ipuTimingBegin(0, 0, 0);
 
 	switch (ipu_cmd.CMD)
@@ -540,7 +549,7 @@ __fi void IPUCMD_WRITE(u32 val)
 		case SCE_IPU_IDEC:
 			g_BP.Advance(val & 0x3F);
 			ipuIDEC(val);
-			if (!alongside)
+			if (!synchronous_cmd)
 				ipuTimingBegin(IPUTiming::IDECFirstOutputCycles,
 					decoder.ofm ? IPUTiming::IDECCyclesRGB16 : IPUTiming::IDECCyclesRGB32, IPUTiming::IDECIdleCycles);
 			ipuRegs.SetTopBusy();
@@ -549,7 +558,7 @@ __fi void IPUCMD_WRITE(u32 val)
 		case SCE_IPU_BDEC:
 			g_BP.Advance(val & 0x3F);
 			ipuBDEC(val);
-			if (!alongside)
+			if (!synchronous_cmd)
 				ipuTimingBegin(IPUTiming::BDECFirstOutputCycles, 0, 0);
 			ipuRegs.SetTopBusy();
 			break;
@@ -577,7 +586,7 @@ __fi void IPUCMD_WRITE(u32 val)
 		case SCE_IPU_CSC:
 		{
 			const tIPU_CMD_CSC csc(val);
-			if (!alongside)
+			if (!synchronous_cmd)
 				ipuTimingBegin(IPUTiming::CSCFirstOutputCycles,
 					csc.OFM ? IPUTiming::CSCCyclesRGB16 : IPUTiming::CSCCyclesRGB32,
 					csc.OFM ? IPUTiming::CSCIdleCyclesRGB16 : IPUTiming::CSCIdleCyclesRGB32);
