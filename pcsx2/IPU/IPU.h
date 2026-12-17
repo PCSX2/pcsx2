@@ -35,6 +35,11 @@ namespace IPUTiming
 	static constexpr u32 CSCCyclesRGB16 = 544; // 32 QW
 	static constexpr u32 CSCIdleCyclesRGB32 = 120;
 	static constexpr u32 CSCIdleCyclesRGB16 = 140;
+
+	static constexpr u32 PACKFirstOutputCyclesRGB16 = 277;
+	static constexpr u32 PACKFirstOutputCyclesINDX4 = 2207;
+	static constexpr u32 PACKChunkCyclesRGB16 = 198; // per 8 QW, 32 QW per MB
+	static constexpr u32 PACKChunkCyclesINDX4 = 2056; // per 8 QW, 8 QW per MB
 }
 
 //

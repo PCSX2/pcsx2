@@ -2049,34 +2049,53 @@ __ri static bool ipuPACK(tIPU_CMD_CSC csc)
 {
 	csc.log_from_RGB32();
 
+	const int total = csc.OFM ? 32 : 8;
+	const u32* out = csc.OFM ? (const u32*)&decoder.rgb16 : (const u32*)g_ipu_indx4;
+	const u32 chunk_cycles = csc.OFM ? IPUTiming::PACKChunkCyclesRGB16 : IPUTiming::PACKChunkCyclesINDX4;
+
 	for (;ipu_cmd.index < (int)csc.MBC; ipu_cmd.index++)
 	{
 		for(;ipu_cmd.pos[0] < (int)sizeof(macroblock_rgb32) / 8; ipu_cmd.pos[0]++)
 		{
 			if (!getBits64((u8*)&decoder.rgb32 + 8 * ipu_cmd.pos[0], 1)) return false;
+
+			// The first output is timed from the first input.
+			if (ipu_cmd.index == 0 && ipu_cmd.pos[0] == 0)
+				IPUCoreStatus.NextOutputCycle = cpuRegs.cycle +
+					(csc.OFM ? IPUTiming::PACKFirstOutputCyclesRGB16 : IPUTiming::PACKFirstOutputCyclesINDX4);
 		}
 
 		ipu_dither(decoder.rgb32, decoder.rgb16, csc.DTE);
 
 		if (!csc.OFM) ipu_vq(decoder.rgb16, g_ipu_indx4);
 
-		if (csc.OFM)
+		while (ipu_cmd.pos[1] < total)
 		{
-			ipu_cmd.pos[1] += ipu_fifo.out.write(((u32*) & decoder.rgb16) + 4 * ipu_cmd.pos[1], 32 - ipu_cmd.pos[1]);
-			if (ipu_cmd.pos[1] < 32)
+			if (!IPUCoreStatus.OutProcessing)
 			{
+				if (ipuWaitUntil(IPUCoreStatus.NextOutputCycle))
+					return false;
+
+				// More than a whole 8 QW late (input arrived late): time the rest from now.
+				if (static_cast<s64>(cpuRegs.cycle - IPUCoreStatus.NextOutputCycle) > chunk_cycles)
+					IPUCoreStatus.NextOutputCycle = cpuRegs.cycle;
+
+				IPUCoreStatus.OutProcessing = true;
+				IPUCoreStatus.OutChunkLate = false;
+			}
+
+			const int chunk_end = (ipu_cmd.pos[1] & ~7) + 8;
+			ipu_cmd.pos[1] += ipu_fifo.out.write(out + 4 * ipu_cmd.pos[1], chunk_end - ipu_cmd.pos[1]);
+			if (ipu_cmd.pos[1] < chunk_end)
+			{
+				// The IPU output FIFO is full: the next 8 QW start once these are all in.
+				IPUCoreStatus.OutChunkLate = true;
 				IPUCoreStatus.WaitingOnIPUFrom = true;
 				return false;
 			}
-		}
-		else
-		{
-			ipu_cmd.pos[1] += ipu_fifo.out.write(((u32*)g_ipu_indx4) + 4 * ipu_cmd.pos[1], 8 - ipu_cmd.pos[1]);
-			if (ipu_cmd.pos[1] < 8)
-			{
-				IPUCoreStatus.WaitingOnIPUFrom = true;
-				return false;
-			}
+
+			IPUCoreStatus.OutProcessing = false;
+			IPUCoreStatus.NextOutputCycle = (IPUCoreStatus.OutChunkLate ? cpuRegs.cycle : IPUCoreStatus.NextOutputCycle) + chunk_cycles;
 		}
 
 		ipu_cmd.pos[0] = 0;
