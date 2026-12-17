@@ -5419,7 +5419,7 @@ VkPipeline GSDeviceVK::CreateTFXPipeline(const PipelineSelector& p)
 			VK_BLEND_FACTOR_ONE, VK_BLEND_FACTOR_ZERO, VK_BLEND_OP_ADD, p.cms.wrgba);
 	}
 
-	if (m_features.framebuffer_fetch && (p.IsRTFeedbackLoop() || (p.ds_as_rt && p.IsDepthFeedbackLoop())))
+	if (p.IsRTFeedbackLoop() || (p.ds_as_rt && p.IsDepthFeedbackLoop()))
 	{
 		// Tests have shown that it's faster to just enable rast order on the entire pass, rather than alternating
 		// between turning it on and off for different draws, and adding the required barrier between non-rast-order
