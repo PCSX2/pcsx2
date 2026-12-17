@@ -43,6 +43,11 @@ namespace IPUTiming
 	static constexpr u32 PACKFirstOutputCyclesINDX4 = 2207;
 	static constexpr u32 PACKChunkCyclesRGB16 = 198; // per 8 QW, 32 QW per MB
 	static constexpr u32 PACKChunkCyclesINDX4 = 2056; // per 8 QW, 8 QW per MB
+
+	// SETIQ/SETVQ (ROMVER 0160EC20020319): the table is read at TableCyclesPerQW from its first QW (IPU_CMD.BUSY),
+	// then IPU_CTRL.BUSY stays on for TableTailCycles. SETIQ 4 QW, SETVQ 2 QW.
+	static constexpr u32 TableCyclesPerQW = 38;
+	static constexpr u32 TableTailCycles = 51;
 }
 
 //

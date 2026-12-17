@@ -326,6 +326,7 @@ void ipuSoftReset()
 	IPUCoreStatus.OutProcessing = false;
 	IPUCoreStatus.OutHasMacroBlock = false;
 	IPUCoreStatus.Draining = false;
+	IPUCoreStatus.TableTail = false;
 	decoder.ipu0_data = 0;
 	ipuRegs.cmd.BUSY = 0;
 	ipuRegs.cmd.DATA = 0; // required for Enthusia - Professional Racing after fix, or will freeze at start of next video.
@@ -465,6 +466,7 @@ static void ipuTimingBegin(u32 first_output, u32 processing_cycles, u32 idle)
 	IPUCoreStatus.OutProcessing = false;
 	IPUCoreStatus.OutHasMacroBlock = false;
 	IPUCoreStatus.Draining = false;
+	IPUCoreStatus.TableTail = false;
 	IPUCoreStatus.NextOutputCycle = cpuRegs.cycle + first_output;
 	IPUCoreStatus.OutProcessingStartCycle = cpuRegs.cycle;
 	IPUCoreStatus.OutMBCycles = processing_cycles;
@@ -479,7 +481,8 @@ static void ipuTimingBegin(u32 first_output, u32 processing_cycles, u32 idle)
 
 // A command written while the IPU is busy is dropped, not queued. Once the busy command is done with its input
 // (IPU_CMD.BUSY clear, only output left) the same command, or VDEC/FDEC after IDEC/BDEC, starts straight away
-// alongside that output (ipu_busy_cmd.elf, ipu_busy_all.elf).
+// alongside that output. After SETIQ/SETVQ has read its table any command is accepted
+// (ipu_busy_cmd.elf, ipu_busy_all.elf).
 static bool ipuAcceptWhileBusy(u32 cmd)
 {
 	if (ipuRegs.cmd.BUSY)
@@ -493,6 +496,10 @@ static bool ipuAcceptWhileBusy(u32 cmd)
 
 		case SCE_IPU_CSC:
 			return cmd == SCE_IPU_CSC;
+
+		case SCE_IPU_SETIQ:
+		case SCE_IPU_SETVQ:
+			return true;
 
 		// Accepted earlier alongside an IDEC/BDEC's output, which is still draining.
 		case SCE_IPU_VDEC:
@@ -508,12 +515,15 @@ static bool ipuAcceptWhileBusy(u32 cmd)
 // The actual decoding will be handled by IPUworker.
 __fi void IPUCMD_WRITE(u32 val)
 {
-	const bool alongside = ipuRegs.ctrl.BUSY;
-	if (alongside && !ipuAcceptWhileBusy(val >> 28))
+	const bool busy = ipuRegs.ctrl.BUSY;
+	if (busy && !ipuAcceptWhileBusy(val >> 28))
 	{
 		IPU_LOG("IPU_CMD 0x%08X dropped, 0x%08X busy", val, ipu_cmd.current);
 		return;
 	}
+
+	// A SETIQ/SETVQ tail has no output to keep, so the new command starts afresh.
+	const bool alongside = busy && !IPUCoreStatus.TableTail;
 
 	ipuRegs.ctrl.ECD = 0;
 	ipuRegs.ctrl.SCD = 0;

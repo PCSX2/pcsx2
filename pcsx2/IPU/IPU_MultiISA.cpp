@@ -1919,6 +1919,23 @@ __ri static bool ipuFDEC(u32 val)
 	return true;
 }
 
+// SETIQ/SETVQ: the table takes TableCyclesPerQW a QW to read, from its first QW.
+static void ipuTableTiming(u32 qwc)
+{
+	if (ipu_cmd.pos[0] == 0)
+		IPUCoreStatus.NextOutputCycle = cpuRegs.cycle + qwc * IPUTiming::TableCyclesPerQW;
+}
+
+// The tail follows the end of the read as timed, unless the table came in more than a QW's time late.
+static void ipuTableTail()
+{
+	if (static_cast<s64>(cpuRegs.cycle - IPUCoreStatus.NextOutputCycle) > IPUTiming::TableCyclesPerQW)
+		IPUCoreStatus.NextOutputCycle = cpuRegs.cycle;
+
+	IPUCoreStatus.TableTail = true;
+	IPUCoreStatus.NextOutputCycle += IPUTiming::TableTailCycles;
+}
+
 static bool ipuSETIQ(u32 val)
 {
 	if ((val >> 27) & 1)
@@ -1928,7 +1945,11 @@ static bool ipuSETIQ(u32 val)
 		for(;ipu_cmd.pos[0] < 8; ipu_cmd.pos[0]++)
 		{
 			if (!getBits64((u8*)niq + 8 * ipu_cmd.pos[0], 1)) return false;
+			ipuTableTiming(4);
 		}
+
+		if (ipuWaitUntil(IPUCoreStatus.NextOutputCycle))
+			return false;
 
 		IPU_LOG("Read non-intra quantization matrix from FIFO.");
 		for (uint i = 0; i < 8; i++)
@@ -1945,7 +1966,11 @@ static bool ipuSETIQ(u32 val)
 		for(;ipu_cmd.pos[0] < 8; ipu_cmd.pos[0]++)
 		{
 			if (!getBits64((u8*)iq + 8 * ipu_cmd.pos[0], 1)) return false;
+			ipuTableTiming(4);
 		}
+
+		if (ipuWaitUntil(IPUCoreStatus.NextOutputCycle))
+			return false;
 
 		IPU_LOG("Read intra quantization matrix from FIFO.");
 		for (uint i = 0; i < 8; i++)
@@ -1964,7 +1989,11 @@ static bool ipuSETVQ(u32 val)
 	for(;ipu_cmd.pos[0] < 4; ipu_cmd.pos[0]++)
 	{
 		if (!getBits64(((u8*)g_ipu_vqclut) + 8 * ipu_cmd.pos[0], 1)) return false;
+		ipuTableTiming(2);
 	}
+
+	if (ipuWaitUntil(IPUCoreStatus.NextOutputCycle))
+		return false;
 
 	IPU_LOG("SETVQ command.   Read VQCLUT table from FIFO.\n"
 	        "%02d:%02d:%02d %02d:%02d:%02d %02d:%02d:%02d %02d:%02d:%02d\n"
@@ -2213,12 +2242,15 @@ static bool ipuRunCommand()
 			if (!ipuFDEC(ipu_cmd.current)) return false;
 			break;
 
+		// These keep BUSY on for a while after the table is read.
 		case SCE_IPU_SETIQ:
 			if (!ipuSETIQ(ipu_cmd.current)) return false;
+			ipuTableTail();
 			break;
 
 		case SCE_IPU_SETVQ:
 			if (!ipuSETVQ(ipu_cmd.current)) return false;
+			ipuTableTail();
 			break;
 
 		case SCE_IPU_PACK:
@@ -2259,6 +2291,13 @@ __noinline void IPUWorker()
 
 	if (ipuRegs.cmd.BUSY || IPUCoreStatus.Draining)
 		return;
+
+	if (IPUCoreStatus.TableTail)
+	{
+		if (ipuWaitUntil(IPUCoreStatus.NextOutputCycle))
+			return;
+		IPUCoreStatus.TableTail = false;
+	}
 
 	// success
 	IPU_LOG("IPU Command finished");
