@@ -246,6 +246,8 @@ echo "Installing FFmpeg..."
 rmdir /S /Q "ffmpeg-%FFMPEG%"
 tar xf "ffmpeg-%FFMPEG%.tar.xz" || goto error
 cd "ffmpeg-%FFMPEG%"
+rem Fix Vulkan portability subset compatibility with newer Vulkan headers.
+%PATCH% -p1 < "%SCRIPTDIR%\ffmpeg-vulkan-portability-subset.patch" || goto error
 %PATCH% -p1 < "%SCRIPTDIR%\ffmpeg-configure-escape.patch" || goto error
 if not !FOUND_NASM!==1 (
   rem MSVC LTO gives linker errors when building without nasm.
