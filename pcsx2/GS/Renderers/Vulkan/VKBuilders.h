@@ -40,14 +40,14 @@ namespace Vulkan
 			VkAttachmentLoadOp depth_load_op, VkAttachmentStoreOp depth_store_op,
 			VkAttachmentLoadOp stencil_load_op, VkAttachmentStoreOp stencil_store_op,
 			bool feedback_loop, bool input_reference, bool subpass_self_dependency);
-		
+
 		void SetColorFeedbackBarrier(
-			VkPipelineStageFlags src_stage, VkAccessFlags src_access,
-			VkPipelineStageFlags dst_stage, VkAccessFlags dst_access,
+			VkPipelineStageFlags2 src_stage, VkAccessFlags2 src_access,
+			VkPipelineStageFlags2 dst_stage, VkAccessFlags2 dst_access,
 			VkDependencyFlags dependency);
 		void SetDepthFeedbackBarrier(
-			VkPipelineStageFlags src_stage, VkAccessFlags src_access,
-			VkPipelineStageFlags dst_stage, VkAccessFlags dst_access,
+			VkPipelineStageFlags2 src_stage, VkAccessFlags2 src_access,
+			VkPipelineStageFlags2 dst_stage, VkAccessFlags2 dst_access,
 			VkDependencyFlags dependency);
 
 		void AddSubpassFlags(VkSubpassDescriptionFlags subpass_flags);
@@ -55,36 +55,37 @@ namespace Vulkan
 		void Clear();
 
 		VkRenderPass Create(VkDevice device);
+
 	private:
-		std::array<VkAttachmentReference, MAX_COLOR_ATTACHMENTS> m_color_reference{};
+		void AddAttachment(VkImageLayout layout, VkFormat format,
+			VkAttachmentLoadOp load_op, VkAttachmentStoreOp store_op,
+			VkAttachmentLoadOp stencil_load_op, VkAttachmentStoreOp stencil_store_op,
+			VkImageAspectFlags aspect, bool feedback_loop, bool input_reference, bool subpass_self_dependency,
+			VkAttachmentReference2& reference, const VkMemoryBarrier2& barrier, VkDependencyFlags dependency);
+
+		std::array<VkAttachmentReference2, MAX_COLOR_ATTACHMENTS> m_color_reference{};
 		u32 m_num_color_attachments = 0;
 
-		VkAttachmentReference m_depth_reference{};
+		VkAttachmentReference2 m_depth_reference{};
 		bool m_has_depth_attachment = false;
 
-		std::array<VkAttachmentReference, MAX_ATTACHMENTS> m_input_reference{};
+		std::array<VkAttachmentReference2, MAX_ATTACHMENTS> m_input_reference{};
 		u32 m_num_subpass_inputs = 0;
 
-		std::array<VkSubpassDependency, MAX_ATTACHMENTS> m_subpass_dependency{};
+		std::array<VkSubpassDependency2, MAX_ATTACHMENTS> m_subpass_dependency{};
 		u32 m_num_subpass_dependencies = 0;
 
-		std::array<VkAttachmentDescription, MAX_ATTACHMENTS> m_attachments{};
+		std::array<VkAttachmentDescription2, MAX_ATTACHMENTS> m_attachments{};
 		u32 m_num_attachments = 0;
 
 		VkSubpassDescriptionFlags m_subpass_flags = 0;
 
 		struct
 		{
-			VkPipelineStageFlags color_src_stage;
-			VkAccessFlags color_src_access;
-			VkPipelineStageFlags color_dst_stage;
-			VkAccessFlags color_dst_access;
+			VkMemoryBarrier2 color_barrier;
 			VkDependencyFlags color_dependency;
 
-			VkPipelineStageFlags depth_src_stage;
-			VkAccessFlags depth_src_access;
-			VkPipelineStageFlags depth_dst_stage;
-			VkAccessFlags depth_dst_access;
+			VkMemoryBarrier2 depth_barrier;
 			VkDependencyFlags depth_dependency;
 		} m_feedback_barriers{};
 	};
