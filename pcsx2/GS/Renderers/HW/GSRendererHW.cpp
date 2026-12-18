@@ -5632,6 +5632,19 @@ void GSRendererHW::SetupIA(float target_scale, float sx, float sy, bool req_vert
 						m_conf.nverts = m_vertex->next;
 						m_conf.nindices = m_index->tail * 6;
 						m_conf.indices_per_prim = 6;
+
+						// When using native HPO, subtract half a native pixel to center the pixel.
+						// The GS snaps points to the closest pixel so this behavior is needed in some case
+						// where accuracy is needed for points (e.g. light occlusion in
+						// 007 - From Russia With Love and The Godfather).
+						// Limit the hack to Native HPO since its the only case where API pixels align
+						// cleanly with GS pixel grid.
+						if (GSConfig.UserHacks_HalfPixelOffset == GSHalfPixelOffset::Native)
+						{
+							GL_INS("HW: Shift point coords -0.5 native pixels to center on GS pixel");
+							m_conf.cb_vs.vertex_offset.x += 8.0f * sx;
+							m_conf.cb_vs.vertex_offset.y += 8.0f * sy;
+						}
 						return;
 					}
 				}
