@@ -1315,7 +1315,7 @@ void GSDownloadTexture12::Flush()
 	if (dev->GetCurrentFenceValue() == m_copy_fence_value)
 		dev->ExecuteCommandListForReadback();
 	else
-		dev->WaitForFence(m_copy_fence_value, GSConfig.HWSpinGPUForReadbacks);
+		dev->WaitForFence(m_copy_fence_value, GSConfig.HWSpinCPUForReadbacks);
 }
 
 #ifdef PCSX2_DEVBUILD
