@@ -997,7 +997,7 @@ float4 tfx(float4 T, float4 C)
 	C_out = min(C_out, 255.0f);
 #endif
 
-	return C_out;
+	return floor(C_out);
 }
 
 bool atst(float4 C)

@@ -834,7 +834,7 @@ vec4 tfx(vec4 T, vec4 C)
 	C_out = min(C_out, 255.0f);
 #endif
 
-	return C_out;
+	return floor(C_out);
 }
 
 bool atst(vec4 C)
