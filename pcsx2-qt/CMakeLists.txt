@@ -53,6 +53,14 @@ target_sources(pcsx2-qt PRIVATE
 	GameList/GameListRefreshThread.h
 	GameList/GameListWidget.cpp
 	GameList/GameListWidget.h
+	SaveStateManager/SaveStateDetailsWidget.cpp
+	SaveStateManager/SaveStateDetailsWidget.h
+	SaveStateManager/SaveStateManagerWindow.cpp
+	SaveStateManager/SaveStateManagerWindow.h
+	SaveStateManager/SaveStateManagerWindow.ui
+	SaveStateManager/SaveStateModel.h
+	SaveStateManager/SaveStatesWidget.cpp
+	SaveStateManager/SaveStatesWidget.h
 	Settings/AchievementLoginDialog.cpp
 	Settings/AchievementLoginDialog.h
 	Settings/AchievementLoginDialog.ui

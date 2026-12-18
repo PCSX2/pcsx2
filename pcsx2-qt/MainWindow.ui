@@ -206,6 +206,7 @@
     </widget>
     <addaction name="actionOpenDataDirectory"/>
     <addaction name="actionCoverDownloader"/>
+    <addaction name="actionSaveStateManager"/>
     <addaction name="actionControllerTester"/>
     <addaction name="actionToggleSoftwareRendering"/>
     <addaction name="separator"/>
@@ -1074,6 +1075,14 @@
    </property>
    <property name="text">
     <string>&amp;Cover Downloader...</string>
+   </property>
+  </action>
+  <action name="actionSaveStateManager">
+   <property name="icon">
+    <iconset theme="save-3-line"/>
+   </property>
+   <property name="text">
+    <string>&amp;Save State Manager</string>
    </property>
   </action>
   <action name="actionControllerTester">
