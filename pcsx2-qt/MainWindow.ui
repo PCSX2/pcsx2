@@ -530,7 +530,7 @@
     <iconset theme="at-line"/>
    </property>
    <property name="text">
-    <string>Support &amp;Forums...</string>
+    <string>Forum &amp;Archive</string>
    </property>
   </action>
   <action name="actionWiki">
