@@ -84,6 +84,8 @@ int GIF_Fifo::write_fifo(u32* pMem, int size)
 {
 	if (fifoSize == 16)
 	{
+		gifRegs.stat.FQC = fifoSize;
+		CalculateFIFOCSR();
 		//GIF_LOG("GIF FIFO Full");
 		return 0;
 	}
@@ -177,7 +179,13 @@ __fi void gifCheckPathStatus(bool calledFromGIF)
 
 	// Required for Path3 Masking timing!
 	if (gifUnit.gifPath[GIF_PATH_3].state == GIF_PATH_WAIT)
+	{
 		gifUnit.gifPath[GIF_PATH_3].state = GIF_PATH_IDLE;
+
+		// Just in case PATH 3 was set to fire the FINISH IRQ.
+		if (!gifUnit.checkPaths(1, 1, 1))
+			Gif_FinishIRQ();
+	}
 
 	if (gifRegs.stat.APATH == 3)
 	{
@@ -232,6 +240,7 @@ __fi void gifInterrupt()
 				GifDMAInt(16);
 			}
 			CPU_SET_DMASTALL(DMAC_GIF, gifUnit.Path3Masked() || !gifUnit.CanDoPath3());
+
 			return;
 		}
 	}
@@ -251,14 +260,13 @@ __fi void gifInterrupt()
 		if (gif_fifo.fifoSize == 16)
 			return;
 	}
-
 	// If there's something in the FIFO and we can do PATH3, empty the FIFO.
 	if (gif_fifo.fifoSize > 0)
 	{
 		const int readSize = gif_fifo.read_fifo();
 
 		if (readSize)
-			GifDMAInt(readSize * BIAS);
+			GifDMAInt(readSize * BIAS * 2); // compensate for 64bit bus.
 
 		// The following is quite timing sensitive so we need to pause/resume the DMA in these certain scenarios
 		// If the DMA is masked/blocked and the fifo is full, no need to run the DMA
@@ -353,7 +361,7 @@ static __fi void GIFchain()
 	}
 
 	const int transferred = WRITERING_DMA((u32*)pMem, gifch.qwc);
-	gif.gscycles += transferred * BIAS;
+	gif.gscycles += (gif_fifo.fifoSize > 0) ? transferred * 2 : transferred * 4;
 
 	if (!gifUnit.Path3Masked() || (gif_fifo.fifoSize < 16))
 		GifDMAInt(gif.gscycles);
@@ -420,8 +428,11 @@ void GIFdma()
 				return;
 			//DevCon.Warning("GIF Reading Tag MSK = %x", vif1Regs.mskpath3);
 			GIF_LOG("gifdmaChain %8.8x_%8.8x size=%d, id=%d, addr=%lx tadr=%lx", ptag[1]._u32, ptag[0]._u32, gifch.qwc, ptag->ID, gifch.madr, gifch.tadr);
-			gifRegs.stat.FQC = std::min((u32)0x10, gifch.qwc);
-			CalculateFIFOCSR();
+			if (!CHECK_GIFFIFOHACK)
+			{
+				gifRegs.stat.FQC = std::min((u32)0x10, gifch.qwc);
+				CalculateFIFOCSR();
+			}
 
 			if (dmacRegs.ctrl.STD == STD_GIF)
 			{
@@ -591,8 +602,11 @@ static __fi void mfifoGIFchain()
 			return;
 		}
 
-		gif.mfifocycles += WRITERING_DMA((u32*)pMem, gifch.qwc) * 2;
+		gif.mfifocycles += WRITERING_DMA((u32*)pMem, gifch.qwc) * 2; // Compensate for BIAS here.
 	}
+
+	if (gif_fifo.fifoSize == 0)
+		gif.mfifocycles *= 2;
 
 	return;
 }
@@ -658,8 +672,11 @@ void mfifoGIFtransfer()
 		gifch.unsafeTransfer(ptag);
 		gifch.madr = ptag[1]._u32;
 
-		gifRegs.stat.FQC = std::min((u32)0x10, gifch.qwc);
-		CalculateFIFOCSR();
+		if (!CHECK_GIFFIFOHACK)
+		{
+			gifRegs.stat.FQC = std::min((u32)0x10, gifch.qwc);
+			CalculateFIFOCSR();
+		}
 
 		gif.mfifocycles += 2;
 
@@ -738,7 +755,7 @@ void gifMFIFOInterrupt()
 		const int readSize = gif_fifo.read_fifo();
 
 		if (readSize)
-			GifDMAInt(readSize * BIAS);
+			GifDMAInt(readSize * BIAS * 2);
 
 		// The following is quite timing sensitive so we need to pause/resume the DMA in these certain scenarios
 		// If the DMA is masked/blocked and the fifo is full, no need to run the DMA
