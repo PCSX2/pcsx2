@@ -1,5 +1,7 @@
 /* for syscall() */
+#ifndef _DEFAULT_SOURCE
 #define _DEFAULT_SOURCE
+#endif
 
 #include <stdbool.h>
 #include <stddef.h>
@@ -7,6 +9,10 @@
 #include <cpuinfo.h>
 #include <cpuinfo/internal-api.h>
 #include <cpuinfo/log.h>
+
+#if CPUINFO_ARCH_X86 || CPUINFO_ARCH_X86_64
+#include <x86/api.h>
+#endif
 
 #ifdef __linux__
 #include <linux/api.h>
@@ -33,12 +39,9 @@ uint32_t cpuinfo_packages_count = 0;
 uint32_t cpuinfo_cache_count[cpuinfo_cache_level_max] = {0};
 uint32_t cpuinfo_max_cache_size = 0;
 
-#if CPUINFO_ARCH_ARM || CPUINFO_ARCH_ARM64 || CPUINFO_ARCH_RISCV32 || CPUINFO_ARCH_RISCV64
 struct cpuinfo_uarch_info* cpuinfo_uarchs = NULL;
 uint32_t cpuinfo_uarchs_count = 0;
-#else
 struct cpuinfo_uarch_info cpuinfo_global_uarch = {cpuinfo_uarch_unknown};
-#endif
 
 #ifdef __linux__
 uint32_t cpuinfo_linux_cpu_max = 0;
@@ -81,11 +84,10 @@ const struct cpuinfo_uarch_info* cpuinfo_get_uarchs() {
 	if (!cpuinfo_is_initialized) {
 		cpuinfo_log_fatal("cpuinfo_get_%s called before cpuinfo is initialized", "uarchs");
 	}
-#if CPUINFO_ARCH_ARM || CPUINFO_ARCH_ARM64 || CPUINFO_ARCH_RISCV32 || CPUINFO_ARCH_RISCV64
-	return cpuinfo_uarchs;
-#else
+	if (cpuinfo_uarchs != NULL) {
+		return cpuinfo_uarchs;
+	}
 	return &cpuinfo_global_uarch;
-#endif
 }
 
 const struct cpuinfo_processor* cpuinfo_get_processor(uint32_t index) {
@@ -132,17 +134,16 @@ const struct cpuinfo_uarch_info* cpuinfo_get_uarch(uint32_t index) {
 	if (!cpuinfo_is_initialized) {
 		cpuinfo_log_fatal("cpuinfo_get_%s called before cpuinfo is initialized", "uarch");
 	}
-#if CPUINFO_ARCH_ARM || CPUINFO_ARCH_ARM64 || CPUINFO_ARCH_RISCV32 || CPUINFO_ARCH_RISCV64
-	if CPUINFO_UNLIKELY (index >= cpuinfo_uarchs_count) {
-		return NULL;
+	if (cpuinfo_uarchs != NULL) {
+		if CPUINFO_UNLIKELY (index >= cpuinfo_uarchs_count) {
+			return NULL;
+		}
+		return &cpuinfo_uarchs[index];
 	}
-	return &cpuinfo_uarchs[index];
-#else
 	if CPUINFO_UNLIKELY (index != 0) {
 		return NULL;
 	}
 	return &cpuinfo_global_uarch;
-#endif
 }
 
 uint32_t cpuinfo_get_processors_count(void) {
@@ -177,11 +178,10 @@ uint32_t cpuinfo_get_uarchs_count(void) {
 	if (!cpuinfo_is_initialized) {
 		cpuinfo_log_fatal("cpuinfo_get_%s called before cpuinfo is initialized", "uarchs_count");
 	}
-#if CPUINFO_ARCH_ARM || CPUINFO_ARCH_ARM64 || CPUINFO_ARCH_RISCV32 || CPUINFO_ARCH_RISCV64
-	return cpuinfo_uarchs_count;
-#else
+	if (cpuinfo_uarchs != NULL) {
+		return cpuinfo_uarchs_count;
+	}
 	return 1;
-#endif
 }
 
 const struct cpuinfo_cache* CPUINFO_ABI cpuinfo_get_l1i_caches(void) {
@@ -353,7 +353,11 @@ uint32_t CPUINFO_ABI cpuinfo_get_current_uarch_index(void) {
 	if CPUINFO_UNLIKELY (!cpuinfo_is_initialized) {
 		cpuinfo_log_fatal("cpuinfo_get_%s called before cpuinfo is initialized", "current_uarch_index");
 	}
-#if CPUINFO_ARCH_ARM || CPUINFO_ARCH_ARM64 || CPUINFO_ARCH_RISCV32 || CPUINFO_ARCH_RISCV64
+#if CPUINFO_ARCH_X86 || CPUINFO_ARCH_X86_64
+	/* Resolve the current core type with the CPUID instruction: no system
+	 * calls, so it works on every OS and inside sandboxes. */
+	return cpuinfo_x86_get_current_uarch_index(0);
+#elif CPUINFO_ARCH_ARM || CPUINFO_ARCH_ARM64 || CPUINFO_ARCH_RISCV32 || CPUINFO_ARCH_RISCV64
 #ifdef __linux__
 	if (cpuinfo_linux_cpu_to_uarch_index_map == NULL) {
 		/* Special case: avoid syscall on systems with only a single
@@ -377,7 +381,7 @@ uint32_t CPUINFO_ABI cpuinfo_get_current_uarch_index(void) {
 	return 0;
 #endif
 #else
-	/* Only ARM/ARM64/RISCV processors may include cores of different types
+	/* Only ARM/ARM64/RISCV/X86 processors may include cores of different types
 	 * in the same package. */
 	return 0;
 #endif
@@ -388,7 +392,11 @@ uint32_t CPUINFO_ABI cpuinfo_get_current_uarch_index_with_default(uint32_t defau
 		cpuinfo_log_fatal(
 			"cpuinfo_get_%s called before cpuinfo is initialized", "current_uarch_index_with_default");
 	}
-#if CPUINFO_ARCH_ARM || CPUINFO_ARCH_ARM64 || CPUINFO_ARCH_RISCV32 || CPUINFO_ARCH_RISCV64
+#if CPUINFO_ARCH_X86 || CPUINFO_ARCH_X86_64
+	/* Resolve the current core type with the CPUID instruction: no system
+	 * calls, so it works on every OS and inside sandboxes. */
+	return cpuinfo_x86_get_current_uarch_index(default_uarch_index);
+#elif CPUINFO_ARCH_ARM || CPUINFO_ARCH_ARM64 || CPUINFO_ARCH_RISCV32 || CPUINFO_ARCH_RISCV64
 #ifdef __linux__
 	if (cpuinfo_linux_cpu_to_uarch_index_map == NULL) {
 		/* Special case: avoid syscall on systems with only a single
@@ -412,7 +420,7 @@ uint32_t CPUINFO_ABI cpuinfo_get_current_uarch_index_with_default(uint32_t defau
 	return default_uarch_index;
 #endif
 #else
-	/* Only ARM/ARM64/RISCV processors may include cores of different types
+	/* Only ARM/ARM64/RISCV/X86 processors may include cores of different types
 	 * in the same package. */
 	return 0;
 #endif
