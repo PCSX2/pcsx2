@@ -3695,9 +3695,8 @@ void FullscreenUI::DrawAboutWindow()
 		if (ActiveButton(FSUI_ICONSTR(ICON_FA_GLOBE, "Website"), false))
 			ExitFullscreenAndOpenURL(PCSX2_WEBSITE_URL);
 
-		if (ActiveButton(FSUI_ICONSTR(ICON_FA_PERSON_BOOTH, "Support Forums"), false))
+		if (ActiveButton(FSUI_ICONSTR(ICON_FA_PERSON_BOOTH, "Forum Archive"), false))
 			ExitFullscreenAndOpenURL(PCSX2_FORUMS_URL);
-
 		if (ActiveButton(FSUI_ICONSTR(ICON_FA_BUG, "GitHub Repository"), false))
 			ExitFullscreenAndOpenURL(PCSX2_GITHUB_URL);
 
