@@ -33863,6 +33863,8 @@ SLPM-20436:
   name: "Sakigake!! Otokojuku (SLPS-20436 ?)"
   region: "NTSC-J"
   compat: 5
+  gameFixes:
+    - XGKickHack # Fixes incorrect grey skin rendering.
 SLPM-55001:
   name: "Def Jam - VENDETTA [EA:SY! 1980]"
   name-sort: "でふ じゃむ ヴぇんでった [EA:SY! 1980]"
@@ -57423,6 +57425,8 @@ SLPS-20436:
   name-sort: "さきがけ！！おとこじゅく"
   name-en: "Sakigake!! Otokojuku"
   region: "NTSC-J"
+  gameFixes:
+    - XGKickHack # Fixes incorrect grey skin rendering.
 SLPS-20439:
   name: "SIMPLE2000シリーズ Vol.79 アッコにおまかせ！ THE パーティークイズ"
   name-sort: "しんぷる2000しりーず Vol.  79 あっこにおまかせ！ THE ぱーてぃーくいず"
