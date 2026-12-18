@@ -15,8 +15,8 @@ public:
 	~AboutDialog();
 
 	static QString getWebsiteUrl();
-	static QString getSupportForumsUrl();
 	static QString getGitHubRepositoryUrl();
+	static QString getSupportForumsUrl();
 	static QString getLicenseUrl();
 	static QString getThirdPartyLicensesUrl();
 	static QString getWikiUrl();
