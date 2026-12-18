@@ -24,6 +24,12 @@
 
 // #define XBYAK_DISABLE_AVX512
 
+// treat k0 mask as no-mask for convenience (default)
+// error if XBYAK_ALLOW_K0_MASK is defined as 0
+#ifndef XBYAK_ALLOW_K0_MASK
+	#define XBYAK_ALLOW_K0_MASK 1
+#endif
+
 #if !defined(XBYAK_USE_MMAP_ALLOCATOR) && !defined(XBYAK_DONT_USE_MMAP_ALLOCATOR)
 	#define XBYAK_USE_MMAP_ALLOCATOR
 #endif
@@ -172,6 +178,7 @@
 
 // Heuristically check general-purpose register and memory operand size matching such as add(dword[eax], al);
 // Not exact but useful to find mistakes. Define as 0 to disable.
+// It also controls some strict checks of operands. See the Macro section of doc/usage.md.
 // This macro may be removed in future versions.
 #ifndef XBYAK_STRICT_CHECK_MEM_REG_SIZE
 	#define XBYAK_STRICT_CHECK_MEM_REG_SIZE 1
@@ -688,7 +695,7 @@ namespace Xbyak {
 
 enum {
 	DEFAULT_MAX_CODE_SIZE = 4096,
-	VERSION = 0x7411 /* 0xABCD = A.BC(.D) */
+	VERSION = 0x7490 /* 0xABCD = A.BC(.D) */
 };
 
 #ifndef MIE_INTEGER_TYPE_DEFINED
@@ -770,6 +777,8 @@ typedef uint8_t uint8;
 	f(ERR_CANT_USE_ABCDH, "can't use [abcd]h with rex") \
 	f(ERR_CANT_INIT_CPUTOPOLOGY, "can't init CpuTopology") \
 	f(ERR_INVALID_CPUMASK_INDEX, "invalid cpumask index") \
+	f(ERR_INVALID_OPMASK, "invalid opmask") \
+	f(ERR_CODE_IS_FIXED_BY_READY, "code is already fixed by ready()") \
 	f(ERR_INTERNAL, "internal error") /* Put it at last. */
 
 enum {
@@ -1156,8 +1165,9 @@ public:
 	}
 	// err if MMX/FPU/OPMASK/BNDREG
 	void setBit(int bit);
-	void setOpmaskIdx(int idx, bool /*ignore_idx0*/ = true)
+	void setOpmaskIdx(int idx, bool ignore_idx0 = true)
 	{
+		if (idx == 0 && !ignore_idx0) XBYAK_THROW(ERR_K0_IS_INVALID)
 		if (mask_ && (mask_ != unsigned(idx))) XBYAK_THROW(ERR_OPMASK_IS_ALREADY_SET)
 		mask_ = idx;
 	}
@@ -1387,9 +1397,8 @@ struct Zmm : public Ymm {
 struct Tmm : public Reg {
 	explicit XBYAK_CONSTEXPR Tmm(int idx = 0, Kind kind = Operand::TMM, int bit = 8192) : Reg(idx, kind, bit) { }
 };
-// Singleton register (idx always 0): 1024-bit width is its true size, but every memory-capable
-// mnemonic that uses it sets T_N1 (not T_N_VL), so evex()'s VL==512 disp8N multiplier check is
-// never reached with this width.
+// Singleton register (idx always 0): 1024-bit width is its true size.
+// evex() treats it as VL=512 (LL=2, disp8N=64 for the m512 operand of bsrmov*).
 struct Bsr : public Reg {
 	explicit XBYAK_CONSTEXPR Bsr(int idx = 0) : Reg(idx, Operand::BSR, 1024) { }
 };
@@ -1403,7 +1412,7 @@ struct BoundsReg : public Reg {
 	explicit XBYAK_CONSTEXPR BoundsReg(int idx = 0) : Reg(idx, Operand::BNDREG, 128) {}
 };
 
-template<class T>T operator|(const T& x, const Opmask& k) { T r(x); r.setOpmaskIdx(k.getIdx()); return r; }
+template<class T>T operator|(const T& x, const Opmask& k) { T r(x); r.setOpmaskIdx(k.getIdx(), XBYAK_ALLOW_K0_MASK == 1); return r; }
 template<class T>T operator|(const T& x, const EvexModifierZero&) { T r(x); r.setZero(); return r; }
 template<class T>T operator|(const T& x, const EvexModifierRounding& emr) { T r(x); r.setRounding(emr.rounding); return r; }
 
@@ -1833,6 +1842,7 @@ public:
 	}
 	void save(size_t offset, size_t val, int size, inner::LabelMode mode)
 	{
+		if (isCalledCalcJmpAddress_) XBYAK_THROW(ERR_CODE_IS_FIXED_BY_READY)
 		addrInfoList_.push_back(AddrInfo(offset, val, size, mode));
 	}
 	bool isAutoGrow() const { return type_ == AUTO_GROW; }
@@ -2021,7 +2031,7 @@ public:
 	Label(const Label& rhs);
 	Label& operator=(const Label& rhs);
 	~Label();
-	void clear() { mgr = 0; id = 0; }
+	void clear();
 	int getId() const { return id; }
 	bool isDefined() const;
 	const uint8_t *getAddress() const;
@@ -2091,6 +2101,7 @@ class LabelManager {
 	// assign a new id at the first use of label (forward reference), so Label::id is mutable
 	int getOrAssignId(const Label& label) const
 	{
+		if (label.mgr && label.mgr != this) XBYAK_THROW_RET(ERR_BAD_PARAMETER, 0)
 		if (label.id == 0) label.id = labelId_++;
 		return label.id;
 	}
@@ -2175,7 +2186,8 @@ class LabelManager {
 	void resetLabelPtrList()
 	{
 		for (LabelPtrList::iterator i = labelPtrList_.begin(), ie = labelPtrList_.end(); i != ie; ++i) {
-			(*i)->clear();
+			(*i)->mgr = 0;
+			(*i)->id = 0;
 		}
 		labelPtrList_.clear();
 	}
@@ -2238,6 +2250,7 @@ public:
 	}
 	void assign(Label& dst, const Label& src)
 	{
+		if (src.mgr && src.mgr != this) XBYAK_THROW(ERR_BAD_PARAMETER)
 		ClabelDefList::const_iterator i = clabelDefList_.find(src.id);
 		if (i == clabelDefList_.end()) XBYAK_THROW(ERR_LABEL_ISNOT_SET_BY_L)
 		define_inner(clabelDefList_, clabelUndefList_, getOrAssignId(dst), i->second.offset);
@@ -2308,6 +2321,12 @@ inline Label& Label::operator=(const Label& rhs)
 inline Label::~Label()
 {
 	if (id && mgr) mgr->decRefCount(id, this);
+}
+inline void Label::clear()
+{
+	if (id && mgr) mgr->decRefCount(id, this);
+	mgr = 0;
+	id = 0;
 }
 inline const uint8_t* Label::getAddress() const
 {
@@ -2410,9 +2429,21 @@ private:
 		if (rex) db(rex);
 		return false;
 	}
+	// {k}, {z}, {er}/{sae} and broadcast are available only for AVX-512 instructions
+	void verifyNoEvexAttr(const Operand& op) const
+	{
+		if (op.getOpmaskIdx()) XBYAK_THROW(ERR_INVALID_OPMASK)
+		if (op.hasZero()) XBYAK_THROW(ERR_INVALID_ZERO)
+		if (op.getRounding()) XBYAK_THROW(op.getRounding() == EvexModifierRounding::T_SAE ? ERR_SAE_IS_INVALID : ERR_ER_IS_INVALID)
+#if XBYAK_STRICT_CHECK_MEM_REG_SIZE == 1
+		if (op.isMEM() && op.getAddress().isBroadcast()) XBYAK_THROW(ERR_INVALID_BROADCAST)
+#endif
+	}
 	// return true if rex2 is selected
 	bool rex(const Operand& op1, const Operand& op2 = Operand(), uint64_t type = 0)
 	{
+		verifyNoEvexAttr(op1);
+		verifyNoEvexAttr(op2);
 		if (op1.getNF() | op2.getNF()) XBYAK_THROW_RET(ERR_INVALID_NF, false)
 		if (op1.getZU() | op2.getZU()) XBYAK_THROW_RET(ERR_INVALID_ZU, false)
 		const Operand *p1 = &op1, *p2 = &op2;
@@ -2463,6 +2494,7 @@ private:
 	static const uint64_t T_0F3A = 3ull << 8;
 	static const uint64_t T_MAP5 = 5ull << 8;
 	static const uint64_t T_MAP6 = 6ull << 8;
+	static const uint64_t T_MAP7 = 7ull << 8; // urdmsr, uwrmsr
 	static const uint64_t T_MAP_MASK = 7ull << 8;
 	// er/sae field (bit11-13) : an insn has at most one of these
 	static const uint64_t T_ER_X = 1ull << 11; // xmm{er}
@@ -2495,6 +2527,8 @@ private:
 	static const uint64_t T_ZU = 1ull << 28; // ND=ZU
 	static const uint64_t T_ALLOW_DIFF_SIZE = 1ull << 29; // allow difference reg size
 	static const uint64_t T_ALLOW_ABCDH = 1ull << 30; // allow [abcd]h reg
+	static const uint64_t T_NO_MASK = 1ull << 31; // opmask is not supported
+	static const uint64_t T_REX2 = 1ull << 32; // for opROO : the legacy form is encodable with REX2, so EVEX is used only for ND/NF/ZU
 	// T_66 = 1, T_F3 = 2, T_F2 = 3
 	static inline uint32_t getPP(uint64_t type) { return (type & T_66) ? 1 : (type & T_F3) ? 2 : (type & T_F2) ? 3 : 0; }
 	// @@@end of avx_type_def.h
@@ -2586,14 +2620,16 @@ private:
 				int low = type & T_NX_MASK;
 				if (low > 0) {
 					disp8N = 1 << (low - 1);
-					if (type & T_N_VL) disp8N *= (VL == 512 ? 4 : VL == 256 ? 2 : 1);
+					if (type & T_N_VL) disp8N *= (VL >= 512 /* bsr */ ? 4 : VL == 256 ? 2 : 1);
 				}
 			}
 		}
 		bool V4 = (v && v->isExtIdx2()) || (x && x->isSIMD() && x->isExtIdx2());
 		bool z = reg.hasZero() || base.hasZero() || (v ? v->hasZero() : false);
 		if (aaa == 0) aaa = verifyDuplicate(base.getOpmaskIdx(), reg.getOpmaskIdx(), (v ? v->getOpmaskIdx() : 0), ERR_OPMASK_IS_ALREADY_SET);
+		if (aaa && (type & T_NO_MASK)) XBYAK_THROW_RET(ERR_INVALID_OPMASK, 0)
 		if (aaa == 0) z = 0; // clear T_z if mask is not set
+		if (z && reg.isOPMASK()) XBYAK_THROW_RET(ERR_INVALID_ZERO, 0) // zeroing-masking is invalid when the destination is a mask register
 		db(0x62);
 		db((R ? 0 : 0x80) | (X3 ? 0 : 0x40) | (B ? 0 : 0x20) | (Rp ? 0 : 0x10) | B4 | mmm);
 		db((w == 1 ? 0x80 : 0) | ((vvvv & 15) << 3) | U | (pp & 3));
@@ -2619,7 +2655,7 @@ private:
 		int NF = r.getNF() | b.getNF() | x.getNF() | v.getNF();
 		int L = 0;
 		if ((type & T_NF) == 0 && NF) XBYAK_THROW(ERR_INVALID_NF)
-		if ((type & T_ZU) == 0 && r.getZU()) XBYAK_THROW(ERR_INVALID_ZU)
+		if ((type & T_ZU) == 0 && (r.getZU() || b.getZU() || x.getZU() || v.getZU())) XBYAK_THROW(ERR_INVALID_ZU)
 		db(0x62);
 		db((R3<<7) | (X3<<6) | B3 | R4 | B4 | M);
 		db((w<<7) | V | X4 | pp);
@@ -2808,7 +2844,14 @@ private:
 			if (!op.isMEM(bit)) XBYAK_THROW(ERR_NOT_SUPPORTED)
 			opRext(op, bit, ext + 1, 0, 0xFF, false);
 		} else {
-			opRext(op, bit, ext, 0, 0xFF, true);
+			// 16-bit near jmp/call is not supported in 64-bit mode
+			if (BIT == 64 && op.isBit(16)) XBYAK_THROW(op.isMEM() ? ERR_BAD_MEM_SIZE : ERR_BAD_SIZE_OF_REGISTER)
+#if XBYAK_STRICT_CHECK_MEM_REG_SIZE == 1
+			// the operand size of near jmp/call is 16 or BIT
+			if ((op.isMEM() || op.isREG(bit)) && op.getBit() != 0 && op.getBit() != 16 && op.getBit() != BIT) XBYAK_THROW(op.isMEM() ? ERR_BAD_MEM_SIZE : ERR_BAD_SIZE_OF_REGISTER)
+#endif
+			// T_ALLOW_DIFF_SIZE : opRext treats qword[mem] as 32-bit to disable REX.W
+			opRext(op, bit, ext, T_ALLOW_DIFF_SIZE, 0xFF, true);
 		}
 	}
 	// reg is reg field of ModRM
@@ -2839,6 +2882,25 @@ private:
 		verifySSE(r, op);
 		opRO(r, op, type, code, true, (imm8 != NONE) ? 1 : 0);
 		if (imm8 != NONE) db(imm8);
+	}
+	// cvtsi2ss/cvtsi2sd (xmm, r/m32 | r/m64) : qword mem requires REX.W
+	void opCvtSi2X_SSE(const Reg& x, const Operand& op, uint64_t type, int code)
+	{
+		if (!isXMM_REG32orMEM(x, op)) XBYAK_THROW(ERR_BAD_COMBINATION)
+		verifySSE(x, op);
+		if (op.isMEM()) {
+			const int bit = op.getBit();
+			if (bit != 0 && bit != 32 && bit != BIT) XBYAK_THROW(ERR_BAD_MEM_SIZE)
+#ifdef XBYAK64
+			if (bit == 64) {
+				opMR(op.getAddress(), x.cvt64(), type, code);
+				return;
+			}
+#endif
+			opMR(op.getAddress(), x, type, code);
+		} else {
+			opRR(x, op.getReg(), type, code);
+		}
 	}
 	void opMMX_IMM(const Mmx& mmx, int imm8, int code, int ext)
 	{
@@ -2885,7 +2947,13 @@ private:
 	// (r, r, m) or (r, m, r)
 	bool opROO(const Reg& d, const Operand& op1, const Operand& op2, uint64_t type, int code, int immSize = 0, int sc = NONE)
 	{
-		if ((type & T_EVEX_MASK) != T_MUST_EVEX && !d.isREG() && !(d.hasRex2NFZU() || op1.hasRex2NFZU() || op2.hasRex2NFZU())) return false;
+		if ((type & T_EVEX_MASK) != T_MUST_EVEX && !d.isREG()) {
+			const bool nfzu = d.getNF() || op1.getNF() || op2.getNF() || d.getZU() || op1.getZU() || op2.getZU();
+			// a plain EGPR requires EVEX unless the legacy form is encodable with the shorter REX2
+			const bool egpr = !(type & T_REX2) && (d.hasRex2() || op1.hasRex2() || op2.hasRex2());
+			if (!nfzu && !egpr) return false;
+		}
+		verifyNoEvexAttr(d); verifyNoEvexAttr(op1); verifyNoEvexAttr(op2);
 		const Operand *p1 = &op1, *p2 = &op2;
 		if (p1->isMEM()) { std::swap(p1, p2); } else { if (p2->isMEM()) code |= 2; }
 		if (p1->isMEM()) XBYAK_THROW_RET(ERR_BAD_COMBINATION, false)
@@ -2906,6 +2974,7 @@ private:
 	}
 	void opRext(const Operand& op, int bit, int ext, uint64_t type, int code, bool disableRex = false, int immSize = 0, const Reg *d = 0)
 	{
+		verifyNoEvexAttr(op); // changeBit() below drops the modifiers
 		int opBit = op.getBit();
 		if (disableRex && opBit == 64) opBit = 32;
 		const Reg r(ext, Operand::REG, opBit);
@@ -2921,8 +2990,8 @@ private:
 	}
 	void opSetCC(const Operand& op, int ext)
 	{
-		// EVEX (opcode 0x40|ext) is required only for ZU; a plain EGPR is encodable with the shorter REX2
-		if (op.getZU() && opROO(Reg(), op, Reg(), T_APX|T_ZU|T_F2, 0x40 | ext)) return;
+		// EVEX (opcode 0x40|ext) is required only for ZU
+		if (opROO(Reg(), op, Reg(), T_APX|T_ZU|T_F2|T_REX2, 0x40 | ext)) return;
 		opRext(op, 8, 0, T_0F, 0x90 | ext);
 	}
 	void opShiftCore(const Operand& op, int ext, const Reg *d, int code, int immSize)
@@ -2959,7 +3028,7 @@ private:
 		if (!reg.isREG(16|i32e)) XBYAK_THROW(ERR_BAD_SIZE_OF_REGISTER)
 		int immSize = _cl ? 0 : 1;
 		if (_cl) code |= 1;
-		uint64_t type = T_APX | T_NF;
+		uint64_t type = T_APX | T_NF | T_REX2;
 		if (d.isREG()) type |= T_ND1;
 		if (!opROO(d, op, reg, type, _cl ? code : code2, immSize)) {
 			opRO(reg, op, T_0F, code, true, immSize);
@@ -3032,6 +3101,7 @@ private:
 	{
 		int bit = op.getBit();
 		if (bit != 16 && bit != BIT) XBYAK_THROW(ERR_BAD_COMBINATION)
+		verifyNoEvexAttr(op);
 		if (bit == 16) db(0x66);
 		if (op.isREG()) {
 			setRex(0, Reg(), op.getReg(), Reg(), 0); // 0x41 or REX2 if necessary
@@ -3049,6 +3119,13 @@ private:
 	{
 		rex2(0, 1, Reg(), r);
 		db(alt | (r.getIdx() & 7));
+	}
+	// PUSH2/POP2 : #UD if r1 or r2 is rsp, or if r1 == r2 for POP2
+	void opPush2Pop2(const Reg64& r1, const Reg64& r2, int ext, uint64_t type, int code, bool isPop)
+	{
+		if (r1.getIdx() == Operand::RSP || r2.getIdx() == Operand::RSP) XBYAK_THROW(ERR_BAD_COMBINATION)
+		if (isPop && r1.getIdx() == r2.getIdx()) XBYAK_THROW(ERR_BAD_COMBINATION)
+		opROO(r1, r2, Reg64(ext), type, code);
 	}
 #endif
 	void verifyMemHasSize(const Operand& op) const
@@ -3137,7 +3214,12 @@ private:
 		const bool useEvex = (type & T_EVEX_MASK) == T_MUST_EVEX || r.hasEvex() || (p1 && p1->hasEvex());
 		if (op2.isMEM()) {
 			// zeroing-masking has no meaning when the destination is memory
-			if ((type & T_M_K) && (r.hasZero() || (p1 && p1->hasZero()) || op2.hasZero())) XBYAK_THROW(ERR_INVALID_ZERO)
+			// T_z on a register would generate EVEX.z=1 which causes #UD, so it is always an error
+			if ((type & T_M_K) && (r.hasZero() || (p1 && p1->hasZero()))) XBYAK_THROW(ERR_INVALID_ZERO)
+#if XBYAK_STRICT_CHECK_MEM_REG_SIZE == 1
+			// T_z on an address is ignored (EVEX.z=0) if the check is disabled
+			if ((type & T_M_K) && op2.hasZero()) XBYAK_THROW(ERR_INVALID_ZERO)
+#endif
 			Address addr = op2.getAddress();
 			const RegExp& regExp = addr.getRegExp();
 			const Reg& base = regExp.getBase();
@@ -3169,12 +3251,28 @@ private:
 		const unsigned int bit = d.getBit();
 		if (r1.getBit() != bit || (op2.isREG() && op2.getBit() != bit)) XBYAK_THROW(ERR_BAD_COMBINATION)
 		type |= (bit == 64) ? T_W1 : T_W0;
-		if (d.hasRex2() || r1.hasRex2() || op2.hasRex2() || d.getNF()) {
+		if (d.hasRex2() || r1.hasRex2() || op2.hasRex2() || d.getNF() || r1.getNF() || op2.getNF()) {
 			opROO(r1, op2, d, type, code);
 			if (imm8 != NONE) db(imm8);
 		} else {
 			opVex(d, &r1, op2, type, code, imm8);
 		}
+	}
+	// (VEX|EVEX).128.pp.MAP7.W0 code 11:000:bbb imm32 (urdmsr, uwrmsr)
+	void opMsrImm(const Reg& r, uint32_t imm, uint64_t type, int code)
+	{
+		opVex(Reg(0, Operand::REG, 64), 0, r, type|T_MAP7|T_W0|T_EVEX|T_NO_MASK, code);
+		dd(imm);
+	}
+	// the size of the register form of r/m, derived from the memory size (T_N*) for the vector length VL
+	// full vector : VL, fixed size such as scalar : 128, half/quarter vector (T_N*|T_N_VL) : max(128, N * VL / 128 * 8)
+	static inline uint32_t getRmBit(uint32_t VL, uint64_t type)
+	{
+		const int low = type & T_NX_MASK;
+		if (low == 0 || low == T_DUP) return VL;
+		uint32_t bit = (1u << (low - 1)) * 8;
+		if (type & T_N_VL) bit *= VL / 128;
+		return bit < 128 ? 128 : bit;
 	}
 	void opAVX_X_X_XM(const Xmm& x1, const Operand& op1, const Operand& op2, uint64_t type, int code, int imm8 = NONE)
 	{
@@ -3186,11 +3284,15 @@ private:
 		}
 		// (x1, x2, op)
 		if (!((x1.isXMM() && x2->isXMM()) || ((type & T_YMM) && ((x1.isYMM() && x2->isYMM()) || (x1.isZMM() && x2->isZMM()))))) XBYAK_THROW(ERR_BAD_COMBINATION)
+#if XBYAK_STRICT_CHECK_MEM_REG_SIZE == 1
+		if (op->is(Operand::XMM | Operand::YMM | Operand::ZMM) && op->getBit() != getRmBit(x1.getBit(), type)) XBYAK_THROW(ERR_BAD_COMBINATION)
+#endif
 		opVex(x1, x2, *op, type, code, imm8);
 	}
 	void opAVX_K_X_XM(const Opmask& k, const Xmm& x2, const Operand& op3, uint64_t type, int code, int imm8 = NONE)
 	{
 		if (!op3.isMEM() && (x2.getKind() != op3.getKind())) XBYAK_THROW(ERR_BAD_COMBINATION)
+		if (!(type & T_YMM) && !x2.isXMM()) XBYAK_THROW(ERR_BAD_COMBINATION)
 		opVex(k, &x2, op3, type, code, imm8);
 	}
 	void opCvt(const Xmm& x, const Operand& op, uint64_t type, int code)
@@ -3250,6 +3352,9 @@ private:
 	// (r32/r64, x/m) : vcvt*2(u)si (XMM to scalar int), EVEX.W is set if r is 64-bit
 	void opCvtX2Si(const Reg& r, const Operand& op, uint64_t type, int code)
 	{
+#if XBYAK_STRICT_CHECK_MEM_REG_SIZE == 1
+		if (!op.isXMM() && !op.isMEM()) XBYAK_THROW(ERR_BAD_COMBINATION)
+#endif
 		opVex(r, &xm0, op, type | (r.isREG(64) ? T_EW1 : T_W0), code);
 	}
 	const Xmm& cvtIdx0(const Operand& x) const
@@ -3260,6 +3365,14 @@ private:
 	void opAVX_X_XM_IMM(const Xmm& x, const Operand& op, uint64_t type, int code, int imm8 = NONE)
 	{
 		opAVX_X_X_XM(x, cvtIdx0(x), op, type, code, imm8);
+	}
+	// (x, x/m), (y, y/m), (z, z/m) : compress/expand, the register form is a full vector though disp8N is the element size
+	void opCompExp(const Xmm& x, const Operand& op, uint64_t type, int code)
+	{
+#if XBYAK_STRICT_CHECK_MEM_REG_SIZE == 1
+		if (!op.isMEM() && op.getKind() != x.getKind()) XBYAK_THROW(ERR_BAD_COMBINATION)
+#endif
+		opVex(x, &cvtIdx0(x), op, type, code);
 	}
 	void opCnt(const Reg& reg, const Operand& op, uint8_t code)
 	{
@@ -3373,20 +3486,38 @@ private:
 	{
 		if (dfv < 0 || 15 < dfv) XBYAK_THROW(ERR_INVALID_DFV)
 	}
+	// an explicitly sized memory operand such as dword[...] must have the size which the instruction accesses
+	static inline void verifyMemSize(const Operand& op, uint32_t bit)
+	{
+#if XBYAK_STRICT_CHECK_MEM_REG_SIZE == 1
+		if (op.isMEM() && op.getBit() != 0 && op.getBit() != bit) XBYAK_THROW(ERR_BAD_MEM_SIZE)
+#else
+		(void)op; (void)bit;
+#endif
+	}
+	static inline void verifyRegOrMem(const Operand& op)
+	{
+		if (!(op.isREG() || op.isMEM())) XBYAK_THROW(ERR_BAD_COMBINATION)
+	}
 	void opCcmp(const Operand& op1, const Operand& op2, int dfv, int code, int sc) // cmp = 0x38, test = 0x84
 	{
 		verifyDfv(dfv);
-		opROO(Reg(15 - dfv, Operand::REG, (op1.getBit() | op2.getBit())), op1, op2, T_APX|T_OP_W1, code, 0, sc);
+		verifyRegOrMem(op1); verifyRegOrMem(op2);
+		const int bit1 = op1.getBit(), bit2 = op2.getBit();
+		if (bit1 && bit2 && bit1 != bit2) XBYAK_THROW((op1.isMEM() || op2.isMEM()) ? ERR_BAD_MEM_SIZE : ERR_BAD_SIZE_OF_REGISTER)
+		opROO(Reg(15 - dfv, Operand::REG, bit1 | bit2), op1, op2, T_APX|T_OP_W1, code, 0, sc);
 	}
 	void opCcmpi(const Operand& op, int imm, int dfv, int sc)
 	{
 		verifyDfv(dfv);
+		verifyRegOrMem(op);
 		verifyMemHasSize(op);
-		opROI(Reg(15 - dfv, Operand::REG, op.getBit()), op, imm, T_APX|T_OP_W1, 15, sc);
+		opROI(Reg(15 - dfv, Operand::REG, op.getBit()), op, imm, T_APX|T_OP_W1, 7, sc);
 	}
 	void opTesti(const Operand& op, int imm, int dfv, int sc)
 	{
 		verifyDfv(dfv);
+		verifyRegOrMem(op);
 		uint32_t opBit = op.getBit();
 		if (opBit == 0) XBYAK_THROW(ERR_MEM_SIZE_IS_NOT_SPECIFIED);
 		int immBit = (std::min)(opBit, 32U);
@@ -3482,7 +3613,7 @@ public:
 	#undef XBYAK_DEFINE_REGISTER
 private:
 	bool isDefaultJmpNEAR_;
-	PreferredEncoding defaultEncoding_[2]; // 0:vnni, 1:vmpsadbw
+	PreferredEncoding defaultEncoding_[2]; // 0:vnni/ifma/vcvtneps2bf16, 1:vmpsadbw
 public:
 	void L(const std::string& label) { labelMgr_.defineSlabel(label); }
 	void L(Label& label) { labelMgr_.defineClabel(label); }
@@ -3544,7 +3675,7 @@ public:
 		int s = inner::IsInDisp8(imm) ? 1 : 0;
 		int immSize = s ? 1 : reg.isREG(16) ? 2 : 4;
 		uint8_t code = uint8_t(0x69 | (s << 1));
-		if (!opROO(Reg(), op, reg, T_APX|T_NF|T_ZU, code, immSize)) {
+		if (!opROO(Reg(), op, reg, T_APX|T_NF|T_ZU|T_REX2, code, immSize)) {
 			opRO(reg, op, 0, code, reg.getKind() == op.getKind(), immSize);
 		}
 		db(imm, immSize);
@@ -3585,32 +3716,16 @@ public:
 			addr= &op1.getAddress();
 			code = 0xA2;
 		}
-#ifdef XBYAK64
-		if (addr && addr->is64bitDisp()) {
-			if (code) {
-				rex(*reg);
-				db(op1.isREG(8) ? 0xA0 : op1.isREG() ? 0xA1 : op2.isREG(8) ? 0xA2 : 0xA3);
-				if (addr->getLabel()) {
-					putL_inner(*addr->getLabel(), inner::Labs, addr->getDisp(), 8);
-				} else {
-					db(addr->getDisp(), 8);
-				}
-			} else {
-				XBYAK_THROW(ERR_BAD_COMBINATION)
-			}
-		} else
-#else
-		if (code && addr->isOnlyDisp()) {
+		// mov eax|ax|al, [moffs] / mov [moffs], eax|ax|al (moffs size = address size)
+		if (code && (BIT == 64 ? addr->is64bitDisp() : addr->isOnlyDisp())) {
 			rex(*reg, *addr);
 			db(code | (reg->isBit(8) ? 0 : 1));
 			if (addr->getLabel()) {
-				putL_inner(*addr->getLabel(), inner::Labs, addr->getDisp(), 4);
+				putL_inner(*addr->getLabel(), inner::Labs, addr->getDisp(), BIT / 8);
 			} else {
-				dd(static_cast<uint32_t>(addr->getDisp()));
+				db(addr->getDisp(), BIT / 8);
 			}
-		} else
-#endif
-		{
+		} else {
 			opRO_MR(op1, op2, 0x88);
 		}
 	}
@@ -3766,8 +3881,8 @@ public:
 	#undef jnl
 #endif
 
-	// set default encoding of VNNI
-	// EvexEncoding : AVX512_VNNI, VexEncoding : AVX-VNNI
+	// set default encoding of VNNI, IFMA, vcvtneps2bf16
+	// EvexEncoding : AVX512_VNNI, AVX512_IFMA, AVX512_BF16, VexEncoding : AVX-VNNI, AVX-IFMA, AVX-NE-CONVERT
 	void setDefaultEncoding(PreferredEncoding enc = EvexEncoding)
 	{
 		if (enc != VexEncoding && enc != EvexEncoding) XBYAK_THROW(ERR_BAD_ENCODING_MODE)
@@ -3782,6 +3897,7 @@ public:
 
 	void bswap(const Reg32e& r)
 	{
+		verifyNoEvexAttr(r);
 		int idx = r.getIdx();
 		uint8_t rex = (r.isREG(64) ? 8 : 0) | ((idx & 8) ? 1 : 0);
 		if (idx >= 16) {
@@ -3794,18 +3910,22 @@ public:
 	}
 	void vmovd(const Operand& op1, const Operand& op2, PreferredEncoding enc = DefaultEncoding)
 	{
+		verifyMemSize(op1, 32);
+		verifyMemSize(op2, 32);
 		const uint64_t typeTbl[] = {
-			T_EVEX|T_66|T_0F|T_W0|T_N4, T_EVEX|T_66|T_0F|T_W0|T_N4, // legacy, avx, avx512
-			T_MUST_EVEX|T_66|T_0F|T_N4, T_MUST_EVEX|T_F3|T_0F|T_N4, // avx10.2
+			T_EVEX|T_66|T_0F|T_W0|T_N4|T_NO_MASK, T_EVEX|T_66|T_0F|T_W0|T_N4|T_NO_MASK, // legacy, avx, avx512
+			T_MUST_EVEX|T_66|T_0F|T_N4|T_NO_MASK, T_MUST_EVEX|T_F3|T_0F|T_N4|T_NO_MASK, // avx10.2
 		};
 		const int codeTbl[] = { 0x7E, 0x6E, 0xD6, 0x7E };
 		opAVX10ZeroExt(op1, op2, typeTbl, codeTbl, enc, 32);
 	}
 	void vmovw(const Operand& op1, const Operand& op2, PreferredEncoding enc = DefaultEncoding)
 	{
+		verifyMemSize(op1, 16);
+		verifyMemSize(op2, 16);
 		const uint64_t typeTbl[] = {
-			T_MUST_EVEX|T_66|T_MAP5|T_N2, T_MUST_EVEX|T_66|T_MAP5|T_N2, // avx512-fp16
-			T_MUST_EVEX|T_F3|T_MAP5|T_N2, T_MUST_EVEX|T_F3|T_MAP5|T_N2, // avx10.2
+			T_MUST_EVEX|T_66|T_MAP5|T_N2|T_NO_MASK, T_MUST_EVEX|T_66|T_MAP5|T_N2|T_NO_MASK, // avx512-fp16
+			T_MUST_EVEX|T_F3|T_MAP5|T_N2|T_NO_MASK, T_MUST_EVEX|T_F3|T_MAP5|T_N2|T_NO_MASK, // avx10.2
 		};
 		const int codeTbl[] = { 0x7E, 0x6E, 0x7E, 0x6E };
 		opAVX10ZeroExt(op1, op2, typeTbl, codeTbl, enc, 16|32|64);

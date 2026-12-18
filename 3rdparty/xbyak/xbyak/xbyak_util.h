@@ -23,8 +23,8 @@
 
 /**
 	utility class and functions for Xbyak
-	Xbyak::util::Clock ; rdtsc timer
-	Xbyak::util::Cpu ; detect CPU
+	Xbyak::util::Clock: rdtsc timer
+	Xbyak::util::Cpu: detect CPU
 */
 #include "xbyak.h"
 #endif // XBYAK_ONLY_CLASS_CPU
@@ -585,7 +585,7 @@ public:
 	XBYAK_DEFINE_TYPE(89, tCLWB);
 	XBYAK_DEFINE_TYPE(90, tTSXLDTRK);
 //	XBYAK_DEFINE_TYPE(91, tAMX_TRANSPOSE);
-	XBYAK_DEFINE_TYPE(92, tAMX_TF32);
+//	XBYAK_DEFINE_TYPE(92, tAMX_TF32);
 	XBYAK_DEFINE_TYPE(93, tAMX_AVX512);
 	XBYAK_DEFINE_TYPE(94, tAMX_MOVRS);
 	XBYAK_DEFINE_TYPE(95, tAMX_FP8);
@@ -595,6 +595,12 @@ public:
 	XBYAK_DEFINE_TYPE(99, tACE);
 	XBYAK_DEFINE_TYPE(100, tAVX10_V1_AUX);
 	XBYAK_DEFINE_TYPE(101, tAVX10_V2_AUX);
+	XBYAK_DEFINE_TYPE(102, tUSER_MSR);
+	XBYAK_DEFINE_TYPE(103, tAVX10_VPMLDSABFLYDQ);
+	XBYAK_DEFINE_TYPE(104, tACE_OP_FP16);
+	XBYAK_DEFINE_TYPE(105, tACE_OP_FP32);
+	XBYAK_DEFINE_TYPE(106, tACE_OP_FP64);
+	XBYAK_DEFINE_TYPE(107, tAVX10_BMM);
 
 #undef XBYAK_SPLIT_ID
 #undef XBYAK_DEFINE_TYPE
@@ -753,6 +759,7 @@ public:
 				if (edx & (1U << 8)) type_ |= tAMX_COMPLEX;
 				if (edx & (1U << 10)) type_ |= tAVX_VNNI_INT16;
 				if (edx & (1U << 14)) type_ |= tPREFETCHITI;
+				if (edx & (1U << 15)) type_ |= tUSER_MSR;
 				if (edx & (1U << 19)) type_ |= tAVX10;
 				if (edx & (1U << 21)) type_ |= tAPX_F;
 				if (ecx & (1U << 11)) type_ |= tACE;
@@ -764,7 +771,7 @@ public:
 					// eax bits 0-3 (AMX-INT8/BF16/COMPLEX/FP16) mirror the leaf 7 bits, so use leaf 7
 					if (eax & (1U << 4)) type_ |= tAMX_FP8;
 //					if (eax & (1U << 5)) type_ |= tAMX_TRANSPOSE; // removed at 319433-059
-					if (eax & (1U << 6)) type_ |= tAMX_TF32;
+//					if (eax & (1U << 6)) type_ |= tAMX_TF32; // removed at 319433-062
 					if (eax & (1U << 7)) type_ |= tAMX_AVX512;
 					if (eax & (1U << 8)) type_ |= tAMX_MOVRS;
 				}
@@ -782,8 +789,10 @@ public:
 			avx10version_ = ebx & mask(7);
 			if (maxNumSubLeaves >= 1) {
 				getCpuidEx(0x24, 1, data);
+				if (ecx & (1U << 1)) type_ |= tAVX10_BMM;
 				if (ecx & (1U << 2)) type_ |= tAVX10_V1_AUX;
 				if (ecx & (1U << 3)) type_ |= tAVX10_V2_AUX;
+				if (ecx & (1U << 7)) type_ |= tAVX10_VPMLDSABFLYDQ;
 			}
 		}
 		if (has(tAMX_TILE) && maxNum >= 0x1d) {
@@ -792,6 +801,9 @@ public:
 			if (has(tACE) && maxPalette_ >= 2) {
 				getCpuidEx(0x1d, 2, data);
 				aceVersion_ = eax & mask(8);
+				if (eax & (1U << 16)) type_ |= tACE_OP_FP16;
+				if (eax & (1U << 17)) type_ |= tACE_OP_FP32;
+				if (eax & (1U << 18)) type_ |= tACE_OP_FP64;
 			}
 		}
 		setFamily();
@@ -1384,7 +1396,7 @@ inline uint32_t getGroupAcc(U32Vec& v)
 	if (!GetLogicalProcessorInformationEx(RelationGroup, reinterpret_cast<ProcInfo*>(buf.data()), &len)) {
 		return 0;
 	}
-	const auto& entry = *reinterpret_cast<const ProcInfo*>(buf.data());
+	const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(buf.data());
 	const GROUP_RELATIONSHIP& gr = entry.Group;
 
 	const uint32_t n = gr.ActiveGroupCount;
@@ -1413,7 +1425,7 @@ static inline uint32_t getCores(std::vector<LogicalCpu>& cpus, bool isHybrid, co
 	uint32_t coreIdx = 0;
 
 	while (p < end) {
-		const auto& entry = *reinterpret_cast<const ProcInfo*>(p);
+		const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(p);
 		if (entry.Relationship == RelationProcessorCore) {
 			const PROCESSOR_RELATIONSHIP& core = entry.Processor;
 			LogicalCpu cpu;
@@ -1492,7 +1504,7 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 	const char *end = p + len;
 
 	while (p < end) {
-		const auto& entry = *reinterpret_cast<const ProcInfo*>(p);
+		const ProcInfo& entry = *reinterpret_cast<const ProcInfo*>(p);
 		if (entry.Relationship == RelationCache) {
 			const CACHE_RELATIONSHIP& cache = entry.Cache;
 			uint32_t type = CACHE_UNKNOWN;
@@ -1510,7 +1522,8 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 			if (type != CACHE_UNKNOWN) {
 				CpuMask mask;
 				if (!convertMask(mask, groupAcc, cache)) return false;
-				for (const auto& i : mask) {
+				for (CpuMask::const_iterator it = mask.begin(); it != mask.end(); ++it) {
+					const uint32_t i = *it;
 					if (i >= cpuTopo.logicalCpus_.size()) return false;
 					cpuTopo.logicalCpus_[i].cache[type].size = cache.CacheSize;
 					if (cpuTopo.lineSize_ == 0) cpuTopo.lineSize_ = cache.LineSize;
@@ -1580,16 +1593,32 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 	if (logicalCpuNum >= (1u << XBYAK_CPUMASK_BITN)) return false;
 
 	cpuTopo.logicalCpus_.resize(logicalCpuNum);
-	uint32_t maxPhisicalIdx = 0;
+	uint32_t physicalCoreNum = 0;
 
 	for (uint32_t cpuIdx = 0; cpuIdx < logicalCpuNum; cpuIdx++) {
 		char path[256];
 		LogicalCpu& logCpu = cpuTopo.logicalCpus_[cpuIdx];
 
+		/*
+			coreId is a dense index of the physical core (same as Windows).
+			core_id in sysfs is not used because it may be sparse and
+			is unique only within a package.
+			The logical CPUs of a core are listed in thread_siblings_list,
+			so a CPU that is not the first of the list shares the index
+			already assigned to the first one.
+		*/
 		snprintf(path, sizeof(path),
-			"/sys/devices/system/cpu/cpu%u/topology/core_id", cpuIdx);
-		logCpu.coreId = readIntFromFile(path);
-		maxPhisicalIdx = (std::max)(maxPhisicalIdx, logCpu.coreId);
+			"/sys/devices/system/cpu/cpu%u/topology/thread_siblings_list", cpuIdx);
+		CpuMask siblings;
+		uint32_t firstIdx = cpuIdx;
+		if (parseCpuList(siblings, path) && siblings.begin() != siblings.end()) {
+			firstIdx = *siblings.begin();
+		}
+		if (firstIdx < cpuIdx) {
+			logCpu.coreId = cpuTopo.logicalCpus_[firstIdx].coreId;
+		} else {
+			logCpu.coreId = physicalCoreNum++;
+		}
 
 		logCpu.coreType = Standard;
 
@@ -1704,7 +1733,7 @@ inline bool initCpuTopology(CpuTopology& cpuTopo)
 	// Read coherency line size
 	cpuTopo.lineSize_ = readIntFromFile("/sys/devices/system/cpu/cpu0/cache/index0/coherency_line_size");
 
-	cpuTopo.physicalCoreNum_ = maxPhisicalIdx + 1;
+	cpuTopo.physicalCoreNum_ = physicalCoreNum;
 	return true;
 }
 #else // Other OS (e.g., macOS)
