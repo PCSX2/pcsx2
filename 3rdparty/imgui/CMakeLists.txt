@@ -18,6 +18,7 @@ add_library(imgui
 
 target_include_directories(imgui PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}/include")
 target_include_directories(imgui PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_compile_definitions(imgui PUBLIC $<$<CONFIG:Debug,Devel>:PCSX2_DEVBUILD>)
 target_link_libraries(imgui PUBLIC Freetype::Freetype)
 target_link_libraries(imgui PUBLIC plutosvg::plutosvg)
 
