@@ -282,13 +282,13 @@ PS_STATIC float4 sample_color(float2 st)
 	return trunc(t * 255.f + 0.05f);
 }
 
-PS_STATIC ushort2 clamp_wrap_uv_depth(ushort2 uv)
+PS_STATIC int2 clamp_wrap_uv_depth(int2 uv)
 {
-	ushort2 uv_out = uv;
+	int2 uv_out = uv;
 	// Keep the full precision
 	// It allow to multiply the ScalingFactor before the 1/16 coeff
 	uint4 uv_msk_fix = asuint(cb.uv_min_max);
-	ushort4 mask = ushort4(uv_msk_fix << 4);
+	int4 mask = int4(uv_msk_fix << 4);
 
 	_IF_ (PS_WMS == PS_WMT)
 	{
@@ -319,7 +319,7 @@ PS_STATIC ushort2 clamp_wrap_uv_depth(ushort2 uv)
 
 PS_STATIC float4 sample_depth(float2 st)
 {
-	float2 uv_f = float2(clamp_wrap_uv_depth(ushort2(st))) * splat2f(cb.scale_factor.x);
+	float2 uv_f = float2(clamp_wrap_uv_depth(int2(st))) * splat2f(cb.scale_factor.x);
 
 	_IF_ (PS_REGION_RECT != 0)
 		uv_f = clamp(uv_f + cb.st_range.xy, cb.st_range.xy, cb.st_range.zw);

@@ -37,7 +37,7 @@ PS_STATIC float4x4 sample_4c(float4 uv);
 PS_STATIC uint4 sample_4_index(float4 uv);
 PS_STATIC float4x4 sample_4p(uint4 u);
 PS_STATIC float4 sample_color(float2 st);
-PS_STATIC ushort2 clamp_wrap_uv_depth(ushort2 uv);
+PS_STATIC int2 clamp_wrap_uv_depth(int2 uv);
 PS_STATIC float4 sample_depth(float2 st);
 
 // Texture function
