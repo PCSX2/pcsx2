@@ -7135,7 +7135,7 @@ void GSState::GSPCRTCRegs::SetVideoMode(GSVideoMode videoModeIn)
 // Enable each of the displays.
 void GSState::GSPCRTCRegs::EnableDisplays(GSRegPMODE pmode, GSRegSMODE2 smode2, bool smodetoggle)
 {
-	PCRTCDisplays[0].enabled = pmode.EN1;
+	PCRTCDisplays[0].enabled = pmode.EN1 && (!pmode.MMOD || pmode.ALP);
 	PCRTCDisplays[1].enabled = pmode.EN2;
 
 	interlaced = smode2.INT && IsAnalogue();
