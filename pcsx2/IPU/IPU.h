@@ -13,6 +13,43 @@
 #define IPU_INT_TO( cycles )  if (!(cpuRegs.interrupt & (1<<4))) CPU_INT( DMAC_TO_IPU, cycles )
 #define IPU_INT_FROM( cycles )  CPU_INT( DMAC_FROM_IPU, cycles )
 #define IPU_INT_PROCESS( cycles ) if (!(cpuRegs.interrupt & (1 << IPU_PROCESS))) CPU_INT( IPU_PROCESS, cycles )
+
+// IPU timing in EE cycles, measured on hardware (ROMVER 0220EC20050620).
+// FirstOutput: Time from command write to the first QW appearing in ipu_fifo.out.
+// IDEC/CSC produces each macroblock's output over IDEC/CSC Cycles, then idle before the next one,
+// and the next macroblock doesn't start until the previous one has finished draining out of ipu_fifo.out.
+// BDEC produces the whole macroblock at once, so the IPU0 DMA sets the rate.
+namespace IPUTiming
+{
+	static constexpr u32 FromIPUCyclesPerQW = 8; // IPU0 (fromIPU) DMA drain rate
+
+	static constexpr u32 BDECFirstOutputCycles = 946;
+
+	static constexpr u32 IDECFirstOutputCycles = 1190;
+	static constexpr u32 IDECCyclesRGB32 = 563; // 64 QW
+	static constexpr u32 IDECCyclesRGB16 = 523; // 32 QW
+	static constexpr u32 IDECIdleCycles = 267;
+
+	static constexpr u32 CSCFirstOutputCycles = 516;
+	static constexpr u32 CSCCyclesRGB32 = 610; // 64 QW
+	static constexpr u32 CSCCyclesRGB16 = 544; // 32 QW
+	static constexpr u32 CSCIdleCyclesRGB32 = 120;
+	static constexpr u32 CSCIdleCyclesRGB16 = 140;
+
+	// PACK (ROMVER 0160EC20020319): output comes 8 QW at a time, each 8 QW taking the same time and
+	// starting once the previous 8 QW are in ipu_fifo.out. The first 8 QW are timed from the first input QW.
+	// Dither makes no difference. BUSY clears once the output is all in ipu_fifo.out.
+	static constexpr u32 PACKFirstOutputCyclesRGB16 = 277;
+	static constexpr u32 PACKFirstOutputCyclesINDX4 = 2207;
+	static constexpr u32 PACKChunkCyclesRGB16 = 198; // per 8 QW, 32 QW per MB
+	static constexpr u32 PACKChunkCyclesINDX4 = 2056; // per 8 QW, 8 QW per MB
+
+	// SETIQ/SETVQ (ROMVER 0160EC20020319): the table is read at TableCyclesPerQW from its first QW (IPU_CMD.BUSY),
+	// then IPU_CTRL.BUSY stays on for TableTailCycles. SETIQ 4 QW, SETVQ 2 QW.
+	static constexpr u32 TableCyclesPerQW = 38;
+	static constexpr u32 TableTailCycles = 51;
+}
+
 //
 // Bitfield Structures
 //
