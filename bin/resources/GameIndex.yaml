@@ -13895,7 +13895,6 @@ SLED-52441:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLED-52473:
   name: "Transformers - Optimus Prime [Demo]"
   region: "PAL-E"
@@ -13905,7 +13904,6 @@ SLED-52473:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLED-52474:
   name: "Transformers - Red Alert [Demo]"
   region: "PAL-E"
@@ -13915,7 +13913,6 @@ SLED-52474:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLED-52476:
   name: "UEFA Euro 2004 - Portugal [Demo]"
   region: "PAL-M5"
@@ -20298,7 +20295,6 @@ SLES-52388:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLES-52392:
   name: "Combat Elite - WWII Paratroopers [Preview]"
   region: "PAL-E"
@@ -23043,7 +23039,6 @@ SLES-53309:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLES-53311:
   name: "Graffiti Kingdom"
   region: "PAL-M5"
@@ -32056,7 +32051,6 @@ SLKA-25175:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLKA-25176:
   name: "펌프 잇 업 익시드"
   name-en: "Pump It Up - Exceed"
@@ -68330,7 +68324,6 @@ SLUS-20668:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLUS-20669:
   name: "Resident Evil - Dead Aim"
   region: "NTSC-U"
@@ -76057,7 +76050,6 @@ SLUS-28040:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLUS-28043:
   name: "Test Drive - Eve of Destruction [Trade Demo]"
   region: "NTSC-U"
@@ -76511,7 +76503,6 @@ SLUS-29107:
     halfPixelOffset: 5 # Fixes depth line.
     textureInsideRT: 1 # Fixes shadow and sky rendering.
     nativeScaling: 2 # Fixes light rays.
-    deinterlace: 9 # Any other method causes very bad lines on movement of the camera.
 SLUS-29108:
   name: "Def Jam - Fight for NY [Demo]"
   region: "NTSC-U"
