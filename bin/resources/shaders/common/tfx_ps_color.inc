@@ -18,7 +18,9 @@ PS_STATIC float4 ps_color()
 	_ENDIF_
 
 	float4 T;
-	_IF_ (PS_CHANNEL == 1)
+	_IF_ (!NEEDS_TEX)
+		T = splat4f(0.0f);
+	_ELIF_ (PS_CHANNEL == 1)
 		T = fetch_red();
 	_ELIF_ (PS_CHANNEL == 2)
 		T = fetch_green();
