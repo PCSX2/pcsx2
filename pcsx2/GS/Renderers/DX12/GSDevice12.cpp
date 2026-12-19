@@ -4786,8 +4786,8 @@ void GSDevice12::RenderHW(GSHWDrawConfig& config)
 	SendHWDraw(pipe, config, draw_rt, draw_ds_as_rt, draw_rt_rov, draw_ds_rov,
 		feedback_rt, feedback_depth, config.require_one_barrier, config.require_full_barrier);
 
-	// blend second pass
-	if (config.blend_multi_pass.enable)
+	// Blend multi pass.
+	if (config.blend_multi_pass.blend.IsEffective(config.colormask))
 	{
 		if (config.blend_multi_pass.blend.constant_enable)
 			SetBlendConstants(config.blend_multi_pass.blend.constant);
@@ -4800,9 +4800,11 @@ void GSDevice12::RenderHW(GSHWDrawConfig& config)
 			Draw(config);
 	}
 
-	// and the alpha pass
+	// Alpha second pass.
 	if (config.alpha_second_pass.enable)
 	{
+		// TODO: BLend multipass expansion.
+
 		// cbuffer will definitely be dirty if aref changes, no need to check it
 		if (config.cb_ps.FogColor_AREF.a != config.alpha_second_pass.ps_aref)
 		{
@@ -4814,6 +4816,7 @@ void GSDevice12::RenderHW(GSHWDrawConfig& config)
 		pipe.cms = config.alpha_second_pass.colormask;
 		pipe.dss = config.alpha_second_pass.depth;
 		pipe.bs = config.blend;
+
 		SendHWDraw(pipe, config, draw_rt, draw_ds_as_rt, draw_rt_rov, draw_ds_rov,
 			feedback_rt, feedback_depth, config.alpha_second_pass.require_one_barrier,
 			config.alpha_second_pass.require_full_barrier);
