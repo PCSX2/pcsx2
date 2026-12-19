@@ -27,9 +27,6 @@
 #define lessThan(X, Y) ((X) < (Y))
 #define notEqual(X, Y) ((X) != (Y))
 #define rsqrt(X) rsqrt(X)
-#define splat2(X) (X).xx
-#define splat3(X) (X).xxx
-#define splat4(X) (X).xxxx
 // Warning: X, Y opposite order of GLSL and MSL!
 #define MAT_MUL(X, Y) mul((Y), (X))
 // Warning: X, Y opposite order of GLSL and MSL!
@@ -282,7 +279,7 @@ float4 RtLoad(int2 xy)
 #elif NEEDS_RT
 	return RtTexture.Load(int3(int2(xy), 0));
 #else
-	return splat4(0.0f);
+	return splat4f(0.0f);
 #endif
 }
 

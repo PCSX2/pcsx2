@@ -27,16 +27,16 @@ VSInput load_vertex(uint index)
 		vert.p = uint2(raw.XY & 0xFFFFu, raw.XY >> 16);
 		vert.z = raw.Z;
 		vert.uv = uint2(raw.UV & 0xFFFFu, raw.UV >> 16);
-		vert.f = float4(float(raw.FOG & 0xFFu) / 255.0f, splat3(0.f));
+		vert.f = float4(float(raw.FOG & 0xFFu) / 255.0f, splat3f(0.f));
 	#else
 		// Don't reference the vertex buffer unless we really need to.
-		vert.st = splat2(0.0f);
-		vert.c = splat4(0u);
+		vert.st = splat2f(0.0f);
+		vert.c = splat4u(0u);
 		vert.q = 0.0f;
-		vert.p = splat2(0u);
+		vert.p = splat2u(0u);
 		vert.z = 0u;
-		vert.uv = splat2(0u);
-		vert.f = splat4(0.0f);
+		vert.uv = splat2u(0u);
+		vert.f = splat4f(0.0f);
 	#endif
 	return vert;
 }
@@ -190,7 +190,7 @@ void extrapolate_aa1_triangle_edge(IN_OUT_PARAM(VSOutputGeneric, v0), IN_PARAM(V
 	// Get the position -> barycentric weight matrix
 	float2x2 inv_dp_mat = get_inverse(dp_mat, dp_det);
 
-	float2 weights = min_perp_length < 2 ? splat2(0.0f) : MAT_MUL(inv_dp_mat, dp);
+	float2 weights = min_perp_length < 2 ? splat2f(0.0f) : MAT_MUL(inv_dp_mat, dp);
 
 	v0.p.xy += dp * cb.point_size; // Extrapolate position
 
@@ -342,7 +342,7 @@ VSOutputGeneric vs_expand_triangle_aa1_impl(uint vid)
 
 		float2x2 pos_deltas = get_xy_deltas_unscaled(vout, other, opposite);
 
-		float2 expand_dir = is_outside ? get_aa1_triangle_expand_dir(vout, other, opposite) : splat2(0.0f);
+		float2 expand_dir = is_outside ? get_aa1_triangle_expand_dir(vout, other, opposite) : splat2f(0.0f);
 
 		// Do actual extrapolation, or no-op if expand_dir == 0.
 		extrapolate_aa1_triangle_edge(vout, other, opposite, pos_deltas, expand_dir);
@@ -380,10 +380,10 @@ VSOutputGeneric vs_expand_triangle_aa1_impl(uint vid)
 		bool corner_filled = all(equal(edge_expand_dir_0, edge_expand_dir_1));
 
 		// Nothing if corner is filled, otherwise opposite to the bisector of the corner angle.
-		float2 far_corner_dir = corner_filled ? splat2(0.0f) : -normalize((pos_deltas[0] + pos_deltas[1]) / 2);
+		float2 far_corner_dir = corner_filled ? splat2f(0.0f) : -normalize((pos_deltas[0] + pos_deltas[1]) / 2);
 
 		// Determine the expand direction.
-		float2 expand_dir = is_near_corner ? splat2(0.0f)       // No extrapolation
+		float2 expand_dir = is_near_corner ? splat2f(0.0f)       // No extrapolation
 		                  : is_far_corner  ? far_corner_dir     // Opposite to the angle bisector of corner
 		                  :                  edge_expand_dir_0; // Standard AA1 edge expansion
 
