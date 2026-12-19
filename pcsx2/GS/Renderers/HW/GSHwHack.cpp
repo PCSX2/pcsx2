@@ -415,14 +415,13 @@ bool GSHwHack::GSC_BurnoutGames(GSRendererHW& r, int& skip)
 	//
 	// So, I present to you, dear reader, the first state machine within a CRC hack, in all its
 	// disgusting glory. This effectively reduces the multi-pass effect to a single pass, by replacing
-	// the column-wide draws with a fullscreen sprite, and skipping the extra passes.
+	// the column-wide draws with one sprite per view, and skipping the extra passes.
 	//
 	// After this, they do a blur on the buffer, which is fine, because all the buffer swap BS has
 	// finished, so we can return to normal.
 
 	static u32 state = 0;
-	static GIFRegTEX0 main_fb;
-	static GSVector2i main_fb_size;
+	static GSVector2i bloom_size;
 	static GIFRegTEX0 downsample_fb;
 	static GIFRegTEX0 bloom_fb;
 	switch (state)
@@ -442,12 +441,11 @@ bool GSHwHack::GSC_BurnoutGames(GSRendererHW& r, int& skip)
 			if (!tgt)
 				break;
 
-			// Clear temp render target.
-			main_fb = tgt->m_TEX0;
-			main_fb_size = tgt->GetUnscaledSize();
+			// The framebuffer can contain both players. The clear is only as tall as the current view.
+			bloom_size = GSVector2i(tgt->GetUnscaledWidth(), static_cast<int>(r.m_vt.m_max.p.y));
 			r.m_cached_ctx.FRAME.FBW = tgt->m_TEX0.TBW;
 			r.m_cached_ctx.ZBUF.ZMSK = true;
-			r.ReplaceVerticesWithSprite(GSVector4i::loadh(main_fb_size), main_fb_size);
+			r.ReplaceVerticesWithSprite(GSVector4i::loadh(bloom_size), bloom_size);
 			bloom_fb = GIFRegTEX0::Create(RFBP, RFBW, RFPSM);
 			state = 1;
 			GL_INS("GSC_BurnoutGames(): Initial double-striped clear.");
@@ -456,7 +454,11 @@ bool GSHwHack::GSC_BurnoutGames(GSRendererHW& r, int& skip)
 
 		case 1: // reverse blend to extract bright pixels
 		{
-			r.ReplaceVerticesWithSprite(GSVector4i::loadh(main_fb_size), main_fb_size);
+			// Only the source is offset. Reading from row zero smears the first clamped row across P2's view.
+			const int source_y = static_cast<int>(r.m_vt.m_min.t.y);
+			const GSVector4i draw_rect = GSVector4i::loadh(bloom_size);
+			const GSVector4i uv_rect(0, source_y, bloom_size.x, source_y + bloom_size.y);
+			r.ReplaceVerticesWithSprite(draw_rect, uv_rect, bloom_size, draw_rect);
 			r.m_cached_ctx.ZBUF.ZMSK = true;
 			state = 2;
 			GL_INS("GSC_BurnoutGames(): Extract Bright Pixels.");
@@ -465,9 +467,8 @@ bool GSHwHack::GSC_BurnoutGames(GSRendererHW& r, int& skip)
 
 		case 2: // downsample
 		{
-			const GSVector4i downsample_rect = GSVector4i(0, 0, ((main_fb_size.x / 2)), ((main_fb_size.y / 2)));
-			const GSVector4i uv_rect = GSVector4i(0, 0, main_fb_size.x, main_fb_size.y);
-			r.ReplaceVerticesWithSprite(downsample_rect, uv_rect, main_fb_size, downsample_rect);
+			const GSVector4i downsample_rect(0, 0, bloom_size.x / 2, bloom_size.y / 2);
+			r.ReplaceVerticesWithSprite(downsample_rect, GSVector4i::loadh(bloom_size), bloom_size, downsample_rect);
 			downsample_fb = GIFRegTEX0::Create(RFBP, RFBW, RFPSM);
 			state = 3;
 			GL_INS("GSC_BurnoutGames(): Downsampling.");
