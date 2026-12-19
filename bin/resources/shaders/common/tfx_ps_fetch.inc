@@ -59,14 +59,14 @@ PS_STATIC float4 fetch_gXbY()
 	{
 		uint depth = fetch_raw_depth();
 		uint bg = (depth >> (8u + cb.channel_shuffle_green_shift)) & 0xFFu;
-		return splat4(float(bg));
+		return splat4f(float(bg));
 	}
 	_ELSE_
 	{
 		uint4 rt = uint4(fetch_raw_color() * 255.0f);
 		uint green = (rt.g >> cb.channel_shuffle_green_shift) & cb.channel_shuffle_green_mask;
 		uint blue  = (rt.b << cb.channel_shuffle_blue_shift)  & cb.channel_shuffle_blue_mask;
-		return splat4(float(green | blue));
+		return splat4f(float(green | blue));
 	}
 	_ENDIF_
 }

@@ -28,7 +28,7 @@ PS_STATIC void ps_shuffle(IN_OUT_PARAM(float4, C))
 			uint4 denorm_c = uint4(C);
 			
 			_IF_ ((PS_PROCESS_BA & SHUFFLE_READ) != 0)
-				C = splat4(float((denorm_c.b & 0x7Fu) | (denorm_c.a & 0x80u)));
+				C = splat4f(float((denorm_c.b & 0x7Fu) | (denorm_c.a & 0x80u)));
 			_ELSE_
 				C.ga = C.rg;
 			_ENDIF_
@@ -39,8 +39,8 @@ PS_STATIC void ps_shuffle(IN_OUT_PARAM(float4, C))
 			uint4 denorm_c = uint4(C);
 			uint2 denorm_TA = uint2(cb.ta * 255.5f);
 			
-			C.rb = splat2(float((denorm_c.r >> 3) | (((denorm_c.g >> 3) & 0x7u) << 5)));
-			C.ga = splat2(float((denorm_c.g >> 6) | ((denorm_c.b >> 3) << 2) | (denorm_TA.x & 0x80u)));
+			C.rb = splat2f(float((denorm_c.r >> 3) | (((denorm_c.g >> 3) & 0x7u) << 5)));
+			C.ga = splat2f(float((denorm_c.g >> 6) | ((denorm_c.b >> 3) << 2) | (denorm_TA.x & 0x80u)));
 		}
 		_ELIF_ (PS_SHUFFLE_ACROSS != 0)
 		{
@@ -69,8 +69,8 @@ PS_STATIC void ps_shuffle(IN_OUT_PARAM(float4, C))
 PS_STATIC PSOutputGeneric ps_main_impl()
 {
 	PSOutputGeneric psout;
-	psout.c0 = splat4(0.0f);
-	psout.c1 = splat4(0.0f);
+	psout.c0 = splat4f(0.0f);
+	psout.c1 = splat4f(0.0f);
 	psout.depth = 0.0f;
 
 	float input_z = ps_in.p.z;
@@ -153,15 +153,15 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 	}
 	_ENDIF_
 
-	float4 alpha_blend = splat4(0.f);
+	float4 alpha_blend = splat4f(0.f);
 	_IF_ (SW_AD_TO_HW)
 	{
 		float RT_a = trunc(current_color.a * (PS_RTA_CORRECTION != 0 ? 128.f : 255.f) + 0.1f);
-		alpha_blend = splat4(RT_a / 128.f);
+		alpha_blend = splat4f(RT_a / 128.f);
 	}
 	_ELSE_
 	{
-		alpha_blend = splat4(C.a / 128.f);
+		alpha_blend = splat4f(C.a / 128.f);
 	}
 	_ENDIF_
 
@@ -171,12 +171,12 @@ PS_STATIC PSOutputGeneric ps_main_impl()
 	_IF_ (PS_DATE == 1)
 	{
 		// DATM == 0, Pixel with alpha equal to 1 will failed (128-255)
-		psout.c0 = splat4(C.a > 127.5f ? float(prim_id) : float(PRIMID_MAX));
+		psout.c0 = splat4f(C.a > 127.5f ? float(prim_id) : float(PRIMID_MAX));
 	}
 	_ELIF_ (PS_DATE == 2)
 	{
 		// DATM == 1, Pixel with alpha equal to 0 will failed (0-127)
-		psout.c0 = splat4(C.a < 127.5f ? float(prim_id) : float(PRIMID_MAX));
+		psout.c0 = splat4f(C.a < 127.5f ? float(prim_id) : float(PRIMID_MAX));
 	}
 	_ELSE_
 	{

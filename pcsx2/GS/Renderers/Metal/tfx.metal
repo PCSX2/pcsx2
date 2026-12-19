@@ -25,9 +25,6 @@
 #define UNROLL _Pragma("unroll")
 
 template <uint N> static inline vec<uint, N> asuint(vec<float, N> v) { return as_type<vec<uint, N>>(v); }
-template <typename T> static inline vec<T, 2> splat2(T val) { return val; }
-template <typename T> static inline vec<T, 3> splat3(T val) { return val; }
-template <typename T> static inline vec<T, 4> splat4(T val) { return val; }
 
 // Constants
 static constexpr constant int   PRIMID_MAX = GSShader::PRIMID_MAX;

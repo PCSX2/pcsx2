@@ -236,7 +236,7 @@ PS_STATIC float4 sample_color(float2 st)
 			{
 				// Background in Shin Megami Tensei Lucifers
 				// I suspect that uv isn't a standard number, so fract is outside of the [0;1] range
-				dd = clamp(dd, splat2(0.0f), splat2(0.9999999f));
+				dd = clamp(dd, splat2f(0.0f), splat2f(0.9999999f));
 			}
 		}
 		_ELSE_
@@ -319,14 +319,14 @@ PS_STATIC ushort2 clamp_wrap_uv_depth(ushort2 uv)
 
 PS_STATIC float4 sample_depth(float2 st)
 {
-	float2 uv_f = float2(clamp_wrap_uv_depth(ushort2(st))) * splat2(cb.scale_factor.x);
+	float2 uv_f = float2(clamp_wrap_uv_depth(ushort2(st))) * splat2f(cb.scale_factor.x);
 
 	_IF_ (PS_REGION_RECT != 0)
 		uv_f = clamp(uv_f + cb.st_range.xy, cb.st_range.xy, cb.st_range.zw);
 	_ENDIF_
 
 	uint2 uv = uint2(uv_f);
-	float4 t = splat4(0.0f);
+	float4 t = splat4f(0.0f);
 
 	_IF_ (PS_TALES_OF_ABYSS_HLE != 0)
 	{
