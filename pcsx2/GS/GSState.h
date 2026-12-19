@@ -443,6 +443,8 @@ public:
 		// If the start point of both frames match, we can do a single read
 		bool FrameRectMatch();
 
+		bool BothEnabled();
+
 		GSVector2i GetResolution();
 
 		GSVector4i GetFramebufferRect(int display);

@@ -2524,7 +2524,9 @@ void GSState::FlushPrim()
 		{
 			const u32 FRAME_FBP = m_context->FRAME.FBP;
 			if ((m_regs->DISP[0].DISPFB.FBP == FRAME_FBP && m_regs->PMODE.EN1) ||
-				(m_regs->DISP[1].DISPFB.FBP == FRAME_FBP && m_regs->PMODE.EN2))
+				(m_regs->DISP[1].DISPFB.FBP == FRAME_FBP && m_regs->PMODE.EN2) ||
+				(m_scanmask_used && PCRTCDisplays.PCRTCDisplays[0].FBP == FRAME_FBP && m_regs->PMODE.EN1) ||
+				(m_scanmask_used && PCRTCDisplays.PCRTCDisplays[1].FBP == FRAME_FBP && m_regs->PMODE.EN2))
 			{
 				g_perfmon.AddDisplayFramebufferSpriteBlit();
 			}
@@ -7166,6 +7168,11 @@ bool GSState::GSPCRTCRegs::FrameWrap()
 bool GSState::GSPCRTCRegs::FrameRectMatch()
 {
 	return PCRTCSameSrc;
+}
+
+bool GSState::GSPCRTCRegs::BothEnabled()
+{
+	return PCRTCDisplays[0].enabled && PCRTCDisplays[1].enabled;
 }
 
 GSVector2i GSState::GSPCRTCRegs::GetResolution()
