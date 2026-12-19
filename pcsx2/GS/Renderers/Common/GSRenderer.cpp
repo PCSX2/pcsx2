@@ -156,7 +156,7 @@ bool GSRenderer::Merge(int field)
 	GSVector4 dst[3] = {};
 
 	// Use offset for bob deinterlacing always, extra offset added later for FFMD mode.
-	const bool scanmask_frame = m_scanmask_used && abs(PCRTCDisplays.PCRTCDisplays[0].displayRect.y - PCRTCDisplays.PCRTCDisplays[1].displayRect.y) != 1;
+	const bool scanmask_frame = m_scanmask_used && (!PCRTCDisplays.BothEnabled() || abs(PCRTCDisplays.PCRTCDisplays[0].displayRect.y - PCRTCDisplays.PCRTCDisplays[1].displayRect.y) != 1);
 	int field2 = 0;
 	int mode = 3; // If the game is manually deinterlacing then we need to bob (if we want to get away with no deinterlacing).
 	bool is_bob = GSConfig.InterlaceMode == GSInterlaceMode::BobTFF || GSConfig.InterlaceMode == GSInterlaceMode::BobBFF;
