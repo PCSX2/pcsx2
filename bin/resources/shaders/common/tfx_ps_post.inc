@@ -8,7 +8,7 @@ PS_STATIC void ps_fbmask(IN_OUT_PARAM(float4, C))
 		float multi_rgb = (PS_COLCLIP_HW != 0) ? 65535.f : 255.f;
 		float multi_a = (PS_RTA_CORRECTION != 0) ? 128.0f : 255.0f;
 		float4 RT = current_color;
-		RT.rgb = trunc(RT.rgb * multi_rgb + splat3(0.1f));
+		RT.rgb = trunc(RT.rgb * multi_rgb + splat3f(0.1f));
 		RT.a = round(RT.a * multi_a);
 		C = float4((uint4(int4(C)) & ~cb.fbmask) | (uint4(RT) & cb.fbmask));
 	}
@@ -23,7 +23,7 @@ PS_STATIC void ps_dither(IN_OUT_PARAM(float4, C), float As)
 		_IF_ (PS_DITHER == 2)
 			fpos = ushort2(ps_in.p.xy);
 		_ELSE_
-			fpos = ushort2(ps_in.p.xy * splat2(cb.scale_factor.y));
+			fpos = ushort2(ps_in.p.xy * splat2f(cb.scale_factor.y));
 		_ENDIF_
 		float value = MAT_GET(cb.dither_matrix, fpos.x & 3u, fpos.y & 3u);
 

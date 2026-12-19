@@ -19,7 +19,7 @@ PS_STATIC float4 ps_color()
 
 	float4 T;
 	_IF_ (!NEEDS_TEX)
-		T = splat4(0.0f);
+		T = splat4f(0.0f);
 	_ELIF_ (PS_CHANNEL == 1)
 		T = fetch_red();
 	_ELIF_ (PS_CHANNEL == 2)

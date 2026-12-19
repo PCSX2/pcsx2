@@ -127,14 +127,25 @@ static float4 convert_depth16_rgba8(float value)
 }
 #endif
 
+// Broadcast a scalar to a vector.
+static float2 splat2f(float x) { return float2(x, x); }
+static float3 splat3f(float x) { return float3(x, x, x); }
+static float4 splat4f(float x) { return float4(x, x, x, x); }
+static int2 splat2i(int x) { return int2(x, x); }
+static int3 splat3i(int x) { return int3(x, x, x); }
+static int4 splat4i(int x) { return int4(x, x, x, x); }
+static uint2 splat2u(uint x) { return uint2(x, x); }
+static uint3 splat3u(uint x) { return uint3(x, x, x); }
+static uint4 splat4u(uint x) { return uint4(x, x, x, x); }
+
 static bool any_nonzero(float3 val)
 {
-	return any(notEqual(val, splat3(0.0f)));
+	return any(notEqual(val, splat3f(0.0f)));
 }
 
 static bool any_nonzero(int3 val)
 {
-	return any(notEqual(val, splat3(0)));
+	return any(notEqual(val, splat3i(0)));
 }
 
 #if !defined(PCSX2_MSL)
