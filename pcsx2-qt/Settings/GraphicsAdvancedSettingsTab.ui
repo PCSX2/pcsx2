@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>700</width>
-    <height>605</height>
+    <height>654</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -428,12 +428,12 @@
   <tabstop>texturePreloading</tabstop>
   <tabstop>exclusiveFullscreenControl</tabstop>
   <tabstop>depthFeedback</tabstop>
+  <tabstop>rovBarriersVK</tabstop>
   <tabstop>extendedUpscales</tabstop>
   <tabstop>spinGPUDuringReadbacks</tabstop>
   <tabstop>spinCPUDuringReadbacks</tabstop>
   <tabstop>useBlitSwapChain</tabstop>
   <tabstop>disableMailboxPresentation</tabstop>
-  <tabstop>rovBarriersVK</tabstop>
   <tabstop>ntscFrameRate</tabstop>
   <tabstop>resetNtscFrameRate</tabstop>
   <tabstop>palFrameRate</tabstop>
