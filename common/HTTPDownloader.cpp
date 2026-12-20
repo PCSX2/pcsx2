@@ -7,7 +7,6 @@
 #include "common/ProgressCallback.h"
 #include "common/StringUtil.h"
 #include "common/Timer.h"
-#include "common/Threading.h"
 
 static constexpr float DEFAULT_TIMEOUT_IN_SECONDS = 30;
 static constexpr u32 DEFAULT_MAX_ACTIVE_REQUESTS = 4;
@@ -114,7 +113,7 @@ void HTTPDownloader::LockedPollRequests(std::unique_lock<std::mutex>& lock)
 			continue;
 		}
 		else if ((req->state == Request::State::Started || req->state == Request::State::Receiving) && req->progress &&
-			req->progress->IsCancelled())
+				 req->progress->IsCancelled())
 		{
 			// request timed out
 			Console.Error("Request for '%s' cancelled", req->url.c_str());
@@ -194,14 +193,12 @@ void HTTPDownloader::PollRequests()
 	LockedPollRequests(lock);
 }
 
-void HTTPDownloader::WaitForAllRequests()
+void HTTPDownloader::WaitForAllRequests(int interval_milliseconds)
 {
-	std::unique_lock<std::mutex> lock(m_pending_http_request_lock);
-	while (!m_pending_http_requests.empty())
+	while (HasAnyRequests())
 	{
-		// Don't burn too much CPU.
-		Threading::Sleep(1);
-		LockedPollRequests(lock);
+		WaitForEvent(interval_milliseconds);
+		PollRequests();
 	}
 }
 
