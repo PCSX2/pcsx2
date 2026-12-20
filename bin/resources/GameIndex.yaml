@@ -695,15 +695,27 @@ PBPX-95506:
 PBPX-95507:
   name: "Linux (for PlayStation 2) Release 1.0 (Disc 1) (Runtime Environment)"
   region: "NTSC-U"
+  discSet:
+    - "PBPX-95507" # Disc 1
+    - "PBPX-95508" # Disc 2
 PBPX-95508:
   name: "Linux (for PlayStation 2) Release 1.0 (Disc 2) (Software Packages)"
   region: "NTSC-U"
+  discSet:
+    - "PBPX-95507" # Disc 1
+    - "PBPX-95508" # Disc 2
 PBPX-95509:
   name: "Linux (for PlayStation 2) Release 1.0 (Disc 1) (Runtime Environment)"
   region: "PAL-E"
+  discSet:
+    - "PBPX-95509" # Disc 1
+    - "PBPX-95510" # Disc 2
 PBPX-95510:
   name: "Linux (for PlayStation 2) Release 1.0 (Disc 2) (Software Packages)"
   region: "PAL-E"
+  discSet:
+    - "PBPX-95509" # Disc 1
+    - "PBPX-95510" # Disc 2
 PBPX-95514:
   name: "PlayStation 2 - Demo Disc 2002"
   region: "PAL-M5"
@@ -1711,6 +1723,9 @@ SCAJ-20076:
     - "SCAJ-20011" # Silent Line
     - "SCAJ-20076" # Nexus (Disc 1)
     - "SCAJ-20077" # Nexus (Disc 2)
+  discSet:
+    - "SCAJ-20076" # Disc 1
+    - "SCAJ-20077" # Disc 2
 SCAJ-20077:
   name: "Armored Core - Nexus [Disc 2]"
   region: "NTSC-Unk"
@@ -1725,6 +1740,9 @@ SCAJ-20077:
     - "SCAJ-20011" # Silent Line
     - "SCAJ-20076" # Nexus (Disc 1)
     - "SCAJ-20077" # Nexus (Disc 2)
+  discSet:
+    - "SCAJ-20076" # Disc 1
+    - "SCAJ-20077" # Disc 2
 SCAJ-20078:
   name: "Kuon"
   region: "NTSC-Unk"
@@ -1785,6 +1803,9 @@ SCAJ-20086:
     - "SLPS-25368"
     - "SLPS-25353"
     - "SLPS-73224"
+  discSet:
+    - "SCAJ-20086" # Disc 1
+    - "SCAJ-20087" # Disc 2
 SCAJ-20087:
   name: "Xenosaga Episode II - Jenseits von Gut und Böse [Disc 2 of 2]"
   name-sort: "Xenosaga Episode 2 - Jenseits von Gut und Böse [Disc 2 of 2]"
@@ -1801,6 +1822,9 @@ SCAJ-20087:
     - "SLPS-25368"
     - "SLPS-25353"
     - "SLPS-73224"
+  discSet:
+    - "SCAJ-20086" # Disc 1
+    - "SCAJ-20087" # Disc 2
 SCAJ-20088:
   name: "Yu Zi - Qiang Jiu Shui Tang Da Zuo Zhan"
   region: "NTSC-C"
@@ -2457,6 +2481,9 @@ SCAJ-20179:
     textureInsideRT: 1 # Fixes broken crystalline surface textures.
     bilinearUpscale: 2 # Fixes off axis texture corruption in some areas.
     targetPageRearranging: 1 # Fixes issues with transitions reusing targets.
+  discSet:
+    - "SCAJ-20179" # Disc 1
+    - "SCAJ-20180" # Disc 2
 SCAJ-20180:
   name: "Xenosaga Episode III - Also Sprach Zarathustra [Disc 2 of 2]"
   name-sort: "Xenosaga Episode 3 - Also Sprach Zarathustra [Disc 2 of 2]"
@@ -2468,6 +2495,9 @@ SCAJ-20180:
     textureInsideRT: 1 # Fixes broken crystalline surface textures.
     bilinearUpscale: 2 # Fixes off axis texture corruption in some areas.
     targetPageRearranging: 1 # Fixes issues with transitions reusing targets.
+  discSet:
+    - "SCAJ-20179" # Disc 1
+    - "SCAJ-20180" # Disc 2
 SCAJ-20181:
   name: "Minna no Tennis"
   region: "NTSC-Unk"
@@ -2755,11 +2785,17 @@ SCCS-40002:
   name-sort: "'Emo Lieren 2 Disc 1"
   name-en: "Devil May Cry 2 - Disc 1"
   region: "NTSC-C"
+  discSet:
+    - "SCCS-40002" # Disc 1
+    - "SCCS-40003" # Disc 2
 SCCS-40003:
   name: "恶魔猎人2 (Disc 2)"
   name-sort: "'Emo Lieren 2 Disc 2"
   name-en: "Devil May Cry 2 - Disc 2"
   region: "NTSC-C"
+  discSet:
+    - "SCCS-40002" # Disc 1
+    - "SCCS-40003" # Disc 2
 SCCS-40004:
   name: "XIGO 最后的骰子"
   name-sort: "XIGO Zuihou de Touzi"
@@ -7133,6 +7169,9 @@ SCES-82034:
     halfPixelOffset: 4 # Aligns post effects.
     nativeScaling: 2 # Fixes post effects.
     roundSprite: 2 # Fixes font artifacts.
+  discSet:
+    - "SCES-82034" # Disc 1
+    - "SCES-82035" # Disc 2
 SCES-82035:
   name: "Xenosaga Episode II - Jenseits von Gut und Böse [Disc 2 of 2]"
   name-sort: "Xenosaga Episode 2 - Jenseits von Gut und Böse [Disc 2 of 2]"
@@ -7142,6 +7181,9 @@ SCES-82035:
     halfPixelOffset: 4 # Aligns post effects.
     nativeScaling: 2 # Fixes post effects.
     roundSprite: 2 # Fixes font artifacts.
+  discSet:
+    - "SCES-82034" # Disc 1
+    - "SCES-82035" # Disc 2
 SCKA-10001:
   name: "강철기갑사단 - ONLINE BATTLEFIELD"
   name-en: "Gangcheol Gigap Sadan - Online Battlefield"
@@ -7914,6 +7956,9 @@ SCKA-20086:
     halfPixelOffset: 5 # Mostly aligns post-processing.
     nativeScaling: 2 # Fixes post-processing smoothness and position.
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
+  discSet:
+    - "SCKA-20086" # Disc 1
+    - "SCKA-20087" # Disc 2
 SCKA-20087:
   name: "신 귀무자: 다운 오브 드림즈 [Disc 2 of 2]" # Undumped on ReDump as of 2025-08-28
   name-en: "Shin Onimusha - Dawn of Dreams [Disc 2 of 2]"
@@ -7925,6 +7970,9 @@ SCKA-20087:
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
   memcardFilters:
     - "SCKA-20086"
+  discSet:
+    - "SCKA-20086" # Disc 1
+    - "SCKA-20087" # Disc 2
 SCKA-20088:
   name: "모두의 테니스"
   name-en: "Everybody's Tennis"
@@ -9781,11 +9829,17 @@ SCPS-17501:
   name-sort: "Linux ふぉー ぷれいすてーしょん 2 - Release 1.0 (Disc 1) [Runtime Environment]"
   name-en: "Linux for PlayStation 2 - Release 1.0 (Disc 1) (Runtime Environment)"
   region: "NTSC-J"
+  discSet:
+    - "SCPS-17501" # Disc 1
+    - "SCPS-17502" # Disc 2
 SCPS-17502:
   name: "Linux for PlayStation 2 - Release 1.0 [Disc 2] [Software Packages]"
   name-sort: "Linux ふぉー ぷれいすてーしょん 2 - Release 1.0 (Disc 2) [Software Packages]"
   name-en: "Linux for PlayStation 2 - Release 1.0 (Disc 2) (Software Packages)"
   region: "NTSC-J"
+  discSet:
+    - "SCPS-17501" # Disc 1
+    - "SCPS-17502" # Disc 2
 SCPS-19101:
   name: "蚊 [PlayStation2 the Best]"
   name-sort: "か [PlayStation2 the Best]"
@@ -11746,6 +11800,9 @@ SCUS-97266:
     nativeScaling: 1 # Fixes gird lines in setup process screen.
     roundSprite: 1 # Fixes some text upscaling artefacts.
     gpuPaletteConversion: 1 # Reduces hashcache size and improves performance.
+  discSet:
+    - "SCUS-97266" # Disc 1
+    - "SCUS-97269" # Disc 2
 SCUS-97268:
   name: "Ratchet & Clank 2 - Going Commando"
   region: "NTSC-U"
@@ -11768,15 +11825,24 @@ SCUS-97269:
     nativeScaling: 1 # Fixes gird lines in setup process screen.
     roundSprite: 1 # Fixes some text upscaling artefacts.
     gpuPaletteConversion: 1 # Reduces hashcache size and improves performance.
+  discSet:
+    - "SCUS-97266" # Disc 1
+    - "SCUS-97269" # Disc 2
 SCUS-97270:
   name: "Kiosk Demo Disc 2.9"
   region: "NTSC-U"
 SCUS-97271:
   name: "Final Fantasy XI - Online [Beta Version] [Disc 1 of 2]"
   region: "NTSC-U"
+  discSet:
+    - "SCUS-97271" # Disc 1
+    - "SCUS-97272" # Disc 2
 SCUS-97272:
   name: "Final Fantasy XI - Online [Beta Version] [Disc 2 of 2]"
   region: "NTSC-U"
+  discSet:
+    - "SCUS-97271" # Disc 1
+    - "SCUS-97272" # Disc 2
 SCUS-97273:
   name: "Jak II [Demo]"
   region: "NTSC-U"
@@ -13575,11 +13641,17 @@ SLAJ-25104:
   name-sort: "しんさんごくむそう5 Special [でぃすく 1]"
   name-en: "Shin Sangoku Musou 5 Special [Disc 1]"
   region: "NTSC-J"
+  discSet:
+    - "SLAJ-25104" # Disc 1
+    - "SLAJ-25105" # Disc 2
 SLAJ-25105:
   name: "真・三國無双5 Special [ディスク 2]"
   name-sort: "しんさんごくむそう5 Special [でぃすく 2]"
   name-en: "Shin Sangoku Musou 5 Special [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLAJ-25104" # Disc 1
+    - "SLAJ-25105" # Disc 2
 SLAJ-25111:
   name: "ワールドサッカーウイニングイレブン2009"
   name-sort: "わーるどさっかーういにんぐいれぶん2009"
@@ -30707,12 +30779,18 @@ SLES-82011:
   name: "Devil May Cry 2 [Dante Disc]"
   region: "PAL-M5"
   compat: 5
+  discSet:
+    - "SLES-82011" # Disc 1
+    - "SLES-82012" # Disc 2
 SLES-82012:
   name: "Devil May Cry 2 [Lucia Disc]"
   region: "PAL-M5"
   compat: 5
   memcardFilters:
     - "SLES-82011"
+  discSet:
+    - "SLES-82011" # Disc 1
+    - "SLES-82012" # Disc 2
 SLES-82013:
   name: "Metal Gear Solid 3 - Snake Eater"
   region: "PAL-E-F"
@@ -30732,6 +30810,9 @@ SLES-82018:
   gsHWFixes:
     halfPixelOffset: 5 # Fixes post-processing alignment.
     nativeScaling: 2 # Fixes post-processing intensity.
+  discSet:
+    - "SLES-82018" # Disc 1
+    - "SLES-82019" # Disc 2
 SLES-82019:
   name: "Cy Girls [Aska] [Disc 2 of 2]"
   region: "PAL-M3"
@@ -30740,12 +30821,18 @@ SLES-82019:
     nativeScaling: 2 # Fixes post-processing intensity.
   memcardFilters:
     - "SLES-82018"
+  discSet:
+    - "SLES-82018" # Disc 1
+    - "SLES-82019" # Disc 2
 SLES-82020:
   name: "Cy Girls [Ice] [Disc 1 of 2]"
   region: "PAL-M3"
   gsHWFixes:
     halfPixelOffset: 5 # Fixes post-processing alignment.
     nativeScaling: 2 # Fixes post-processing intensity.
+  discSet:
+    - "SLES-82020" # Disc 1
+    - "SLES-82021" # Disc 2
 SLES-82021:
   name: "Cy Girls [Aska] [Disc 2 of 2]"
   region: "PAL-M3"
@@ -30754,6 +30841,9 @@ SLES-82021:
     nativeScaling: 2 # Fixes post-processing intensity.
   memcardFilters:
     - "SLES-82020"
+  discSet:
+    - "SLES-82020" # Disc 1
+    - "SLES-82021" # Disc 2
 SLES-82024:
   name: "Metal Gear Solid 3 - Snake Eater"
   region: "PAL-I"
@@ -30789,6 +30879,9 @@ SLES-82028:
     nativeScaling: 2 # Fixes post effects.
     roundSprite: 1 # Fixes door transition vertical lines and mini-map artifacts.
     textureInsideRT: 1 # Fixes missing battle effects.
+  discSet:
+    - "SLES-82028" # Disc 1
+    - "SLES-82029" # Disc 2
 SLES-82029:
   name: "Star Ocean 3 - Till the End of Time [Disc 2 of 2]"
   region: "PAL-E"
@@ -30802,6 +30895,9 @@ SLES-82029:
     textureInsideRT: 1 # Fixes missing battle effects.
   memcardFilters:
     - "SLES-82028"
+  discSet:
+    - "SLES-82028" # Disc 1
+    - "SLES-82029" # Disc 2
 SLES-82030:
   name: "Shadow Hearts - Covenant [Disc 1 of 2]"
   region: "PAL-M3"
@@ -30814,6 +30910,9 @@ SLES-82030:
     - "SLES-82031"
     - "SLES-50677"
     - "SLES-50822"
+  discSet:
+    - "SLES-82030" # Disc 1
+    - "SLES-82031" # Disc 2
 SLES-82031:
   name: "Shadow Hearts - Covenant [Disc 2 of 2]"
   region: "PAL-M3"
@@ -30826,6 +30925,9 @@ SLES-82031:
     - "SLES-82031"
     - "SLES-50677"
     - "SLES-50822"
+  discSet:
+    - "SLES-82030" # Disc 1
+    - "SLES-82031" # Disc 2
 SLES-82032:
   name: "Metal Gear Solid 3 - Snake Eater"
   region: "PAL-G"
@@ -30852,6 +30954,9 @@ SLES-82036:
     - "SLES-52203" # Silent Line
     - "SLES-82036" # Nexus (Disc 1)
     - "SLES-82037" # Nexus (Disc 2)
+  discSet:
+    - "SLES-82036" # Disc 1
+    - "SLES-82037" # Disc 2
 SLES-82037:
   name: "Armored Core - Nexus [Disc 2]"
   region: "PAL-M5"
@@ -30866,6 +30971,9 @@ SLES-82037:
     - "SLES-52203" # Silent Line
     - "SLES-82036" # Nexus (Disc 1)
     - "SLES-82037" # Nexus (Disc 2)
+  discSet:
+    - "SLES-82036" # Disc 1
+    - "SLES-82037" # Disc 2
 SLES-82038:
   name: "Onimusha - Dawn of Dreams [Disc 1 of 2]"
   region: "PAL-M5"
@@ -30875,6 +30983,9 @@ SLES-82038:
     halfPixelOffset: 5 # Mostly aligns post-processing.
     nativeScaling: 2 # Fixes post-processing smoothness and position.
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
+  discSet:
+    - "SLES-82038" # Disc 1
+    - "SLES-82039" # Disc 2
 SLES-82039:
   name: "Onimusha - Dawn of Dreams [Disc 2 of 2]"
   region: "PAL-M5"
@@ -30886,6 +30997,9 @@ SLES-82039:
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
   memcardFilters:
     - "SLES-82038"
+  discSet:
+    - "SLES-82038" # Disc 1
+    - "SLES-82039" # Disc 2
 SLES-82042:
   name: "Metal Gear Solid 3 - Subsistence [Disc 1 of 3]"
   region: "PAL-E-F"
@@ -30898,6 +31012,10 @@ SLES-82042:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLES-82042" # Disc 1
+    - "SLES-82043" # Disc 2
+    - "SLES-82050" # Disc 3
 SLES-82043:
   name: "Metal Gear Solid 3 - Subsistence [Disc 2 of 3]"
   region: "PAL-E-F"
@@ -30912,6 +31030,10 @@ SLES-82043:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLES-82042"
+  discSet:
+    - "SLES-82042" # Disc 1
+    - "SLES-82043" # Disc 2
+    - "SLES-82050" # Disc 3
 SLES-82044:
   name: "Metal Gear Solid 3 - Subsistence [Disc 1 of 3]"
   region: "PAL-I"
@@ -30924,6 +31046,10 @@ SLES-82044:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLES-82044" # Disc 1
+    - "SLES-82045" # Disc 2
+    - "SLES-82051" # Disc 3
 SLES-82045:
   name: "Metal Gear Solid 3 - Subsistence [Disc 2 of 3]"
   region: "PAL-I"
@@ -30938,6 +31064,10 @@ SLES-82045:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLES-82044"
+  discSet:
+    - "SLES-82044" # Disc 1
+    - "SLES-82045" # Disc 2
+    - "SLES-82051" # Disc 3
 SLES-82046:
   name: "Metal Gear Solid 3 - Subsistence [Disc 1 of 3]"
   region: "PAL-G"
@@ -30950,6 +31080,10 @@ SLES-82046:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLES-82046" # Disc 1
+    - "SLES-82047" # Disc 2
+    - "SLES-82052" # Disc 3
 SLES-82047:
   name: "Metal Gear Solid 3 - Subsistence [Disc 2 of 3]"
   region: "PAL-G"
@@ -30964,6 +31098,10 @@ SLES-82047:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLES-82046"
+  discSet:
+    - "SLES-82046" # Disc 1
+    - "SLES-82047" # Disc 2
+    - "SLES-82052" # Disc 3
 SLES-82048:
   name: "Metal Gear Solid 3 - Subsistence [Disc 1 of 3]"
   region: "PAL-S"
@@ -30976,6 +31114,10 @@ SLES-82048:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLES-82048" # Disc 1
+    - "SLES-82049" # Disc 2
+    - "SLES-82053" # Disc 3
 SLES-82049:
   name: "Metal Gear Solid 3 - Subsistence [Disc 2 of 3]"
   region: "PAL-S"
@@ -30990,6 +31132,10 @@ SLES-82049:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLES-82048"
+  discSet:
+    - "SLES-82048" # Disc 1
+    - "SLES-82049" # Disc 2
+    - "SLES-82053" # Disc 3
 SLES-82050:
   name: "Metal Gear Solid 3 - Subsistence [Disc 3 of 3]"
   region: "PAL-E-F"
@@ -31004,6 +31150,10 @@ SLES-82050:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLES-82042"
+  discSet:
+    - "SLES-82042" # Disc 1
+    - "SLES-82043" # Disc 2
+    - "SLES-82050" # Disc 3
 SLES-82051:
   name: "Metal Gear Solid 3 - Subsistence [Disc 3 of 3]"
   region: "PAL-I"
@@ -31018,6 +31168,10 @@ SLES-82051:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLES-82044"
+  discSet:
+    - "SLES-82044" # Disc 1
+    - "SLES-82045" # Disc 2
+    - "SLES-82051" # Disc 3
 SLES-82052:
   name: "Metal Gear Solid 3 - Subsistence [Disc 3 of 3]"
   region: "PAL-G"
@@ -31032,6 +31186,10 @@ SLES-82052:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLES-82046"
+  discSet:
+    - "SLES-82046" # Disc 1
+    - "SLES-82047" # Disc 2
+    - "SLES-82052" # Disc 3
 SLES-82053:
   name: "Metal Gear Solid 3 - Subsistence [Disc 3 of 3]"
   region: "PAL-S"
@@ -31046,6 +31204,10 @@ SLES-82053:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLES-82048"
+  discSet:
+    - "SLES-82048" # Disc 1
+    - "SLES-82049" # Disc 2
+    - "SLES-82053" # Disc 3
 SLKA-15001:
   name: "바바리안"
   name-en: "Barbarian"
@@ -31203,10 +31365,16 @@ SLKA-15043:
   name: "수퍼 퍼즐 버블 컬랙션 [Disc 1 of 2]"
   name-en: "Super Puzzle Bobble Collection [Disc 1 of 2]"
   region: "NTSC-K"
+  discSet:
+    - "SLKA-15043" # Disc 1
+    - "SLKA-15044" # Disc 2
 SLKA-15044:
   name: "수퍼 퍼즐 버블 컬랙션 [Disc 2 of 2]"
   name-en: "Super Puzzle Bobble Collection [Disc 2 of 2]"
   region: "NTSC-K"
+  discSet:
+    - "SLKA-15043" # Disc 1
+    - "SLKA-15044" # Disc 2
 SLKA-15045:
   name: "Simple 2000 시리즈 THE 찬바라"
   name-en: "Simple 2000 Series - The Chanbara"
@@ -31299,6 +31467,9 @@ SLKA-25012:
   name-en: "Devil May Cry 2 Dante [Disc 1]"
   region: "NTSC-K"
   compat: 5
+  discSet:
+    - "SLKA-25012" # Disc 1
+    - "SLKA-25013" # Disc 2
 SLKA-25013:
   name: "데빌 메이 크라이 2"
   name-en: "Devil May Cry 2 Lucia [Disc 2]"
@@ -31306,6 +31477,9 @@ SLKA-25013:
   compat: 5
   memcardFilters:
     - "SLKA-25012"
+  discSet:
+    - "SLKA-25012" # Disc 1
+    - "SLKA-25013" # Disc 2
 SLKA-25014:
   name: "에볼루션 스노우보딩"
   name-en: "Evolution Snowboarding"
@@ -32185,6 +32359,9 @@ SLKA-25201:
     - "SLKA-29011" # Silent Line
     - "SLKA-25201" # Nexus (Disc 1)
     - "SLKA-25202" # Nexus (Disc 2)
+  discSet:
+    - "SLKA-25201" # Disc 1
+    - "SLKA-25202" # Disc 2
 SLKA-25202:
   name: "아머드 코어 넥서스 [Disc 2 of 2]" # Undumped on ReDump as of 2025-08-28
   name-en: "Armored Core - Nexus [Disc 2 of 2]"
@@ -32201,6 +32378,9 @@ SLKA-25202:
     - "SLKA-29011" # Silent Line
     - "SLKA-25201" # Nexus (Disc 1)
     - "SLKA-25202" # Nexus (Disc 2)
+  discSet:
+    - "SLKA-25201" # Disc 1
+    - "SLKA-25202" # Disc 2
 SLKA-25203:
   name: "World Soccer Winning Eleven 8" # No listed Korean name on ReDump
   region: "NTSC-K"
@@ -32661,6 +32841,9 @@ SLKA-25280:
   memcardFilters:
     - "SLKA-25280"
     - "SLKA-25342"
+  discSet:
+    - "SLKA-25280" # Disc 1
+    - "SLKA-25281" # Disc 2
 SLKA-25281:
   name: "[류가 고토쿠 2] 용과 같이 2 [Disc 2 of 2]"
   name-en: "Ryu ga Gotoku 2 [Disc 2 of 2]"
@@ -32673,6 +32856,9 @@ SLKA-25281:
   memcardFilters:
     - "SLKA-25280"
     - "SLKA-25342"
+  discSet:
+    - "SLKA-25280" # Disc 1
+    - "SLKA-25281" # Disc 2
 SLKA-25282:
   name: "엠엑스와 에이티브이 언리쉬드"
   name-en: "MX vs. ATV Unleashed"
@@ -33099,6 +33285,10 @@ SLKA-25353:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLKA-25353" # Disc 1
+    - "SLKA-25354" # Disc 2
+    - "SLKA-25355" # Disc 3
 SLKA-25354:
   name: "Metal Gear Solid 3 - Subsistence [Disc 2 of 3]" # No listed Korean name on ReDump
   region: "NTSC-K"
@@ -33114,6 +33304,10 @@ SLKA-25354:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLKA-25353"
+  discSet:
+    - "SLKA-25353" # Disc 1
+    - "SLKA-25354" # Disc 2
+    - "SLKA-25355" # Disc 3
 SLKA-25355:
   name: "Metal Gear Solid 3 - Subsistence [Disc 3 of 3]" # No listed Korean name on ReDump
   region: "NTSC-K"
@@ -33129,6 +33323,10 @@ SLKA-25355:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLKA-25353"
+  discSet:
+    - "SLKA-25353" # Disc 1
+    - "SLKA-25354" # Disc 2
+    - "SLKA-25355" # Disc 3
 SLKA-25358:
   name: "소닉 라이더즈" # Undumped on ReDump as of 2025-08-28
   name-en: "Sonic Riders"
@@ -33619,6 +33817,9 @@ SLKA-25453:
   gsHWFixes:
     halfPixelOffset: 4 # Mostly aligns post-processing.
     nativeScaling: 2 # Fixes post-processing smoothness and position.
+  discSet:
+    - "SLKA-25453" # Disc 1
+    - "SLKA-25454" # Disc 2
 SLKA-25454:
   name: "신 귀무자: 다운 오브 드림즈 [Disc 2 of 2] [PlayStation 2 BigHit Series]" # Undumped on ReDump as of 2025-08-28
   name-en: "Shin Onimusha - Dawn of Dreams [Disc 2 of 2] [PlayStation 2 BigHit Series]"
@@ -33626,6 +33827,9 @@ SLKA-25454:
   gsHWFixes:
     halfPixelOffset: 4 # Mostly aligns post-processing.
     nativeScaling: 2 # Fixes post-processing smoothness and position.
+  discSet:
+    - "SLKA-25453" # Disc 1
+    - "SLKA-25454" # Disc 2
 SLKA-25455:
   name: "World Soccer Winning Eleven 2009" # No listed Korean name on ReDump
   region: "NTSC-K"
@@ -33706,10 +33910,16 @@ SLKA-25466:
   name: "비트매니아 IIDX 16 엠프레스 + 프리미엄 베스트 [Disc 1 of 2 - Empress Disc]" # Undumped and unconfirmed on ReDump as of 2025-08-28
   name-en: "Beatmania IIDX 16 - Empress + Premium Best [Disc 1 of 2 - Empress Disc]"
   region: "NTSC-K"
+  discSet:
+    - "SLKA-25466" # Disc 1
+    - "SLKA-25467" # Disc 2
 SLKA-25467:
   name: "비트매니아 IIDX 16 엠프레스 + 프리미엄 베스트 [Disc 2 of 2 - Premium Best Disc]" # Undumped on ReDump as of 2025-08-28
   name-en: "Beatmania IIDX 16 - Empress + Premium Best [Disc 2 of 2 - Premium Best Disc]"
   region: "NTSC-K"
+  discSet:
+    - "SLKA-25466" # Disc 1
+    - "SLKA-25467" # Disc 2
 SLKA-25468:
   name: "월드 사커 위닝 일레븐 2010"
   name-en: "World Soccer Winning Eleven 2010"
@@ -34004,11 +34214,17 @@ SLPM-55020:
     halfPixelOffset: 2 # Fixes post bloom positioning.
     nativeScaling: 2 # Fixes lighting effects due to upscaling.
     recommendedBlendingLevel: 4 # Fixes moon light.
+  discSet:
+    - "SLPM-55020" # Disc 1
+    - "SLPM-55021" # Disc 2
 SLPM-55021:
   name: "キングダム ハーツ Ⅱ - Re:Chain of Memories [ULTIMATE HITS] [ディスク 2]"
   name-sort: "きんぐだむ はーつ2 - ふぁいなる みっくすぷらす02 Re:Chain of Memories [ULTIMATE HITS] [でぃすく 2]"
   name-en: "Kingdom Hearts 2 - Re:Chain of Memories [Ultimate Hits] [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55020" # Disc 1
+    - "SLPM-55021" # Disc 2
 SLPM-55022:
   name: "ファイナルファンタジーⅫ [Ultimate Hits]"
   name-sort: "ふぁいなるふぁんたじー12 [Ultimate Hits]"
@@ -34375,11 +34591,17 @@ SLPM-55082:
   name-sort: "しんさんごくむそう5 Special [でぃすく 1]"
   name-en: "Shin Sangoku Musou 5 Special [Disc 1]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55082" # Disc 1
+    - "SLPM-55083" # Disc 2
 SLPM-55083:
   name: "真・三國無双5 Special [ディスク 2]"
   name-sort: "しんさんごくむそう5 Special [でぃすく 2]"
   name-en: "Shin Sangoku Musou 5 Special [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55082" # Disc 1
+    - "SLPM-55083" # Disc 2
 SLPM-55084:
   name: "シークレット・オブ・エヴァンゲリオン [BEST HIT セレクション]"
   name-sort: "しーくれっと おぶ えゔぁんげりおん [BEST HIT セレクション]"
@@ -34436,11 +34658,17 @@ SLPM-55093:
   name-sort: "ぎゃらくしーえんじぇる2 むげんかいろうのかぎ [Broccoli Best Quality] [でぃすく1/2]"
   name-en: "Galaxy Angel II - Mugen Kairou no Kagi [Broccoli Best Quality] [Disc 1 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55093" # Disc 1
+    - "SLPM-55094" # Disc 2
 SLPM-55094:
   name: "ギャラクシーエンジェルⅡ 無限回廊の鍵 [Broccoli Best Quality] [ディスク2/2]"
   name-sort: "ぎゃらくしーえんじぇる2 むげんかいろうのかぎ [Broccoli Best Quality] [でぃすく2/2]"
   name-en: "Galaxy Angel II - Mugen Kairou no Kagi [Broccoli Best Quality] [Disc 2 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55093" # Disc 1
+    - "SLPM-55094" # Disc 2
 SLPM-55095:
   name: "神曲奏界ポリフォニカ THE BLACK -EPSODE 1 & 2 BOX EDITION-"
   name-sort: "しんきょくそうかいぽりふぉにか ざ ぶらっく えぴそーど 1 & 2 ぼっくすえでぃしょん"
@@ -34574,6 +34802,9 @@ SLPM-55118:
   region: "NTSC-J"
   gsHWFixes:
     halfPixelOffset: 1 # Reduces misaligned lighting and other effects.
+  discSet:
+    - "SLPM-55118" # Disc 1
+    - "SLPM-55119" # Disc 2
 SLPM-55119:
   name: "ギャラクシーエンジェルⅡ 永劫回帰の刻 [ディスク2/2]"
   name-sort: "ぎゃらくしーえんじぇる2 えいごうかいきのこく [でぃすく2/2]"
@@ -34581,6 +34812,9 @@ SLPM-55119:
   region: "NTSC-J"
   memcardFilters:
     - "SLPM-55118"
+  discSet:
+    - "SLPM-55118" # Disc 1
+    - "SLPM-55119" # Disc 2
 SLPM-55120:
   name: "不確定世界の探偵紳士 ～悪行双麻の事件ファイル～ [初回限定版]"
   name-sort: "ふかくていせかいのたんていしんし ～あくぎょうそうあさのじけんふぁいる～ [しょかいげんていばん]"
@@ -34878,11 +35112,17 @@ SLPM-55171:
   name-sort: "だかーぽ2 ぷらすしちゅえーしょん [KADOKAWA THE Best] [でぃすく 1]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [Disc 1] [Kadokawa The Best]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55171" # Disc 1
+    - "SLPM-55172" # Disc 2
 SLPM-55172:
   name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [KADOKAWA THE Best] [ディスク 2]"
   name-sort: "だかーぽ2 ぷらすしちゅえーしょん [KADOKAWA THE Best] [でぃすく 2]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [Disc 2] [Kadokawa The Best]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55171" # Disc 1
+    - "SLPM-55172" # Disc 2
 SLPM-55173:
   name: "ストライクウィッチーズ あなたとできること [限定版]"
   name-sort: "すとらいくうぃっちーず あなたとできること [げんていばん]"
@@ -35131,11 +35371,17 @@ SLPM-55221:
   name-sort: "びーとまにあ 2 DX 16 Empress + Premium Best [Disc 1 of 2 - Empress Disc]"
   name-en: "Beatmania IIDX 16 - Empress + Premium Best [Disc 1 of 2 - Empress Disc]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55221" # Disc 1
+    - "SLPM-55222" # Disc 2
 SLPM-55222:
   name: "beatmania Ⅱ DX 16 Empress + Premium Best [Disc 2 of 2 - Empress Disc]"
   name-sort: "びーとまにあ 2 DX 16 Empress + Premium Best [Disc 2 of 2 - Empress Disc]"
   name-en: "Beatmania IIDX 16 - Empress + Premium Best [Disc 2 of 2 - Empress Disc]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55221" # Disc 1
+    - "SLPM-55222" # Disc 2
 SLPM-55223:
   name: "ナデプロ！！ ～キサマも声優やってみろ！～ [通常版]"
   name-sort: "なでぷろ!! きさまもせいゆうやってみろ! [つうじょうばん]"
@@ -35225,11 +35471,17 @@ SLPM-55236:
     autoFlush: 2 # Fixes lens flare.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLPM-55236" # Disc 1
+    - "SLPM-55237" # Disc 2
 SLPM-55237:
   name: "METAL GEAR SOLID 2 SOLID SNAKE [コナミ殿堂セレクション] [ディスク 2]"
   name-sort: "めたるぎあ そりっど2 そりっどすねーく [こなみでんどうせれくしょん] [でぃすく 2]"
   name-en: "Metal Gear Solid 2 - Solid Snake [KONAMI Dendou Selection] [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-55236" # Disc 1
+    - "SLPM-55237" # Disc 2
 SLPM-55238:
   name: "Fate/Unlimited codes [Best Price]"
   name-sort: "ふぇいと/あんりみてっどこーど [Best Price]"
@@ -39584,12 +39836,18 @@ SLPM-62438:
   name-en: "Growlanser Collection - The Dual Darkness [Disc 1 of 2]"
   region: "NTSC-J"
   compat: 4
+  discSet:
+    - "SLPM-62438" # Disc 1
+    - "SLPM-62439" # Disc 2
 SLPM-62439:
   name: "グローランサーコレクション - The Sense of Justice [ディスク2/2]"
   name-sort: "ぐろーらんさーこれくしょん - The Sense of Justice [ディスク2/2]"
   name-en: "Growlanser Collection - The Sense of Justice [Disc 2 of 2]"
   region: "NTSC-J"
   compat: 4
+  discSet:
+    - "SLPM-62438" # Disc 1
+    - "SLPM-62439" # Disc 2
 SLPM-62440:
   name: "グローランサーⅢ [ATLUS BEST COLLECTION]"
   name-sort: "ぐろーらんさー3 [ATLUS BEST COLLECTION]"
@@ -40631,21 +40889,33 @@ SLPM-62631:
   name-sort: "しんぷる2000しりーず 2in1 Vol.3 THE ぱずるこれくしょん2,000もん & THE とうようさんだいうらないじゅつ～ふうすい・せいめいはんだん・えきうらない～ [でぃすく1/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 3 - The Puzzle Collection 2000 Toi & The Touyou Sandai Senjitsu Fusui, Seimeidanhan, Ekisen [Disc 1 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62631" # Disc 1
+    - "SLPM-62632" # Disc 2
 SLPM-62632:
   name: "SIMPLE2000シリーズ 2in1 Vol.3 THE パズルコレクション2,000問 & THE 東洋三大占術～風水・姓名判断・易占～ [ディスク2/2]"
   name-sort: "しんぷる2000しりーず 2in1 Vol.3 THE ぱずるこれくしょん2,000もん & THE とうようさんだいうらないじゅつ～ふうすい・せいめいはんだん・えきうらない～ [でぃすく2/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 3 - The Puzzle Collection 2000 Toi & The Touyou Sandai Senjitsu Fusui, Seimeidanhan, Ekisen [Disc 2 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62631" # Disc 1
+    - "SLPM-62632" # Disc 2
 SLPM-62633:
   name: "SIMPLE2000シリーズ 2in1 Vol.2 THE バスフィッシング & THE ボウリングHYPER [ディスク1/2]"
   name-sort: "しんぷる2000しりーず 2in1 Vol.2 THE ばすふぃっしんぐ & THE ぼうりんぐHYPER [でぃすく1/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 2 - The Bass Fishing & The Bowling Hyper [Disc 1 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62633" # Disc 1
+    - "SLPM-62634" # Disc 2
 SLPM-62634:
   name: "SIMPLE2000シリーズ 2in1 Vol.2 THE バスフィッシング & THE ボウリングHYPER [ディスク2/2]"
   name-sort: "しんぷる2000しりーず 2in1 Vol.2 THE ばすふぃっしんぐ & THE ぼうりんぐHYPER [でぃすく2/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 2 - The Bass Fishing & The Bowling Hyper [Disc 2 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62633" # Disc 1
+    - "SLPM-62634" # Disc 2
 SLPM-62635:
   name: "SIMPLE2000シリーズ Ultimate Vol.26 ラブ★スマッシュ！5.1 ～テニスロボの反乱～"
   name-sort: "しんぷる2000しりーず あるてぃめっと Vol.26 らぶすまっしゅ！5.1 ～てにすろぼのはんらん～"
@@ -40660,11 +40930,17 @@ SLPM-62636:
   region: "NTSC-J"
   gameFixes:
     - XGKickHack # Fixes SPS and console spam (The Tennis).
+  discSet:
+    - "SLPM-62636" # Disc 1
+    - "SLPM-62637" # Disc 2
 SLPM-62637:
   name: "SIMPLE2000シリーズ 2in1 Vol.1 THE テニス & THE スノーボード [ディスク2/2]"
   name-sort: "しんぷる2000しりーず 2in1 Vol.1 THE てにす & THE すのーぼーど [でぃすく2/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 1 - The Tennis & The Snowboard [Disc 2 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62636" # Disc 1
+    - "SLPM-62637" # Disc 2
 SLPM-62638:
   name: "SIMPLE2000シリーズ Vol.80 THE お姉チャンプルゥ ～THE姉チャン特別編～"
   name-sort: "しんぷる2000しりーず Vol.  80 THE おねえちゃんぷるぅ ～THEねえちゃんとくべつへん～"
@@ -40779,21 +41055,33 @@ SLPM-62662:
   name-sort: "しんぷる2000しりーず 2in1 Vol.5 THE しゅーてぃんぐ～だぶるしえんりゅう～ & THE へりこぷたー [でぃすく1/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 5 - The Shooting & The Helicopter [Disc 1 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62662" # Disc 1
+    - "SLPM-62663" # Disc 2
 SLPM-62663:
   name: "SIMPLE2000シリーズ 2in1 Vol.5 THE シューティング～ダブル紫炎龍～ & THE ヘリコプター [ディスク2/2]"
   name-sort: "しんぷる2000しりーず 2in1 Vol.5 THE しゅーてぃんぐ～だぶるしえんりゅう～ & THE へりこぷたー [でぃすく2/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 5 - The Shooting & The Helicopter [Disc 2 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62662" # Disc 1
+    - "SLPM-62663" # Disc 2
 SLPM-62664:
   name: "SIMPLE2000シリーズ 2in1 Vol.4 THE 武士道 ～辻斬り一代～ & THE スナイパー2 ～悪夢の銃弾～ [ディスク1/2]"
   name-sort: "しんぷる2000しりーず 2in1 Vol.4 THE ぶしどう ～つじぎりいちだい～ & THE すないぱー2 ～あくむのじゅうだん～ [でぃすく1/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 4 - The Bushidou & The Sniper 2 [Disc 1 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62664" # Disc 1
+    - "SLPM-62665" # Disc 2
 SLPM-62665:
   name: "SIMPLE2000シリーズ 2in1 Vol.4 THE 武士道 ～辻斬り一代～ & THE スナイパー2 ～悪夢の銃弾～ [ディスク2/2]"
   name-sort: "しんぷる2000しりーず 2in1 Vol.4 THE ぶしどう ～つじぎりいちだい～ & THE すないぱー2 ～あくむのじゅうだん～ [でぃすく2/2]"
   name-en: "Simple 2000 Series 2-in-1 Vol. 4 - The Bushidou & The Sniper 2 [Disc 2 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-62664" # Disc 1
+    - "SLPM-62665" # Disc 2
 SLPM-62666:
   name: "SEGA AGES 2500シリーズ Vol.1 PHANTASY STAR generation:1 [通常版]"
   name-sort: "せが えいじす 2500しりーず Vol. 1 PHANTASY STAR generation:1 [つうじょうばん]"
@@ -41534,6 +41822,9 @@ SLPM-65002:
   compat: 5
   gameFixes:
     - SoftwareRendererFMVHack # Fixes removed bloom in FMV.
+  discSet:
+    - "SLPM-65002" # Disc 1
+    - "SLPM-65003" # Disc 2
 SLPM-65003:
   name: "ラブストーリー [ディスク2/2]"
   name-sort: "らぶすとーりー [でぃすく2/2]"
@@ -41544,6 +41835,9 @@ SLPM-65003:
     - SoftwareRendererFMVHack # Fixes removed bloom in FMV.
   memcardFilters:
     - "SLPM-65002"
+  discSet:
+    - "SLPM-65002" # Disc 1
+    - "SLPM-65003" # Disc 2
 SLPM-65004:
   name: "ライゼリート ～エフェメラルファンタジア～"
   name-sort: "らいぜりーと えふぇめらるふぁんたじあ"
@@ -41692,11 +41986,17 @@ SLPM-65024:
   name-sort: "ばいおはざーど こーど べろにか かんぜんばん [Nightmare Returns Pack] [でぃすく1/2]"
   name-en: "BioHazard Code:Veronica Kanzenaban - 5th Anniversary Package - Nightmare Returns [Disc 1 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-65024" # Disc 1
+    - "SLPM-65025" # Disc 2
 SLPM-65025:
   name: "Devil May Cry [体験版] [Nightmare Returns Pack] [ディスク2/2]"
   name-sort: "でびる めい くらい [たいけんばん] [Nightmare Returns Pack] [でぃすく2/2]"
   name-en: "Devil May Cry [Trial] - 5th Anniversary Package - Nightmare Returns [Disc 2 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-65024" # Disc 1
+    - "SLPM-65025" # Disc 2
 SLPM-65026:
   name: "beatmania Ⅱ DX 4th style -new songs collection -"
   name-sort: "びーとまにあ 2 DX  4th style -new songs collection-"
@@ -41756,11 +42056,17 @@ SLPM-65034:
   name-sort: "きたかたけんぞう さんごくし [Disc 1]"
   name-en: "Kitakata Kenzo - Sangokushi [Disc 1]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-65034" # Disc 1
+    - "SLPM-65035" # Disc 2
 SLPM-65035:
   name: "北方謙三 三国志 [Disc 2]"
   name-sort: "きたかたけんぞう さんごくし [Disc 2]"
   name-en: "Kitakata Kenzo - Sangokushi [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-65034" # Disc 1
+    - "SLPM-65035" # Disc 2
 SLPM-65037:
   name: "愛蔵版 アンジェリーク トロワ [初回限定パッケージ]"
   name-sort: "あいぞうばん あんじぇりーく とろわ [しょかいげんていぱっけーじ]"
@@ -41791,6 +42097,11 @@ SLPM-65040:
     - "SLPM-65041"
     - "SLPM-65042"
     - "SLPM-65043"
+  discSet:
+    - "SLPM-65040" # Disc 1
+    - "SLPM-65041" # Disc 2
+    - "SLPM-65042" # Disc 3
+    - "SLPM-65043" # Disc 4
 SLPM-65041:
   name: "ザ・フィアー [ディスク2/4]"
   name-sort: "ざ ふぃあー [でぃすく2/4]"
@@ -41801,6 +42112,11 @@ SLPM-65041:
     - "SLPM-65041"
     - "SLPM-65042"
     - "SLPM-65043"
+  discSet:
+    - "SLPM-65040" # Disc 1
+    - "SLPM-65041" # Disc 2
+    - "SLPM-65042" # Disc 3
+    - "SLPM-65043" # Disc 4
 SLPM-65042:
   name: "ザ・フィアー [ディスク3/4]"
   name-sort: "ざ ふぃあー [でぃすく3/4]"
@@ -41812,6 +42128,11 @@ SLPM-65042:
     - "SLPM-65041"
     - "SLPM-65042"
     - "SLPM-65043"
+  discSet:
+    - "SLPM-65040" # Disc 1
+    - "SLPM-65041" # Disc 2
+    - "SLPM-65042" # Disc 3
+    - "SLPM-65043" # Disc 4
 SLPM-65043:
   name: "ザ・フィアー [ディスク4/4]"
   name-sort: "ざ ふぃあー [でぃすく4/4]"
@@ -41822,6 +42143,11 @@ SLPM-65043:
     - "SLPM-65041"
     - "SLPM-65042"
     - "SLPM-65043"
+  discSet:
+    - "SLPM-65040" # Disc 1
+    - "SLPM-65041" # Disc 2
+    - "SLPM-65042" # Disc 3
+    - "SLPM-65043" # Disc 4
 SLPM-65044:
   name: "愛蔵版 アンジェリーク トロワ"
   name-sort: "あいぞうばん あんじぇりーく とろわ"
@@ -42074,6 +42400,9 @@ SLPM-65086:
     - "SLPS-25072"
     - "SLPM-65086"
     - "SLPM-65087"
+  discSet:
+    - "SLPM-65086" # Disc 1
+    - "SLPM-65087" # Disc 2
 SLPM-65087:
   name: "“A” VISUAL MIX [ディスク2/2]"
   name-sort: "A ビジュアル ミックス [でぃすく2/2]"
@@ -42085,6 +42414,9 @@ SLPM-65087:
     - "SLPS-25072"
     - "SLPM-65086"
     - "SLPM-65087"
+  discSet:
+    - "SLPM-65086" # Disc 1
+    - "SLPM-65087" # Disc 2
 SLPM-65089:
   name: "グランディア エクストリーム"
   name-sort: "ぐらんでぃあ えくすとりーむ"
@@ -42903,6 +43235,9 @@ SLPM-65232:
   name-en: "Devil May Cry 2 [Dante Disc]"
   region: "NTSC-J"
   compat: 5
+  discSet:
+    - "SLPM-65232" # Disc 1
+    - "SLPM-65233" # Disc 2
 SLPM-65233:
   name: "Devil May Cry 2 [Lucia Disc]"
   name-sort: "でびる めい くらい 2 [Lucia Disc]"
@@ -42911,6 +43246,9 @@ SLPM-65233:
   compat: 5
   memcardFilters:
     - "SLPM-65232"
+  discSet:
+    - "SLPM-65232" # Disc 1
+    - "SLPM-65233" # Disc 2
 SLPM-65234:
   name: "爆走デコトラ伝説 ～男花道夢浪漫～"
   name-sort: "ばくそうでことらでんせつ おとこはなみちゆめろまん"
@@ -44122,6 +44460,9 @@ SLPM-65438:
     nativeScaling: 2 # Fixes post effects.
     roundSprite: 1 # Fixes door transition vertical lines and mini-map artifacts.
     textureInsideRT: 1 # Fixes missing battle effects.
+  discSet:
+    - "SLPM-65438" # Disc 1
+    - "SLPM-65439" # Disc 2
 SLPM-65439:
   name: "スターオーシャン3 Till the End of Time ディレクターズカット [ディスク2/2]"
   name-sort: "すたーおーしゃん3 Till the End of Time でぃれくたーずかっと [でぃすく2/2]"
@@ -44137,6 +44478,9 @@ SLPM-65439:
     textureInsideRT: 1 # Fixes missing battle effects.
   memcardFilters:
     - "SLPM-65438"
+  discSet:
+    - "SLPM-65438" # Disc 1
+    - "SLPM-65439" # Disc 2
 SLPM-65441:
   name: "あしたのジョー ～まっ白に燃え尽きろ！～"
   name-sort: "あしたのじょー まっしろにもえつきろ！"
@@ -44516,6 +44860,9 @@ SLPM-65504:
     - "SLPM-65505"
     - "SLPM-65506"
     - "SLPM-65742"
+  discSet:
+    - "SLPM-65504" # Disc 1
+    - "SLPM-65505" # Disc 2
 SLPM-65505:
   name: "COOL GIRL [初回限定版] [ディスク2/2]"
   name-sort: "くーる がーる [しょかいげんていばん] [でぃすく2/2]"
@@ -44529,6 +44876,9 @@ SLPM-65505:
     - "SLPM-65505"
     - "SLPM-65506"
     - "SLPM-65742"
+  discSet:
+    - "SLPM-65504" # Disc 1
+    - "SLPM-65505" # Disc 2
 SLPM-65506:
   name: "COOL GIRL [通常版] [ディスク1/2]"
   name-sort: "くーる がーる [つうじょうばん] [でぃすく1/2]"
@@ -44542,6 +44892,9 @@ SLPM-65506:
     - "SLPM-65505"
     - "SLPM-65506"
     - "SLPM-65742"
+  discSet:
+    - "SLPM-65506" # Disc 1
+    - "SLPM-65507" # Disc 2
 SLPM-65507:
   name: "COOL GIRL [通常版] [ディスク2/2]"
   name-sort: "くーる がーる [つうじょうばん] [でぃすく2/2]"
@@ -44550,6 +44903,9 @@ SLPM-65507:
   gsHWFixes:
     halfPixelOffset: 5 # Fixes post-processing alignment.
     nativeScaling: 2 # Fixes post-processing intensity.
+  discSet:
+    - "SLPM-65506" # Disc 1
+    - "SLPM-65507" # Disc 2
 SLPM-65508:
   name: "ポップンミュージック 9"
   name-sort: "ぽっぷんみゅーじっく09"
@@ -45920,6 +46276,9 @@ SLPM-65742:
     - "SLPM-65505"
     - "SLPM-65506"
     - "SLPM-65742"
+  discSet:
+    - "SLPM-65742" # Disc 1
+    - "SLPM-65743" # Disc 2
 SLPM-65743:
   name: "COOL GIRL [KONAMI The BEST] [ディスク2/2]"
   name-sort: "くーる がーる [KONAMI The BEST] [でぃすく2/2]"
@@ -45928,6 +46287,9 @@ SLPM-65743:
   gsHWFixes:
     halfPixelOffset: 5 # Fixes post-processing alignment.
     nativeScaling: 2 # Fixes post-processing intensity.
+  discSet:
+    - "SLPM-65742" # Disc 1
+    - "SLPM-65743" # Disc 2
 SLPM-65744:
   name: "FIRE FIGHTER F.D.18 [KONAMI The BEST]"
   name-sort: "ふぁいあー ふぁいたー F.D.18 [KONAMI The BEST]"
@@ -47321,6 +47683,9 @@ SLPM-65976:
   name-en: "Grandia III [Disc 1 of 2]"
   region: "NTSC-J"
   compat: 5
+  discSet:
+    - "SLPM-65976" # Disc 1
+    - "SLPM-65977" # Disc 2
 SLPM-65977:
   name: "グランディアⅢ [ディスク2/2]"
   name-sort: "ぐらんでぃあ3 [でぃすく2/2]"
@@ -47329,6 +47694,9 @@ SLPM-65977:
   compat: 5
   memcardFilters:
     - "SLPM-65976"
+  discSet:
+    - "SLPM-65976" # Disc 1
+    - "SLPM-65977" # Disc 2
 SLPM-65978:
   name: "鋼鉄の咆哮2 - ウォーシップガンナー [KOEI The Best]"
   name-sort: "くろがねのほうこう2 うぉーしっぷがんなー [KOEI The Best]"
@@ -48209,6 +48577,10 @@ SLPM-66117:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLPM-66117" # Disc 1
+    - "SLPM-66118" # Disc 2
+    - "SLPM-66119" # Disc 3
 SLPM-66118:
   name: "METAL GEAR SOLID 3 SUBSISTENCE [ヘッドセット同梱版] [ディスク2/3]"
   name-sort: "めたるぎあ そりっど3 さぶしすたんす [へっどせっとどうこんばん] [でぃすく2/3]"
@@ -48223,6 +48595,10 @@ SLPM-66118:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLPM-66117" # Disc 1
+    - "SLPM-66118" # Disc 2
+    - "SLPM-66119" # Disc 3
 SLPM-66119:
   name: "METAL GEAR SOLID 3 SUBSISTENCE [ヘッドセット同梱版] [ディスク2/3]"
   name-sort: "めたるぎあ そりっど3 さぶしすたんす [へっどせっとどうこんばん] [でぃすく2/3]"
@@ -48237,6 +48613,10 @@ SLPM-66119:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLPM-66117" # Disc 1
+    - "SLPM-66118" # Disc 2
+    - "SLPM-66119" # Disc 3
 SLPM-66121:
   name: "スパイダーマン 2 [TAITO BEST]"
   name-sort: "すぱいだーまん 2  [TAITO BEST]"
@@ -48890,6 +49270,10 @@ SLPM-66220:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLPM-66117"
+  discSet:
+    - "SLPM-66220" # Disc 1
+    - "SLPM-66221" # Disc 2
+    - "SLPM-66222" # Disc 3
 SLPM-66221:
   name: "METAL GEAR SOLID 3 SUBSISTENCE [初回生産版] [ディスク2/3]"
   name-sort: "めたるぎあ そりっど3 さぶしすたんす [しょかいせいさんばん] [でぃすく2/3]"
@@ -48906,6 +49290,10 @@ SLPM-66221:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLPM-66117"
+  discSet:
+    - "SLPM-66220" # Disc 1
+    - "SLPM-66221" # Disc 2
+    - "SLPM-66222" # Disc 3
 SLPM-66222:
   name: "METAL GEAR SOLID 3 SUBSISTENCE [初回生産版] [ディスク3/3]"
   name-sort: "めたるぎあ そりっど3 さぶしすたんす [しょかいせいさんばん] [でぃすく3/3]"
@@ -48922,6 +49310,10 @@ SLPM-66222:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLPM-66117"
+  discSet:
+    - "SLPM-66220" # Disc 1
+    - "SLPM-66221" # Disc 2
+    - "SLPM-66222" # Disc 3
 SLPM-66223:
   name: "METAL GEAR SOLID 3 SUBSISTENCE [ディスク1/2]"
   name-sort: "めたるぎあ そりっど3 さぶしすたんす [でぃすく1/2]"
@@ -48938,6 +49330,9 @@ SLPM-66223:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLPM-66117"
+  discSet:
+    - "SLPM-66223" # Disc 1
+    - "SLPM-66224" # Disc 2
 SLPM-66224:
   name: "METAL GEAR SOLID 3 SUBSISTENCE [ディスク2/2]"
   name-sort: "めたるぎあ そりっど3 さぶしすたんす [でぃすく2/2]"
@@ -48954,6 +49349,9 @@ SLPM-66224:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLPM-66117"
+  discSet:
+    - "SLPM-66223" # Disc 1
+    - "SLPM-66224" # Disc 2
 SLPM-66225:
   name: "D.C.F.S. ～ダ・カーポ～ フォーシーズンズ [DXパック]"
   name-sort: "だかーぽ ふぉーしーずんず [DXぱっく]"
@@ -49281,6 +49679,9 @@ SLPM-66275:
     halfPixelOffset: 5 # Mostly aligns post-processing.
     nativeScaling: 2 # Fixes post-processing smoothness and position.
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
+  discSet:
+    - "SLPM-66275" # Disc 1
+    - "SLPM-66276" # Disc 2
 SLPM-66276:
   name: "新 鬼武者 DAWN OF DREAMS [ディスク2/2]"
   name-sort: "しん おにむしゃ DAWN OF DREAMS [でぃすく2/2]"
@@ -49294,6 +49695,9 @@ SLPM-66276:
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
   memcardFilters:
     - "SLPM-66275"
+  discSet:
+    - "SLPM-66275" # Disc 1
+    - "SLPM-66276" # Disc 2
 SLPM-66277:
   name: "Juiced～チューンドカー伝説～"
   name-sort: "じゅーすど ちゅーんどかーでんせつ"
@@ -50562,6 +50966,9 @@ SLPM-66478:
     nativeScaling: 2 # Fixes post effects.
     roundSprite: 1 # Fixes door transition vertical lines and mini-map artifacts.
     textureInsideRT: 1 # Fixes missing battle effects.
+  discSet:
+    - "SLPM-66478" # Disc 1
+    - "SLPM-66479" # Disc 2
 SLPM-66479:
   name: "スターオーシャン3 Till the End of Time ディレクターズカット [Ultimate Hits] [ディスク2/2]"
   name-sort: "すたーおーしゃん3 Till the End of Time でぃれくたーずかっと [Ultimate Hits] [でぃすく2/2]"
@@ -50577,6 +50984,9 @@ SLPM-66479:
     textureInsideRT: 1 # Fixes missing battle effects.
   memcardFilters:
     - "SLPM-66478"
+  discSet:
+    - "SLPM-66478" # Disc 1
+    - "SLPM-66479" # Disc 2
 SLPM-66480:
   name: "ドラゴンクエストⅤ 天空の花嫁 [Ultimate Hits]"
   name-sort: "どらごんくえすと5 てんくうのはなよめ [Ultimate Hits]"
@@ -51827,6 +52237,9 @@ SLPM-66675:
   memcardFilters: # Reads Re:Chain data and vice-versa.
     - "SLPM-66675"
     - "SLPM-66676"
+  discSet:
+    - "SLPM-66675" # Disc 1
+    - "SLPM-66676" # Disc 2
 SLPM-66676:
   name: "キングダム ハーツ Ⅱ - Re:Chain of Memories [通常版] [ディスク 2]"
   name-sort: "きんぐだむ はーつ2 - ふぁいなる みっくすぷらす02 Re:Chain of Memories [つうじょうばん] [でぃすく 2]"
@@ -51839,6 +52252,9 @@ SLPM-66676:
   memcardFilters:
     - "SLPM-66675"
     - "SLPM-66676"
+  discSet:
+    - "SLPM-66675" # Disc 1
+    - "SLPM-66676" # Disc 2
 SLPM-66677:
   name: "ファイナルファンタジーⅩ インターナショナル [Ultimate Hits]"
   name-sort: "ふぁいなるふぁんたじー10 いんたーなしょなる [Ultimate Hits]"
@@ -52489,6 +52905,9 @@ SLPM-66779:
   region: "NTSC-J"
   gsHWFixes:
     halfPixelOffset: 1 # Reduces misaligned lighting and other effects.
+  discSet:
+    - "SLPM-66779" # Disc 1
+    - "SLPM-66780" # Disc 2
 SLPM-66780:
   name: "ギャラクシーエンジェルⅡ 無限回廊の鍵【通常版】 [ディスク2/2]"
   name-sort: "ぎゃらくしーえんじぇる2 むげんかいろうのかぎ [でぃすく2/2]"
@@ -52498,6 +52917,9 @@ SLPM-66780:
     halfPixelOffset: 1 # Reduces misaligned lighting and other effects.
   memcardFilters:
     - "SLPM-66779"
+  discSet:
+    - "SLPM-66779" # Disc 1
+    - "SLPM-66780" # Disc 2
 SLPM-66781:
   name: "ドラゴンクエスト 少年ヤンガスと不思議のダンジョン [Ultimate Hits]"
   name-sort: "どらごんくえすと しょうねんやんがすとふしぎのだんじょん [Ultimate Hits]"
@@ -52582,6 +53004,9 @@ SLPM-66792:
     recommendedBlendingLevel: 3 # Fixes broken skin colour on Vlad and others.
     autoFlush: 1 # Fixes motion blur effect.
     halfPixelOffset: 4 # Aligns blur from upscaling.
+  discSet:
+    - "SLPM-66792" # Disc 1
+    - "SLPM-66793" # Disc 2
 SLPM-66793:
   name: "The Document of Metal Gear Solid 2 [METAL GEAR 20th ANNIVERSARY] [ディスク2/2] "
   name-sort: "ざ どきゅめんと おぶ めたるぎあ そりっど2 [METAL GEAR 20th ANNIVERSARY] [でぃすく2/2] "
@@ -52594,6 +53019,9 @@ SLPM-66793:
     recommendedBlendingLevel: 3 # Fixes broken skin colour on Vlad and others.
     autoFlush: 1 # Fixes motion blur effect.
     halfPixelOffset: 4 # Aligns blur from upscaling.
+  discSet:
+    - "SLPM-66792" # Disc 1
+    - "SLPM-66793" # Disc 2
 SLPM-66794:
   name: "METAL GEAR SOLID 3 SNAKE EATER [METAL GEAR 20th ANNIVERSARY ] [ディスク 1/2]"
   name-sort: "めたるぎあ そりっど3 すねーくいーたー [METAL GEAR 20th ANNIVERSARY] [ディスク 1/2]"
@@ -52608,11 +53036,17 @@ SLPM-66794:
     autoFlush: 2 # Fixes lens flare.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLPM-66794" # Disc 1
+    - "SLPM-66795" # Disc 2
 SLPM-66795:
   name: "METAL GEAR SOLID 2 SOLID SNAKE [METAL GEAR 20th ANNIVERSARY ] [ディスク 2/2]"
   name-sort: "めたるぎあ そりっど2 そりっどすねーく [METAL GEAR 20th ANNIVERSARY] [ディスク 2/2]"
   name-en: "Metal Gear Solid 2 - Solid Snake [METAL GEAR 20th ANNIVERSARY] [Disc 2/2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-66794" # Disc 1
+    - "SLPM-66795" # Disc 2
 SLPM-66796:
   name: "METAL GEAR SOLID COLLECTION 1987-2007 [METAL GEAR 20th ANNIVERSARY/MGS Collection]"
   name-sort: "めたるぎあ そりっど これくしょん 1987-2007 [METAL GEAR 20th ANNIVERSARY/MGS Collection]"
@@ -52631,11 +53065,17 @@ SLPM-66798:
   gsHWFixes:
     halfPixelOffset: 4 # Aligns depth of field effect.
     nativeScaling: 2 # Fixes post lighting.
+  discSet:
+    - "SLPM-66798" # Disc 1
+    - "SLPM-66799" # Disc 2
 SLPM-66799:
   name: "METAL GEAR SOLID 2 SOLID SNAKE [METAL GEAR 20th ANNIVERSARY/MGS Collection] [ディスク 2]"
   name-sort: "めたるぎあ そりっど2 そりっどすねーく [METAL GEAR 20th ANNIVERSARY/MGS Collection] [でぃすく 2]"
   name-en: "Metal Gear Solid 2 - Solid Snake [METAL GEAR 20th ANNIVERSARY/MGS Collection] [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-66798" # Disc 1
+    - "SLPM-66799" # Disc 2
 SLPM-66800:
   name: "パイレーツ・オブ・カリビアン/ワールド・エンド"
   name-sort: "ぱいれーつ・おぶ・かりびあん/わーるど・えんど"
@@ -53331,21 +53771,33 @@ SLPM-66922:
   name-sort: "だかーぽ2 ぷらすしちゅえーしょん [DXぱっく] [でぃすく 1]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [DX Pack] [Disc 1]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-66922" # Disc 1
+    - "SLPM-66923" # Disc 2
 SLPM-66923:
   name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [DXパック] [ディスク 2]"
   name-sort: "だかーぽ2 ぷらすしちゅえーしょん [DXぱっく] [でぃすく 2]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [DX Pack] [ディスク 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-66922" # Disc 1
+    - "SLPM-66923" # Disc 2
 SLPM-66924:
   name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [ディスク 1]"
   name-sort: "だかーぽ2 ぷらすしちゅえーしょん [でぃすく 1]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [Disc 1]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-66924" # Disc 1
+    - "SLPM-66925" # Disc 2
 SLPM-66925:
   name: "D.C.Ⅱ P.S. ～ダ・カーポⅡ～ プラスシチュエーション [ディスク 2]"
   name-sort: "だかーぽ2 ぷらすしちゅえーしょん [でぃすく 2]"
   name-en: "D.C.II P.S. - Da Capo II - Plus Situation [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-66924" # Disc 1
+    - "SLPM-66925" # Disc 2
 SLPM-66926:
   name: "NiGHTS into Dreams..."
   name-sort: "ないつ いん とぅ どりーむす..."
@@ -54637,6 +55089,9 @@ SLPM-74232:
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
   memcardFilters:
     - "SLPM-66275"
+  discSet:
+    - "SLPM-74232" # Disc 1
+    - "SLPM-74233" # Disc 2
 SLPM-74233:
   name: "新 鬼武者 DAWN OF DREAMS [PlayStation2 the Best] [ディスク2/2]"
   name-sort: "しん おにむしゃ DAWN OF DREAMS [PlayStation2 the Best] [でぃすく2/2]"
@@ -54649,6 +55104,9 @@ SLPM-74233:
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
   memcardFilters:
     - "SLPM-74232"
+  discSet:
+    - "SLPM-74232" # Disc 1
+    - "SLPM-74233" # Disc 2
 SLPM-74234:
   name: "龍が如く [PlayStation2 the Best]"
   name-sort: "りゅうがごとく [PlayStation2 the Best]"
@@ -54803,6 +55261,9 @@ SLPM-74251:
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
   memcardFilters:
     - "SLPM-66275"
+  discSet:
+    - "SLPM-74251" # Disc 1
+    - "SLPM-74252" # Disc 2
 SLPM-74252:
   name: "新 鬼武者 DAWN OF DREAMS [PlayStation2 the Best] [ディスク 2/2]"
   name-sort: "しん おにむしゃ DAWN OF DREAMS [PlayStation2 the Best] [でぃすく 2/2]"
@@ -54815,6 +55276,9 @@ SLPM-74252:
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
   memcardFilters:
     - "SLPM-74251"
+  discSet:
+    - "SLPM-74251" # Disc 1
+    - "SLPM-74252" # Disc 2
 SLPM-74253:
   name: "龍が如く [PlayStation2 the Best]"
   name-sort: "りゅうがごとく [PlayStation2 the Best]"
@@ -54844,6 +55308,9 @@ SLPM-74255:
     recommendedBlendingLevel: 3 # Fixes broken skin colour on Vlad and others.
     autoFlush: 1 # Fixes motion blur effect.
     halfPixelOffset: 4 # Aligns blur from upscaling.
+  discSet:
+    - "SLPM-74255" # Disc 1
+    - "SLPM-74256" # Disc 2
 SLPM-74256:
   name: "METAL GEAR SOLID 2 SONS OF LIBERTY [PlayStation2 the Best] [ディスク2/2]"
   name-sort: "めたるぎあ そりっど2 さんずおぶりばてぃ [PlayStation2 the Best] [でぃすく2/2] "
@@ -54856,6 +55323,9 @@ SLPM-74256:
     recommendedBlendingLevel: 3 # Fixes broken skin colour on Vlad and others.
     autoFlush: 1 # Fixes motion blur effect.
     halfPixelOffset: 4 # Aligns blur from upscaling.
+  discSet:
+    - "SLPM-74255" # Disc 1
+    - "SLPM-74256" # Disc 2
 SLPM-74257:
   name: "METAL GEAR SOLID 3 SNAKE EATER [PlayStation2 the Best] [ディスク 1]"
   name-sort: "めたるぎあ そりっど3 すねーくいーたー [PlayStation2 the Best] [でぃすく 1]"
@@ -54870,11 +55340,17 @@ SLPM-74257:
     autoFlush: 2 # Fixes lens flare.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLPM-74257" # Disc 1
+    - "SLPM-74258" # Disc 2
 SLPM-74258:
   name: "METAL GEAR SOLID 2 SOLID SNAKE [PlayStation2 the Best] [ディスク 2]"
   name-sort: "めたるぎあ そりっど2 そりっどすねーく [PlayStation2 the Best] [でぃすく 2]"
   name-en: "Metal Gear Solid 2 - Solid Snake [PlayStation2 the Best] [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-74257" # Disc 1
+    - "SLPM-74258" # Disc 2
 SLPM-74259:
   name: "オーディンスフィア [PlayStation2 the Best]"
   name-sort: "おーでぃんすふぃあ [PlayStation2 the Best]"
@@ -55014,11 +55490,17 @@ SLPM-74286:
   name-sort: "しんさんごくむそう5 Special [PlayStation2 the Best] [でぃすく 1]"
   name-en: "Shin Sangoku Musou 5 Special [PlayStation2 the Best] [Disc 1]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-74286" # Disc 1
+    - "SLPM-74287" # Disc 2
 SLPM-74287:
   name: "真・三國無双5 Special [PlayStation2 the Best] [ディスク 2]"
   name-sort: "しんさんごくむそう5 Special [PlayStation2 the Best] [でぃすく 2]"
   name-en: "Shin Sangoku Musou 5 Special [PlayStation2 the Best] [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPM-74286" # Disc 1
+    - "SLPM-74287" # Disc 2
 SLPM-74288:
   name: "バイオハザード4 [PlayStation2 the Best]"
   name-sort: "ばいおはざーど4 [PlayStation2 the Best]"
@@ -55354,6 +55836,9 @@ SLPS-20018:
   memcardFilters:
     - "SLPS-20018"
     - "SLPS-20019"
+  discSet:
+    - "SLPS-20018" # Disc 1
+    - "SLPS-20019" # Disc 2
 SLPS-20019:
   name: "ステッピングセレクション [ディスク2/2]"
   name-sort: "すてっぴんぐせれくしょん [でぃすく2/2]"
@@ -55362,6 +55847,9 @@ SLPS-20019:
   memcardFilters:
     - "SLPS-20018"
     - "SLPS-20019"
+  discSet:
+    - "SLPS-20018" # Disc 1
+    - "SLPS-20019" # Disc 2
 SLPS-20020:
   name: "FIFA サッカー ワールド チャンピオンシップ"
   name-sort: "ふぃふぁ さっかー わーるど ちゃんぴおんしっぷ"
@@ -55687,6 +56175,9 @@ SLPS-20084:
   memcardFilters:
     - "SLPS-20084"
     - "SLPS-20085"
+  discSet:
+    - "SLPS-20084" # Disc 1
+    - "SLPS-20085" # Disc 2
 SLPS-20085:
   name: "BASIC STUDIO パワフルゲーム工房 [ディスク2/2]"
   name-sort: "べーしっく すたじお ぱわふるげーむこうぼう [でぃすく2/2]"
@@ -55695,6 +56186,9 @@ SLPS-20085:
   memcardFilters:
     - "SLPS-20084"
     - "SLPS-20085"
+  discSet:
+    - "SLPS-20084" # Disc 1
+    - "SLPS-20085" # Disc 2
 SLPS-20086:
   name: "Generation of Chaos [限定版]"
   name-sort: "じぇねれーしょんおぶかおす [げんていばん]"
@@ -55969,11 +56463,17 @@ SLPS-20140:
   name-sort: "どりーむおーでぃしょん すーぱーひっと [でぃすく 1]"
   name-en: "Dream Audition SuperHit Disc 1"
   region: "NTSC-J"
+  discSet:
+    - "SLPS-20140" # Disc 1
+    - "SLPS-20141" # Disc 2
 SLPS-20141:
   name: "ドリームオーディション スーパーヒット [Disc 2]"
   name-sort: "どりーむおーでぃしょん すーぱーひっと [でぃすく 2]"
   name-en: "Dream Audition SuperHit Disc 2"
   region: "NTSC-J"
+  discSet:
+    - "SLPS-20140" # Disc 1
+    - "SLPS-20141" # Disc 2
 SLPS-20143:
   name: "RPGツクール5"
   name-sort: "RPGつくーる5"
@@ -56250,6 +56750,9 @@ SLPS-20200:
     nativeScaling: 1 # Fixes gird lines in setup process screen.
     roundSprite: 1 # Fixes some text upscaling artefacts.
     gpuPaletteConversion: 1 # Reduces hashcache size and improves performance.
+  discSet:
+    - "SLPS-25200" # Disc 1
+    - "SLPS-20200" # Disc 2
 SLPS-20201:
   name: "最強 東大将棋4 付・矢倉道場"
   name-sort: "さいきょう とうだいしょうぎ4  つき・やぐらどうじょう"
@@ -56626,11 +57129,17 @@ SLPS-20276:
   name-sort: "ぱちってちょんまげたつじん04 ～ CRひっさつしごとにん げきとうへん [でぃすく 1]"
   name-en: "Pachitte Chonmage Tatsujin 4 - CR Hissatsu Shigotonin - Gekitou-hen [Disc 1]"
   region: "NTSC-J"
+  discSet:
+    - "SLPS-20276" # Disc 1
+    - "SLPS-20277" # Disc 2
 SLPS-20277:
   name: "パチってちょんまげ達人4 ～ CR必殺仕事人 激闘編 [ディスク 2]"
   name-sort: "ぱちってちょんまげたつじん04 ～ CRひっさつしごとにん げきとうへん [でぃすく 2]"
   name-en: "Pachitte Chonmage Tatsujin 4 - CR Hissatsu Shigotonin - Gekitou-hen [Disc 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPS-20276" # Disc 1
+    - "SLPS-20277" # Disc 2
 SLPS-20278:
   name: "スロッターUPマニア 超沖スロ！パイオニアスペシャル"
   name-sort: "すろったーUPまにあ 1 ちょうおきすろ！ぱいおにあすぺしゃる"
@@ -57001,11 +57510,17 @@ SLPS-20352:
   name-sort: "すきなものはすきだからしょうがない！！ 01/02 -ふぁーすとりみっと & たーげっと- ないつ すきしょ！ えぴそーど #01+#02 [でぃすく 1]"
   name-en: "Suki na Mono ha Sukidakara Shouganai FIRST LIMIT & TARGET†NIGHTS Sukisho! Episode ＃01 + ＃02 [Disc 1 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPS-20352" # Disc 1
+    - "SLPS-20353" # Disc 2
 SLPS-20353:
   name: "好きなものは好きだからしょうがない！！ -FIRST LIMIT & TARGET†NIGHTS- Sukisho！ Episode ＃01+＃02 [ディスク 2]"
   name-sort: "すきなものはすきだからしょうがない！！ 01/02 -ふぁーすとりみっと & たーげっと- ないつ すきしょ！ えぴそーど #01+#02 [でぃすく 2]"
   name-en: "Suki na Mono ha Sukidakara Shouganai FIRST LIMIT & TARGET†NIGHTS Sukisho! Episode ＃01+＃02 [Disc 2 of 2]"
   region: "NTSC-J"
+  discSet:
+    - "SLPS-20352" # Disc 1
+    - "SLPS-20353" # Disc 2
 SLPS-20354:
   name: "山佐Digiワールド3 [BEST OF BEST]"
   name-sort: "やまさでじわーるど3 [BEST OF BEST]"
@@ -58354,6 +58869,9 @@ SLPS-25071:
     - "SLPS-25072"
     - "SLPM-65086"
     - "SLPM-65087"
+  discSet:
+    - "SLPS-25071" # Disc 1
+    - "SLPS-25072" # Disc 2
 SLPS-25072:
   name: "“A” VISUAL MIX [ディスク2/2]"
   name-sort: "A VISUAL MIX [でぃすく2/2]"
@@ -58364,6 +58882,9 @@ SLPS-25072:
     - "SLPS-25072"
     - "SLPM-65086"
     - "SLPM-65087"
+  discSet:
+    - "SLPS-25071" # Disc 1
+    - "SLPS-25072" # Disc 2
 SLPS-25073:
   name: "シネマサーフィン洋画大全"
   name-sort: "しねまさーふぃんようがたいぜん"
@@ -59130,6 +59651,9 @@ SLPS-25200:
     nativeScaling: 1 # Fixes gird lines in setup process screen.
     roundSprite: 1 # Fixes some text upscaling artefacts.
     gpuPaletteConversion: 1 # Reduces hashcache size and improves performance.
+  discSet:
+    - "SLPS-25200" # Disc 1
+    - "SLPS-20200" # Disc 2
 SLPS-25201:
   name: "リーヴェルファンタジア ～マリエルと妖精物語～ [Victor the BEST]"
   name-sort: "りーゔぇるふぁんたじあ まりえるとようせいものがたり [Victor the BEST]"
@@ -59817,6 +60341,9 @@ SLPS-25317:
     - "SLPS-25318"
     - "SLPS-25041"
     - "SLPS-73418"
+  discSet:
+    - "SLPS-25317" # Disc 1
+    - "SLPS-25318" # Disc 2
 SLPS-25318:
   name: "シャドウハーツⅡ [DXパック] [ディスク2/2]"
   name-sort: "しゃどうはーつ2 [DXぱっく] [でぃすく2/2]"
@@ -59831,6 +60358,9 @@ SLPS-25318:
     - "SLPS-25318"
     - "SLPS-25041"
     - "SLPS-73418"
+  discSet:
+    - "SLPS-25317" # Disc 1
+    - "SLPS-25318" # Disc 2
 SLPS-25319:
   name: "ケロケロキング スーパーDX"
   name-sort: "けろけろきんぐ すーぱーDX"
@@ -59914,6 +60444,9 @@ SLPS-25334:
     - "SLPS-25335"
     - "SLPS-25041"
     - "SLPS-73418"
+  discSet:
+    - "SLPS-25334" # Disc 1
+    - "SLPS-25335" # Disc 2
 SLPS-25335:
   name: "シャドウハーツⅡ [通常版] [ディスク2/2]"
   name-sort: "しゃどうはーつ2 [つうじょうばん] [でぃすく2/2]"
@@ -59928,6 +60461,9 @@ SLPS-25335:
     - "SLPS-25335"
     - "SLPS-25041"
     - "SLPS-73418"
+  discSet:
+    - "SLPS-25334" # Disc 1
+    - "SLPS-25335" # Disc 2
 SLPS-25336:
   name: "バスランディング3 [Sammy best] [つりコン2+ 同梱版]"
   name-sort: "ばすらんでぃんぐ3 [Sammy best] [つりこん2 どうこんばん]"
@@ -59957,6 +60493,9 @@ SLPS-25338:
     - "SLPS-73202" # Nexus (Disc 1)
     - "SLPS-25339" # Nexus (Disc 2)
     - "SLPS-73203" # Nexus (Disc 2)
+  discSet:
+    - "SLPS-25338" # Disc 1
+    - "SLPS-25339" # Disc 2
 SLPS-25339:
   name: "アーマード・コア ネクサス [DISC 2]"
   name-sort: "あーまーどこあ ねくさす [DISC 2]"
@@ -59976,6 +60515,9 @@ SLPS-25339:
     - "SLPS-73202" # Nexus (Disc 1)
     - "SLPS-25339" # Nexus (Disc 2)
     - "SLPS-73203" # Nexus (Disc 2)
+  discSet:
+    - "SLPS-25338" # Disc 1
+    - "SLPS-25339" # Disc 2
 SLPS-25340:
   name: "ミッシングパーツ side B the TANTEI stories"
   name-sort: "みっしんぐぱーつ side B the TANTEI stories"
@@ -60153,6 +60695,9 @@ SLPS-25366:
     - "SLPS-25368"
     - "SLPS-25353"
     - "SLPS-73224"
+  discSet:
+    - "SLPS-25366" # Disc 1
+    - "SLPS-25367" # Disc 2
 SLPS-25367:
   name: "ゼノサーガ エピソードⅡ 善悪の彼岸 [プレミアムボックス] [ディスク2/2]"
   name-sort: "ぜのさーが えぴそーど2 ぜんあくのひがん [ぷれみあむぼっくす] [でぃすく2/2]"
@@ -60170,6 +60715,9 @@ SLPS-25367:
     - "SLPS-25368"
     - "SLPS-25353"
     - "SLPS-73224"
+  discSet:
+    - "SLPS-25366" # Disc 1
+    - "SLPS-25367" # Disc 2
 SLPS-25368:
   name: "ゼノサーガ エピソードⅡ 善悪の彼岸 [ディスク1/2]"
   name-sort: "ぜのさーが えぴそーど2 ぜんあくのひがん [でぃすく1/2]"
@@ -60187,6 +60735,9 @@ SLPS-25368:
     - "SLPS-25368"
     - "SLPS-25353"
     - "SLPS-73224"
+  discSet:
+    - "SLPS-25368" # Disc 1
+    - "SLPS-25369" # Disc 2
 SLPS-25369:
   name: "ゼノサーガ エピソードⅡ 善悪の彼岸 [ディスク2/2]"
   name-sort: "ぜのさーが えぴそーど2 ぜんあくのひがん [でぃすく2/2]"
@@ -60204,6 +60755,9 @@ SLPS-25369:
     - "SLPS-25368"
     - "SLPS-25353"
     - "SLPS-73224"
+  discSet:
+    - "SLPS-25368" # Disc 1
+    - "SLPS-25369" # Disc 2
 SLPS-25370:
   name: "SPAWN 運命の鎖"
   name-sort: "すぽーん うんめいのくさり"
@@ -61854,6 +62408,9 @@ SLPS-25640:
   memcardFilters: # Allows import of Xenosaga II save data.
     - "SLPS-25640"
     - "SLPS-25368"
+  discSet:
+    - "SLPS-25640" # Disc 1
+    - "SLPS-25641" # Disc 2
 SLPS-25641:
   name: "ゼノサーガ エピソードⅢ ツァラトゥストラはかく語りき [ディスク2/2]"
   name-sort: "ぜのさーが えぴそーど3 つぁらとぅすとらはかくかたりき [でぃすく2/2]"
@@ -61870,6 +62427,9 @@ SLPS-25641:
   memcardFilters:
     - "SLPS-25640"
     - "SLPS-25368"
+  discSet:
+    - "SLPS-25640" # Disc 1
+    - "SLPS-25641" # Disc 2
 SLPS-25642:
   name: "超ドラゴンボールZ"
   name-sort: "すーぱーどらごんぼーるZ"
@@ -64262,6 +64822,9 @@ SLPS-73202:
     - "SLPS-73202" # Nexus (Disc 1)
     - "SLPS-25339" # Nexus (Disc 2)
     - "SLPS-73203" # Nexus (Disc 2)
+  discSet:
+    - "SLPS-73202" # Disc 1
+    - "SLPS-73203" # Disc 2
 SLPS-73203:
   name: "アーマード・コア ネクサス [DISC 2] [PlayStation2 the Best]"
   name-sort: "あーまーどこあ ねくさす [DISC 2] [PlayStation2 the Best]"
@@ -64281,6 +64844,9 @@ SLPS-73203:
     - "SLPS-73202" # Nexus (Disc 1)
     - "SLPS-25339" # Nexus (Disc 2)
     - "SLPS-73203" # Nexus (Disc 2)
+  discSet:
+    - "SLPS-73202" # Disc 1
+    - "SLPS-73203" # Disc 2
 SLPS-73204:
   name: "絶体絶命都市 [PlayStation2 the Best]"
   name-sort: "ぜったいぜつめいとし [PlayStation2 the Best]"
@@ -64377,6 +64943,9 @@ SLPS-73214:
     - "SLPS-73215"
     - "SLPS-25041"
     - "SLPS-73418"
+  discSet:
+    - "SLPS-73214" # Disc 1
+    - "SLPS-73215" # Disc 2
 SLPS-73215:
   name: "シャドウハーツⅡ ディレクターズカット [PlayStation2 the Best] [ディスク2/2]"
   name-sort: "しゃどうはーつ2 でぃれくたーずかっと [PlayStation2 the Best] [でぃすく2/2]"
@@ -64391,6 +64960,9 @@ SLPS-73215:
     - "SLPS-73215"
     - "SLPS-25041"
     - "SLPS-73418"
+  discSet:
+    - "SLPS-73214" # Disc 1
+    - "SLPS-73215" # Disc 2
 SLPS-73216:
   name: "マグナカルタ [PlayStation2 the Best]"
   name-sort: "まぐなかるた [PlayStation2 the Best]"
@@ -64476,6 +65048,9 @@ SLPS-73224:
     - "SLPS-25368"
     - "SLPS-25353"
     - "SLPS-73224"
+  discSet:
+    - "SLPS-73224" # Disc 1
+    - "SLPS-73225" # Disc 2
 SLPS-73225:
   name: "ゼノサーガ エピソードⅡ 善悪の彼岸 [PlayStation2 the Best] [ディスク2/2]"
   name-sort: "ぜのさーが えぴそーど2 ぜんあくのひがん [PlayStation2 the Best] [でぃすく2/2]"
@@ -64493,6 +65068,9 @@ SLPS-73225:
     - "SLPS-25368"
     - "SLPS-25353"
     - "SLPS-73224"
+  discSet:
+    - "SLPS-73224" # Disc 1
+    - "SLPS-73225" # Disc 2
 SLPS-73226:
   name: "天誅 紅 [PlayStation2 the Best]"
   name-sort: "てんちゅう くれない [PlayStation2 the Best]"
@@ -67347,6 +67925,9 @@ SLUS-20484:
   name: "Devil May Cry 2 [Disc 1 of 2]"
   region: "NTSC-U"
   compat: 5
+  discSet:
+    - "SLUS-20484" # Disc 1
+    - "SLUS-20627" # Disc 2
 SLUS-20485:
   name: "Dino Stalker"
   region: "NTSC-U"
@@ -67374,6 +67955,9 @@ SLUS-20488:
     nativeScaling: 2 # Fixes post effects.
     roundSprite: 1 # Fixes door transition vertical lines and mini-map artifacts.
     textureInsideRT: 1 # Fixes missing battle effects.
+  discSet:
+    - "SLUS-20488" # Disc 1
+    - "SLUS-20891" # Disc 2
 SLUS-20489:
   name: "Whirl Tour"
   region: "NTSC-U"
@@ -68122,6 +68706,9 @@ SLUS-20627:
   compat: 5
   memcardFilters:
     - "SLUS-20484"
+  discSet:
+    - "SLUS-20484" # Disc 1
+    - "SLUS-20627" # Disc 2
 SLUS-20628:
   name: "Disney/Pixar Finding Nemo"
   region: "NTSC-U"
@@ -68520,6 +69107,9 @@ SLUS-20697:
   gsHWFixes:
     halfPixelOffset: 5 # Fixes post-processing alignment.
     nativeScaling: 2 # Fixes post-processing intensity.
+  discSet:
+    - "SLUS-20697" # Disc 1
+    - "SLUS-20854" # Disc 2
 SLUS-20698:
   name: "SD Gundam Force Showdown"
   region: "NTSC-U"
@@ -68850,6 +69440,9 @@ SLUS-20758:
         patch=1,EE,001153DC,word,0C042618
         comment=IPU freeze fix
         patch=0,EE,00109d04,word,00000000
+  discSet:
+    - "SLUS-20758" # Disc 1
+    - "SLUS-20759" # Disc 2
 SLUS-20759:
   name: "Growlanser Generations [Disc 2 of 2] - Growlanser III - The Dual Darkness"
   region: "NTSC-U"
@@ -68865,6 +69458,9 @@ SLUS-20759:
         patch=1,EE,00114CBC,word,0C042618
         comment=IPU freeze fix
         patch=0,EE,00109d04,word,00000000
+  discSet:
+    - "SLUS-20758" # Disc 1
+    - "SLUS-20759" # Disc 2
 SLUS-20760:
   name: "World Championship Pool 2004"
   region: "NTSC-U"
@@ -69102,10 +69698,16 @@ SLUS-20806:
   name: "Space Channel 5 - Special Edition [Disc 1 of 2]"
   region: "NTSC-U"
   compat: 5
+  discSet:
+    - "SLUS-20806" # Disc 1
+    - "SLUS-20807" # Disc 2
 SLUS-20807:
   name: "Space Channel 5 - Special Edition [Disc 2 of 2]"
   region: "NTSC-U"
   compat: 5
+  discSet:
+    - "SLUS-20806" # Disc 1
+    - "SLUS-20807" # Disc 2
 SLUS-20809:
   name: "Godzilla - Save the Earth"
   region: "NTSC-U"
@@ -69219,6 +69821,9 @@ SLUS-20834:
   name: "King of Fighters 2000 & 2001 [Disc 1 of 2]"
   region: "NTSC-U"
   compat: 5
+  discSet:
+    - "SLUS-20834" # Disc 1
+    - "SLUS-20839" # Disc 2
 SLUS-20836:
   name: "Digimon World 4"
   region: "NTSC-U"
@@ -69235,6 +69840,9 @@ SLUS-20839:
   name: "King of Fighters 2000 & 2001 [Disc 2 of 2]"
   region: "NTSC-U"
   compat: 5
+  discSet:
+    - "SLUS-20834" # Disc 1
+    - "SLUS-20839" # Disc 2
 SLUS-20840:
   name: "Wrath Unleashed"
   region: "NTSC-U"
@@ -69335,6 +69943,9 @@ SLUS-20854:
     nativeScaling: 2 # Fixes post-processing intensity.
   memcardFilters:
     - "SLUS-20697"
+  discSet:
+    - "SLUS-20697" # Disc 1
+    - "SLUS-20854" # Disc 2
 SLUS-20855:
   name: "Destruction Derby Arenas"
   region: "NTSC-U"
@@ -69571,6 +70182,9 @@ SLUS-20891:
     textureInsideRT: 1 # Fixes missing battle effects.
   memcardFilters:
     - "SLUS-20488"
+  discSet:
+    - "SLUS-20488" # Disc 1
+    - "SLUS-20891" # Disc 2
 SLUS-20892:
   name: "Xenosaga Episode II - Jenseits von Gut und Böse [Disc 1 of 2]"
   name-sort: "Xenosaga Episode 2 - Jenseits von Gut und Böse [Disc 1 of 2]"
@@ -69584,6 +70198,9 @@ SLUS-20892:
   memcardFilters: # Allows import of Xenosaga I data.
     - "SLUS-20469"
     - "SLUS-20892"
+  discSet:
+    - "SLUS-20892" # Disc 1
+    - "SLUS-21133" # Disc 2
 SLUS-20893:
   name: "Way of the Samurai 2"
   region: "NTSC-U"
@@ -70064,6 +70681,9 @@ SLUS-20971:
   name: "Metal Slug 4 & 5 [Disc 1 of 2]"
   region: "NTSC-U"
   compat: 5
+  discSet:
+    - "SLUS-20971" # Disc 1
+    - "SLUS-20990" # Disc 2
 SLUS-20972:
   name: "Samurai Shodown V"
   region: "NTSC-U"
@@ -70171,6 +70791,9 @@ SLUS-20986:
     - "SLUS-20644" # Silent Line
     - "SLUS-20986" # Nexus (Disc 1)
     - "SLUS-21079" # Nexus (Disc 2)
+  discSet:
+    - "SLUS-20986" # Disc 1
+    - "SLUS-21079" # Disc 2
 SLUS-20987:
   name: "Pool Paradise"
   region: "NTSC-U"
@@ -70191,6 +70814,9 @@ SLUS-20990:
   name: "Metal Slug 4 & 5 [Disc 2 of 2]"
   region: "NTSC-U"
   compat: 5
+  discSet:
+    - "SLUS-20971" # Disc 1
+    - "SLUS-20990" # Disc 2
 SLUS-20991:
   name: "NCAA Football 2005"
   region: "NTSC-U"
@@ -70225,11 +70851,17 @@ SLUS-20995:
   region: "NTSC-U"
   gsHWFixes:
     limit24BitDepth: 2 # Fixes flickering and missing textures.
+  discSet:
+    - "SLUS-20995" # Disc 1
+    - "SLUS-20996" # Disc 2
 SLUS-20996:
   name: "King of Fighters 2002 & 2003 [Disc 2 of 2]"
   region: "NTSC-U"
   gsHWFixes:
     limit24BitDepth: 2 # Fixes flickering and missing textures.
+  discSet:
+    - "SLUS-20995" # Disc 1
+    - "SLUS-20996" # Disc 2
 SLUS-20997:
   name: "Midway Arcade Treasures 2"
   region: "NTSC-U"
@@ -70547,6 +71179,9 @@ SLUS-21041:
     - "SLUS-21041"
     - "SLUS-21044"
     - "SLUS-20347"
+  discSet:
+    - "SLUS-21041" # Disc 1
+    - "SLUS-21044" # Disc 2
 SLUS-21042:
   name: "Darkwatch"
   region: "NTSC-U"
@@ -70569,6 +71204,9 @@ SLUS-21044:
     - "SLUS-21041"
     - "SLUS-21044"
     - "SLUS-20347"
+  discSet:
+    - "SLUS-21041" # Disc 1
+    - "SLUS-21044" # Disc 2
 SLUS-21045:
   name: "Conflict - Vietnam"
   region: "NTSC-U"
@@ -70777,6 +71415,9 @@ SLUS-21079:
     - "SLUS-20644" # Silent Line
     - "SLUS-20986" # Nexus (Disc 1)
     - "SLUS-21079" # Nexus (Disc 2)
+  discSet:
+    - "SLUS-20986" # Disc 1
+    - "SLUS-21079" # Disc 2
 SLUS-21080:
   name: "Samurai Warriors - Xtreme Legends"
   region: "NTSC-U"
@@ -71089,6 +71730,9 @@ SLUS-21133:
   memcardFilters: # Allows import of Xenosaga I data.
     - "SLUS-20469"
     - "SLUS-20892"
+  discSet:
+    - "SLUS-20892" # Disc 1
+    - "SLUS-21133" # Disc 2
 SLUS-21134:
   name: "Resident Evil 4"
   region: "NTSC-U"
@@ -71352,6 +71996,9 @@ SLUS-21180:
     halfPixelOffset: 5 # Mostly aligns post-processing.
     nativeScaling: 2 # Fixes post-processing smoothness and position.
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
+  discSet:
+    - "SLUS-21180" # Disc 1
+    - "SLUS-21362" # Disc 2
 SLUS-21181:
   name: "D.I.C.E. - DNA Integrated Cybernetic Enterprises"
   region: "NTSC-U"
@@ -71793,6 +72440,10 @@ SLUS-21243:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLUS-21359"
+  discSet:
+    - "SLUS-21359" # Disc 1
+    - "SLUS-21243" # Disc 2
+    - "SLUS-21360" # Disc 3
 SLUS-21244:
   name: "Fatal Frame III - The Tormented"
   region: "NTSC-U"
@@ -72466,6 +73117,9 @@ SLUS-21334:
   name: "Grandia III [Disc 1 of 2]"
   region: "NTSC-U"
   compat: 5
+  discSet:
+    - "SLUS-21334" # Disc 1
+    - "SLUS-21345" # Disc 2
 SLUS-21335:
   name: "The Hustle - Detroit Streets - Kat's Story"
   name-sort: "Hustle, The - Detroit Streets - Kat's Story"
@@ -72542,6 +73196,9 @@ SLUS-21345:
   compat: 5
   memcardFilters:
     - "SLUS-21334"
+  discSet:
+    - "SLUS-21334" # Disc 1
+    - "SLUS-21345" # Disc 2
 SLUS-21346:
   name: "Ace Combat Zero - The Belkan War"
   region: "NTSC-U"
@@ -72670,6 +73327,10 @@ SLUS-21359:
     halfPixelOffset: 5 # Aligns depth of field effect.
     nativeScaling: 4 # Fixes post lighting.
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
+  discSet:
+    - "SLUS-21359" # Disc 1
+    - "SLUS-21243" # Disc 2
+    - "SLUS-21360" # Disc 3
 SLUS-21360:
   name: "Metal Gear Solid 3 - Subsistence [Disc 3 of 3]"
   region: "NTSC-U"
@@ -72684,6 +73345,10 @@ SLUS-21360:
     getSkipCount: "GSC_MetalGearSolid3" # Fixes depth of field blur.
   memcardFilters:
     - "SLUS-21359"
+  discSet:
+    - "SLUS-21359" # Disc 1
+    - "SLUS-21243" # Disc 2
+    - "SLUS-21360" # Disc 3
 SLUS-21361:
   name: "Devil May Cry 3 - Dante's Awakening [Special Edition]"
   region: "NTSC-U"
@@ -72704,6 +73369,9 @@ SLUS-21362:
     bilinearUpscale: 2 # Attempts to sharpen blurry text in menus.
   memcardFilters:
     - "SLUS-21180"
+  discSet:
+    - "SLUS-21180" # Disc 1
+    - "SLUS-21362" # Disc 2
 SLUS-21363:
   name: "Zatch Bell! Mamodo Fury"
   region: "NTSC-U"
@@ -72902,6 +73570,9 @@ SLUS-21389:
   memcardFilters: # Allows import of Xenosaga II save data.
     - "SLUS-21389"
     - "SLUS-20892"
+  discSet:
+    - "SLUS-21389" # Disc 1
+    - "SLUS-21417" # Disc 2
 SLUS-21390:
   name: "Urban Chaos - Riot Response"
   region: "NTSC-U"
@@ -73079,6 +73750,9 @@ SLUS-21417:
   memcardFilters:
     - "SLUS-21389"
     - "SLUS-20892"
+  discSet:
+    - "SLUS-21389" # Disc 1
+    - "SLUS-21417" # Disc 2
 SLUS-21418:
   name: "Sprint Cars - Road to Knoxville"
   region: "NTSC-U"
@@ -75807,6 +76481,9 @@ SLUS-21927:
   compat: 5
   gsHWFixes:
     halfPixelOffset: 5 # Fixes recrusive drawing to the top left.
+  discSet:
+    - "SLUS-21927" # Disc 1
+    - "SLUS-21930" # Disc 2
 SLUS-21928:
   name: "Scooby-Doo! and the Spooky Swamp"
   region: "NTSC-U"
@@ -75819,6 +76496,9 @@ SLUS-21930:
   compat: 5
   gsHWFixes:
     halfPixelOffset: 5 # Fixes recrusive drawing to the top left.
+  discSet:
+    - "SLUS-21927" # Disc 1
+    - "SLUS-21930" # Disc 2
 SLUS-21931:
   name: "Disney/Pixar Toy Story 3"
   region: "NTSC-U"
