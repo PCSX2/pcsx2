@@ -21,13 +21,14 @@ SaveStateManagerWindow::SaveStateManagerWindow()
 	: QWidget(nullptr)
 {
 	m_ui.setupUi(this);
-
 	m_ui.gameList->setSizePolicy(QSizePolicy::Minimum, QSizePolicy::Minimum);
-	connect(m_ui.gameList, &QListWidget::currentRowChanged, this, &SaveStateManagerWindow::onCategoryCurrentRowChanged);
 
+	connect(m_ui.gameList, &QListWidget::currentRowChanged, this, &SaveStateManagerWindow::onCategoryCurrentRowChanged);
+	connect(m_ui.searchText, &QLineEdit::textChanged, this, &SaveStateManagerWindow::filterGameList);
+	connect(m_ui.reload, &QPushButton::clicked, m_ui.searchText, &QLineEdit::clear);
 	connect(m_ui.reload, &QPushButton::clicked, this, &SaveStateManagerWindow::reloadGameList);
-	connect(m_ui.saveStatesOpen, &QPushButton::clicked, this, &SaveStateManagerWindow::openSaveStatesFolder);
-	connect(m_ui.buttonBox, &QDialogButtonBox::rejected, this, &SaveStateManagerWindow::close);
+	connect(m_ui.openSaveStatesFolder, &QPushButton::clicked, this, &SaveStateManagerWindow::openSaveStatesFolder);
+	connect(m_ui.close, &QDialogButtonBox::rejected, this, &SaveStateManagerWindow::close);
 
 	reloadWindowContent();
 }
@@ -210,6 +211,16 @@ void SaveStateManagerWindow::reloadGameList()
 	m_ui.gameList->clearSelection();
 	m_ui.gameList->setCurrentRow(0);
 	m_ui.saveStatesContainer->setCurrentIndex(0);
+}
+
+void SaveStateManagerWindow::filterGameList(const QString &text)
+{
+	// We skip the first entry because it belongs to the intro screen and
+	// is always hidden in the list. See code in reloadGameList function.
+	for (int i = 1; i < m_ui.gameList->count(); i++) {
+		auto *item = m_ui.gameList->item(i);
+		item->setHidden(!item->text().contains(text, Qt::CaseInsensitive));
+	}
 }
 
 void SaveStateManagerWindow::openSaveStatesFolder()

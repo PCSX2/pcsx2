@@ -38,6 +38,7 @@ private:
 
 	void reloadWindowContent();
 	void reloadGameList();
+	void filterGameList(const QString &text);
 	void openSaveStatesFolder();
 
 };
