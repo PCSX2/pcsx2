@@ -32,6 +32,7 @@
 #include "pcsx2/MTGS.h"
 #include "pcsx2/PerformanceMetrics.h"
 #include "pcsx2/SPU2/spu2.h"
+#include "pcsx2/SupportURLs.h"
 #include "pcsx2/VMManager.h"
 
 #include "common/Assertions.h"
@@ -79,6 +80,7 @@ namespace QtHost
 	static void RegisterTypes();
 	static void InitializeClipboard();
 	static bool RunSetupWizard();
+	static void DisplayStartupError(VMBootResult result, const QString& message);
 	std::optional<bool> DownloadFile(QWidget* parent, const QString& title, std::string url, std::vector<u8>* data);
 } // namespace QtHost
 
@@ -231,7 +233,9 @@ void EmuThread::startVM(std::shared_ptr<VMBootParameters> boot_params)
 	auto done_callback = [](VMBootResult result, const Error& error) {
 		if (result != VMBootResult::StartupSuccess)
 		{
-			Host::ReportErrorAsync(TRANSLATE_STR("QtHost", "Startup Error"), error.GetDescription());
+			QtHost::RunOnUIThread([result, error]() {
+				QtHost::DisplayStartupError(result, QString::fromStdString(error.GetDescription()));
+			});
 			return;
 		}
 
@@ -2371,7 +2375,7 @@ bool QtHost::ParseCommandLineOptions(const QStringList& args, std::shared_ptr<VM
 		autoboot.reset();
 	}
 
-	if(autoboot && autoboot->start_turbo.value_or(false) && autoboot->start_unlimited.value_or(false))
+	if (autoboot && autoboot->start_turbo.value_or(false) && autoboot->start_unlimited.value_or(false))
 	{
 		Console.Warning("Both turbo and unlimited frame limit modes requested. Using unlimited.");
 		autoboot->start_turbo.reset();
@@ -2457,6 +2461,35 @@ bool QtHost::RunSetupWizard()
 	Host::SetBaseBoolSettingValue("UI", "SetupWizardIncomplete", false);
 	Host::CommitBaseSettingChanges();
 	return true;
+}
+
+void QtHost::DisplayStartupError(VMBootResult result, const QString& message)
+{
+	QMessageBox* message_box = new QMessageBox(g_main_window);
+	message_box->setWindowTitle(QCoreApplication::translate("QtHost", "Startup Error"));
+	message_box->setText(message);
+	message_box->setIcon(QMessageBox::Critical);
+	message_box->setAttribute(Qt::WA_DeleteOnClose);
+
+	if (result == VMBootResult::MissingBIOS)
+	{
+		QPushButton* setup_guide_button = message_box->addButton(
+			QCoreApplication::translate("QtHost", "Open Setup Guide"), QMessageBox::AcceptRole);
+		message_box->addButton(QMessageBox::Close);
+		message_box->setDefaultButton(setup_guide_button);
+
+		QObject::connect(message_box, &QMessageBox::finished, [message_box, setup_guide_button](int result) {
+			if (message_box->clickedButton() == setup_guide_button)
+				QtUtils::OpenURL(g_main_window, PCSX2_DOCUMENTATION_BIOS_URL);
+		});
+	}
+	else
+	{
+		message_box->addButton(QMessageBox::Ok);
+		message_box->setDefaultButton(QMessageBox::Ok);
+	}
+
+	message_box->open();
 }
 
 class PCSX2MainApplication : public QApplication
