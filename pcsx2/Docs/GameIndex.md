@@ -1,6 +1,6 @@
 <!-- PDF METADATA STARTS ---
 title: "PCSX2 - GameDB Documentation"
-date: "2024"
+date: "2026"
 footer-left: "[Document Source](https://github.com/PCSX2/pcsx2/blob/{LATEST-GIT-TAG}/pcsx2/Docs/GameIndex.md)"
 urlcolor: "cyan"
 ... PDF METADATA ENDS -->
@@ -55,6 +55,11 @@ SERIAL-12345: # !required! Serial number for the game, this is how games are loo
   memcardFilters:
     - "SERIAL-123"
     - "SERIAL-456"
+  # List all serials in disc order.
+  # Each disc in the set must define the same list.
+  discSet:
+    - "SERIAL-12345"
+    - "SERIAL-12346"
   # You can define multiple patches, but they are identified by the CRC.
   patches:
     default: # Default CRC!
@@ -286,6 +291,27 @@ By default, the FolderMemoryCard filters save games based on the game's serial, 
 This works fine for the vast majority of games, but fails in some cases, which this override is for. ** 'Examples include multi-disc games, where later games often reuse the serial of the previous disc(s) - and games that allow transfer of savedata between different games, such as importing data from a prequel. This can unlock certain content ranging from cosmetic features (gear/ visual costume) to mechanics (early unlock of weapons). These are not needed with file memcards as they don't hide the serials or outside date from the game itself nor its save memcard. **
 
 > Values should be specified as a list of strings, example shown above.
+
+## Multi-Disc Sets
+
+For games that require multiple discs, `discSet` can be used to list the related discs in the **Change Disc** menu and to swap between them with the **Switch to Next Disc** hotkey.
+
+```yaml
+SLUS-20488:
+  discSet:
+    - "SLUS-20488" # Disc 1
+    - "SLUS-20891" # Disc 2
+SLUS-20891:
+  discSet:
+    - "SLUS-20488" # Disc 1
+    - "SLUS-20891" # Disc 2
+```
+
+Serials must be listed in disc order, and each disc must have the same `discSet`. A serial can only belong to one set. Do not mix serials from different regions or versions.
+
+Add every disc that ships as part of the same release (Disc 1, Disc 2, ...).
+
+> Serials are case-insensitive, however uppercase is preferred stylistically!
 
 ## Patches
 
