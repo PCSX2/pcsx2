@@ -42120,7 +42120,7 @@ SLPM-65041:
 SLPM-65042:
   name: "ザ・フィアー [ディスク3/4]"
   name-sort: "ざ ふぃあー [でぃすく3/4]"
-  name-en: "Fear, The [Disc 3of 4]"
+  name-en: "Fear, The [Disc 3 of 4]"
   region: "NTSC-J"
   compat: 5
   memcardFilters:
@@ -48600,8 +48600,8 @@ SLPM-66118:
     - "SLPM-66118" # Disc 2
     - "SLPM-66119" # Disc 3
 SLPM-66119:
-  name: "METAL GEAR SOLID 3 SUBSISTENCE [ヘッドセット同梱版] [ディスク2/3]"
-  name-sort: "めたるぎあ そりっど3 さぶしすたんす [へっどせっとどうこんばん] [でぃすく2/3]"
+  name: "METAL GEAR SOLID 3 SUBSISTENCE [ヘッドセット同梱版] [ディスク3/3]"
+  name-sort: "めたるぎあ そりっど3 さぶしすたんす [へっどせっとどうこんばん] [でぃすく3/3]"
   name-en: "Metal Gear Solid 3 - Subsistence [with Headset] [Disc 3 of 3]"
   region: "NTSC-J"
   gameFixes:
