@@ -1467,8 +1467,8 @@ VMBootResult VMManager::Initialize(const VMBootParameters& boot_params, Error* e
 					"For step-by-step help with this process, please consult the setup guide at {}.\n\n"
 					"PCSX2 will be able to run once you've placed your BIOS image inside the folder named \"bios\" within the data directory "
 					"(Tools Menu -> Open Data Directory)."),
-				PCSX2_DOCUMENTATION_BIOS_URL_SHORTENED);
-			return VMBootResult::StartupFailure;
+				PCSX2_DOCUMENTATION_BIOS_URL);
+			return VMBootResult::MissingBIOS;
 		}
 
 		// Must happen after BIOS load, depends on BIOS version.

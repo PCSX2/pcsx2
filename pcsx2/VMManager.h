@@ -49,6 +49,8 @@ enum class VMBootResult
 	StartupSuccess,
 	/// The boot failed and an error should be displayed in the UI.
 	StartupFailure,
+	/// The boot failed because no BIOS is available.
+	MissingBIOS,
 	/// The boot failed because the user needs to be prompted to disable
 	/// hardcore mode. If the user agrees, VMManager::Initialize should be
 	/// called again with disable_achievements_hardcore_mode set to true.
