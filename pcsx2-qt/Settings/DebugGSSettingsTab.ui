@@ -7,7 +7,7 @@
     <x>0</x>
     <y>0</y>
     <width>700</width>
-    <height>500</height>
+    <height>748</height>
    </rect>
   </property>
   <property name="windowTitle">
@@ -71,20 +71,20 @@
           </property>
          </widget>
         </item>
-		<item row="4" column="0">
-		  <widget class="QCheckBox" name="saveDrawStats">
-		   <property name="text">
-		    <string>Save Draw Stats</string>
-		   </property>
-		  </widget>
-		</item>
-		<item row="4" column="1">
-		  <widget class="QCheckBox" name="saveFrameStats">
-		    <property name="text">
-		      <string>Save Frame Stats</string>
-		    </property>
-		  </widget>
-		</item>
+        <item row="4" column="0">
+         <widget class="QCheckBox" name="saveDrawStats">
+          <property name="text">
+           <string>Save Draw Stats</string>
+          </property>
+         </widget>
+        </item>
+        <item row="4" column="1">
+         <widget class="QCheckBox" name="saveFrameStats">
+          <property name="text">
+           <string>Save Frame Stats</string>
+          </property>
+         </widget>
+        </item>
         <item row="5" column="0">
          <widget class="QCheckBox" name="saveTransferImages">
           <property name="text">
@@ -92,13 +92,13 @@
           </property>
          </widget>
         </item>
-		<item row="5" column="1">
-		  <widget class="QCheckBox" name="saveHWConfig">
-	        <property name="text">
-			  <string>Save HW Config</string>
-			</property>
-		  </widget>
-		</item>
+        <item row="5" column="1">
+         <widget class="QCheckBox" name="saveHWConfig">
+          <property name="text">
+           <string>Save HW Config</string>
+          </property>
+         </widget>
+        </item>
        </layout>
       </item>
       <item row="1" column="0">
@@ -297,7 +297,7 @@
     </widget>
    </item>
    <item>
-	<widget class="QGroupBox" name="groupBoxDumpReplay">
+    <widget class="QGroupBox" name="groupBoxDumpReplay">
      <property name="title">
       <string>Dump Replay Options</string>
      </property>
@@ -419,7 +419,7 @@
     </widget>
    </item>
    <item>
-	<widget class="QGroupBox" name="groupBoxPerfMetrics">
+    <widget class="QGroupBox" name="groupBoxPerfMetrics">
      <property name="title">
       <string>Performance Metrics Options</string>
      </property>
@@ -487,7 +487,10 @@
   <tabstop>saveTexture</tabstop>
   <tabstop>saveAlpha</tabstop>
   <tabstop>saveInfo</tabstop>
+  <tabstop>saveDrawStats</tabstop>
+  <tabstop>saveFrameStats</tabstop>
   <tabstop>saveTransferImages</tabstop>
+  <tabstop>saveHWConfig</tabstop>
   <tabstop>saveDrawStart</tabstop>
   <tabstop>resetSaveDrawStart</tabstop>
   <tabstop>saveDrawCount</tabstop>
@@ -502,6 +505,15 @@
   <tabstop>swDumpDirectory</tabstop>
   <tabstop>swDumpBrowse</tabstop>
   <tabstop>swDumpOpen</tabstop>
+  <tabstop>replayUseFrameRange</tabstop>
+  <tabstop>replayFrameStart</tabstop>
+  <tabstop>resetReplayFrameStart</tabstop>
+  <tabstop>replayFrameEnd</tabstop>
+  <tabstop>resetReplayFrameEnd</tabstop>
+  <tabstop>replayLoopCount</tabstop>
+  <tabstop>resetReplayLoopCount</tabstop>
+  <tabstop>savedMetricsCaptureSeconds</tabstop>
+  <tabstop>resetSavedMetricsCaptureSeconds</tabstop>
  </tabstops>
  <resources/>
  <connections/>

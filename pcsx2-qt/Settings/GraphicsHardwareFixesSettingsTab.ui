@@ -290,7 +290,7 @@
     </widget>
    </item>
    <item row="7" column="0" colspan="2">
-   <layout class="QGridLayout" name="hwFixesLayout">
+    <layout class="QGridLayout" name="hwFixesLayout">
      <item row="5" column="0">
       <widget class="QCheckBox" name="rewriteLargeSTCoords">
        <property name="text">
@@ -412,6 +412,7 @@
   <tabstop>gpuTargetCLUTMode</tabstop>
   <tabstop>hwAutoFlush</tabstop>
   <tabstop>textureInsideRt</tabstop>
+  <tabstop>limit24BitDepth</tabstop>
   <tabstop>skipDrawStart</tabstop>
   <tabstop>resetSkipDrawStart</tabstop>
   <tabstop>skipDrawEnd</tabstop>
@@ -425,7 +426,9 @@
   <tabstop>disableRenderFixes</tabstop>
   <tabstop>readTCOnClose</tabstop>
   <tabstop>estimateTextureRegion</tabstop>
+  <tabstop>drawBuffering</tabstop>
   <tabstop>rewriteLargeSTCoords</tabstop>
+  <tabstop>targetPageRearranging</tabstop>
  </tabstops>
  <resources/>
  <connections/>

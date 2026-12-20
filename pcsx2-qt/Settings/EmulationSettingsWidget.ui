@@ -349,8 +349,10 @@
   <tabstop>vsync</tabstop>
   <tabstop>useVSyncForTiming</tabstop>
   <tabstop>skipPresentingDuplicateFrames</tabstop>
+  <tabstop>advancedFrameDisplay</tabstop>
   <tabstop>manuallySetRealTimeClock</tabstop>
   <tabstop>rtcDateTime</tabstop>
+  <tabstop>rtcUseSystemLocaleFormat</tabstop>
  </tabstops>
  <resources>
   <include location="../resources/resources.qrc"/>

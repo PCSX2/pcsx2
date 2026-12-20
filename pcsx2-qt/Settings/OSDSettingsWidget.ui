@@ -564,12 +564,13 @@
   <tabstop>resetMargin</tabstop>
   <tabstop>messagesPos</tabstop>
   <tabstop>performancePos</tabstop>
-  <tabstop>boldText</tabstop>
   <tabstop>osdFontPath</tabstop>
   <tabstop>browseOsdFontPath</tabstop>
   <tabstop>resetOsdFontPath</tabstop>
+  <tabstop>boldText</tabstop>
   <tabstop>selectAllButton</tabstop>
   <tabstop>deselectAllButton</tabstop>
+  <tabstop>showFrameTimes</tabstop>
   <tabstop>showSpeedPercentages</tabstop>
   <tabstop>showFPS</tabstop>
   <tabstop>showVPS</tabstop>
@@ -577,9 +578,19 @@
   <tabstop>showGSStats</tabstop>
   <tabstop>showUsageCPU</tabstop>
   <tabstop>showUsageGPU</tabstop>
-  <tabstop>showStatsGPU</tabstop>
   <tabstop>showStatusIndicators</tabstop>
-  <tabstop>showFrameTimes</tabstop>
+  <tabstop>showDebugGPU</tabstop>
+  <tabstop>showStatsGPU</tabstop>
+  <tabstop>showGPUShadersStats</tabstop>
+  <tabstop>showHardwareInfo</tabstop>
+  <tabstop>showVersion</tabstop>
+  <tabstop>showSettings</tabstop>
+  <tabstop>showPatches</tabstop>
+  <tabstop>showInputs</tabstop>
+  <tabstop>showVideoCapture</tabstop>
+  <tabstop>showInputRec</tabstop>
+  <tabstop>showTextureReplacements</tabstop>
+  <tabstop>warnAboutUnsafeSettings</tabstop>
  </tabstops>
  <resources/>
  <connections/>

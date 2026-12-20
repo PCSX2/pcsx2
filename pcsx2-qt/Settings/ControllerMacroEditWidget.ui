@@ -7,10 +7,10 @@
     <x>0</x>
     <y>0</y>
     <width>691</width>
-    <height>433</height>
+    <height>495</height>
    </rect>
   </property>
-  <layout class="QVBoxLayout" name="verticalLayout" stretch="1,0,0">
+  <layout class="QVBoxLayout" name="verticalLayout" stretch="1,0,0,0">
    <property name="leftMargin">
     <number>0</number>
    </property>
@@ -41,7 +41,7 @@
          <bool>true</bool>
         </property>
         <property name="textInteractionFlags">
-         <set>Qt::TextBrowserInteraction</set>
+         <set>Qt::TextInteractionFlag::TextBrowserInteraction</set>
         </property>
         <property name="buddy">
          <cstring>bindList</cstring>
@@ -66,7 +66,7 @@
          <bool>true</bool>
         </property>
         <property name="textInteractionFlags">
-         <set>Qt::TextBrowserInteraction</set>
+         <set>Qt::TextInteractionFlag::TextBrowserInteraction</set>
         </property>
         <property name="buddy">
          <cstring>pressure</cstring>
@@ -87,10 +87,10 @@
            <number>100</number>
           </property>
           <property name="orientation">
-           <enum>Qt::Horizontal</enum>
+           <enum>Qt::Orientation::Horizontal</enum>
           </property>
           <property name="tickPosition">
-           <enum>QSlider::TicksBelow</enum>
+           <enum>QSlider::TickPosition::TicksBelow</enum>
           </property>
           <property name="tickInterval">
            <number>10</number>
@@ -133,18 +133,18 @@
            <string>Select the trigger to activate this macro. This can be a single button, or combination of buttons (chord). Shift-click for multiple triggers.</string>
           </property>
           <property name="alignment">
-           <set>Qt::AlignLeading|Qt::AlignLeft|Qt::AlignTop</set>
+           <set>Qt::AlignmentFlag::AlignLeading|Qt::AlignmentFlag::AlignLeft|Qt::AlignmentFlag::AlignTop</set>
           </property>
           <property name="wordWrap">
            <bool>true</bool>
           </property>
           <property name="textInteractionFlags">
-           <set>Qt::TextBrowserInteraction</set>
+           <set>Qt::TextInteractionFlag::TextBrowserInteraction</set>
           </property>
          </widget>
         </item>
         <item>
-		 <widget class="QCheckBox" name="triggerToggle">
+         <widget class="QCheckBox" name="triggerToggle">
           <property name="text">
            <string>Press To Toggle</string>
           </property>
@@ -183,10 +183,10 @@
            <number>100</number>
           </property>
           <property name="orientation">
-           <enum>Qt::Horizontal</enum>
+           <enum>Qt::Orientation::Horizontal</enum>
           </property>
           <property name="tickPosition">
-           <enum>QSlider::TicksBelow</enum>
+           <enum>QSlider::TickPosition::TicksBelow</enum>
           </property>
           <property name="tickInterval">
            <number>10</number>
@@ -229,7 +229,7 @@
            <string>Macro will toggle every N frames.</string>
           </property>
           <property name="textInteractionFlags">
-           <set>Qt::TextBrowserInteraction</set>
+           <set>Qt::TextInteractionFlag::TextBrowserInteraction</set>
           </property>
          </widget>
         </item>
@@ -249,7 +249,7 @@
            </size>
           </property>
           <property name="arrowType">
-           <enum>Qt::UpArrow</enum>
+           <enum>Qt::ArrowType::UpArrow</enum>
           </property>
          </widget>
         </item>
@@ -262,7 +262,7 @@
            </size>
           </property>
           <property name="arrowType">
-           <enum>Qt::DownArrow</enum>
+           <enum>Qt::ArrowType::DownArrow</enum>
           </property>
          </widget>
         </item>
@@ -280,6 +280,18 @@
    <header>Settings/InputBindingWidget.h</header>
   </customwidget>
  </customwidgets>
+ <tabstops>
+  <tabstop>bindList</tabstop>
+  <tabstop>pressure</tabstop>
+  <tabstop>resetPressure</tabstop>
+  <tabstop>triggerToggle</tabstop>
+  <tabstop>trigger</tabstop>
+  <tabstop>deadzone</tabstop>
+  <tabstop>resetDeadzone</tabstop>
+  <tabstop>setFrequency</tabstop>
+  <tabstop>increaseFrequency</tabstop>
+  <tabstop>decreateFrequency</tabstop>
+ </tabstops>
  <resources/>
  <connections/>
 </ui>
