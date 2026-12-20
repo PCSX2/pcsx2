@@ -89,6 +89,11 @@ size_t HTTPDownloaderCurl::WriteCallback(char* ptr, size_t size, size_t nmemb, v
 	return nmemb;
 }
 
+void HTTPDownloaderCurl::WaitForEvent(int timeout_milliseconds)
+{
+	curl_multi_poll(m_multi_handle, NULL, 0, timeout_milliseconds, NULL);
+}
+
 HTTPDownloader::Request* HTTPDownloaderCurl::InternalCreateRequest()
 {
 	Request* req = new Request();

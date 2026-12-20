@@ -18,6 +18,8 @@ public:
 
 	bool Initialize(std::string user_agent);
 
+	void WaitForEvent(int timeout_milliseconds) override;
+
 protected:
 	Request* InternalCreateRequest() override;
 	void InternalPollRequests() override;

@@ -16,6 +16,8 @@ public:
 
 	bool Initialize(std::string user_agent);
 
+	void WaitForEvent(int timeout_milliseconds) override;
+
 protected:
 	Request* InternalCreateRequest() override;
 	void InternalPollRequests() override;
@@ -37,4 +39,5 @@ private:
 	static bool CheckCancelled(Request* request);
 
 	HINTERNET m_hSession = NULL;
+	HANDLE m_event_signal = NULL;
 };

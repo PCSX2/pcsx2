@@ -65,6 +65,12 @@ public:
 	HTTPDownloader();
 	virtual ~HTTPDownloader();
 
+	HTTPDownloader(const HTTPDownloader&) = delete;
+	HTTPDownloader& operator=(const HTTPDownloader&) = delete;
+
+	HTTPDownloader(HTTPDownloader&&) = delete;
+	HTTPDownloader& operator=(HTTPDownloader&&) = delete;
+
 	static std::unique_ptr<HTTPDownloader> Create(std::string user_agent = DEFAULT_USER_AGENT);
 	static std::string GetExtensionForContentType(const std::string& content_type);
 
@@ -74,10 +80,13 @@ public:
 	void CreateRequest(std::string url, Request::Callback callback, ProgressCallback* progress = nullptr);
 	void CreatePostRequest(std::string url, std::string post_data, Request::Callback callback, ProgressCallback* progress = nullptr);
 	void PollRequests();
-	void WaitForAllRequests();
+	void WaitForAllRequests(int interval_milliseconds = DEFAULT_POLL_INTERVAL);
 	bool HasAnyRequests();
 
+	virtual void WaitForEvent(int timeout_milliseconds = DEFAULT_POLL_INTERVAL) = 0;
+
 	static const char DEFAULT_USER_AGENT[];
+	static constexpr u32 DEFAULT_POLL_INTERVAL = 10;
 
 protected:
 	virtual Request* InternalCreateRequest() = 0;

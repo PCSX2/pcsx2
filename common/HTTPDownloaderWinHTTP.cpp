@@ -24,6 +24,9 @@ HTTPDownloaderWinHttp::~HTTPDownloaderWinHttp()
 		WinHttpSetStatusCallback(m_hSession, nullptr, WINHTTP_CALLBACK_FLAG_ALL_NOTIFICATIONS, NULL);
 		WinHttpCloseHandle(m_hSession);
 	}
+
+	if (m_event_signal)
+		CloseHandle(m_event_signal);
 }
 
 std::unique_ptr<HTTPDownloader> HTTPDownloader::Create(std::string user_agent)
@@ -47,8 +50,15 @@ bool HTTPDownloaderWinHttp::Initialize(std::string user_agent)
 		return false;
 	}
 
+	m_event_signal = CreateEvent(NULL, FALSE, TRUE, NULL);
+	if (m_event_signal == NULL)
+	{
+		Console.Error("CreateEvent() failed: %u", GetLastError());
+		return false;
+	}
+
 	const DWORD notification_flags = WINHTTP_CALLBACK_FLAG_ALL_COMPLETIONS | WINHTTP_CALLBACK_FLAG_REQUEST_ERROR |
-									 WINHTTP_CALLBACK_FLAG_HANDLES | WINHTTP_CALLBACK_FLAG_SECURE_FAILURE;
+	                                 WINHTTP_CALLBACK_FLAG_HANDLES | WINHTTP_CALLBACK_FLAG_SECURE_FAILURE;
 	if (WinHttpSetStatusCallback(m_hSession, HTTPStatusCallback, notification_flags, NULL) ==
 		WINHTTP_INVALID_STATUS_CALLBACK)
 	{
@@ -68,10 +78,15 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 	LPVOID lpvStatusInformation, DWORD dwStatusInformationLength)
 {
 	Request* req = reinterpret_cast<Request*>(dwContext);
+
+	HTTPDownloaderWinHttp* parent = nullptr;
+	if (req)
+		parent = static_cast<HTTPDownloaderWinHttp*>(req->parent);
+
 	switch (dwInternetStatus)
 	{
 		case WINHTTP_CALLBACK_STATUS_HANDLE_CREATED:
-			return;
+			break;
 
 		case WINHTTP_CALLBACK_STATUS_HANDLE_CLOSING:
 		{
@@ -80,7 +95,6 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 
 			pxAssert(hRequest == req->hRequest);
 
-			HTTPDownloaderWinHttp* parent = static_cast<HTTPDownloaderWinHttp*>(req->parent);
 			std::unique_lock<std::mutex> lock(parent->m_pending_http_request_lock);
 			pxAssertRel(std::none_of(parent->m_pending_http_requests.begin(), parent->m_pending_http_requests.end(),
 							[req](HTTPDownloader::Request* it) { return it == req; }),
@@ -90,7 +104,7 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 			pxAssert(req->hConnection != NULL);
 			WinHttpCloseHandle(req->hConnection);
 			delete req;
-			return;
+			break;
 		}
 
 		case WINHTTP_CALLBACK_STATUS_REQUEST_ERROR:
@@ -99,7 +113,7 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 			Console.Error("WinHttp async function %p returned error %u", res->dwResult, res->dwError);
 			req->status_code = HTTP_STATUS_ERROR;
 			req->state.store(Request::State::Complete);
-			return;
+			break;
 		}
 		case WINHTTP_CALLBACK_STATUS_SENDREQUEST_COMPLETE:
 		{
@@ -111,7 +125,7 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 				req->state.store(Request::State::Complete);
 			}
 
-			return;
+			break;
 		}
 		case WINHTTP_CALLBACK_STATUS_HEADERS_AVAILABLE:
 		{
@@ -124,7 +138,7 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 				Console.Error("WinHttpQueryHeaders() for status code failed: %u", GetLastError());
 				req->status_code = HTTP_STATUS_ERROR;
 				req->state.store(Request::State::Complete);
-				return;
+				break;
 			}
 
 			buffer_size = sizeof(req->content_length);
@@ -165,7 +179,7 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 				req->state.store(Request::State::Complete);
 			}
 
-			return;
+			break;
 		}
 		case WINHTTP_CALLBACK_STATUS_DATA_AVAILABLE:
 		{
@@ -176,7 +190,7 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 				// end of request
 				DbgCon.WriteLn("End of request '%s', %zu bytes received", req->url.c_str(), req->data.size());
 				req->state.store(Request::State::Complete);
-				return;
+				break;
 			}
 
 			// start the transfer
@@ -191,7 +205,7 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 				req->state.store(Request::State::Complete);
 			}
 
-			return;
+			break;
 		}
 		case WINHTTP_CALLBACK_STATUS_READ_COMPLETE:
 		{
@@ -209,12 +223,20 @@ void CALLBACK HTTPDownloaderWinHttp::HTTPStatusCallback(HINTERNET hRequest, DWOR
 				req->state.store(Request::State::Complete);
 			}
 
-			return;
+			break;
 		}
 		default:
 			// unhandled, ignore
 			return;
 	}
+
+	if (parent)
+		SetEvent(parent->m_event_signal);
+}
+
+void HTTPDownloaderWinHttp::WaitForEvent(int timeout_milliseconds)
+{
+	WaitForSingleObject(m_event_signal, static_cast<DWORD>(timeout_milliseconds));
 }
 
 HTTPDownloader::Request* HTTPDownloaderWinHttp::InternalCreateRequest()
