@@ -27,9 +27,6 @@
        <property name="text">
         <string/>
        </property>
-       <property name="pixmap">
-        <pixmap>:/icons/black/48/login-box-line.png</pixmap>
-       </property>
       </widget>
      </item>
      <item>
