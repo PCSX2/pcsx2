@@ -38,6 +38,55 @@
 #include "ui_USBBindingWidget_ShinkansenCon.h"
 #include "ui_USBBindingWidget_TranceVibrator.h"
 
+static constexpr std::pair<const char*, const char*> s_controller_icons[] = {
+	// clang-format off
+	{"None", "controller-strike-fill"}, // Not Connected
+	{"DualShock1", "controller-fill"},  // PS1 Analog Controller
+	{"DualShock2", "controller-fill"},  // DualShock 2
+	{"Guitar", "guitar-line"},          // Guitar
+	{"Jogcon", "jogcon-line"},          // Jogcon
+	{"NeGcon", "negcon-line"},          // NeGcon
+	{"Popn", "Popn-fill"}               // Pop'n Music
+	// clang-format on
+};
+
+static constexpr std::pair<const char*, const char*> s_usb_device_icons[] = {
+	// clang-format off
+	{"Pad", "wheel-fill"},                      // Wheel Device
+	{"Msd", "msd-line"},                        // Mass Storage Device
+	{"singstar", "singstar-line"},              // Singstar
+	{"logitech_usbmic", "mic-line"},            // Logitech USB Mic
+	{"headset", "headset-fill"},                // Logitech Headset Mic
+	{"hidkbd", "keyboard-fill"},                // HID Keyboard
+	{"hidmouse", "mouse-fill"},                 // HID Mouse
+	{"RBDrumKit", "drum-line"},                 // Rock Band Drum Kit
+	{"BuzzDevice", "buzz-controller-line"},     // Buzz Controller
+	{"TranceVibrator", "trance-vibrator-line"}, // Trance Vibrator
+	{"webcam", "eyetoy-line"},                  // EyeToy
+	{"beatmania", "keyboard-fill"},             // BeatMania Da Da Da!! (Konami Keyboard)
+	{"seamic", "seamic-line"},                  // SEGA Seamic
+	{"printer", "printer-fill"},                // Printer
+	{"Keyboardmania", "keyboardmania-line"},    // KeyboardMania
+	{"guncon2", "guncon2-line"},                // GunCon 2
+	{"DJTurntable", "dj-hero-line"},            // DJ Hero TurnTable
+	{"Gametrak", "gametrak-line"},              // Gametrak Device
+	{"RealPlay", "realplay-sphere-fill"},       // RealPlay Device
+	{"TrainController", "train-fill"}           // Train Controller
+	// clang-format on
+};
+
+static QIcon getDeviceIcon(std::string_view type, std::span<const std::pair<const char*, const char*>> icons,
+	const char* fallback)
+{
+	for (const auto& [name, icon] : icons)
+	{
+		if (type == name)
+			return QIcon::fromTheme(icon);
+	}
+
+	return QIcon::fromTheme(fallback);
+}
+
 ControllerBindingWidget::ControllerBindingWidget(QWidget* parent, ControllerSettingsWindow* dialog, u32 port)
 	: QWidget(parent)
 	, m_dialog(dialog)
@@ -76,13 +125,18 @@ ControllerBindingWidget::~ControllerBindingWidget() = default;
 
 QIcon ControllerBindingWidget::getIcon() const
 {
-	return m_bindings_widget->getIcon();
+	return m_ui.controllerType->itemIcon(m_ui.controllerType->currentIndex());
+}
+
+QIcon ControllerBindingWidget::getIconForType(std::string_view type_name)
+{
+	return getDeviceIcon(type_name, s_controller_icons, "controller-fill");
 }
 
 void ControllerBindingWidget::populateControllerTypes()
 {
 	for (const auto& [name, display_name] : Pad::GetControllerTypeNames())
-		m_ui.controllerType->addItem(QString::fromUtf8(display_name), QString::fromUtf8(name));
+		m_ui.controllerType->addItem(getIconForType(name), QString::fromUtf8(display_name), QString::fromUtf8(name));
 }
 
 void ControllerBindingWidget::onTypeChanged()
@@ -870,11 +924,6 @@ ControllerBindingWidget_Base::~ControllerBindingWidget_Base()
 {
 }
 
-QIcon ControllerBindingWidget_Base::getIcon() const
-{
-	return QIcon::fromTheme("controller-strike-fill");
-}
-
 void ControllerBindingWidget_Base::initBindingWidgets()
 {
 	const Pad::ControllerInfo* cinfo = Pad::GetControllerInfo(getControllerType());
@@ -940,11 +989,6 @@ ControllerBindingWidget_DualShock1::~ControllerBindingWidget_DualShock1()
 {
 }
 
-QIcon ControllerBindingWidget_DualShock1::getIcon() const
-{
-	return QIcon::fromTheme("controller-fill");
-}
-
 ControllerBindingWidget_Base* ControllerBindingWidget_DualShock1::createInstance(ControllerBindingWidget* parent)
 {
 	return new ControllerBindingWidget_DualShock1(parent);
@@ -960,11 +1004,6 @@ ControllerBindingWidget_DualShock2::ControllerBindingWidget_DualShock2(Controlle
 
 ControllerBindingWidget_DualShock2::~ControllerBindingWidget_DualShock2()
 {
-}
-
-QIcon ControllerBindingWidget_DualShock2::getIcon() const
-{
-	return QIcon::fromTheme("controller-fill");
 }
 
 ControllerBindingWidget_Base* ControllerBindingWidget_DualShock2::createInstance(ControllerBindingWidget* parent)
@@ -983,11 +1022,6 @@ ControllerBindingWidget_Guitar::~ControllerBindingWidget_Guitar()
 {
 }
 
-QIcon ControllerBindingWidget_Guitar::getIcon() const
-{
-	return QIcon::fromTheme("guitar-line");
-}
-
 ControllerBindingWidget_Base* ControllerBindingWidget_Guitar::createInstance(ControllerBindingWidget* parent)
 {
 	return new ControllerBindingWidget_Guitar(parent);
@@ -1002,11 +1036,6 @@ ControllerBindingWidget_Jogcon::ControllerBindingWidget_Jogcon(ControllerBinding
 
 ControllerBindingWidget_Jogcon::~ControllerBindingWidget_Jogcon()
 {
-}
-
-QIcon ControllerBindingWidget_Jogcon::getIcon() const
-{
-	return QIcon::fromTheme("jogcon-line");
 }
 
 ControllerBindingWidget_Base* ControllerBindingWidget_Jogcon::createInstance(ControllerBindingWidget* parent)
@@ -1025,11 +1054,6 @@ ControllerBindingWidget_Negcon::~ControllerBindingWidget_Negcon()
 {
 }
 
-QIcon ControllerBindingWidget_Negcon::getIcon() const
-{
-	return QIcon::fromTheme("negcon-line");
-}
-
 ControllerBindingWidget_Base* ControllerBindingWidget_Negcon::createInstance(ControllerBindingWidget* parent)
 {
 	return new ControllerBindingWidget_Negcon(parent);
@@ -1044,11 +1068,6 @@ ControllerBindingWidget_Popn::ControllerBindingWidget_Popn(ControllerBindingWidg
 
 ControllerBindingWidget_Popn::~ControllerBindingWidget_Popn()
 {
-}
-
-QIcon ControllerBindingWidget_Popn::getIcon() const
-{
-	return QIcon::fromTheme("Popn-fill");
 }
 
 ControllerBindingWidget_Base* ControllerBindingWidget_Popn::createInstance(ControllerBindingWidget* parent)
@@ -1085,42 +1104,16 @@ USBDeviceWidget::~USBDeviceWidget() = default;
 
 QIcon USBDeviceWidget::getIcon() const
 {
-	static constexpr const char* icons[][2] = {
-		{"Pad", "wheel-fill"}, // Wheel Device
-		{"Msd", "msd-line"}, // Mass Storage Device
-		{"singstar", "singstar-line"}, // Singstar
-		{"logitech_usbmic", "mic-line"}, // Logitech USB Mic
-		{"headset", "headset-fill"}, // Logitech Headset Mic
-		{"hidkbd", "keyboard-fill"}, // HID Keyboard
-		{"hidmouse", "mouse-fill"}, // HID Mouse
-		{"RBDrumKit", "drum-line"}, // Rock Band Drum Kit
-		{"BuzzDevice", "buzz-controller-line"}, // Buzz Controller
-		{"TranceVibrator", "trance-vibrator-line"}, // Trance Vibrator
-		{"webcam", "eyetoy-line"}, // EyeToy
-		{"beatmania", "keyboard-fill"}, // BeatMania Da Da Da!! (Konami Keyboard)
-		{"seamic", "seamic-line"}, // SEGA Seamic
-		{"printer", "printer-fill"}, // Printer
-		{"Keyboardmania", "keyboardmania-line"}, // KeyboardMania
-		{"guncon2", "guncon2-line"}, // GunCon 2
-		{"DJTurntable", "dj-hero-line"}, // DJ Hero TurnTable
-		{"Gametrak", "gametrak-line"}, // Gametrak Device
-		{"RealPlay", "realplay-sphere-fill"}, // RealPlay Device
-		{"TrainController", "train-fill"} // Train Controller
-	};
-
-	for (size_t i = 0; i < std::size(icons); i++)
-	{
-		if (m_device_type == icons[i][0])
-			return QIcon::fromTheme(icons[i][1]);
-	}
-
-	return QIcon::fromTheme("usb-fill");
+	return m_ui.deviceType->itemIcon(m_ui.deviceType->currentIndex());
 }
 
 void USBDeviceWidget::populateDeviceTypes()
 {
 	for (const auto& [name, display_name] : USB::GetDeviceTypes())
-		m_ui.deviceType->addItem(qApp->translate("USB", display_name), QString::fromUtf8(name));
+	{
+		m_ui.deviceType->addItem(getDeviceIcon(name, s_usb_device_icons, "usb-fill"),
+			qApp->translate("USB", display_name), QString::fromUtf8(name));
+	}
 }
 
 void USBDeviceWidget::populatePages()
@@ -1321,11 +1314,6 @@ USBBindingWidget::USBBindingWidget(USBDeviceWidget* parent)
 
 USBBindingWidget::~USBBindingWidget()
 {
-}
-
-QIcon USBBindingWidget::getIcon() const
-{
-	return QIcon::fromTheme("controller-strike-fill");
 }
 
 std::string USBBindingWidget::getBindingKey(const char* binding_name) const

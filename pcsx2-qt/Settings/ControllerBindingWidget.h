@@ -39,6 +39,8 @@ public:
 
 	QIcon getIcon() const;
 
+	static QIcon getIconForType(std::string_view type_name);
+
 	__fi ControllerSettingsWindow* getDialog() const { return m_dialog; }
 	__fi const std::string& getConfigSection() const { return m_config_section; }
 	__fi Pad::ControllerType getControllerType() const { return m_controller_type; }
@@ -165,8 +167,6 @@ public:
 	__fi Pad::ControllerType getControllerType() const { return static_cast<ControllerBindingWidget*>(parent())->getControllerType(); }
 	__fi u32 getPortNumber() const { return static_cast<ControllerBindingWidget*>(parent())->getPortNumber(); }
 
-	virtual QIcon getIcon() const;
-
 protected:
 	void initBindingWidgets();
 };
@@ -178,8 +178,6 @@ class ControllerBindingWidget_DualShock1 final : public ControllerBindingWidget_
 public:
 	ControllerBindingWidget_DualShock1(ControllerBindingWidget* parent);
 	~ControllerBindingWidget_DualShock1();
-
-	QIcon getIcon() const override;
 
 	static ControllerBindingWidget_Base* createInstance(ControllerBindingWidget* parent);
 
@@ -195,8 +193,6 @@ public:
 	ControllerBindingWidget_DualShock2(ControllerBindingWidget* parent);
 	~ControllerBindingWidget_DualShock2();
 
-	QIcon getIcon() const override;
-
 	static ControllerBindingWidget_Base* createInstance(ControllerBindingWidget* parent);
 
 private:
@@ -210,8 +206,6 @@ class ControllerBindingWidget_Guitar final : public ControllerBindingWidget_Base
 public:
 	ControllerBindingWidget_Guitar(ControllerBindingWidget* parent);
 	~ControllerBindingWidget_Guitar();
-
-	QIcon getIcon() const override;
 
 	static ControllerBindingWidget_Base* createInstance(ControllerBindingWidget* parent);
 
@@ -227,8 +221,6 @@ public:
 	ControllerBindingWidget_Jogcon(ControllerBindingWidget* parent);
 	~ControllerBindingWidget_Jogcon();
 
-	QIcon getIcon() const override;
-
 	static ControllerBindingWidget_Base* createInstance(ControllerBindingWidget* parent);
 
 private:
@@ -243,8 +235,6 @@ public:
 	ControllerBindingWidget_Negcon(ControllerBindingWidget* parent);
 	~ControllerBindingWidget_Negcon();
 
-	QIcon getIcon() const override;
-
 	static ControllerBindingWidget_Base* createInstance(ControllerBindingWidget* parent);
 
 private:
@@ -258,8 +248,6 @@ class ControllerBindingWidget_Popn final : public ControllerBindingWidget_Base
 public:
 	ControllerBindingWidget_Popn(ControllerBindingWidget* parent);
 	~ControllerBindingWidget_Popn();
-
-	QIcon getIcon() const override;
 
 	static ControllerBindingWidget_Base* createInstance(ControllerBindingWidget* parent);
 
@@ -323,8 +311,6 @@ public:
 	__fi const std::string& getConfigSection() const { return static_cast<USBDeviceWidget*>(parent())->getConfigSection(); }
 	__fi const std::string& getDeviceType() const { return static_cast<USBDeviceWidget*>(parent())->getDeviceType(); }
 	__fi u32 getPortNumber() const { return static_cast<USBDeviceWidget*>(parent())->getPortNumber(); }
-
-	QIcon getIcon() const;
 
 	static USBBindingWidget* createInstance(const std::string& type, u32 subtype, std::span<const InputBindingInfo> bindings, USBDeviceWidget* parent);
 

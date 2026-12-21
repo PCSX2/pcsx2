@@ -8,6 +8,7 @@
 #include "SettingWidgetBinder.h"
 #include "Settings/AchievementLoginDialog.h"
 #include "Settings/BIOSSettingsWidget.h"
+#include "Settings/ControllerBindingWidget.h"
 #include "Settings/ControllerSettingWidgetBinder.h"
 #include "Settings/InterfaceSettingsWidget.h"
 #include "SetupWizardDialog.h"
@@ -403,7 +404,10 @@ void SetupWizardDialog::setupControllerPage()
 		const PadWidgets& w = pad_widgets[port];
 
 		for (const auto& [name, display_name] : Pad::GetControllerTypeNames())
-			w.type_combo->addItem(QString::fromUtf8(display_name), QString::fromUtf8(name));
+		{
+			w.type_combo->addItem(ControllerBindingWidget::getIconForType(name),
+				QString::fromUtf8(display_name), QString::fromUtf8(name));
+		}
 		ControllerSettingWidgetBinder::BindWidgetToInputProfileString(
 			nullptr, w.type_combo, section, "Type", Pad::GetControllerInfo(Pad::GetDefaultPadType(port))->name);
 
