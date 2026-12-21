@@ -845,6 +845,26 @@ ImGuiFullscreen::FileSelectorFilters FullscreenUI::GetImageFileFilters()
 	return {"*.png", "*.jpg", "*.jpeg", "*.bmp"};
 }
 
+static void DisplayStartupError(VMBootResult result, const std::string& message)
+{
+	const std::string title = FSUI_ICONSTR(ICON_FA_TRIANGLE_EXCLAMATION, "Startup Error");
+	if (result == VMBootResult::MissingBIOS)
+	{
+		const auto callback = [](bool confirmed) {
+			if (confirmed)
+				FullscreenUI::ExitFullscreenAndOpenURL(PCSX2_DOCUMENTATION_BIOS_URL);
+		};
+
+		OpenConfirmMessageDialog(title, message, std::move(callback), true,
+			FSUI_ICONSTR(ICON_FA_GLOBE, "Open Setup Guide"),
+			FSUI_ICONSTR(ICON_FA_SQUARE_XMARK, "Close"));
+	}
+	else
+	{
+		OpenInfoMessageDialog(title, message);
+	}
+}
+
 void FullscreenUI::DoVMInitialize(const VMBootParameters& boot_params, bool switch_to_landing_on_failure)
 {
 	auto hardcore_disable_callback = [switch_to_landing_on_failure](
@@ -872,11 +892,12 @@ void FullscreenUI::DoVMInitialize(const VMBootParameters& boot_params, bool swit
 	auto done_callback = [switch_to_landing_on_failure](VMBootResult result, const Error& error) {
 		if (result != VMBootResult::StartupSuccess)
 		{
-			ImGuiFullscreen::OpenInfoMessageDialog(
-				FSUI_ICONSTR(ICON_FA_TRIANGLE_EXCLAMATION, "Startup Error"), error.GetDescription());
+			MTGS::RunOnGSThread([result, error, switch_to_landing_on_failure]() {
+				if (switch_to_landing_on_failure)
+					SwitchToLanding();
 
-			if (switch_to_landing_on_failure)
-				MTGS::RunOnGSThread(SwitchToLanding);
+				DisplayStartupError(result, error.GetDescription());
+			});
 
 			return;
 		}
