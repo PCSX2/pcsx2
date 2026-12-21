@@ -5923,7 +5923,7 @@ void FullscreenUI::DrawUSBPortSettings(u32 port)
 	MenuHeading(TinyString::from_format(fmt::runtime(FSUI_ICONSTR(ICON_FA_PLUG, "USB Port {}")), port + 1));
 
 	const std::string type(USB::GetConfigDevice(*bsi, port));
-	if (MenuButton(FSUI_ICONSTR(ICON_PF_USB, "Device Type"), USB::GetDeviceName(type)))
+	if (MenuButton(FSUI_ICONSTR(ICON_PF_USB, "Device Type"), Host::TranslateToCString("USB", USB::GetDeviceName(type))))
 	{
 		const std::vector<std::pair<const char*, const char*>> raw_options = USB::GetDeviceTypes();
 		ImGuiFullscreen::ChoiceDialogOptions options;
@@ -5931,7 +5931,8 @@ void FullscreenUI::DrawUSBPortSettings(u32 port)
 		for (auto& it : raw_options)
 		{
 			const char* icon = USB::GetDeviceTypeIconName(it.first);
-			options.emplace_back(fmt::format("{} {}", icon ? icon : ICON_PF_USB, it.second), type == it.first);
+			options.emplace_back(
+				fmt::format("{} {}", icon ? icon : ICON_PF_USB, Host::TranslateToCString("USB", it.second)), type == it.first);
 		}
 		OpenChoiceDialog(fmt::format(FSUI_FSTR("Port {} Device"), port + 1).c_str(), false, std::move(options),
 			[game_settings = IsEditingGameSettings(bsi), raw_options = std::move(raw_options), port](
@@ -5957,13 +5958,13 @@ void FullscreenUI::DrawUSBPortSettings(u32 port)
 	const std::span<const char*> subtypes(USB::GetDeviceSubtypes(type));
 	if (!subtypes.empty())
 	{
-		const char* subtype_name = USB::GetDeviceSubtypeName(type, subtype);
+		const char* subtype_name = Host::TranslateToCString("USB", USB::GetDeviceSubtypeName(type, subtype));
 		if (MenuButton(FSUI_ICONSTR(ICON_FA_GEAR, "Device Subtype"), subtype_name))
 		{
 			ImGuiFullscreen::ChoiceDialogOptions options;
 			options.reserve(subtypes.size());
 			for (u32 i = 0; i < subtypes.size(); i++)
-				options.emplace_back(subtypes[i], i == subtype);
+				options.emplace_back(Host::TranslateToCString("USB", subtypes[i]), i == subtype);
 
 			OpenChoiceDialog(fmt::format(FSUI_FSTR("Port {} Subtype"), port + 1).c_str(), false, std::move(options),
 				[game_settings = IsEditingGameSettings(bsi), port, type](s32 index, const std::string& title, bool checked) {
@@ -5982,7 +5983,8 @@ void FullscreenUI::DrawUSBPortSettings(u32 port)
 	const std::span<const InputBindingInfo> bindings(USB::GetDeviceBindings(type, subtype));
 	if (!bindings.empty())
 	{
-		MenuHeading(TinyString::from_format(fmt::runtime(FSUI_ICONSTR(ICON_FA_KEYBOARD, "{} Bindings")), USB::GetDeviceName(type)));
+		MenuHeading(TinyString::from_format(
+			fmt::runtime(FSUI_ICONSTR(ICON_FA_KEYBOARD, "{} Bindings")), Host::TranslateToCString("USB", USB::GetDeviceName(type))));
 
 		if (MenuButton(FSUI_ICONSTR(ICON_FA_WAND_MAGIC_SPARKLES, "Automatic Mapping"),
 				FSUI_CSTR("Attempts to map the selected port to a chosen controller.")))
@@ -6007,7 +6009,8 @@ void FullscreenUI::DrawUSBPortSettings(u32 port)
 	const std::span<const SettingInfo> settings(USB::GetDeviceSettings(type, subtype));
 	if (!settings.empty())
 	{
-		MenuHeading(TinyString::from_format(fmt::runtime(FSUI_ICONSTR(ICON_FA_SLIDERS, "{} Settings")), USB::GetDeviceName(type)));
+		MenuHeading(TinyString::from_format(
+			fmt::runtime(FSUI_ICONSTR(ICON_FA_SLIDERS, "{} Settings")), Host::TranslateToCString("USB", USB::GetDeviceName(type))));
 
 		const std::string section(USB::GetConfigSection(port));
 		for (const SettingInfo& si : settings)
