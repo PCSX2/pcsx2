@@ -5674,7 +5674,11 @@ void FullscreenUI::DrawControllerPortSettings(u32 global_slot)
 		ImGuiFullscreen::ChoiceDialogOptions options;
 		options.reserve(raw_options.size());
 		for (auto& it : raw_options)
-			options.emplace_back(it.second, (ci && ci->name == it.first));
+		{
+			const Pad::ControllerInfo* option_ci = Pad::GetControllerInfoByName(it.first);
+			const char* icon = (option_ci && option_ci->icon_name) ? option_ci->icon_name : ICON_PF_GAMEPAD_ALT;
+			options.emplace_back(fmt::format("{} {}", icon, it.second), option_ci == ci);
+		}
 		OpenChoiceDialog(fmt::format(FSUI_FSTR("Port {} Controller Type"), global_slot + 1).c_str(), false, std::move(options),
 			[game_settings = IsEditingGameSettings(bsi), section, raw_options = std::move(raw_options)](
 				s32 index, const std::string& title, bool checked) {
@@ -5926,7 +5930,8 @@ void FullscreenUI::DrawUSBPortSettings(u32 port)
 		options.reserve(raw_options.size());
 		for (auto& it : raw_options)
 		{
-			options.emplace_back(it.second, type == it.first);
+			const char* icon = USB::GetDeviceTypeIconName(it.first);
+			options.emplace_back(fmt::format("{} {}", icon ? icon : ICON_PF_USB, it.second), type == it.first);
 		}
 		OpenChoiceDialog(fmt::format(FSUI_FSTR("Port {} Device"), port + 1).c_str(), false, std::move(options),
 			[game_settings = IsEditingGameSettings(bsi), raw_options = std::move(raw_options), port](
