@@ -7252,7 +7252,7 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 		((m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16) || ((blend_ad || alpha_eq_less_one || alpha_eq_one) && blend.op != GSDevice::OP_ADD));
 
 	// Clear color blending setup. Depending on the alpha, format, formula we can fully hw emulate it.
-	const bool blend_hw1 = !!(blend_flag & (BLEND_HW1) && (alpha_eq_less_one || (!blend_ad && m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16) || alpha_c1_high_no_rta_correct));
+	const bool blend_hw1 = !!(blend_flag & (BLEND_HW1) && !(blend_ad && alpha_c1_high_no_rta_correct) && m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16);
 	const bool blend_hw2 = !!(blend_flag & (BLEND_HW2) && (alpha_eq_less_one || m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16));
 	const bool blend_hw1_hw2 = blend_hw1 || blend_hw2;
 
