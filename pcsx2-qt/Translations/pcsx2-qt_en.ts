@@ -69,28 +69,28 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/AchievementLoginDialog.ui" line="44"/>
+        <location filename="../Settings/AchievementLoginDialog.ui" line="41"/>
         <source>RetroAchievements Login</source>
         <comment>Header text</comment>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/AchievementLoginDialog.ui" line="56"/>
+        <location filename="../Settings/AchievementLoginDialog.ui" line="53"/>
         <source>Please enter user name and password for retroachievements.org below. Your password will not be saved in PCSX2, an access token will be generated and used instead.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/AchievementLoginDialog.ui" line="81"/>
+        <location filename="../Settings/AchievementLoginDialog.ui" line="78"/>
         <source>User Name:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/AchievementLoginDialog.ui" line="94"/>
+        <location filename="../Settings/AchievementLoginDialog.ui" line="91"/>
         <source>Password:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../Settings/AchievementLoginDialog.ui" line="115"/>
+        <location filename="../Settings/AchievementLoginDialog.ui" line="112"/>
         <source>Ready...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6697,116 +6697,116 @@ Do you want to overwrite?</source>
 <context>
     <name>EmuThread</name>
     <message>
-        <location filename="../QtHost.cpp" line="1062"/>
+        <location filename="../QtHost.cpp" line="1066"/>
         <source>No Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1084"/>
+        <location filename="../QtHost.cpp" line="1088"/>
         <source>FPS: N/A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1084"/>
+        <location filename="../QtHost.cpp" line="1088"/>
         <source>FPS: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1001"/>
+        <location filename="../QtHost.cpp" line="1005"/>
         <source>Slot: %1 | %2 | EE: %3% | VU: %4% | GS: %5%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1010"/>
+        <location filename="../QtHost.cpp" line="1014"/>
         <source>Slot: %1 | %2 | EE: %3% | GS: %4%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1038"/>
+        <location filename="../QtHost.cpp" line="1042"/>
         <source>Volume: %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1040"/>
+        <location filename="../QtHost.cpp" line="1044"/>
         <source>Volume: Muted</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1051"/>
+        <location filename="../QtHost.cpp" line="1055"/>
         <source>Auto (%1)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1064"/>
+        <location filename="../QtHost.cpp" line="1068"/>
         <source>%1x%2 (%3x)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1077"/>
+        <location filename="../QtHost.cpp" line="1081"/>
         <source>GPU: %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1091"/>
+        <location filename="../QtHost.cpp" line="1095"/>
         <source>VPS: N/A</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1091"/>
+        <location filename="../QtHost.cpp" line="1095"/>
         <source>VPS: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1098"/>
+        <location filename="../QtHost.cpp" line="1102"/>
         <source>Speed: %1%</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1162"/>
+        <location filename="../QtHost.cpp" line="1166"/>
         <source>Game: %1 (%2)
 </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1170"/>
+        <location filename="../QtHost.cpp" line="1174"/>
         <source>Rich presence inactive or unsupported.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1174"/>
+        <location filename="../QtHost.cpp" line="1178"/>
         <source>Game not loaded or no RetroAchievements available.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1624"/>
-        <location filename="../QtHost.cpp" line="1644"/>
-        <location filename="../QtHost.cpp" line="1652"/>
-        <location filename="../QtHost.cpp" line="1686"/>
+        <location filename="../QtHost.cpp" line="1628"/>
+        <location filename="../QtHost.cpp" line="1648"/>
+        <location filename="../QtHost.cpp" line="1656"/>
+        <location filename="../QtHost.cpp" line="1690"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1624"/>
+        <location filename="../QtHost.cpp" line="1628"/>
         <source>Failed to create HTTPDownloader.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1632"/>
+        <location filename="../QtHost.cpp" line="1636"/>
         <source>Downloading %1...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1645"/>
+        <location filename="../QtHost.cpp" line="1649"/>
         <source>Download failed with HTTP status code %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1653"/>
+        <location filename="../QtHost.cpp" line="1657"/>
         <source>Download failed: Data is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1687"/>
+        <location filename="../QtHost.cpp" line="1691"/>
         <source>Failed to write downloaded data to file &apos;%1&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24599,51 +24599,56 @@ Ejecting {2} and replacing it with {3}.</source>
 <context>
     <name>QtHost</name>
     <message>
-        <location filename="../QtHost.cpp" line="234"/>
+        <location filename="../QtHost.cpp" line="2469"/>
         <source>Startup Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1142"/>
+        <location filename="../QtHost.cpp" line="1146"/>
         <source>RA: Logged in as %1 (%2 pts, Casual: %3 pts). %4 unread messages.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1592"/>
-        <location filename="../QtHost.cpp" line="1605"/>
+        <location filename="../QtHost.cpp" line="1596"/>
+        <location filename="../QtHost.cpp" line="1609"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1606"/>
+        <location filename="../QtHost.cpp" line="1610"/>
         <source>An error occurred while deleting empty game settings:
 {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1593"/>
+        <location filename="../QtHost.cpp" line="1597"/>
         <source>An error occurred while saving game settings:
 {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1769"/>
+        <location filename="../QtHost.cpp" line="1773"/>
         <source>Controller {} connected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1782"/>
+        <location filename="../QtHost.cpp" line="1786"/>
         <source>System paused because controller {} was disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1795"/>
+        <location filename="../QtHost.cpp" line="1799"/>
         <source>Controller {} disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="2038"/>
+        <location filename="../QtHost.cpp" line="2042"/>
         <source>Cancel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../QtHost.cpp" line="2477"/>
+        <source>Open Setup Guide</source>
         <translation type="unfinished"></translation>
     </message>
 </context>
