@@ -292,7 +292,6 @@ private:
 	void FinishSplitClear();
 
 	bool NeedsBlending();
-	bool IsSpriteDirectCopy();
 	bool IsRTWritten();
 	bool IsDepthAlwaysPassing();
 	bool IsUsingCsInBlend();
