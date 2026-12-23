@@ -21,20 +21,20 @@ class VU_Thread final {
 
 	u32 buffer[buffer_size];
 	// Note: keep atomic on separate cache line to avoid CPU conflict
-	alignas(__cachelinesize) std::atomic<int> m_ato_read_pos; // Only modified by VU thread
-	alignas(__cachelinesize) std::atomic<int> m_ato_write_pos;    // Only modified by EE thread
-	alignas(__cachelinesize) int  m_read_pos; // temporary read pos (local to the VU thread)
-	int  m_write_pos; // temporary write pos (local to the EE thread)
-	Threading::WorkSema semaEvent;
+	alignas(__cachelinesize) std::atomic<int> m_ato_read_pos;  // Only modified by VU thread
+	alignas(__cachelinesize) std::atomic<int> m_ato_write_pos; // Only modified by EE thread
+	alignas(__cachelinesize) int m_read_pos;  // temporary read pos (local to the VU thread)
+	alignas(__cachelinesize) int m_write_pos; // temporary write pos (local to the EE thread)
+	alignas(__cachelinesize) Threading::WorkSema semaEvent;
 	std::atomic_bool m_shutdown_flag{false};
 
 	Threading::Thread m_thread;
 
 public:
-	alignas(16)  vifStruct        vif;
-	alignas(16)  VIFregisters     vifRegs;
-	Threading::UserspaceSemaphore semaXGkick;
-	std::atomic<unsigned int> vuCycles[4]; // Used for VU cycle stealing hack
+	alignas(__cachelinesize) vifStruct vif;
+	alignas(16) VIFregisters vifRegs;
+	alignas(__cachelinesize) Threading::UserspaceSemaphore semaXGkick; // Shared on both threads
+	alignas(__cachelinesize) std::atomic<unsigned int> vuCycles[4];    // Used for VU cycle stealing hack
 	u32 vuCycleIdx;  // Used for VU cycle stealing hack
 	u32 vuFBRST;
 
