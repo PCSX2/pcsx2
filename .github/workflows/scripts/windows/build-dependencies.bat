@@ -85,7 +85,7 @@ set ZSTD=1.6.0
 set KDDOCKWIDGETS=2.4.1
 set PLUTOVG=1.3.3
 set PLUTOSVG=0.0.8
-set RAPIDYAML=0.12.1
+set RAPIDYAML=0.16.0
 
 set SHADERC=2026.2
 set SHADERC_GLSLANG=275822a6261ee689aadb1da5f09a0ec2f058685c
@@ -130,7 +130,7 @@ call :downloadfile "plutosvg-%PLUTOSVG%.zip" "https://github.com/sammycage/pluto
 call :downloadfile "agility-sdk-%AGILITYSDK%.nupkg" "https://www.nuget.org/api/v2/package/Microsoft.Direct3D.D3D12/%AGILITYSDK%" 560fb6b1904812529fb505a71840674ec1f34bbe48fba47729170370cdaf0141 || goto error
 call :downloadfile "DirectX-Headers-%DXHEADERS%.zip" "https://github.com/microsoft/DirectX-Headers/archive/v%DXHEADERS%.zip" 75630e2f94dbe6f7155851a2e3171961618742edb9350a1760a5b909e9355603 || goto error
 call :downloadfile "DirectXShaderCompiler-%DXC%.nupkg" "https://www.nuget.org/api/v2/package/Microsoft.Direct3D.DXC/%DXC%" df55c8830e00dbda9b43331bc9fded0c48f9429f5ca1a5349d8b5aac4bb22a9d || goto error
-call :downloadfile "rapidyaml-%RAPIDYAML%-src.zip" "https://github.com/biojppm/rapidyaml/releases/download/v%RAPIDYAML%/rapidyaml-%RAPIDYAML%-src.zip" 96276f55b9fa7837ac8f3f72fd52965879cbb5d5d2e6af548c69a177fb078304 || goto error
+call :downloadfile "rapidyaml.v%RAPIDYAML%.src.zip" "https://github.com/biojppm/rapidyaml/releases/download/v%RAPIDYAML%/rapidyaml.v%RAPIDYAML%.src.zip" b71c02e992f3664e53c35b33d51d0d2d4690c26eec8bbf0a671b9ae12e0d1be3 || goto error
 
 call :downloadfile "shaderc-%SHADERC%.zip" "https://github.com/google/shaderc/archive/refs/tags/v%SHADERC%.zip" f9401cc5cb36c276cd1e072b6595dbd728148e8dba389e50f7339e2d388dbc08 || goto error
 call :downloadfile "shaderc-glslang-%SHADERC_GLSLANG%.zip" "https://github.com/KhronosGroup/glslang/archive/%SHADERC_GLSLANG%.zip" 2b63189efad0348d88d410a5e12ec550a612e0b6ceef64624b8f45491269fb9c || goto error
@@ -490,9 +490,9 @@ ninja -C build install || goto error
 cd .. || goto error
 
 echo "Building RapidYAML..."
-rmdir /S /Q "rapidyaml-%RAPIDYAML%-src"
-%SEVENZIP% x "rapidyaml-%RAPIDYAML%-src.zip" || goto error
-cd "rapidyaml-%RAPIDYAML%-src" || goto error
+rmdir /S /Q "rapidyaml.v%RAPIDYAML%"
+%SEVENZIP% x "rapidyaml.v%RAPIDYAML%.src.zip" || goto error
+cd "rapidyaml.v%RAPIDYAML%" || goto error
 cmake -DCMAKE_BUILD_TYPE=Release -DCMAKE_PREFIX_PATH="%INSTALLDIR%" -DCMAKE_INSTALL_PREFIX="%INSTALLDIR%" -DBUILD_SHARED_LIBS=ON -B build -G Ninja || goto error
 cmake --build build --parallel || goto error
 ninja -C build install || goto error
