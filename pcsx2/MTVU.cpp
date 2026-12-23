@@ -135,8 +135,16 @@ void VU_Thread::ExecuteRingBuffer()
 		if (m_shutdown_flag.load(std::memory_order_acquire))
 			break;
 
-		while (m_ato_read_pos.load(std::memory_order_relaxed) != GetWritePos())
+		s32 write_pos = GetWritePos();
+		for(;;)
 		{
+			if (m_read_pos == write_pos)
+			{
+				write_pos = GetWritePos();
+				if (m_read_pos == write_pos)
+					break;
+			}
+
 			u32 tag = Read();
 			switch (tag)
 			{
