@@ -82,7 +82,7 @@ set WEBP=1.6.0
 set ZLIB=1.4
 set ZLIBSHORT=14
 set ZSTD=1.6.0
-set KDDOCKWIDGETS=2.4.1
+set KDDOCKWIDGETS=2.5.1
 set PLUTOVG=1.3.3
 set PLUTOSVG=0.0.8
 set RAPIDYAML=0.16.0
@@ -122,7 +122,7 @@ call :downloadfile "%SDL%.zip" "https://github.com/libsdl-org/SDL/releases/downl
 call :downloadfile "lz4-%LZ4%.zip" "https://github.com/lz4/lz4/archive/refs/tags/v%LZ4%.zip" 820025b0c391d43a318ab49de67a5bceed017509ee6c8b91dfd1c9eb7fa814ad || goto error
 call :downloadfile "zlib%ZLIBSHORT%.zip" "https://github.com/madler/zlib/releases/download/v%ZLIB%/zlib%ZLIBSHORT%.zip" 38bc7ed1c8ac3c870a159623deacf74a46c393ae1ad23f1dca1ed8e272deb058 || goto error
 call :downloadfile "zstd-%ZSTD%.zip" "https://github.com/facebook/zstd/archive/refs/tags/v%ZSTD%.zip" 0294cd016b19b32f063fea37fac182083ebcc3d0c92229afe968b1b646588e79 || goto error
-call :downloadfile "KDDockWidgets-%KDDOCKWIDGETS%.zip" "https://github.com/KDAB/KDDockWidgets/archive/v%KDDOCKWIDGETS%.zip" 6f803c533e95687b3cf968ea851fb9b04e253b32e02b5a40a1542cf202dcd9d1 || goto error
+call :downloadfile "KDDockWidgets-%KDDOCKWIDGETS%.zip" "https://github.com/KDAB/KDDockWidgets/archive/v%KDDOCKWIDGETS%.zip" 08f84b6f04a3e4fb5556fca69d5837e80eccbb599aeb52b050a0f7ed730d7528 || goto error
 call :downloadfile "plutovg-%PLUTOVG%.zip" "https://github.com/sammycage/plutovg/archive/v%PLUTOVG%.zip" 030b656758a5d48bc82e931caba7e13f6b672345cebb9c2893c09223ac322ecf || goto error
 call :downloadfile "plutosvg-%PLUTOSVG%.zip" "https://github.com/sammycage/plutosvg/archive/v%PLUTOSVG%.zip" bf2223c3ae69b2dfc8d69b238e26d2d877a1315a9e355671ea937a970f1cacd0 || goto error
 call :downloadfile "agility-sdk-%AGILITYSDK%.nupkg" "https://www.nuget.org/api/v2/package/Microsoft.Direct3D.D3D12/%AGILITYSDK%" 560fb6b1904812529fb505a71840674ec1f34bbe48fba47729170370cdaf0141 || goto error
