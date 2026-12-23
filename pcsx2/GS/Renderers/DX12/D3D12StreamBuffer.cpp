@@ -155,12 +155,13 @@ void D3D12StreamBuffer::CommitMemory(u32 final_num_bytes)
 	pxAssert(final_num_bytes <= m_current_space);
 	m_current_offset += final_num_bytes;
 	m_current_space -= final_num_bytes;
+
+	m_buffer_need_copy = m_buffer_default != nullptr;
 }
 
 void D3D12StreamBuffer::FlushMemory()
 {
-	if (m_buffer_default &&
-		m_current_space != m_size)
+	if (m_buffer_default && m_buffer_need_copy)
 	{
 		if (m_current_copy_offset < m_current_offset)
 		{
@@ -177,6 +178,7 @@ void D3D12StreamBuffer::FlushMemory()
 				m_buffer_upload.get(), 0, m_current_offset);
 		}
 		m_current_copy_offset = m_current_offset;
+		m_buffer_need_copy = false;
 	}
 }
 
@@ -246,6 +248,7 @@ bool D3D12StreamBuffer::WaitForClearSpace(u32 num_bytes)
 	u32 new_offset = 0;
 	u32 new_space = 0;
 	u32 new_gpu_position = 0;
+	u32 new_copy_offset = 0;
 
 	auto iter = std::find_if(m_tracked_fences.begin(), m_tracked_fences.end(), [&, this](const auto& iter) {
 		// Would this fence bring us in line with the GPU?
@@ -256,6 +259,7 @@ bool D3D12StreamBuffer::WaitForClearSpace(u32 num_bytes)
 		if (m_current_offset == gpu_position)
 		{
 			new_offset = 0;
+			new_copy_offset = 0;
 			new_space = m_size;
 			new_gpu_position = 0;
 			return true;
@@ -271,6 +275,7 @@ bool D3D12StreamBuffer::WaitForClearSpace(u32 num_bytes)
 			{
 				// Switch to allocating in front of the GPU, using the remainder of the buffer.
 				new_offset = m_current_offset;
+				new_copy_offset = m_current_copy_offset;
 				new_space = m_size - m_current_offset;
 				new_gpu_position = gpu_position;
 				return true;
@@ -282,6 +287,7 @@ bool D3D12StreamBuffer::WaitForClearSpace(u32 num_bytes)
 			if (gpu_position > num_bytes)
 			{
 				new_offset = 0;
+				new_copy_offset = m_current_copy_offset;
 				new_space = gpu_position;
 				new_gpu_position = gpu_position;
 				return true;
@@ -297,6 +303,7 @@ bool D3D12StreamBuffer::WaitForClearSpace(u32 num_bytes)
 			{
 				// Leave the offset as-is, but update the GPU position.
 				new_offset = m_current_offset;
+				new_copy_offset = m_current_copy_offset;
 				new_space = gpu_position - m_current_offset;
 				new_gpu_position = gpu_position;
 				return true;
@@ -315,6 +322,8 @@ bool D3D12StreamBuffer::WaitForClearSpace(u32 num_bytes)
 	m_tracked_fences.erase(
 		m_tracked_fences.begin(), m_current_offset == iter->second ? m_tracked_fences.end() : ++iter);
 	m_current_offset = new_offset;
+	pxAssert((new_copy_offset == m_current_copy_offset) || !m_buffer_need_copy);
+	m_current_copy_offset = new_copy_offset;
 	m_current_space = new_space;
 	m_current_gpu_position = new_gpu_position;
 	return true;
