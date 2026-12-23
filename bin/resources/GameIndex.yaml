@@ -46880,6 +46880,8 @@ SLPM-65904:
   name-sort: "ばるどふぉーす えぐぜ"
   name-en: "Baldr Force EXE"
   region: "NTSC-J"
+  gsHWFixes:
+    cpuCLUTRender: 1 # Fixes broken rendering.
 SLPM-65906:
   name: "サクラ大戦3 ～巴里は燃えているか～"
   name-sort: "さくらたいせん3 ぱりはもえているか"
@@ -49813,6 +49815,8 @@ SLPM-66356:
   name-sort: "ばるどふぉーす えぐぜ [あるけべすと]"
   name-en: "Baldr Force EXE [Alchemist Best]"
   region: "NTSC-J"
+  gsHWFixes:
+    cpuCLUTRender: 1 # Fixes broken rendering.
 SLPM-66357:
   name: "ローゼンメイデン ドゥエルヴァルツァ [通常版]"
   name-sort: "ろーぜんめいでん どぅえるゔぁるつぁ [つうじょうばん]"
