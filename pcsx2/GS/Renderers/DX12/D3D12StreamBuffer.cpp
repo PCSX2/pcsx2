@@ -155,12 +155,13 @@ void D3D12StreamBuffer::CommitMemory(u32 final_num_bytes)
 	pxAssert(final_num_bytes <= m_current_space);
 	m_current_offset += final_num_bytes;
 	m_current_space -= final_num_bytes;
+
+	m_buffer_need_copy = m_buffer_default != nullptr;
 }
 
 void D3D12StreamBuffer::FlushMemory()
 {
-	if (m_buffer_default &&
-		m_current_space != m_size)
+	if (m_buffer_default && m_buffer_need_copy)
 	{
 		if (m_current_copy_offset < m_current_offset)
 		{
@@ -177,6 +178,7 @@ void D3D12StreamBuffer::FlushMemory()
 				m_buffer_upload.get(), 0, m_current_offset);
 		}
 		m_current_copy_offset = m_current_offset;
+		m_buffer_need_copy = false;
 	}
 }
 
