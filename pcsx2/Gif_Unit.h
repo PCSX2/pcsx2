@@ -214,7 +214,6 @@ struct Gif_Path_MTVU
 
 struct Gif_Path
 {
-	std::atomic<int> readAmount; // Amount of data MTGS still needs to read
 	u8* buffer;                  // Path packet buffer
 	u32 buffSize;                // Full size of buffer
 	u32 buffLimit;               // Cut off limit to wrap around
@@ -227,6 +226,10 @@ struct Gif_Path
 	GIF_PATH_STATE state;        // Path State
 	Gif_Path_MTVU mtvu;          // Must be last for saved states
 
+	// Data after here not saved to state, used only for the GS thread to track the data in the buffer.
+	alignas(__cachelinesize) std::atomic<int> readAmount; // Amount of data MTGS still needs to read
+	u8* gsBuffer = nullptr;                               // Copy of the buffer pointer for the GS thread
+
 	Gif_Path() { Reset(); }
 	~Gif_Path() { _aligned_free(buffer); }
 
@@ -236,6 +239,7 @@ struct Gif_Path
 		buffSize = _buffSize;
 		buffLimit = _buffSize - _buffSafeZone;
 		buffer = (u8*)_aligned_malloc(buffSize, 16);
+		gsBuffer = buffer;
 		Reset();
 	}
 

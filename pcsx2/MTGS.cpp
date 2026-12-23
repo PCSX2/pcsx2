@@ -452,7 +452,7 @@ void MTGS::MainLoop()
 					u32 offset = tag.data[0];
 					u32 size = tag.data[1];
 					if (offset != ~0u)
-						GSgifTransfer((u8*)&path.buffer[offset], size / 16);
+						GSgifTransfer((u8*)&path.gsBuffer[offset], size / 16);
 					path.readAmount.fetch_sub(size, std::memory_order_acq_rel);
 					break;
 				}
