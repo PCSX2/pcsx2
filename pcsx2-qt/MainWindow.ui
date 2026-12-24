@@ -118,7 +118,6 @@
      <string>&amp;Help</string>
     </property>
     <addaction name="actionGitHubRepository"/>
-    <addaction name="actionSupportForums"/>
     <addaction name="actionWiki"/>
     <addaction name="actionDocumentation"/>
     <addaction name="actionDiscordServer"/>
@@ -523,14 +522,6 @@
    </property>
    <property name="text">
     <string>&amp;GitHub Repository...</string>
-   </property>
-  </action>
-  <action name="actionSupportForums">
-   <property name="icon">
-    <iconset theme="at-line"/>
-   </property>
-   <property name="text">
-    <string>Support &amp;Forums...</string>
    </property>
   </action>
   <action name="actionWiki">
