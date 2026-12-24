@@ -1400,7 +1400,6 @@ __fi void cdvdReadInterrupt()
 		{
 			// Setting the data ready flag fixes a black screen loading issue in
 			// Street Fighter Ex3 (NTSC-J version).
-			cdvdSetIrq();
 			cdvdUpdateReady(CDVD_DRIVE_READY);
 			cdvd.Reading = 0;
 			if (cdvd.nextSectorsBuffered < 16)
@@ -1413,6 +1412,7 @@ __fi void cdvdReadInterrupt()
 			// However the time required seems to increase slowly, so delaying the end of the command is not the solution.
 			//cdvd.Status = CDVD_STATUS_PAUSE; // Needed here but could be smth else than Pause (rama)
 			// All done! :D
+			CDVDREAD_INT((cdvd.BlockSize / 4) * 12);
 			return;
 		}
 	}
