@@ -41,7 +41,7 @@
 static constexpr std::pair<const char*, const char*> s_controller_icons[] = {
 	// clang-format off
 	{"None", "controller-strike-fill"}, // Not Connected
-	{"DualShock1", "controller-fill"},  // PS1 Analog Controller
+	{"DualShock1", "controller-fill"},  // DualShock (PS1)
 	{"DualShock2", "controller-fill"},  // DualShock 2
 	{"Guitar", "guitar-line"},          // Guitar
 	{"Jogcon", "jogcon-line"},          // Jogcon
