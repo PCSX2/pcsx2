@@ -107,6 +107,7 @@ static void FillPipelineCacheHeader(VK_PIPELINE_CACHE_HEADER* header)
 	X(shaderc_compile_options_release) \
 	X(shaderc_compile_options_set_source_language) \
 	X(shaderc_compile_options_set_generate_debug_info) \
+	X(shaderc_compile_options_set_generate_nonsemantic_debug_source) \
 	X(shaderc_compile_options_set_optimization_level) \
 	X(shaderc_compile_options_set_target_env) \
 	X(shaderc_compile_into_spv) \
@@ -238,13 +239,12 @@ std::optional<VKShaderCache::SPIRVCodeVector> VKShaderCache::CompileShaderToSPV(
 
 	dyn_shaderc::shaderc_compile_options_set_source_language(options, shaderc_source_language_glsl);
 	dyn_shaderc::shaderc_compile_options_set_target_env(options, shaderc_target_env_vulkan, 0);
-#ifdef SHADERC_PCSX2_CUSTOM
-	dyn_shaderc::shaderc_compile_options_set_generate_debug_info(options, debug,
-		debug && GSDeviceVK::GetInstance()->GetOptionalExtensions().vk_khr_shader_non_semantic_info);
-#else
 	if (debug)
+	{
 		dyn_shaderc::shaderc_compile_options_set_generate_debug_info(options);
-#endif
+		if (GSDeviceVK::GetInstance()->GetOptionalExtensions().vk_khr_shader_non_semantic_info)
+			dyn_shaderc::shaderc_compile_options_set_generate_nonsemantic_debug_source(options);
+	}
 	dyn_shaderc::shaderc_compile_options_set_optimization_level(
 		options, debug ? shaderc_optimization_level_zero : shaderc_optimization_level_performance);
 
