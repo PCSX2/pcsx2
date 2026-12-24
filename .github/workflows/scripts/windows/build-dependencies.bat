@@ -87,10 +87,10 @@ set PLUTOVG=1.3.3
 set PLUTOSVG=0.0.8
 set RAPIDYAML=0.16.0
 
-set SHADERC=2026.2
-set SHADERC_GLSLANG=275822a6261ee689aadb1da5f09a0ec2f058685c
-set SHADERC_SPIRVHEADERS=58006c901d1d5c37dece6b6610e9af87fa951375
-set SHADERC_SPIRVTOOLS=6337eb62cadd7d124ac6789bf39c0f71148f0a73
+set SHADERC=2026.5
+set SHADERC_GLSLANG=09a3ada069909a4d14d9a52567fff79a36237400
+set SHADERC_SPIRVHEADERS=ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+set SHADERC_SPIRVTOOLS=893d515ff6a15780e0e08702984e839fe3833ddc
 
 set AGILITYSDK=1.621.0
 set DXHEADERS=1.621.0
@@ -132,10 +132,10 @@ call :downloadfile "DirectX-Headers-%DXHEADERS%.zip" "https://github.com/microso
 call :downloadfile "DirectXShaderCompiler-%DXC%.nupkg" "https://www.nuget.org/api/v2/package/Microsoft.Direct3D.DXC/%DXC%" df55c8830e00dbda9b43331bc9fded0c48f9429f5ca1a5349d8b5aac4bb22a9d || goto error
 call :downloadfile "rapidyaml.v%RAPIDYAML%.src.zip" "https://github.com/biojppm/rapidyaml/releases/download/v%RAPIDYAML%/rapidyaml.v%RAPIDYAML%.src.zip" b71c02e992f3664e53c35b33d51d0d2d4690c26eec8bbf0a671b9ae12e0d1be3 || goto error
 
-call :downloadfile "shaderc-%SHADERC%.zip" "https://github.com/google/shaderc/archive/refs/tags/v%SHADERC%.zip" f9401cc5cb36c276cd1e072b6595dbd728148e8dba389e50f7339e2d388dbc08 || goto error
-call :downloadfile "shaderc-glslang-%SHADERC_GLSLANG%.zip" "https://github.com/KhronosGroup/glslang/archive/%SHADERC_GLSLANG%.zip" 2b63189efad0348d88d410a5e12ec550a612e0b6ceef64624b8f45491269fb9c || goto error
-call :downloadfile "shaderc-spirv-headers-%SHADERC_SPIRVHEADERS%.zip" "https://github.com/KhronosGroup/SPIRV-Headers/archive/%SHADERC_SPIRVHEADERS%.zip" d2f071e94c081f5a4606559770ebf1f7d1eac92a1def0c3e10609844aa8b69b2 || goto error
-call :downloadfile "shaderc-spirv-tools-%SHADERC_SPIRVTOOLS%.zip" "https://github.com/KhronosGroup/SPIRV-Tools/archive/%SHADERC_SPIRVTOOLS%.zip" 4011be89aa73e3461c9deef73936a62c79a3097590c5135d058041cc9fb99c6f || goto error
+call :downloadfile "shaderc-%SHADERC%.zip" "https://github.com/google/shaderc/archive/refs/tags/v%SHADERC%.zip" 00bbdcb3034d4a996127b32ec904343cf0d30854f819211c887f4e894c365d25 || goto error
+call :downloadfile "shaderc-glslang-%SHADERC_GLSLANG%.zip" "https://github.com/KhronosGroup/glslang/archive/%SHADERC_GLSLANG%.zip" ceae139a9f33332aaff41f95cecd63c6512b795eb16aede48b03ea42fdfb65d0 || goto error
+call :downloadfile "shaderc-spirv-headers-%SHADERC_SPIRVHEADERS%.zip" "https://github.com/KhronosGroup/SPIRV-Headers/archive/%SHADERC_SPIRVHEADERS%.zip" d787b0227005ebfcf2ed6fa2f48cdd3fb6d08ea76fe47ba93298b4164c55f831 || goto error
+call :downloadfile "shaderc-spirv-tools-%SHADERC_SPIRVTOOLS%.zip" "https://github.com/KhronosGroup/SPIRV-Tools/archive/%SHADERC_SPIRVTOOLS%.zip" 88a9fadd3e00a5338181343ba21ee08a03282c870a75ddb2046f9c54e31ee5c6 || goto error
 
 if %DEBUG%==1 (
   echo Building debug and release libraries...
