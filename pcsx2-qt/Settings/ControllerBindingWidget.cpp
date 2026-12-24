@@ -41,8 +41,8 @@
 static constexpr std::pair<const char*, const char*> s_controller_icons[] = {
 	// clang-format off
 	{"None", "controller-strike-fill"}, // Not Connected
-	{"DualShock1", "controller-fill"},  // PS1 Analog Controller
 	{"DualShock2", "controller-fill"},  // DualShock 2
+	{"DualShock1", "controller-fill"},  // DualShock (PS1)
 	{"Guitar", "guitar-line"},          // Guitar
 	{"Jogcon", "jogcon-line"},          // Jogcon
 	{"NeGcon", "negcon-line"},          // NeGcon
@@ -176,13 +176,13 @@ void ControllerBindingWidget::onTypeChanged()
 	m_ui.settings->setEnabled(has_settings);
 	m_ui.macros->setEnabled(has_macros);
 
-	if (cinfo->type == Pad::ControllerType::DualShock1)
-	{
-		m_bindings_widget = ControllerBindingWidget_DualShock1::createInstance(this);
-	}
-	else if (cinfo->type == Pad::ControllerType::DualShock2)
+	if (cinfo->type == Pad::ControllerType::DualShock2)
 	{
 		m_bindings_widget = ControllerBindingWidget_DualShock2::createInstance(this);
+	}
+	else if (cinfo->type == Pad::ControllerType::DualShock1)
+	{
+		m_bindings_widget = ControllerBindingWidget_DualShock1::createInstance(this);
 	}
 	else if (cinfo->type == Pad::ControllerType::Guitar)
 	{
