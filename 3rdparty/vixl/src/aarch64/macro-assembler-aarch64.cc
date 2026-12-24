@@ -415,6 +415,105 @@ void MacroAssembler::CheckEmitPoolsFor(size_t amount) {
 }
 
 
+// Find a 64-bit logical immediate that differs from `imm` in at most
+// `max_movk` halfwords, so that an orr and that many movk produce `imm`.
+// Return the number of movk needed and set `movk_halfwords` to their indices,
+// or return zero if there is no such immediate.
+static int FindOrrMovkImmediate(uint64_t imm,
+                                int max_movk,
+                                uint64_t* orr_imm,
+                                unsigned movk_halfwords[2]) {
+  const unsigned kHalfWords = 4;
+  uint64_t halfwords[kHalfWords];
+  for (unsigned i = 0; i < kHalfWords; i++) {
+    halfwords[i] = (imm >> (16 * i)) & 0xffff;
+  }
+
+  // One movk: clear or set a halfword, or copy the halfword 32 bits away.
+  // For example:
+  //   0x0000000100010001 = 0x0000000100000001 with halfword 1 replaced (clear)
+  //   0x1234ffffffff0001 = 0xffffffffffff0001 with halfword 3 replaced (set)
+  //   0xaaaaaaaaaaaaaaab = 0xaaaaaaaaaaaaaaaa with halfword 0 replaced (copy)
+  for (unsigned i = 0; i < kHalfWords; i++) {
+    uint64_t mask = UINT64_C(0xffff) << (16 * i);
+    uint64_t candidates[] = {imm & ~mask,
+                             imm | mask,
+                             (imm & ~mask) | (RotateLeft(imm, 32, 64) & mask)};
+    for (uint64_t candidate : candidates) {
+      if (Assembler::IsImmLogical(candidate, kXRegSize)) {
+        *orr_imm = candidate;
+        movk_halfwords[0] = i;
+        return 1;
+      }
+    }
+  }
+  if (max_movk < 2) return 0;
+
+  // Two movk: a halfword that occurs twice, repeated in every position.
+  // For example:
+  //   0x0001000100ff00ff = 0x00ff00ff00ff00ff with halfwords 2 and 3 replaced
+  for (unsigned i = 0; i < kHalfWords; i++) {
+    for (unsigned j = i + 1; j < kHalfWords; j++) {
+      uint64_t repeated = halfwords[i] * UINT64_C(0x0001000100010001);
+      if ((halfwords[i] != halfwords[j]) ||
+          !Assembler::IsImmLogical(repeated, kXRegSize)) {
+        continue;
+      }
+      int count = 0;
+      for (unsigned k = 0; k < kHalfWords; k++) {
+        if (halfwords[k] != halfwords[i]) movk_halfwords[count++] = k;
+      }
+      VIXL_ASSERT(count == 2);
+      *orr_imm = repeated;
+      return 2;
+    }
+  }
+
+  // Two movk: a run of set bits, which may wrap around, that starts in one
+  // halfword and ends in another. The halfwords between them and the
+  // halfwords outside them are made all ones or all zeros.
+  // For example:
+  //   0x00ff56781234ff00 = 0x00ffffffffffff00 with halfwords 1 and 2 replaced
+  //   0xff0056781234003f = 0xff0000000000003f with halfwords 1 and 2 replaced
+  //                        (the run wraps around)
+  int start = -1;
+  int end = -1;
+  for (unsigned i = 0; i < kHalfWords; i++) {
+    uint64_t halfword = halfwords[i];
+    if ((halfword == 0) || (halfword == 0xffff)) continue;
+    uint64_t inverted = ~halfword & 0xffff;
+    if ((inverted & (inverted + 1)) == 0) {
+      // Set bits at the top of the halfword: the run starts here.
+      start = i;
+    } else if ((halfword & (halfword + 1)) == 0) {
+      // Set bits at the bottom of the halfword: the run ends here.
+      end = i;
+    }
+  }
+  if ((start < 0) || (end < 0)) return 0;
+  // If the run wraps around, the halfwords between its end and its start are
+  // zero and the others are ones.
+  bool wraps = start > end;
+  int low = wraps ? end : start;
+  int high = wraps ? start : end;
+  uint64_t candidate = imm;
+  int count = 0;
+  for (int i = 0; i < static_cast<int>(kHalfWords); i++) {
+    if ((i == low) || (i == high)) continue;
+    bool between = (low < i) && (i < high);
+    uint64_t wanted = (between != wraps) ? 0xffff : 0;
+    if (halfwords[i] == wanted) continue;
+    if (count == 2) return 0;
+    uint64_t mask = UINT64_C(0xffff) << (16 * i);
+    candidate = (candidate & ~mask) | (wanted << (16 * i));
+    movk_halfwords[count++] = i;
+  }
+  if ((count == 0) || !Assembler::IsImmLogical(candidate, kXRegSize)) return 0;
+  *orr_imm = candidate;
+  return count;
+}
+
+
 int MacroAssembler::MoveImmediateHelper(MacroAssembler* masm,
                                         const Register& rd,
                                         uint64_t imm) {
@@ -444,6 +543,11 @@ int MacroAssembler::MoveImmediateHelper(MacroAssembler* masm,
   // using multiple instructions.
   if (OneInstrMoveImmediateHelper(masm, rd, imm)) {
     return 1;
+  } else if (rd.Is64Bits() && !rd.IsSP() && IsUint32(imm) &&
+             OneInstrMoveImmediateHelper(masm, rd.W(), imm)) {
+    // A write to a W register clears the top 32 bits of the X register, so a
+    // 32-bit move inverted or orr immediate can produce the value.
+    return 1;
   } else {
     int instruction_count = 0;
     unsigned reg_size = rd.GetSizeInBits();
@@ -472,11 +576,40 @@ int MacroAssembler::MoveImmediateHelper(MacroAssembler* masm,
       temp = rd.IsSP() ? temps.AcquireSameSizeAs(rd) : rd;
     }
 
+    // An orr of a logical immediate followed by movk is shorter if it needs
+    // fewer movk than the generic sequence does. Orr can't write to the zero
+    // register.
+    bool first_mov_done = false;
+    bool orr_movk_done = false;
+    if (rd.Is64Bits() && !rd.IsZero()) {
+      int generic_movk =
+          3 - static_cast<int>(
+                  CountClearHalfWords(invert_move ? ~imm : imm, reg_size));
+      uint64_t orr_imm;
+      unsigned movk_halfwords[2];
+      int movk_count = (generic_movk < 2)
+                           ? 0
+                           : FindOrrMovkImmediate(imm,
+                                                  generic_movk - 1,
+                                                  &orr_imm,
+                                                  movk_halfwords);
+      if (movk_count > 0) {
+        if (emit_code) masm->mov(temp, orr_imm);
+        instruction_count++;
+        for (int i = 0; i < movk_count; i++) {
+          unsigned shift = 16 * movk_halfwords[i];
+          if (emit_code) masm->movk(temp, (imm >> shift) & 0xffff, shift);
+          instruction_count++;
+        }
+        first_mov_done = true;
+        orr_movk_done = true;
+      }
+    }
+
     // Iterate through the halfwords. Use movn/movz for the first non-ignored
     // halfword, and movk for subsequent halfwords.
     VIXL_ASSERT((reg_size % 16) == 0);
-    bool first_mov_done = false;
-    for (unsigned i = 0; i < (reg_size / 16); i++) {
+    for (unsigned i = 0; !orr_movk_done && (i < (reg_size / 16)); i++) {
       uint64_t imm16 = (imm >> (16 * i)) & 0xffff;
       if (imm16 != ignored_halfword) {
         if (!first_mov_done) {
@@ -857,6 +990,13 @@ void MacroAssembler::LogicalMacro(const Register& rd,
         default:
           VIXL_UNREACHABLE();
       }
+    } else if ((op == AND) && rd.Is64Bits() &&
+               (immediate == UINT64_C(0x00000000ffffffff))) {
+      // Keeping the low 32 bits is a W register move, which clears the upper
+      // half. Some cores can perform the move at register rename with no
+      // latency, but not the AND.
+      Mov(rd.W(), rn.W());
+      return;
     }
 
     unsigned n, imm_s, imm_r;
@@ -1319,6 +1459,13 @@ bool MacroAssembler::CselSubHelperTwoImmediates(MacroAssembler* masm,
   if (should_synthesise_left != NULL) *should_synthesise_left = false;
   if (should_synthesise_right != NULL) *should_synthesise_right = false;
 
+  if (rd.Is32Bits()) {
+    // Only the low 32 bits matter. Sign-extend them so that, for example,
+    // 0xffffffff is recognised as -1 and as the complement of 0.
+    left = static_cast<int32_t>(left);
+    right = static_cast<int32_t>(right);
+  }
+
   if (left == right) {
     if (emit_code) masm->Mov(rd, left);
     return true;
@@ -1331,21 +1478,43 @@ bool MacroAssembler::CselSubHelperTwoImmediates(MacroAssembler* masm,
     return true;
   }
 
-  if (CselSubHelperTwoOrderedImmediates(masm, rd, left, right, cond)) {
+  if (CselSubHelperTwoOrderedImmediates(masm, rd, left, right, cond) ||
+      CselSubHelperTwoOrderedImmediates(masm,
+                                        rd,
+                                        right,
+                                        left,
+                                        InvertCondition(cond))) {
     return true;
-  } else {
-    std::swap(left, right);
-    if (CselSubHelperTwoOrderedImmediates(masm,
-                                          rd,
-                                          left,
-                                          right,
-                                          InvertCondition(cond))) {
-      return true;
-    }
   }
 
-  // TODO: Handle more situations. For example handle `csel rd, #5, #6, cond`
-  // with `cinc`.
+  // Derive one immediate from the other with `cinv` or `cinc`. The increment
+  // wraps at the size of the register.
+  uint64_t mask = rd.Is64Bits() ? kXRegMask : kWRegMask;
+  uint64_t uleft = static_cast<uint64_t>(left) & mask;
+  uint64_t uright = static_cast<uint64_t>(right) & mask;
+  if (left == ~right) {
+    if (should_synthesise_right != NULL) *should_synthesise_right = true;
+    if (emit_code) {
+      masm->Mov(rd, right);
+      masm->Cinv(rd, rd, cond);
+    }
+    return true;
+  } else if (uleft == ((uright + 1) & mask)) {
+    if (should_synthesise_right != NULL) *should_synthesise_right = true;
+    if (emit_code) {
+      masm->Mov(rd, right);
+      masm->Cinc(rd, rd, cond);
+    }
+    return true;
+  } else if (uright == ((uleft + 1) & mask)) {
+    if (should_synthesise_left != NULL) *should_synthesise_left = true;
+    if (emit_code) {
+      masm->Mov(rd, left);
+      masm->Cinc(rd, rd, InvertCondition(cond));
+    }
+    return true;
+  }
+
   return false;
 }
 
@@ -1550,6 +1719,17 @@ void MacroAssembler::Fcmpe(const VRegister& fn, double value) {
 }
 
 
+void MacroAssembler::FmovZeroHelper(const VRegister& vd) {
+  // Both forms zero the whole register, but MOVI does not read the integer
+  // register file and has higher throughput on some cores (e.g. Cortex-A510).
+  if (CPUHas(CPUFeatures::kNEON)) {
+    movi(vd.D(), 0);
+  } else {
+    fmov(vd.D(), xzr);
+  }
+}
+
+
 void MacroAssembler::Fmov(VRegister vd, double imm) {
   VIXL_ASSERT(allow_macro_instructions_);
   // Floating point immediates are loaded through the literal pool.
@@ -1557,7 +1737,7 @@ void MacroAssembler::Fmov(VRegister vd, double imm) {
   uint64_t rawbits = DoubleToRawbits(imm);
 
   if (rawbits == 0) {
-    fmov(vd.D(), xzr);
+    FmovZeroHelper(vd);
     return;
   }
 
@@ -1593,7 +1773,7 @@ void MacroAssembler::Fmov(VRegister vd, float imm) {
   uint32_t rawbits = FloatToRawbits(imm);
 
   if (rawbits == 0) {
-    fmov(vd.S(), wzr);
+    FmovZeroHelper(vd);
     return;
   }
 
@@ -1643,7 +1823,7 @@ void MacroAssembler::Fmov(VRegister vd, Float16 imm) {
   } else {
     if (vd.IsScalar()) {
       if (rawbits == 0x0) {
-        fmov(vd, wzr);
+        FmovZeroHelper(vd);
       } else {
         // We can use movz instead of the literal pool.
         UseScratchRegisterScope temps(this);
@@ -1796,6 +1976,25 @@ void MacroAssembler::ComputeAddress(const Register& dst,
 }
 
 
+bool MacroAssembler::IsOneInstrMoveForShiftedOp(unsigned reg_size,
+                                                uint64_t imm,
+                                                PreShiftImmMode mode) {
+  // This must match the cases which MoveImmediateForShiftedOp handles with one
+  // instruction, for a destination which is not the stack pointer.
+  Register dst(0, reg_size);
+  if (OneInstrMoveImmediateHelper(NULL, dst, imm)) return true;
+  int shift_low = CountTrailingZeros(imm, reg_size);
+  if (mode == kLimitShiftForSP) shift_low = std::min(shift_low, 4);
+  uint64_t imm_low = ExtractSignedBitfield64(63, shift_low, imm);
+  int shift_high = CountLeadingZeros(imm, reg_size);
+  uint64_t imm_high = (imm << shift_high) | GetUintMask(shift_high);
+  return ((mode != kNoShift) &&
+          OneInstrMoveImmediateHelper(NULL, dst, imm_low)) ||
+         ((mode == kAnyShift) &&
+          OneInstrMoveImmediateHelper(NULL, dst, imm_high));
+}
+
+
 void MacroAssembler::AddSubMacro(const Register& rd,
                                  const Register& rn,
                                  const Operand& operand,
@@ -1810,6 +2009,48 @@ void MacroAssembler::AddSubMacro(const Register& rd,
       (S == LeaveFlags)) {
     // The instruction would be a nop. Avoid generating useless code.
     return;
+  }
+
+  if (operand.IsZero() && (S == LeaveFlags)) {
+    // The instruction is a register move. Emit MOV: some cores can perform
+    // its ORR form at register rename with no latency, but not ADD #0. Moves
+    // involving the stack pointer are still encoded as ADD #0.
+    mov(rd, rn);
+    return;
+  }
+
+  if (operand.IsImmediate() && (S == LeaveFlags) && !rd.IsZero() &&
+      !rn.IsZero()) {
+    // An immediate whose magnitude fits in 24 bits can be added or subtracted
+    // in two parts, without materialising it. Don't do this if it can be
+    // materialised with one instruction: that is as short and the move doesn't
+    // depend on `rn`.
+    int64_t imm = operand.GetImmediate();
+    if (rn.Is32Bits()) imm = ExtractSignedBitfield64(31, 0, imm);
+    uint64_t magnitude = (imm < 0) ? (UINT64_C(0) - imm) : imm;
+    PreShiftImmMode mode =
+        (rd.IsSP() || rn.IsSP()) ? kLimitShiftForSP : kAnyShift;
+    if (IsUint24(magnitude) && !IsImmAddSub(magnitude) &&
+        !IsOneInstrMoveForShiftedOp(rn.GetSizeInBits(),
+                                    operand.GetImmediate(),
+                                    mode)) {
+      AddSubOp part_op = ((imm < 0) == (op == ADD)) ? SUB : ADD;
+      UseScratchRegisterScope temps(this);
+      // Don't leave an intermediate value in the stack pointer: it might not
+      // be aligned, and might be above the final value.
+      Register intermediate = rd.IsSP() ? temps.AcquireSameSizeAs(rn) : rd;
+      AddSub(intermediate,
+             rn,
+             Operand(static_cast<int64_t>(magnitude & ~UINT64_C(0xfff))),
+             LeaveFlags,
+             part_op);
+      AddSub(rd,
+             intermediate,
+             Operand(static_cast<int64_t>(magnitude & 0xfff)),
+             LeaveFlags,
+             part_op);
+      return;
+    }
   }
 
   if ((operand.IsImmediate() && !IsImmAddSub(operand.GetImmediate())) ||
@@ -1914,8 +2155,11 @@ void MacroAssembler::AddSubWithCarryMacro(const Register& rd,
   // It doesn't matter if `operand` is in `temps` (e.g. because it alises `rd`)
   // because we don't need it after it is evaluated.
 
-  if (operand.IsImmediate() ||
-      (operand.IsShiftedRegister() && (operand.GetShift() == ROR))) {
+  if (operand.IsImmediate() && (operand.GetImmediate() == 0)) {
+    // Add/sub with carry of zero: use the zero register.
+    AddSubWithCarry(rd, rn, Operand(AppropriateZeroRegFor(rn)), S, op);
+  } else if (operand.IsImmediate() ||
+             (operand.IsShiftedRegister() && (operand.GetShift() == ROR))) {
     // Add/sub with carry (immediate or ROR shifted register.)
     Register temp = temps.AcquireSameSizeAs(rn);
     Mov(temp, operand);
@@ -1994,6 +2238,67 @@ void MacroAssembler::Chkfeat(const Register& xdn) {
   }
 }
 
+// Split `offset` into a part that one add or sub of an immediate applies to
+// the base register, and a part that is a scaled or unscaled immediate offset
+// of a load or store of the given size.
+static bool SplitLoadStoreOffset(int64_t offset,
+                                 unsigned access_size,
+                                 int64_t* base_offset,
+                                 int64_t* imm_offset) {
+  // Larger offsets can't be split, and this keeps the arithmetic below from
+  // overflowing.
+  if (!IsInt26(offset)) return false;
+  int64_t low = offset & 0xfff;
+  int64_t aligned = offset & ~((INT64_C(1) << access_size) - 1);
+  int64_t max_scaled = INT64_C(0xfff) << access_size;
+  int64_t candidates[] = {low,
+                          // A small negative unscaled offset.
+                          low - 0x1000,
+                          // The low bits of the larger scaled range.
+                          offset & ((INT64_C(0x1000) << access_size) - 1),
+                          // The largest scaled offset, for an offset just
+                          // out of the other candidates' range or a
+                          // misaligned one.
+                          std::min(aligned, max_scaled)};
+  for (int64_t candidate : candidates) {
+    int64_t rest = offset - candidate;
+    if ((Assembler::IsImmLSScaled(candidate, access_size) ||
+         Assembler::IsImmLSUnscaled(candidate)) &&
+        (Assembler::IsImmAddSub(rest) || Assembler::IsImmAddSub(-rest))) {
+      *base_offset = rest;
+      *imm_offset = candidate;
+      return true;
+    }
+  }
+  return false;
+}
+
+
+// Split `offset` into a part that one add or sub of an immediate applies to
+// the base register, and a part that is an immediate offset of a load or store
+// pair of the given size.
+static bool SplitLoadStorePairOffset(int64_t offset,
+                                     unsigned access_size,
+                                     int64_t* base_offset,
+                                     int64_t* imm_offset) {
+  if (!IsInt26(offset)) return false;
+  // Try the pair offsets from zero outwards.
+  for (int64_t i = 0; i < 64; i++) {
+    int64_t candidates[] = {i << access_size, -((i + 1) << access_size)};
+    for (int64_t candidate : candidates) {
+      int64_t rest = offset - candidate;
+      if (Assembler::IsImmAddSub(rest) || Assembler::IsImmAddSub(-rest)) {
+        VIXL_ASSERT(Assembler::IsImmLSPair(candidate, access_size));
+        *base_offset = rest;
+        *imm_offset = candidate;
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+
 #define DEFINE_FUNCTION(FN, REGTYPE, REG, OP)                          \
   void MacroAssembler::FN(const REGTYPE REG, const MemOperand& addr) { \
     VIXL_ASSERT(allow_macro_instructions_);                            \
@@ -2026,9 +2331,20 @@ void MacroAssembler::LoadStoreMacro(const CPURegister& rt,
     // Immediate offset that can't be encoded using unsigned or unscaled
     // addressing modes.
     UseScratchRegisterScope temps(this);
-    Register temp = temps.AcquireSameSizeAs(addr.GetBaseRegister());
-    Mov(temp, addr.GetOffset());
-    LoadStore(rt, MemOperand(addr.GetBaseRegister(), temp), op);
+    Register base = addr.GetBaseRegister();
+    Register temp = temps.AcquireSameSizeAs(base);
+    int64_t base_offset;
+    int64_t imm_offset;
+    if ((MoveImmediateHelper(NULL, temp, offset) > 1) &&
+        SplitLoadStoreOffset(offset, access_size, &base_offset, &imm_offset)) {
+      // Add part of the offset to the base, and leave the rest to the load or
+      // store. This is shorter than materialising the offset.
+      Add(temp, base, base_offset);
+      LoadStore(rt, MemOperand(temp, imm_offset), op);
+    } else {
+      Mov(temp, offset);
+      LoadStore(rt, MemOperand(base, temp), op);
+    }
   } else if (addr.IsImmediatePostIndex() && !IsImmLSUnscaled(offset)) {
     // Post-index beyond unscaled addressing range.
     LoadStore(rt, MemOperand(addr.GetBaseRegister()), op);
@@ -2079,8 +2395,20 @@ void MacroAssembler::LoadStorePairMacro(const CPURegister& rt,
     if (addr.IsImmediateOffset()) {
       UseScratchRegisterScope temps(this);
       Register temp = temps.AcquireSameSizeAs(base);
-      Add(temp, base, offset);
-      LoadStorePair(rt, rt2, MemOperand(temp), op);
+      int64_t base_offset;
+      int64_t imm_offset;
+      if (SplitLoadStorePairOffset(offset,
+                                   access_size,
+                                   &base_offset,
+                                   &imm_offset)) {
+        // Add part of the offset to the base, and leave the rest to the load
+        // or store.
+        Add(temp, base, base_offset);
+        LoadStorePair(rt, rt2, MemOperand(temp, imm_offset), op);
+      } else {
+        Add(temp, base, offset);
+        LoadStorePair(rt, rt2, MemOperand(temp), op);
+      }
     } else if (addr.IsImmediatePostIndex()) {
       LoadStorePair(rt, rt2, MemOperand(base), op);
       Add(base, base, offset);
@@ -2110,9 +2438,19 @@ void MacroAssembler::Prfm(PrefetchOperation op, const MemOperand& addr) {
     // Immediate offset that can't be encoded using unsigned or unscaled
     // addressing modes.
     UseScratchRegisterScope temps(this);
-    Register temp = temps.AcquireSameSizeAs(addr.GetBaseRegister());
-    Mov(temp, addr.GetOffset());
-    Prefetch(op, MemOperand(addr.GetBaseRegister(), temp));
+    Register base = addr.GetBaseRegister();
+    Register temp = temps.AcquireSameSizeAs(base);
+    int64_t offset = addr.GetOffset();
+    int64_t base_offset;
+    int64_t imm_offset;
+    if ((MoveImmediateHelper(NULL, temp, offset) > 1) &&
+        SplitLoadStoreOffset(offset, size, &base_offset, &imm_offset)) {
+      Add(temp, base, base_offset);
+      Prefetch(op, MemOperand(temp, imm_offset));
+    } else {
+      Mov(temp, offset);
+      Prefetch(op, MemOperand(base, temp));
+    }
   } else {
     // Simple register-offsets are encodable in one instruction.
     Prefetch(op, addr);

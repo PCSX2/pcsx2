@@ -394,20 +394,20 @@ CPUFeatures CPU::InferCPUFeaturesFromOS(
 }
 
 
-#ifdef __aarch64__
+#if defined(__aarch64__) || defined(__arm64ec__)
 #define VIXL_READ_ID_REG(NAME, MRS_ARG)        \
   NAME CPU::Read##NAME() {                     \
     uint64_t value = 0;                        \
     __asm__("mrs %0, " MRS_ARG : "=r"(value)); \
     return NAME(value);                        \
   }
-#else  // __aarch64__
+#else  // __aarch64__ || __arm64ec__
 #define VIXL_READ_ID_REG(NAME, MRS_ARG) \
   NAME CPU::Read##NAME() {              \
     VIXL_UNREACHABLE();                 \
     return NAME(0);                     \
   }
-#endif  // __aarch64__
+#endif  // __aarch64__ || __arm64ec__
 
 VIXL_AARCH64_ID_REG_LIST(VIXL_READ_ID_REG)
 
@@ -421,20 +421,20 @@ unsigned CPU::icache_line_size_ = 1;
 
 // Currently computes I and D cache line size.
 void CPU::SetUp() {
-  uint32_t cache_type_register = GetCacheType();
+  uint64_t cache_type_register = GetCacheType();
 
   // The cache type register holds information about the caches, including I
   // D caches line size.
   static const int kDCacheLineSizeShift = 16;
   static const int kICacheLineSizeShift = 0;
-  static const uint32_t kDCacheLineSizeMask = 0xf << kDCacheLineSizeShift;
-  static const uint32_t kICacheLineSizeMask = 0xf << kICacheLineSizeShift;
+  static const uint64_t kDCacheLineSizeMask = 0xf << kDCacheLineSizeShift;
+  static const uint64_t kICacheLineSizeMask = 0xf << kICacheLineSizeShift;
 
   // The cache type register holds the size of the I and D caches in words as
   // a power of two.
-  uint32_t dcache_line_size_power_of_two =
+  uint64_t dcache_line_size_power_of_two =
       (cache_type_register & kDCacheLineSizeMask) >> kDCacheLineSizeShift;
-  uint32_t icache_line_size_power_of_two =
+  uint64_t icache_line_size_power_of_two =
       (cache_type_register & kICacheLineSizeMask) >> kICacheLineSizeShift;
 
   dcache_line_size_ = 4 << dcache_line_size_power_of_two;
@@ -442,14 +442,13 @@ void CPU::SetUp() {
 }
 
 
-uint32_t CPU::GetCacheType() {
-#ifdef __aarch64__
+uint64_t CPU::GetCacheType() {
+#if defined(__aarch64__) || defined(__arm64ec__)
   uint64_t cache_type_register;
   // Copy the content of the cache type register to a core register.
   __asm__ __volatile__("mrs %[ctr], ctr_el0"  // NOLINT(runtime/references)
                        : [ctr] "=r"(cache_type_register));
-  VIXL_ASSERT(IsUint32(cache_type_register));
-  return static_cast<uint32_t>(cache_type_register);
+  return cache_type_register;
 #else
   // This will lead to a cache with 1 byte long lines, which is fine since
   // neither EnsureIAndDCacheCoherency nor the simulator will need this
@@ -461,7 +460,7 @@ uint32_t CPU::GetCacheType() {
 
 // Query the SVE vector length. This requires CPUFeatures::kSVE.
 int CPU::ReadSVEVectorLengthInBits() {
-#ifdef __aarch64__
+#if defined(__aarch64__) || defined(__arm64ec__)
   uint64_t vl;
   // To support compilers that don't understand `rdvl`, encode the value
   // directly and move it manually.
@@ -481,7 +480,7 @@ int CPU::ReadSVEVectorLengthInBits() {
 
 
 void CPU::EnsureIAndDCacheCoherency(void* address, size_t length) {
-#ifdef __aarch64__
+#if defined(__aarch64__) || defined(__arm64ec__)
   // Implement the cache synchronisation for all targets where AArch64 is the
   // host, even if we're building the simulator for an AAarch64 host. This
   // allows for cases where the user wants to simulate code as well as run it

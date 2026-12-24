@@ -26,6 +26,8 @@
 
 #include "cpu-features-auditor-aarch64.h"
 
+#include <map>
+
 #include "cpu-features.h"
 #include "globals-vixl.h"
 #include "utils-vixl.h"
@@ -35,146 +37,2632 @@
 namespace vixl {
 namespace aarch64 {
 
+void CPUFeaturesAuditor::PopulateFormToFeaturesMap(FormToFeaturesMap* ftf) {
+  using FeaturesToFormMap = std::unordered_map<enum CPUFeatures::Feature,
+                                               std::unordered_set<uint32_t>>;
 
-const CPUFeaturesAuditor::FormToVisitorFnMap*
-CPUFeaturesAuditor::GetFormToVisitorFnMap() {
-  static const FormToVisitorFnMap form_to_visitor = {
-      DEFAULT_FORM_TO_VISITOR_MAP(CPUFeaturesAuditor),
-      SIM_AUD_VISITOR_MAP(CPUFeaturesAuditor),
-      {"fcvt_dh_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"fcvt_ds_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"fcvt_hd_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"fcvt_hs_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"fcvt_sd_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"fcvt_sh_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"fmov_d_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"fmov_h_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"fmov_s_floatdp1"_h, &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint32x_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint32x_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint32z_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint32z_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint64x_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint64x_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint64z_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint64z_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frinta_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frinta_h_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frinta_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frinti_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frinti_h_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frinti_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintm_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintm_h_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintm_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintn_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintn_h_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintn_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintp_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintp_h_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintp_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintx_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintx_h_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintx_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintz_d_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintz_h_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frintz_s_floatdp1"_h,
-       &CPUFeaturesAuditor::VisitFPDataProcessing1Source},
-      {"frint32x_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frint32z_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frint64x_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frint64z_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frinta_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frinti_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frintm_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frintn_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frintp_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frintx_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frintz_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtas_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtau_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtl_asimdmisc_l"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtms_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtmu_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtns_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtnu_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtn_asimdmisc_n"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtps_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtpu_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtxn_asimdmisc_n"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtzs_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcvtzu_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fabs_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcmeq_asimdmisc_fz"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcmge_asimdmisc_fz"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcmgt_asimdmisc_fz"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcmle_asimdmisc_fz"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcmlt_asimdmisc_fz"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fneg_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frecpe_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"frsqrte_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fsqrt_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"scvtf_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"ucvtf_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"urecpe_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"ursqrte_asimdmisc_r"_h, &CPUFeaturesAuditor::VisitNEON2RegMisc},
-      {"fcmla_asimdelem_c_h"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fcmla_asimdelem_c_s"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmlal2_asimdelem_lh"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmlal_asimdelem_lh"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmla_asimdelem_rh_h"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmla_asimdelem_r_sd"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmlsl2_asimdelem_lh"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmlsl_asimdelem_lh"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmls_asimdelem_rh_h"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmls_asimdelem_r_sd"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmulx_asimdelem_rh_h"_h,
-       &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmulx_asimdelem_r_sd"_h,
-       &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmul_asimdelem_rh_h"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"fmul_asimdelem_r_sd"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"sdot_asimdelem_d"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"smlal_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"smlsl_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"smull_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"sqdmlal_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"sqdmlsl_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"sqdmull_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"udot_asimdelem_d"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"umlal_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"umlsl_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
-      {"umull_asimdelem_l"_h, &CPUFeaturesAuditor::VisitNEONByIndexedElement},
+  static const FeaturesToFormMap m = {
+      {CPUFeatures::kAES,
+       {"aesd_b_cryptoaes"_h,
+        "aese_b_cryptoaes"_h,
+        "aesimc_b_cryptoaes"_h,
+        "aesmc_b_cryptoaes"_h}},
+      {CPUFeatures::kAXFlag, {"axflag_m_pstate"_h, "xaflag_m_pstate"_h}},
+      {CPUFeatures::kAtomics,
+       {"cas_c32_ldstexcl"_h,     "cas_c64_ldstexcl"_h,
+        "casa_c32_ldstexcl"_h,    "casa_c64_ldstexcl"_h,
+        "casab_c32_ldstexcl"_h,   "casah_c32_ldstexcl"_h,
+        "casal_c32_ldstexcl"_h,   "casal_c64_ldstexcl"_h,
+        "casalb_c32_ldstexcl"_h,  "casalh_c32_ldstexcl"_h,
+        "casb_c32_ldstexcl"_h,    "cash_c32_ldstexcl"_h,
+        "casl_c32_ldstexcl"_h,    "casl_c64_ldstexcl"_h,
+        "caslb_c32_ldstexcl"_h,   "caslh_c32_ldstexcl"_h,
+        "casp_cp32_ldstexcl"_h,   "casp_cp64_ldstexcl"_h,
+        "caspa_cp32_ldstexcl"_h,  "caspa_cp64_ldstexcl"_h,
+        "caspal_cp32_ldstexcl"_h, "caspal_cp64_ldstexcl"_h,
+        "caspl_cp32_ldstexcl"_h,  "caspl_cp64_ldstexcl"_h,
+        "ldadd_32_memop"_h,       "ldadd_64_memop"_h,
+        "ldadda_32_memop"_h,      "ldadda_64_memop"_h,
+        "ldaddab_32_memop"_h,     "ldaddah_32_memop"_h,
+        "ldaddal_32_memop"_h,     "ldaddal_64_memop"_h,
+        "ldaddalb_32_memop"_h,    "ldaddalh_32_memop"_h,
+        "ldaddb_32_memop"_h,      "ldaddh_32_memop"_h,
+        "ldaddl_32_memop"_h,      "ldaddl_64_memop"_h,
+        "ldaddlb_32_memop"_h,     "ldaddlh_32_memop"_h,
+        "ldclr_32_memop"_h,       "ldclr_64_memop"_h,
+        "ldclra_32_memop"_h,      "ldclra_64_memop"_h,
+        "ldclrab_32_memop"_h,     "ldclrah_32_memop"_h,
+        "ldclral_32_memop"_h,     "ldclral_64_memop"_h,
+        "ldclralb_32_memop"_h,    "ldclralh_32_memop"_h,
+        "ldclrb_32_memop"_h,      "ldclrh_32_memop"_h,
+        "ldclrl_32_memop"_h,      "ldclrl_64_memop"_h,
+        "ldclrlb_32_memop"_h,     "ldclrlh_32_memop"_h,
+        "ldeor_32_memop"_h,       "ldeor_64_memop"_h,
+        "ldeora_32_memop"_h,      "ldeora_64_memop"_h,
+        "ldeorab_32_memop"_h,     "ldeorah_32_memop"_h,
+        "ldeoral_32_memop"_h,     "ldeoral_64_memop"_h,
+        "ldeoralb_32_memop"_h,    "ldeoralh_32_memop"_h,
+        "ldeorb_32_memop"_h,      "ldeorh_32_memop"_h,
+        "ldeorl_32_memop"_h,      "ldeorl_64_memop"_h,
+        "ldeorlb_32_memop"_h,     "ldeorlh_32_memop"_h,
+        "ldset_32_memop"_h,       "ldset_64_memop"_h,
+        "ldseta_32_memop"_h,      "ldseta_64_memop"_h,
+        "ldsetab_32_memop"_h,     "ldsetah_32_memop"_h,
+        "ldsetal_32_memop"_h,     "ldsetal_64_memop"_h,
+        "ldsetalb_32_memop"_h,    "ldsetalh_32_memop"_h,
+        "ldsetb_32_memop"_h,      "ldseth_32_memop"_h,
+        "ldsetl_32_memop"_h,      "ldsetl_64_memop"_h,
+        "ldsetlb_32_memop"_h,     "ldsetlh_32_memop"_h,
+        "ldsmax_32_memop"_h,      "ldsmax_64_memop"_h,
+        "ldsmaxa_32_memop"_h,     "ldsmaxa_64_memop"_h,
+        "ldsmaxab_32_memop"_h,    "ldsmaxah_32_memop"_h,
+        "ldsmaxal_32_memop"_h,    "ldsmaxal_64_memop"_h,
+        "ldsmaxalb_32_memop"_h,   "ldsmaxalh_32_memop"_h,
+        "ldsmaxb_32_memop"_h,     "ldsmaxh_32_memop"_h,
+        "ldsmaxl_32_memop"_h,     "ldsmaxl_64_memop"_h,
+        "ldsmaxlb_32_memop"_h,    "ldsmaxlh_32_memop"_h,
+        "ldsmin_32_memop"_h,      "ldsmin_64_memop"_h,
+        "ldsmina_32_memop"_h,     "ldsmina_64_memop"_h,
+        "ldsminab_32_memop"_h,    "ldsminah_32_memop"_h,
+        "ldsminal_32_memop"_h,    "ldsminal_64_memop"_h,
+        "ldsminalb_32_memop"_h,   "ldsminalh_32_memop"_h,
+        "ldsminb_32_memop"_h,     "ldsminh_32_memop"_h,
+        "ldsminl_32_memop"_h,     "ldsminl_64_memop"_h,
+        "ldsminlb_32_memop"_h,    "ldsminlh_32_memop"_h,
+        "ldumax_32_memop"_h,      "ldumax_64_memop"_h,
+        "ldumaxa_32_memop"_h,     "ldumaxa_64_memop"_h,
+        "ldumaxab_32_memop"_h,    "ldumaxah_32_memop"_h,
+        "ldumaxal_32_memop"_h,    "ldumaxal_64_memop"_h,
+        "ldumaxalb_32_memop"_h,   "ldumaxalh_32_memop"_h,
+        "ldumaxb_32_memop"_h,     "ldumaxh_32_memop"_h,
+        "ldumaxl_32_memop"_h,     "ldumaxl_64_memop"_h,
+        "ldumaxlb_32_memop"_h,    "ldumaxlh_32_memop"_h,
+        "ldumin_32_memop"_h,      "ldumin_64_memop"_h,
+        "ldumina_32_memop"_h,     "ldumina_64_memop"_h,
+        "lduminab_32_memop"_h,    "lduminah_32_memop"_h,
+        "lduminal_32_memop"_h,    "lduminal_64_memop"_h,
+        "lduminalb_32_memop"_h,   "lduminalh_32_memop"_h,
+        "lduminb_32_memop"_h,     "lduminh_32_memop"_h,
+        "lduminl_32_memop"_h,     "lduminl_64_memop"_h,
+        "lduminlb_32_memop"_h,    "lduminlh_32_memop"_h,
+        "swp_32_memop"_h,         "swp_64_memop"_h,
+        "swpa_32_memop"_h,        "swpa_64_memop"_h,
+        "swpab_32_memop"_h,       "swpah_32_memop"_h,
+        "swpal_32_memop"_h,       "swpal_64_memop"_h,
+        "swpalb_32_memop"_h,      "swpalh_32_memop"_h,
+        "swpb_32_memop"_h,        "swph_32_memop"_h,
+        "swpl_32_memop"_h,        "swpl_64_memop"_h,
+        "swplb_32_memop"_h,       "swplh_32_memop"_h}},
+      {CPUFeatures::kCRC32,
+       {"crc32b_32c_dp_2src"_h,
+        "crc32cb_32c_dp_2src"_h,
+        "crc32ch_32c_dp_2src"_h,
+        "crc32cw_32c_dp_2src"_h,
+        "crc32cx_64c_dp_2src"_h,
+        "crc32h_32c_dp_2src"_h,
+        "crc32w_32c_dp_2src"_h,
+        "crc32x_64c_dp_2src"_h}},
+      {CPUFeatures::kCSSC, {"abs_32_dp_1src"_h,  "abs_64_dp_1src"_h,
+                            "cnt_32_dp_1src"_h,  "cnt_64_dp_1src"_h,
+                            "ctz_32_dp_1src"_h,  "ctz_64_dp_1src"_h,
+                            "smax_32_dp_2src"_h, "smax_32_minmax_imm"_h,
+                            "smax_64_dp_2src"_h, "smax_64_minmax_imm"_h,
+                            "smin_32_dp_2src"_h, "smin_32_minmax_imm"_h,
+                            "smin_64_dp_2src"_h, "smin_64_minmax_imm"_h,
+                            "umax_32_dp_2src"_h, "umax_32u_minmax_imm"_h,
+                            "umax_64_dp_2src"_h, "umax_64u_minmax_imm"_h,
+                            "umin_32_dp_2src"_h, "umin_32u_minmax_imm"_h,
+                            "umin_64_dp_2src"_h, "umin_64u_minmax_imm"_h}},
+      {CPUFeatures::kDotProduct,
+       {"sdot_asimdelem_d"_h,
+        "sdot_asimdsame2_d"_h,
+        "udot_asimdelem_d"_h,
+        "udot_asimdsame2_d"_h}},
+      {CPUFeatures::kFHM,
+       {"fmlal2_asimdelem_lh"_h,
+        "fmlal2_asimdsame_f"_h,
+        "fmlal_asimdelem_lh"_h,
+        "fmlal_asimdsame_f"_h,
+        "fmlsl2_asimdelem_lh"_h,
+        "fmlsl2_asimdsame_f"_h,
+        "fmlsl_asimdelem_lh"_h,
+        "fmlsl_asimdsame_f"_h}},
+      {CPUFeatures::kFP,
+       {"bfcvt_bs_floatdp1"_h,
+        "fabd_asimdsame_only"_h,
+        "fabd_asimdsamefp16_only"_h,
+        "fabd_asisdsame_only"_h,
+        "fabd_asisdsamefp16_only"_h,
+        "fabs_asimdmisc_r"_h,
+        "fabs_asimdmiscfp16_r"_h,
+        "fabs_d_floatdp1"_h,
+        "fabs_h_floatdp1"_h,
+        "fabs_s_floatdp1"_h,
+        "facge_asimdsame_only"_h,
+        "facge_asimdsamefp16_only"_h,
+        "facge_asisdsame_only"_h,
+        "facge_asisdsamefp16_only"_h,
+        "facgt_asimdsame_only"_h,
+        "facgt_asimdsamefp16_only"_h,
+        "facgt_asisdsame_only"_h,
+        "facgt_asisdsamefp16_only"_h,
+        "fadd_asimdsame_only"_h,
+        "fadd_asimdsamefp16_only"_h,
+        "fadd_d_floatdp2"_h,
+        "fadd_h_floatdp2"_h,
+        "fadd_s_floatdp2"_h,
+        "faddp_asimdsame_only"_h,
+        "faddp_asimdsamefp16_only"_h,
+        "faddp_asisdpair_only_h"_h,
+        "faddp_asisdpair_only_sd"_h,
+        "fcadd_asimdsame2_c"_h,
+        "fccmp_d_floatccmp"_h,
+        "fccmp_h_floatccmp"_h,
+        "fccmp_s_floatccmp"_h,
+        "fccmpe_d_floatccmp"_h,
+        "fccmpe_h_floatccmp"_h,
+        "fccmpe_s_floatccmp"_h,
+        "fcmeq_asimdmisc_fz"_h,
+        "fcmeq_asimdmiscfp16_fz"_h,
+        "fcmeq_asimdsame_only"_h,
+        "fcmeq_asimdsamefp16_only"_h,
+        "fcmeq_asisdmisc_fz"_h,
+        "fcmeq_asisdmiscfp16_fz"_h,
+        "fcmeq_asisdsame_only"_h,
+        "fcmeq_asisdsamefp16_only"_h,
+        "fcmge_asimdmisc_fz"_h,
+        "fcmge_asimdmiscfp16_fz"_h,
+        "fcmge_asimdsame_only"_h,
+        "fcmge_asimdsamefp16_only"_h,
+        "fcmge_asisdmisc_fz"_h,
+        "fcmge_asisdmiscfp16_fz"_h,
+        "fcmge_asisdsame_only"_h,
+        "fcmge_asisdsamefp16_only"_h,
+        "fcmgt_asimdmisc_fz"_h,
+        "fcmgt_asimdmiscfp16_fz"_h,
+        "fcmgt_asimdsame_only"_h,
+        "fcmgt_asimdsamefp16_only"_h,
+        "fcmgt_asisdmisc_fz"_h,
+        "fcmgt_asisdmiscfp16_fz"_h,
+        "fcmgt_asisdsame_only"_h,
+        "fcmgt_asisdsamefp16_only"_h,
+        "fcmla_asimdelem_c_h"_h,
+        "fcmla_asimdelem_c_s"_h,
+        "fcmla_asimdsame2_c"_h,
+        "fcmle_asimdmisc_fz"_h,
+        "fcmle_asimdmiscfp16_fz"_h,
+        "fcmle_asisdmisc_fz"_h,
+        "fcmle_asisdmiscfp16_fz"_h,
+        "fcmlt_asimdmisc_fz"_h,
+        "fcmlt_asimdmiscfp16_fz"_h,
+        "fcmlt_asisdmisc_fz"_h,
+        "fcmlt_asisdmiscfp16_fz"_h,
+        "fcmp_d_floatcmp"_h,
+        "fcmp_dz_floatcmp"_h,
+        "fcmp_h_floatcmp"_h,
+        "fcmp_hz_floatcmp"_h,
+        "fcmp_s_floatcmp"_h,
+        "fcmp_sz_floatcmp"_h,
+        "fcmpe_d_floatcmp"_h,
+        "fcmpe_dz_floatcmp"_h,
+        "fcmpe_h_floatcmp"_h,
+        "fcmpe_hz_floatcmp"_h,
+        "fcmpe_s_floatcmp"_h,
+        "fcmpe_sz_floatcmp"_h,
+        "fcsel_d_floatsel"_h,
+        "fcsel_h_floatsel"_h,
+        "fcsel_s_floatsel"_h,
+        "fcvt_dh_floatdp1"_h,
+        "fcvt_ds_floatdp1"_h,
+        "fcvt_hd_floatdp1"_h,
+        "fcvt_hs_floatdp1"_h,
+        "fcvt_sd_floatdp1"_h,
+        "fcvt_sh_floatdp1"_h,
+        "fcvtas_32d_float2int"_h,
+        "fcvtas_32h_float2int"_h,
+        "fcvtas_32s_float2int"_h,
+        "fcvtas_64d_float2int"_h,
+        "fcvtas_64h_float2int"_h,
+        "fcvtas_64s_float2int"_h,
+        "fcvtas_asimdmisc_r"_h,
+        "fcvtas_asimdmiscfp16_r"_h,
+        "fcvtas_asisdmisc_r"_h,
+        "fcvtas_asisdmiscfp16_r"_h,
+        "fcvtau_32d_float2int"_h,
+        "fcvtau_32h_float2int"_h,
+        "fcvtau_32s_float2int"_h,
+        "fcvtau_64d_float2int"_h,
+        "fcvtau_64h_float2int"_h,
+        "fcvtau_64s_float2int"_h,
+        "fcvtau_asimdmisc_r"_h,
+        "fcvtau_asimdmiscfp16_r"_h,
+        "fcvtau_asisdmisc_r"_h,
+        "fcvtau_asisdmiscfp16_r"_h,
+        "fcvtl_asimdmisc_l"_h,
+        "fcvtms_32d_float2int"_h,
+        "fcvtms_32h_float2int"_h,
+        "fcvtms_32s_float2int"_h,
+        "fcvtms_64d_float2int"_h,
+        "fcvtms_64h_float2int"_h,
+        "fcvtms_64s_float2int"_h,
+        "fcvtms_asimdmisc_r"_h,
+        "fcvtms_asimdmiscfp16_r"_h,
+        "fcvtms_asisdmisc_r"_h,
+        "fcvtms_asisdmiscfp16_r"_h,
+        "fcvtmu_32d_float2int"_h,
+        "fcvtmu_32h_float2int"_h,
+        "fcvtmu_32s_float2int"_h,
+        "fcvtmu_64d_float2int"_h,
+        "fcvtmu_64h_float2int"_h,
+        "fcvtmu_64s_float2int"_h,
+        "fcvtmu_asimdmisc_r"_h,
+        "fcvtmu_asimdmiscfp16_r"_h,
+        "fcvtmu_asisdmisc_r"_h,
+        "fcvtmu_asisdmiscfp16_r"_h,
+        "fcvtn_asimdmisc_n"_h,
+        "fcvtns_32d_float2int"_h,
+        "fcvtns_32h_float2int"_h,
+        "fcvtns_32s_float2int"_h,
+        "fcvtns_64d_float2int"_h,
+        "fcvtns_64h_float2int"_h,
+        "fcvtns_64s_float2int"_h,
+        "fcvtns_asimdmisc_r"_h,
+        "fcvtns_asimdmiscfp16_r"_h,
+        "fcvtns_asisdmisc_r"_h,
+        "fcvtns_asisdmiscfp16_r"_h,
+        "fcvtnu_32d_float2int"_h,
+        "fcvtnu_32h_float2int"_h,
+        "fcvtnu_32s_float2int"_h,
+        "fcvtnu_64d_float2int"_h,
+        "fcvtnu_64h_float2int"_h,
+        "fcvtnu_64s_float2int"_h,
+        "fcvtnu_asimdmisc_r"_h,
+        "fcvtnu_asimdmiscfp16_r"_h,
+        "fcvtnu_asisdmisc_r"_h,
+        "fcvtnu_asisdmiscfp16_r"_h,
+        "fcvtps_32d_float2int"_h,
+        "fcvtps_32h_float2int"_h,
+        "fcvtps_32s_float2int"_h,
+        "fcvtps_64d_float2int"_h,
+        "fcvtps_64h_float2int"_h,
+        "fcvtps_64s_float2int"_h,
+        "fcvtps_asimdmisc_r"_h,
+        "fcvtps_asimdmiscfp16_r"_h,
+        "fcvtps_asisdmisc_r"_h,
+        "fcvtps_asisdmiscfp16_r"_h,
+        "fcvtpu_32d_float2int"_h,
+        "fcvtpu_32h_float2int"_h,
+        "fcvtpu_32s_float2int"_h,
+        "fcvtpu_64d_float2int"_h,
+        "fcvtpu_64h_float2int"_h,
+        "fcvtpu_64s_float2int"_h,
+        "fcvtpu_asimdmisc_r"_h,
+        "fcvtpu_asimdmiscfp16_r"_h,
+        "fcvtpu_asisdmisc_r"_h,
+        "fcvtpu_asisdmiscfp16_r"_h,
+        "fcvtxn_asimdmisc_n"_h,
+        "fcvtxn_asisdmisc_n"_h,
+        "fcvtzs_32d_float2fix"_h,
+        "fcvtzs_32d_float2int"_h,
+        "fcvtzs_32h_float2fix"_h,
+        "fcvtzs_32h_float2int"_h,
+        "fcvtzs_32s_float2fix"_h,
+        "fcvtzs_32s_float2int"_h,
+        "fcvtzs_64d_float2fix"_h,
+        "fcvtzs_64d_float2int"_h,
+        "fcvtzs_64h_float2fix"_h,
+        "fcvtzs_64h_float2int"_h,
+        "fcvtzs_64s_float2fix"_h,
+        "fcvtzs_64s_float2int"_h,
+        "fcvtzs_asimdmisc_r"_h,
+        "fcvtzs_asimdmiscfp16_r"_h,
+        "fcvtzs_asimdshf_c"_h,
+        "fcvtzs_asisdmisc_r"_h,
+        "fcvtzs_asisdmiscfp16_r"_h,
+        "fcvtzs_asisdshf_c"_h,
+        "fcvtzu_32d_float2fix"_h,
+        "fcvtzu_32d_float2int"_h,
+        "fcvtzu_32h_float2fix"_h,
+        "fcvtzu_32h_float2int"_h,
+        "fcvtzu_32s_float2fix"_h,
+        "fcvtzu_32s_float2int"_h,
+        "fcvtzu_64d_float2fix"_h,
+        "fcvtzu_64d_float2int"_h,
+        "fcvtzu_64h_float2fix"_h,
+        "fcvtzu_64h_float2int"_h,
+        "fcvtzu_64s_float2fix"_h,
+        "fcvtzu_64s_float2int"_h,
+        "fcvtzu_asimdmisc_r"_h,
+        "fcvtzu_asimdmiscfp16_r"_h,
+        "fcvtzu_asimdshf_c"_h,
+        "fcvtzu_asisdmisc_r"_h,
+        "fcvtzu_asisdmiscfp16_r"_h,
+        "fcvtzu_asisdshf_c"_h,
+        "fdiv_asimdsame_only"_h,
+        "fdiv_asimdsamefp16_only"_h,
+        "fdiv_d_floatdp2"_h,
+        "fdiv_h_floatdp2"_h,
+        "fdiv_s_floatdp2"_h,
+        "fjcvtzs_32d_float2int"_h,
+        "fmadd_d_floatdp3"_h,
+        "fmadd_h_floatdp3"_h,
+        "fmadd_s_floatdp3"_h,
+        "fmax_asimdsame_only"_h,
+        "fmax_asimdsamefp16_only"_h,
+        "fmax_d_floatdp2"_h,
+        "fmax_h_floatdp2"_h,
+        "fmax_s_floatdp2"_h,
+        "fmaxnm_asimdsame_only"_h,
+        "fmaxnm_asimdsamefp16_only"_h,
+        "fmaxnm_d_floatdp2"_h,
+        "fmaxnm_h_floatdp2"_h,
+        "fmaxnm_s_floatdp2"_h,
+        "fmaxnmp_asimdsame_only"_h,
+        "fmaxnmp_asimdsamefp16_only"_h,
+        "fmaxnmp_asisdpair_only_h"_h,
+        "fmaxnmp_asisdpair_only_sd"_h,
+        "fmaxnmv_asimdall_only_h"_h,
+        "fmaxnmv_asimdall_only_sd"_h,
+        "fmaxp_asimdsame_only"_h,
+        "fmaxp_asimdsamefp16_only"_h,
+        "fmaxp_asisdpair_only_h"_h,
+        "fmaxp_asisdpair_only_sd"_h,
+        "fmaxv_asimdall_only_h"_h,
+        "fmaxv_asimdall_only_sd"_h,
+        "fmin_asimdsame_only"_h,
+        "fmin_asimdsamefp16_only"_h,
+        "fmin_d_floatdp2"_h,
+        "fmin_h_floatdp2"_h,
+        "fmin_s_floatdp2"_h,
+        "fminnm_asimdsame_only"_h,
+        "fminnm_asimdsamefp16_only"_h,
+        "fminnm_d_floatdp2"_h,
+        "fminnm_h_floatdp2"_h,
+        "fminnm_s_floatdp2"_h,
+        "fminnmp_asimdsame_only"_h,
+        "fminnmp_asimdsamefp16_only"_h,
+        "fminnmp_asisdpair_only_h"_h,
+        "fminnmp_asisdpair_only_sd"_h,
+        "fminnmv_asimdall_only_h"_h,
+        "fminnmv_asimdall_only_sd"_h,
+        "fminp_asimdsame_only"_h,
+        "fminp_asimdsamefp16_only"_h,
+        "fminp_asisdpair_only_h"_h,
+        "fminp_asisdpair_only_sd"_h,
+        "fminv_asimdall_only_h"_h,
+        "fminv_asimdall_only_sd"_h,
+        "fmla_asimdelem_r_sd"_h,
+        "fmla_asimdelem_rh_h"_h,
+        "fmla_asimdsame_only"_h,
+        "fmla_asimdsamefp16_only"_h,
+        "fmla_asisdelem_r_sd"_h,
+        "fmla_asisdelem_rh_h"_h,
+        "fmlal2_asimdelem_lh"_h,
+        "fmlal2_asimdsame_f"_h,
+        "fmlal_asimdelem_lh"_h,
+        "fmlal_asimdsame_f"_h,
+        "fmls_asimdelem_r_sd"_h,
+        "fmls_asimdelem_rh_h"_h,
+        "fmls_asimdsame_only"_h,
+        "fmls_asimdsamefp16_only"_h,
+        "fmls_asisdelem_r_sd"_h,
+        "fmls_asisdelem_rh_h"_h,
+        "fmlsl2_asimdelem_lh"_h,
+        "fmlsl2_asimdsame_f"_h,
+        "fmlsl_asimdelem_lh"_h,
+        "fmlsl_asimdsame_f"_h,
+        "fmov_32h_float2int"_h,
+        "fmov_32s_float2int"_h,
+        "fmov_64d_float2int"_h,
+        "fmov_64h_float2int"_h,
+        "fmov_64vx_float2int"_h,
+        "fmov_asimdimm_d2_d"_h,
+        "fmov_asimdimm_h_h"_h,
+        "fmov_asimdimm_s_s"_h,
+        "fmov_d_floatdp1"_h,
+        "fmov_d_floatimm"_h,
+        "fmov_h32_float2int"_h,
+        "fmov_h64_float2int"_h,
+        "fmov_h_floatdp1"_h,
+        "fmov_h_floatimm"_h,
+        "fmov_s32_float2int"_h,
+        "fmov_s_floatdp1"_h,
+        "fmov_s_floatimm"_h,
+        "fmov_v64i_float2int"_h,
+        "fmsub_d_floatdp3"_h,
+        "fmsub_h_floatdp3"_h,
+        "fmsub_s_floatdp3"_h,
+        "fmul_asimdelem_r_sd"_h,
+        "fmul_asimdelem_rh_h"_h,
+        "fmul_asimdsame_only"_h,
+        "fmul_asimdsamefp16_only"_h,
+        "fmul_asisdelem_r_sd"_h,
+        "fmul_asisdelem_rh_h"_h,
+        "fmul_d_floatdp2"_h,
+        "fmul_h_floatdp2"_h,
+        "fmul_s_floatdp2"_h,
+        "fmulx_asimdelem_r_sd"_h,
+        "fmulx_asimdelem_rh_h"_h,
+        "fmulx_asimdsame_only"_h,
+        "fmulx_asimdsamefp16_only"_h,
+        "fmulx_asisdelem_r_sd"_h,
+        "fmulx_asisdelem_rh_h"_h,
+        "fmulx_asisdsame_only"_h,
+        "fmulx_asisdsamefp16_only"_h,
+        "fneg_asimdmisc_r"_h,
+        "fneg_asimdmiscfp16_r"_h,
+        "fneg_d_floatdp1"_h,
+        "fneg_h_floatdp1"_h,
+        "fneg_s_floatdp1"_h,
+        "fnmadd_d_floatdp3"_h,
+        "fnmadd_h_floatdp3"_h,
+        "fnmadd_s_floatdp3"_h,
+        "fnmsub_d_floatdp3"_h,
+        "fnmsub_h_floatdp3"_h,
+        "fnmsub_s_floatdp3"_h,
+        "fnmul_d_floatdp2"_h,
+        "fnmul_h_floatdp2"_h,
+        "fnmul_s_floatdp2"_h,
+        "frecpe_asimdmisc_r"_h,
+        "frecpe_asimdmiscfp16_r"_h,
+        "frecpe_asisdmisc_r"_h,
+        "frecpe_asisdmiscfp16_r"_h,
+        "frecps_asimdsame_only"_h,
+        "frecps_asimdsamefp16_only"_h,
+        "frecps_asisdsame_only"_h,
+        "frecps_asisdsamefp16_only"_h,
+        "frecpx_asisdmisc_r"_h,
+        "frecpx_asisdmiscfp16_r"_h,
+        "frint32x_asimdmisc_r"_h,
+        "frint32x_d_floatdp1"_h,
+        "frint32x_s_floatdp1"_h,
+        "frint32z_asimdmisc_r"_h,
+        "frint32z_d_floatdp1"_h,
+        "frint32z_s_floatdp1"_h,
+        "frint64x_asimdmisc_r"_h,
+        "frint64x_d_floatdp1"_h,
+        "frint64x_s_floatdp1"_h,
+        "frint64z_asimdmisc_r"_h,
+        "frint64z_d_floatdp1"_h,
+        "frint64z_s_floatdp1"_h,
+        "frinta_asimdmisc_r"_h,
+        "frinta_asimdmiscfp16_r"_h,
+        "frinta_d_floatdp1"_h,
+        "frinta_h_floatdp1"_h,
+        "frinta_s_floatdp1"_h,
+        "frinti_asimdmisc_r"_h,
+        "frinti_asimdmiscfp16_r"_h,
+        "frinti_d_floatdp1"_h,
+        "frinti_h_floatdp1"_h,
+        "frinti_s_floatdp1"_h,
+        "frintm_asimdmisc_r"_h,
+        "frintm_asimdmiscfp16_r"_h,
+        "frintm_d_floatdp1"_h,
+        "frintm_h_floatdp1"_h,
+        "frintm_s_floatdp1"_h,
+        "frintn_asimdmisc_r"_h,
+        "frintn_asimdmiscfp16_r"_h,
+        "frintn_d_floatdp1"_h,
+        "frintn_h_floatdp1"_h,
+        "frintn_s_floatdp1"_h,
+        "frintp_asimdmisc_r"_h,
+        "frintp_asimdmiscfp16_r"_h,
+        "frintp_d_floatdp1"_h,
+        "frintp_h_floatdp1"_h,
+        "frintp_s_floatdp1"_h,
+        "frintx_asimdmisc_r"_h,
+        "frintx_asimdmiscfp16_r"_h,
+        "frintx_d_floatdp1"_h,
+        "frintx_h_floatdp1"_h,
+        "frintx_s_floatdp1"_h,
+        "frintz_asimdmisc_r"_h,
+        "frintz_asimdmiscfp16_r"_h,
+        "frintz_d_floatdp1"_h,
+        "frintz_h_floatdp1"_h,
+        "frintz_s_floatdp1"_h,
+        "frsqrte_asimdmisc_r"_h,
+        "frsqrte_asimdmiscfp16_r"_h,
+        "frsqrte_asisdmisc_r"_h,
+        "frsqrte_asisdmiscfp16_r"_h,
+        "frsqrts_asimdsame_only"_h,
+        "frsqrts_asimdsamefp16_only"_h,
+        "frsqrts_asisdsame_only"_h,
+        "frsqrts_asisdsamefp16_only"_h,
+        "fsqrt_asimdmisc_r"_h,
+        "fsqrt_asimdmiscfp16_r"_h,
+        "fsqrt_d_floatdp1"_h,
+        "fsqrt_h_floatdp1"_h,
+        "fsqrt_s_floatdp1"_h,
+        "fsub_asimdsame_only"_h,
+        "fsub_asimdsamefp16_only"_h,
+        "fsub_d_floatdp2"_h,
+        "fsub_h_floatdp2"_h,
+        "fsub_s_floatdp2"_h,
+        "scvtf_asimdmisc_r"_h,
+        "scvtf_asimdmiscfp16_r"_h,
+        "scvtf_asimdshf_c"_h,
+        "scvtf_asisdmisc_r"_h,
+        "scvtf_asisdmiscfp16_r"_h,
+        "scvtf_asisdshf_c"_h,
+        "scvtf_d32_float2fix"_h,
+        "scvtf_d32_float2int"_h,
+        "scvtf_d64_float2fix"_h,
+        "scvtf_d64_float2int"_h,
+        "scvtf_h32_float2fix"_h,
+        "scvtf_h32_float2int"_h,
+        "scvtf_h64_float2fix"_h,
+        "scvtf_h64_float2int"_h,
+        "scvtf_s32_float2fix"_h,
+        "scvtf_s32_float2int"_h,
+        "scvtf_s64_float2fix"_h,
+        "scvtf_s64_float2int"_h,
+        "ucvtf_asimdmisc_r"_h,
+        "ucvtf_asimdmiscfp16_r"_h,
+        "ucvtf_asimdshf_c"_h,
+        "ucvtf_asisdmisc_r"_h,
+        "ucvtf_asisdmiscfp16_r"_h,
+        "ucvtf_asisdshf_c"_h,
+        "ucvtf_d32_float2fix"_h,
+        "ucvtf_d32_float2int"_h,
+        "ucvtf_d64_float2fix"_h,
+        "ucvtf_d64_float2int"_h,
+        "ucvtf_h32_float2fix"_h,
+        "ucvtf_h32_float2int"_h,
+        "ucvtf_h64_float2fix"_h,
+        "ucvtf_h64_float2int"_h,
+        "ucvtf_s32_float2fix"_h,
+        "ucvtf_s32_float2int"_h,
+        "ucvtf_s64_float2fix"_h,
+        "ucvtf_s64_float2int"_h}},
+      {CPUFeatures::kBF16,
+       {"bfcvt_bs_floatdp1"_h,
+        "bfcvt_z_p_z_s2bf"_h,
+        "bfcvtn_asimdmisc_4s"_h,
+        "bfcvtnt_z_p_z_s2bf"_h,
+        "bfdot_asimdsame2_d"_h,
+        "bfmlal_asimdsame2_f"_h}},
+      {CPUFeatures::kFPHalf,
+       {"fabs_h_floatdp1"_h,      "fadd_h_floatdp2"_h,
+        "fccmp_h_floatccmp"_h,    "fccmpe_h_floatccmp"_h,
+        "fcmp_h_floatcmp"_h,      "fcmp_hz_floatcmp"_h,
+        "fcmpe_h_floatcmp"_h,     "fcmpe_hz_floatcmp"_h,
+        "fcsel_h_floatsel"_h,     "fcvtas_32h_float2int"_h,
+        "fcvtas_64h_float2int"_h, "fcvtau_32h_float2int"_h,
+        "fcvtau_64h_float2int"_h, "fcvtms_32h_float2int"_h,
+        "fcvtms_64h_float2int"_h, "fcvtmu_32h_float2int"_h,
+        "fcvtmu_64h_float2int"_h, "fcvtns_32h_float2int"_h,
+        "fcvtns_64h_float2int"_h, "fcvtnu_32h_float2int"_h,
+        "fcvtnu_64h_float2int"_h, "fcvtps_32h_float2int"_h,
+        "fcvtps_64h_float2int"_h, "fcvtpu_32h_float2int"_h,
+        "fcvtpu_64h_float2int"_h, "fcvtzs_32h_float2fix"_h,
+        "fcvtzs_32h_float2int"_h, "fcvtzs_64h_float2fix"_h,
+        "fcvtzs_64h_float2int"_h, "fcvtzu_32h_float2fix"_h,
+        "fcvtzu_32h_float2int"_h, "fcvtzu_64h_float2fix"_h,
+        "fcvtzu_64h_float2int"_h, "fdiv_h_floatdp2"_h,
+        "fmadd_h_floatdp3"_h,     "fmax_h_floatdp2"_h,
+        "fmaxnm_h_floatdp2"_h,    "fmin_h_floatdp2"_h,
+        "fminnm_h_floatdp2"_h,    "fmov_32h_float2int"_h,
+        "fmov_64h_float2int"_h,   "fmov_h32_float2int"_h,
+        "fmov_h64_float2int"_h,   "fmov_h_floatdp1"_h,
+        "fmov_h_floatimm"_h,      "fmsub_h_floatdp3"_h,
+        "fmul_h_floatdp2"_h,      "fneg_h_floatdp1"_h,
+        "fnmadd_h_floatdp3"_h,    "fnmsub_h_floatdp3"_h,
+        "fnmul_h_floatdp2"_h,     "frinta_h_floatdp1"_h,
+        "frinti_h_floatdp1"_h,    "frintm_h_floatdp1"_h,
+        "frintn_h_floatdp1"_h,    "frintp_h_floatdp1"_h,
+        "frintx_h_floatdp1"_h,    "frintz_h_floatdp1"_h,
+        "fsqrt_h_floatdp1"_h,     "fsub_h_floatdp2"_h,
+        "scvtf_h32_float2fix"_h,  "scvtf_h32_float2int"_h,
+        "scvtf_h64_float2fix"_h,  "scvtf_h64_float2int"_h,
+        "ucvtf_h32_float2fix"_h,  "ucvtf_h32_float2int"_h,
+        "ucvtf_h64_float2fix"_h,  "ucvtf_h64_float2int"_h}},
+      {CPUFeatures::kFcma,
+       {"fcadd_asimdsame2_c"_h,
+        "fcmla_asimdelem_c_h"_h,
+        "fcmla_asimdelem_c_s"_h,
+        "fcmla_asimdsame2_c"_h}},
+      {CPUFeatures::kFlagM,
+       {"cfinv_m_pstate"_h,
+        "rmif_only_rmif"_h,
+        "setf16_only_setf"_h,
+        "setf8_only_setf"_h}},
+      {CPUFeatures::kFrintToFixedSizedInt,
+       {"frint32x_asimdmisc_r"_h,
+        "frint32x_d_floatdp1"_h,
+        "frint32x_s_floatdp1"_h,
+        "frint32z_asimdmisc_r"_h,
+        "frint32z_d_floatdp1"_h,
+        "frint32z_s_floatdp1"_h,
+        "frint64x_asimdmisc_r"_h,
+        "frint64x_d_floatdp1"_h,
+        "frint64x_s_floatdp1"_h,
+        "frint64z_asimdmisc_r"_h,
+        "frint64z_d_floatdp1"_h,
+        "frint64z_s_floatdp1"_h}},
+      {CPUFeatures::kHBC, {"bc_only_condbranch"_h}},
+      {CPUFeatures::kJSCVT, {"fjcvtzs_32d_float2int"_h}},
+      {CPUFeatures::kLORegions,
+       {"ldlar_lr32_ldstexcl"_h,
+        "ldlar_lr64_ldstexcl"_h,
+        "ldlarb_lr32_ldstexcl"_h,
+        "ldlarh_lr32_ldstexcl"_h,
+        "stllr_sl32_ldstexcl"_h,
+        "stllr_sl64_ldstexcl"_h,
+        "stllrb_sl32_ldstexcl"_h,
+        "stllrh_sl32_ldstexcl"_h}},
+      {CPUFeatures::kMTE,
+       {"addg_64_addsub_immtags"_h,  "gmi_64g_dp_2src"_h,
+        "irg_64i_dp_2src"_h,         "ldg_64loffset_ldsttags"_h,
+        "setge_set_memcms"_h,        "setgen_set_memcms"_h,
+        "setgm_set_memcms"_h,        "setgmn_set_memcms"_h,
+        "setgp_set_memcms"_h,        "setgpn_set_memcms"_h,
+        "st2g_64soffset_ldsttags"_h, "st2g_64spost_ldsttags"_h,
+        "st2g_64spre_ldsttags"_h,    "stg_64soffset_ldsttags"_h,
+        "stg_64spost_ldsttags"_h,    "stg_64spre_ldsttags"_h,
+        "stgp_64_ldstpair_off"_h,    "stgp_64_ldstpair_post"_h,
+        "stgp_64_ldstpair_pre"_h,    "stz2g_64soffset_ldsttags"_h,
+        "stz2g_64spost_ldsttags"_h,  "stz2g_64spre_ldsttags"_h,
+        "stzg_64soffset_ldsttags"_h, "stzg_64spost_ldsttags"_h,
+        "stzg_64spre_ldsttags"_h,    "subg_64_addsub_immtags"_h,
+        "subp_64s_dp_2src"_h,        "subps_64s_dp_2src"_h}},
+      {CPUFeatures::kMOPS,
+       {"cpye_cpy_memcms"_h,    "cpyen_cpy_memcms"_h,   "cpyern_cpy_memcms"_h,
+        "cpyewn_cpy_memcms"_h,  "cpyfe_cpy_memcms"_h,   "cpyfen_cpy_memcms"_h,
+        "cpyfern_cpy_memcms"_h, "cpyfewn_cpy_memcms"_h, "cpyfm_cpy_memcms"_h,
+        "cpyfmn_cpy_memcms"_h,  "cpyfmrn_cpy_memcms"_h, "cpyfmwn_cpy_memcms"_h,
+        "cpyfp_cpy_memcms"_h,   "cpyfpn_cpy_memcms"_h,  "cpyfprn_cpy_memcms"_h,
+        "cpyfpwn_cpy_memcms"_h, "cpym_cpy_memcms"_h,    "cpymn_cpy_memcms"_h,
+        "cpymrn_cpy_memcms"_h,  "cpymwn_cpy_memcms"_h,  "cpyp_cpy_memcms"_h,
+        "cpypn_cpy_memcms"_h,   "cpyprn_cpy_memcms"_h,  "cpypwn_cpy_memcms"_h,
+        "sete_set_memcms"_h,    "seten_set_memcms"_h,   "setge_set_memcms"_h,
+        "setgen_set_memcms"_h,  "setgm_set_memcms"_h,   "setgmn_set_memcms"_h,
+        "setgp_set_memcms"_h,   "setgpn_set_memcms"_h,  "setm_set_memcms"_h,
+        "setmn_set_memcms"_h,   "setp_set_memcms"_h,    "setpn_set_memcms"_h}},
+      {CPUFeatures::kNEON,
+       {"abs_asimdmisc_r"_h,
+        "abs_asisdmisc_r"_h,
+        "add_asimdsame_only"_h,
+        "add_asisdsame_only"_h,
+        "addhn_asimddiff_n"_h,
+        "addp_asimdsame_only"_h,
+        "addp_asisdpair_only"_h,
+        "addv_asimdall_only"_h,
+        "aesd_b_cryptoaes"_h,
+        "aese_b_cryptoaes"_h,
+        "aesimc_b_cryptoaes"_h,
+        "aesmc_b_cryptoaes"_h,
+        "and_asimdsame_only"_h,
+        "bcax_vvv16_crypto4"_h,
+        "bfcvtn_asimdmisc_4s"_h,
+        "bfdot_asimdsame2_d"_h,
+        "bfmlal_asimdsame2_f"_h,
+        "bic_asimdimm_l_hl"_h,
+        "bic_asimdimm_l_sl"_h,
+        "bic_asimdsame_only"_h,
+        "bif_asimdsame_only"_h,
+        "bit_asimdsame_only"_h,
+        "bsl_asimdsame_only"_h,
+        "cls_asimdmisc_r"_h,
+        "clz_asimdmisc_r"_h,
+        "cmeq_asimdmisc_z"_h,
+        "cmeq_asimdsame_only"_h,
+        "cmeq_asisdmisc_z"_h,
+        "cmeq_asisdsame_only"_h,
+        "cmge_asimdmisc_z"_h,
+        "cmge_asimdsame_only"_h,
+        "cmge_asisdmisc_z"_h,
+        "cmge_asisdsame_only"_h,
+        "cmgt_asimdmisc_z"_h,
+        "cmgt_asimdsame_only"_h,
+        "cmgt_asisdmisc_z"_h,
+        "cmgt_asisdsame_only"_h,
+        "cmhi_asimdsame_only"_h,
+        "cmhi_asisdsame_only"_h,
+        "cmhs_asimdsame_only"_h,
+        "cmhs_asisdsame_only"_h,
+        "cmle_asimdmisc_z"_h,
+        "cmle_asisdmisc_z"_h,
+        "cmlt_asimdmisc_z"_h,
+        "cmlt_asisdmisc_z"_h,
+        "cmtst_asimdsame_only"_h,
+        "cmtst_asisdsame_only"_h,
+        "cnt_asimdmisc_r"_h,
+        "dup_asimdins_dr_r"_h,
+        "dup_asimdins_dv_v"_h,
+        "dup_asisdone_only"_h,
+        "eor3_vvv16_crypto4"_h,
+        "eor_asimdsame_only"_h,
+        "ext_asimdext_only"_h,
+        "fabd_asimdsame_only"_h,
+        "fabd_asimdsamefp16_only"_h,
+        "fabd_asisdsame_only"_h,
+        "fabd_asisdsamefp16_only"_h,
+        "fabs_asimdmisc_r"_h,
+        "fabs_asimdmiscfp16_r"_h,
+        "facge_asimdsame_only"_h,
+        "facge_asimdsamefp16_only"_h,
+        "facge_asisdsame_only"_h,
+        "facge_asisdsamefp16_only"_h,
+        "facgt_asimdsame_only"_h,
+        "facgt_asimdsamefp16_only"_h,
+        "facgt_asisdsame_only"_h,
+        "facgt_asisdsamefp16_only"_h,
+        "fadd_asimdsame_only"_h,
+        "fadd_asimdsamefp16_only"_h,
+        "faddp_asimdsame_only"_h,
+        "faddp_asimdsamefp16_only"_h,
+        "faddp_asisdpair_only_h"_h,
+        "faddp_asisdpair_only_sd"_h,
+        "fcadd_asimdsame2_c"_h,
+        "fcmeq_asimdmisc_fz"_h,
+        "fcmeq_asimdmiscfp16_fz"_h,
+        "fcmeq_asimdsame_only"_h,
+        "fcmeq_asimdsamefp16_only"_h,
+        "fcmeq_asisdmisc_fz"_h,
+        "fcmeq_asisdmiscfp16_fz"_h,
+        "fcmeq_asisdsame_only"_h,
+        "fcmeq_asisdsamefp16_only"_h,
+        "fcmge_asimdmisc_fz"_h,
+        "fcmge_asimdmiscfp16_fz"_h,
+        "fcmge_asimdsame_only"_h,
+        "fcmge_asimdsamefp16_only"_h,
+        "fcmge_asisdmisc_fz"_h,
+        "fcmge_asisdmiscfp16_fz"_h,
+        "fcmge_asisdsame_only"_h,
+        "fcmge_asisdsamefp16_only"_h,
+        "fcmgt_asimdmisc_fz"_h,
+        "fcmgt_asimdmiscfp16_fz"_h,
+        "fcmgt_asimdsame_only"_h,
+        "fcmgt_asimdsamefp16_only"_h,
+        "fcmgt_asisdmisc_fz"_h,
+        "fcmgt_asisdmiscfp16_fz"_h,
+        "fcmgt_asisdsame_only"_h,
+        "fcmgt_asisdsamefp16_only"_h,
+        "fcmla_asimdelem_c_h"_h,
+        "fcmla_asimdelem_c_s"_h,
+        "fcmla_asimdsame2_c"_h,
+        "fcmle_asimdmisc_fz"_h,
+        "fcmle_asimdmiscfp16_fz"_h,
+        "fcmle_asisdmisc_fz"_h,
+        "fcmle_asisdmiscfp16_fz"_h,
+        "fcmlt_asimdmisc_fz"_h,
+        "fcmlt_asimdmiscfp16_fz"_h,
+        "fcmlt_asisdmisc_fz"_h,
+        "fcmlt_asisdmiscfp16_fz"_h,
+        "fcvtas_asimdmisc_r"_h,
+        "fcvtas_asimdmiscfp16_r"_h,
+        "fcvtas_asisdmisc_r"_h,
+        "fcvtas_asisdmiscfp16_r"_h,
+        "fcvtau_asimdmisc_r"_h,
+        "fcvtau_asimdmiscfp16_r"_h,
+        "fcvtau_asisdmisc_r"_h,
+        "fcvtau_asisdmiscfp16_r"_h,
+        "fcvtl_asimdmisc_l"_h,
+        "fcvtms_asimdmisc_r"_h,
+        "fcvtms_asimdmiscfp16_r"_h,
+        "fcvtms_asisdmisc_r"_h,
+        "fcvtms_asisdmiscfp16_r"_h,
+        "fcvtmu_asimdmisc_r"_h,
+        "fcvtmu_asimdmiscfp16_r"_h,
+        "fcvtmu_asisdmisc_r"_h,
+        "fcvtmu_asisdmiscfp16_r"_h,
+        "fcvtn_asimdmisc_n"_h,
+        "fcvtns_asimdmisc_r"_h,
+        "fcvtns_asimdmiscfp16_r"_h,
+        "fcvtns_asisdmisc_r"_h,
+        "fcvtns_asisdmiscfp16_r"_h,
+        "fcvtnu_asimdmisc_r"_h,
+        "fcvtnu_asimdmiscfp16_r"_h,
+        "fcvtnu_asisdmisc_r"_h,
+        "fcvtnu_asisdmiscfp16_r"_h,
+        "fcvtps_asimdmisc_r"_h,
+        "fcvtps_asimdmiscfp16_r"_h,
+        "fcvtps_asisdmisc_r"_h,
+        "fcvtps_asisdmiscfp16_r"_h,
+        "fcvtpu_asimdmisc_r"_h,
+        "fcvtpu_asimdmiscfp16_r"_h,
+        "fcvtpu_asisdmisc_r"_h,
+        "fcvtpu_asisdmiscfp16_r"_h,
+        "fcvtxn_asimdmisc_n"_h,
+        "fcvtxn_asisdmisc_n"_h,
+        "fcvtzs_asimdmisc_r"_h,
+        "fcvtzs_asimdmiscfp16_r"_h,
+        "fcvtzs_asimdshf_c"_h,
+        "fcvtzs_asisdmisc_r"_h,
+        "fcvtzs_asisdmiscfp16_r"_h,
+        "fcvtzs_asisdshf_c"_h,
+        "fcvtzu_asimdmisc_r"_h,
+        "fcvtzu_asimdmiscfp16_r"_h,
+        "fcvtzu_asimdshf_c"_h,
+        "fcvtzu_asisdmisc_r"_h,
+        "fcvtzu_asisdmiscfp16_r"_h,
+        "fcvtzu_asisdshf_c"_h,
+        "fdiv_asimdsame_only"_h,
+        "fdiv_asimdsamefp16_only"_h,
+        "fmax_asimdsame_only"_h,
+        "fmax_asimdsamefp16_only"_h,
+        "fmaxnm_asimdsame_only"_h,
+        "fmaxnm_asimdsamefp16_only"_h,
+        "fmaxnmp_asimdsame_only"_h,
+        "fmaxnmp_asimdsamefp16_only"_h,
+        "fmaxnmp_asisdpair_only_h"_h,
+        "fmaxnmp_asisdpair_only_sd"_h,
+        "fmaxnmv_asimdall_only_h"_h,
+        "fmaxnmv_asimdall_only_sd"_h,
+        "fmaxp_asimdsame_only"_h,
+        "fmaxp_asimdsamefp16_only"_h,
+        "fmaxp_asisdpair_only_h"_h,
+        "fmaxp_asisdpair_only_sd"_h,
+        "fmaxv_asimdall_only_h"_h,
+        "fmaxv_asimdall_only_sd"_h,
+        "fmin_asimdsame_only"_h,
+        "fmin_asimdsamefp16_only"_h,
+        "fminnm_asimdsame_only"_h,
+        "fminnm_asimdsamefp16_only"_h,
+        "fminnmp_asimdsame_only"_h,
+        "fminnmp_asimdsamefp16_only"_h,
+        "fminnmp_asisdpair_only_h"_h,
+        "fminnmp_asisdpair_only_sd"_h,
+        "fminnmv_asimdall_only_h"_h,
+        "fminnmv_asimdall_only_sd"_h,
+        "fminp_asimdsame_only"_h,
+        "fminp_asimdsamefp16_only"_h,
+        "fminp_asisdpair_only_h"_h,
+        "fminp_asisdpair_only_sd"_h,
+        "fminv_asimdall_only_h"_h,
+        "fminv_asimdall_only_sd"_h,
+        "fmla_asimdelem_r_sd"_h,
+        "fmla_asimdelem_rh_h"_h,
+        "fmla_asimdsame_only"_h,
+        "fmla_asimdsamefp16_only"_h,
+        "fmla_asisdelem_r_sd"_h,
+        "fmla_asisdelem_rh_h"_h,
+        "fmlal2_asimdelem_lh"_h,
+        "fmlal2_asimdsame_f"_h,
+        "fmlal_asimdelem_lh"_h,
+        "fmlal_asimdsame_f"_h,
+        "fmls_asimdelem_r_sd"_h,
+        "fmls_asimdelem_rh_h"_h,
+        "fmls_asimdsame_only"_h,
+        "fmls_asimdsamefp16_only"_h,
+        "fmls_asisdelem_r_sd"_h,
+        "fmls_asisdelem_rh_h"_h,
+        "fmlsl2_asimdelem_lh"_h,
+        "fmlsl2_asimdsame_f"_h,
+        "fmlsl_asimdelem_lh"_h,
+        "fmlsl_asimdsame_f"_h,
+        "fmov_64vx_float2int"_h,
+        "fmov_asimdimm_d2_d"_h,
+        "fmov_asimdimm_h_h"_h,
+        "fmov_asimdimm_s_s"_h,
+        "fmov_v64i_float2int"_h,
+        "fmul_asimdelem_r_sd"_h,
+        "fmul_asimdelem_rh_h"_h,
+        "fmul_asimdsame_only"_h,
+        "fmul_asimdsamefp16_only"_h,
+        "fmul_asisdelem_r_sd"_h,
+        "fmul_asisdelem_rh_h"_h,
+        "fmulx_asimdelem_r_sd"_h,
+        "fmulx_asimdelem_rh_h"_h,
+        "fmulx_asimdsame_only"_h,
+        "fmulx_asimdsamefp16_only"_h,
+        "fmulx_asisdelem_r_sd"_h,
+        "fmulx_asisdelem_rh_h"_h,
+        "fmulx_asisdsame_only"_h,
+        "fmulx_asisdsamefp16_only"_h,
+        "fneg_asimdmisc_r"_h,
+        "fneg_asimdmiscfp16_r"_h,
+        "frecpe_asimdmisc_r"_h,
+        "frecpe_asimdmiscfp16_r"_h,
+        "frecpe_asisdmisc_r"_h,
+        "frecpe_asisdmiscfp16_r"_h,
+        "frecps_asimdsame_only"_h,
+        "frecps_asimdsamefp16_only"_h,
+        "frecps_asisdsame_only"_h,
+        "frecps_asisdsamefp16_only"_h,
+        "frecpx_asisdmisc_r"_h,
+        "frecpx_asisdmiscfp16_r"_h,
+        "frint32x_asimdmisc_r"_h,
+        "frint32z_asimdmisc_r"_h,
+        "frint64x_asimdmisc_r"_h,
+        "frint64z_asimdmisc_r"_h,
+        "frinta_asimdmisc_r"_h,
+        "frinta_asimdmiscfp16_r"_h,
+        "frinti_asimdmisc_r"_h,
+        "frinti_asimdmiscfp16_r"_h,
+        "frintm_asimdmisc_r"_h,
+        "frintm_asimdmiscfp16_r"_h,
+        "frintn_asimdmisc_r"_h,
+        "frintn_asimdmiscfp16_r"_h,
+        "frintp_asimdmisc_r"_h,
+        "frintp_asimdmiscfp16_r"_h,
+        "frintx_asimdmisc_r"_h,
+        "frintx_asimdmiscfp16_r"_h,
+        "frintz_asimdmisc_r"_h,
+        "frintz_asimdmiscfp16_r"_h,
+        "frsqrte_asimdmisc_r"_h,
+        "frsqrte_asimdmiscfp16_r"_h,
+        "frsqrte_asisdmisc_r"_h,
+        "frsqrte_asisdmiscfp16_r"_h,
+        "frsqrts_asimdsame_only"_h,
+        "frsqrts_asimdsamefp16_only"_h,
+        "frsqrts_asisdsame_only"_h,
+        "frsqrts_asisdsamefp16_only"_h,
+        "fsqrt_asimdmisc_r"_h,
+        "fsqrt_asimdmiscfp16_r"_h,
+        "fsub_asimdsame_only"_h,
+        "fsub_asimdsamefp16_only"_h,
+        "ins_asimdins_ir_r"_h,
+        "ins_asimdins_iv_v"_h,
+        "ld1_asisdlse_r1_1v"_h,
+        "ld1_asisdlse_r2_2v"_h,
+        "ld1_asisdlse_r3_3v"_h,
+        "ld1_asisdlse_r4_4v"_h,
+        "ld1_asisdlsep_i1_i1"_h,
+        "ld1_asisdlsep_i2_i2"_h,
+        "ld1_asisdlsep_i3_i3"_h,
+        "ld1_asisdlsep_i4_i4"_h,
+        "ld1_asisdlsep_r1_r1"_h,
+        "ld1_asisdlsep_r2_r2"_h,
+        "ld1_asisdlsep_r3_r3"_h,
+        "ld1_asisdlsep_r4_r4"_h,
+        "ld1_asisdlso_b1_1b"_h,
+        "ld1_asisdlso_d1_1d"_h,
+        "ld1_asisdlso_h1_1h"_h,
+        "ld1_asisdlso_s1_1s"_h,
+        "ld1_asisdlsop_b1_i1b"_h,
+        "ld1_asisdlsop_bx1_r1b"_h,
+        "ld1_asisdlsop_d1_i1d"_h,
+        "ld1_asisdlsop_dx1_r1d"_h,
+        "ld1_asisdlsop_h1_i1h"_h,
+        "ld1_asisdlsop_hx1_r1h"_h,
+        "ld1_asisdlsop_s1_i1s"_h,
+        "ld1_asisdlsop_sx1_r1s"_h,
+        "ld1r_asisdlso_r1"_h,
+        "ld1r_asisdlsop_r1_i"_h,
+        "ld1r_asisdlsop_rx1_r"_h,
+        "ld2_asisdlse_r2"_h,
+        "ld2_asisdlsep_i2_i"_h,
+        "ld2_asisdlsep_r2_r"_h,
+        "ld2_asisdlso_b2_2b"_h,
+        "ld2_asisdlso_d2_2d"_h,
+        "ld2_asisdlso_h2_2h"_h,
+        "ld2_asisdlso_s2_2s"_h,
+        "ld2_asisdlsop_b2_i2b"_h,
+        "ld2_asisdlsop_bx2_r2b"_h,
+        "ld2_asisdlsop_d2_i2d"_h,
+        "ld2_asisdlsop_dx2_r2d"_h,
+        "ld2_asisdlsop_h2_i2h"_h,
+        "ld2_asisdlsop_hx2_r2h"_h,
+        "ld2_asisdlsop_s2_i2s"_h,
+        "ld2_asisdlsop_sx2_r2s"_h,
+        "ld2r_asisdlso_r2"_h,
+        "ld2r_asisdlsop_r2_i"_h,
+        "ld2r_asisdlsop_rx2_r"_h,
+        "ld3_asisdlse_r3"_h,
+        "ld3_asisdlsep_i3_i"_h,
+        "ld3_asisdlsep_r3_r"_h,
+        "ld3_asisdlso_b3_3b"_h,
+        "ld3_asisdlso_d3_3d"_h,
+        "ld3_asisdlso_h3_3h"_h,
+        "ld3_asisdlso_s3_3s"_h,
+        "ld3_asisdlsop_b3_i3b"_h,
+        "ld3_asisdlsop_bx3_r3b"_h,
+        "ld3_asisdlsop_d3_i3d"_h,
+        "ld3_asisdlsop_dx3_r3d"_h,
+        "ld3_asisdlsop_h3_i3h"_h,
+        "ld3_asisdlsop_hx3_r3h"_h,
+        "ld3_asisdlsop_s3_i3s"_h,
+        "ld3_asisdlsop_sx3_r3s"_h,
+        "ld3r_asisdlso_r3"_h,
+        "ld3r_asisdlsop_r3_i"_h,
+        "ld3r_asisdlsop_rx3_r"_h,
+        "ld4_asisdlse_r4"_h,
+        "ld4_asisdlsep_i4_i"_h,
+        "ld4_asisdlsep_r4_r"_h,
+        "ld4_asisdlso_b4_4b"_h,
+        "ld4_asisdlso_d4_4d"_h,
+        "ld4_asisdlso_h4_4h"_h,
+        "ld4_asisdlso_s4_4s"_h,
+        "ld4_asisdlsop_b4_i4b"_h,
+        "ld4_asisdlsop_bx4_r4b"_h,
+        "ld4_asisdlsop_d4_i4d"_h,
+        "ld4_asisdlsop_dx4_r4d"_h,
+        "ld4_asisdlsop_h4_i4h"_h,
+        "ld4_asisdlsop_hx4_r4h"_h,
+        "ld4_asisdlsop_s4_i4s"_h,
+        "ld4_asisdlsop_sx4_r4s"_h,
+        "ld4r_asisdlso_r4"_h,
+        "ld4r_asisdlsop_r4_i"_h,
+        "ld4r_asisdlsop_rx4_r"_h,
+        "mla_asimdelem_r"_h,
+        "mla_asimdsame_only"_h,
+        "mls_asimdelem_r"_h,
+        "mls_asimdsame_only"_h,
+        "movi_asimdimm_d2_d"_h,
+        "movi_asimdimm_d_ds"_h,
+        "movi_asimdimm_l_hl"_h,
+        "movi_asimdimm_l_sl"_h,
+        "movi_asimdimm_m_sm"_h,
+        "movi_asimdimm_n_b"_h,
+        "mul_asimdelem_r"_h,
+        "mul_asimdsame_only"_h,
+        "mvni_asimdimm_l_hl"_h,
+        "mvni_asimdimm_l_sl"_h,
+        "mvni_asimdimm_m_sm"_h,
+        "neg_asimdmisc_r"_h,
+        "neg_asisdmisc_r"_h,
+        "not_asimdmisc_r"_h,
+        "orn_asimdsame_only"_h,
+        "orr_asimdimm_l_hl"_h,
+        "orr_asimdimm_l_sl"_h,
+        "orr_asimdsame_only"_h,
+        "pmul_asimdsame_only"_h,
+        "pmull_asimddiff_l"_h,
+        "raddhn_asimddiff_n"_h,
+        "rax1_vvv2_cryptosha512_3"_h,
+        "rbit_asimdmisc_r"_h,
+        "rev16_asimdmisc_r"_h,
+        "rev32_asimdmisc_r"_h,
+        "rev64_asimdmisc_r"_h,
+        "rshrn_asimdshf_n"_h,
+        "rsubhn_asimddiff_n"_h,
+        "saba_asimdsame_only"_h,
+        "sabal_asimddiff_l"_h,
+        "sabd_asimdsame_only"_h,
+        "sabdl_asimddiff_l"_h,
+        "sadalp_asimdmisc_p"_h,
+        "saddl_asimddiff_l"_h,
+        "saddlp_asimdmisc_p"_h,
+        "saddlv_asimdall_only"_h,
+        "saddw_asimddiff_w"_h,
+        "scvtf_asimdmisc_r"_h,
+        "scvtf_asimdmiscfp16_r"_h,
+        "scvtf_asimdshf_c"_h,
+        "scvtf_asisdmisc_r"_h,
+        "scvtf_asisdmiscfp16_r"_h,
+        "scvtf_asisdshf_c"_h,
+        "sdot_asimdelem_d"_h,
+        "sdot_asimdsame2_d"_h,
+        "sha1c_qsv_cryptosha3"_h,
+        "sha1h_ss_cryptosha2"_h,
+        "sha1m_qsv_cryptosha3"_h,
+        "sha1p_qsv_cryptosha3"_h,
+        "sha1su0_vvv_cryptosha3"_h,
+        "sha1su1_vv_cryptosha2"_h,
+        "sha256h2_qqv_cryptosha3"_h,
+        "sha256h_qqv_cryptosha3"_h,
+        "sha256su0_vv_cryptosha2"_h,
+        "sha256su1_vvv_cryptosha3"_h,
+        "sha512h2_qqv_cryptosha512_3"_h,
+        "sha512h_qqv_cryptosha512_3"_h,
+        "sha512su0_vv2_cryptosha512_2"_h,
+        "sha512su1_vvv2_cryptosha512_3"_h,
+        "shadd_asimdsame_only"_h,
+        "shl_asimdshf_r"_h,
+        "shl_asisdshf_r"_h,
+        "shll_asimdmisc_s"_h,
+        "shrn_asimdshf_n"_h,
+        "shsub_asimdsame_only"_h,
+        "sli_asimdshf_r"_h,
+        "sli_asisdshf_r"_h,
+        "sm3partw1_vvv4_cryptosha512_3"_h,
+        "sm3partw2_vvv4_cryptosha512_3"_h,
+        "sm3ss1_vvv4_crypto4"_h,
+        "sm3tt1a_vvv4_crypto3_imm2"_h,
+        "sm3tt1b_vvv4_crypto3_imm2"_h,
+        "sm3tt2a_vvv4_crypto3_imm2"_h,
+        "sm3tt2b_vvv_crypto3_imm2"_h,
+        "sm4e_vv4_cryptosha512_2"_h,
+        "sm4ekey_vvv4_cryptosha512_3"_h,
+        "smax_asimdsame_only"_h,
+        "smaxp_asimdsame_only"_h,
+        "smaxv_asimdall_only"_h,
+        "smin_asimdsame_only"_h,
+        "sminp_asimdsame_only"_h,
+        "sminv_asimdall_only"_h,
+        "smlal_asimddiff_l"_h,
+        "smlal_asimdelem_l"_h,
+        "smlsl_asimddiff_l"_h,
+        "smlsl_asimdelem_l"_h,
+        "smmla_asimdsame2_g"_h,
+        "smov_asimdins_w_w"_h,
+        "smov_asimdins_x_x"_h,
+        "smull_asimddiff_l"_h,
+        "smull_asimdelem_l"_h,
+        "sqabs_asimdmisc_r"_h,
+        "sqabs_asisdmisc_r"_h,
+        "sqadd_asimdsame_only"_h,
+        "sqadd_asisdsame_only"_h,
+        "sqdmlal_asimddiff_l"_h,
+        "sqdmlal_asimdelem_l"_h,
+        "sqdmlal_asisddiff_only"_h,
+        "sqdmlal_asisdelem_l"_h,
+        "sqdmlsl_asimddiff_l"_h,
+        "sqdmlsl_asimdelem_l"_h,
+        "sqdmlsl_asisddiff_only"_h,
+        "sqdmlsl_asisdelem_l"_h,
+        "sqdmulh_asimdelem_r"_h,
+        "sqdmulh_asimdsame_only"_h,
+        "sqdmulh_asisdelem_r"_h,
+        "sqdmulh_asisdsame_only"_h,
+        "sqdmull_asimddiff_l"_h,
+        "sqdmull_asimdelem_l"_h,
+        "sqdmull_asisddiff_only"_h,
+        "sqdmull_asisdelem_l"_h,
+        "sqneg_asimdmisc_r"_h,
+        "sqneg_asisdmisc_r"_h,
+        "sqrdmlah_asimdelem_r"_h,
+        "sqrdmlah_asimdsame2_only"_h,
+        "sqrdmlah_asisdelem_r"_h,
+        "sqrdmlah_asisdsame2_only"_h,
+        "sqrdmlsh_asimdelem_r"_h,
+        "sqrdmlsh_asimdsame2_only"_h,
+        "sqrdmlsh_asisdelem_r"_h,
+        "sqrdmlsh_asisdsame2_only"_h,
+        "sqrdmulh_asimdelem_r"_h,
+        "sqrdmulh_asimdsame_only"_h,
+        "sqrdmulh_asisdelem_r"_h,
+        "sqrdmulh_asisdsame_only"_h,
+        "sqrshl_asimdsame_only"_h,
+        "sqrshl_asisdsame_only"_h,
+        "sqrshrn_asimdshf_n"_h,
+        "sqrshrn_asisdshf_n"_h,
+        "sqrshrun_asimdshf_n"_h,
+        "sqrshrun_asisdshf_n"_h,
+        "sqshl_asimdsame_only"_h,
+        "sqshl_asimdshf_r"_h,
+        "sqshl_asisdsame_only"_h,
+        "sqshl_asisdshf_r"_h,
+        "sqshlu_asimdshf_r"_h,
+        "sqshlu_asisdshf_r"_h,
+        "sqshrn_asimdshf_n"_h,
+        "sqshrn_asisdshf_n"_h,
+        "sqshrun_asimdshf_n"_h,
+        "sqshrun_asisdshf_n"_h,
+        "sqsub_asimdsame_only"_h,
+        "sqsub_asisdsame_only"_h,
+        "sqxtn_asimdmisc_n"_h,
+        "sqxtn_asisdmisc_n"_h,
+        "sqxtun_asimdmisc_n"_h,
+        "sqxtun_asisdmisc_n"_h,
+        "srhadd_asimdsame_only"_h,
+        "sri_asimdshf_r"_h,
+        "sri_asisdshf_r"_h,
+        "srshl_asimdsame_only"_h,
+        "srshl_asisdsame_only"_h,
+        "srshr_asimdshf_r"_h,
+        "srshr_asisdshf_r"_h,
+        "srsra_asimdshf_r"_h,
+        "srsra_asisdshf_r"_h,
+        "sshl_asimdsame_only"_h,
+        "sshl_asisdsame_only"_h,
+        "sshll_asimdshf_l"_h,
+        "sshr_asimdshf_r"_h,
+        "sshr_asisdshf_r"_h,
+        "ssra_asimdshf_r"_h,
+        "ssra_asisdshf_r"_h,
+        "ssubl_asimddiff_l"_h,
+        "ssubw_asimddiff_w"_h,
+        "st1_asisdlse_r1_1v"_h,
+        "st1_asisdlse_r2_2v"_h,
+        "st1_asisdlse_r3_3v"_h,
+        "st1_asisdlse_r4_4v"_h,
+        "st1_asisdlsep_i1_i1"_h,
+        "st1_asisdlsep_i2_i2"_h,
+        "st1_asisdlsep_i3_i3"_h,
+        "st1_asisdlsep_i4_i4"_h,
+        "st1_asisdlsep_r1_r1"_h,
+        "st1_asisdlsep_r2_r2"_h,
+        "st1_asisdlsep_r3_r3"_h,
+        "st1_asisdlsep_r4_r4"_h,
+        "st1_asisdlso_b1_1b"_h,
+        "st1_asisdlso_d1_1d"_h,
+        "st1_asisdlso_h1_1h"_h,
+        "st1_asisdlso_s1_1s"_h,
+        "st1_asisdlsop_b1_i1b"_h,
+        "st1_asisdlsop_bx1_r1b"_h,
+        "st1_asisdlsop_d1_i1d"_h,
+        "st1_asisdlsop_dx1_r1d"_h,
+        "st1_asisdlsop_h1_i1h"_h,
+        "st1_asisdlsop_hx1_r1h"_h,
+        "st1_asisdlsop_s1_i1s"_h,
+        "st1_asisdlsop_sx1_r1s"_h,
+        "st2_asisdlse_r2"_h,
+        "st2_asisdlsep_i2_i"_h,
+        "st2_asisdlsep_r2_r"_h,
+        "st2_asisdlso_b2_2b"_h,
+        "st2_asisdlso_d2_2d"_h,
+        "st2_asisdlso_h2_2h"_h,
+        "st2_asisdlso_s2_2s"_h,
+        "st2_asisdlsop_b2_i2b"_h,
+        "st2_asisdlsop_bx2_r2b"_h,
+        "st2_asisdlsop_d2_i2d"_h,
+        "st2_asisdlsop_dx2_r2d"_h,
+        "st2_asisdlsop_h2_i2h"_h,
+        "st2_asisdlsop_hx2_r2h"_h,
+        "st2_asisdlsop_s2_i2s"_h,
+        "st2_asisdlsop_sx2_r2s"_h,
+        "st3_asisdlse_r3"_h,
+        "st3_asisdlsep_i3_i"_h,
+        "st3_asisdlsep_r3_r"_h,
+        "st3_asisdlso_b3_3b"_h,
+        "st3_asisdlso_d3_3d"_h,
+        "st3_asisdlso_h3_3h"_h,
+        "st3_asisdlso_s3_3s"_h,
+        "st3_asisdlsop_b3_i3b"_h,
+        "st3_asisdlsop_bx3_r3b"_h,
+        "st3_asisdlsop_d3_i3d"_h,
+        "st3_asisdlsop_dx3_r3d"_h,
+        "st3_asisdlsop_h3_i3h"_h,
+        "st3_asisdlsop_hx3_r3h"_h,
+        "st3_asisdlsop_s3_i3s"_h,
+        "st3_asisdlsop_sx3_r3s"_h,
+        "st4_asisdlse_r4"_h,
+        "st4_asisdlsep_i4_i"_h,
+        "st4_asisdlsep_r4_r"_h,
+        "st4_asisdlso_b4_4b"_h,
+        "st4_asisdlso_d4_4d"_h,
+        "st4_asisdlso_h4_4h"_h,
+        "st4_asisdlso_s4_4s"_h,
+        "st4_asisdlsop_b4_i4b"_h,
+        "st4_asisdlsop_bx4_r4b"_h,
+        "st4_asisdlsop_d4_i4d"_h,
+        "st4_asisdlsop_dx4_r4d"_h,
+        "st4_asisdlsop_h4_i4h"_h,
+        "st4_asisdlsop_hx4_r4h"_h,
+        "st4_asisdlsop_s4_i4s"_h,
+        "st4_asisdlsop_sx4_r4s"_h,
+        "sub_asimdsame_only"_h,
+        "sub_asisdsame_only"_h,
+        "subhn_asimddiff_n"_h,
+        "sudot_asimdelem_d"_h,
+        "suqadd_asimdmisc_r"_h,
+        "suqadd_asisdmisc_r"_h,
+        "tbl_asimdtbl_l1_1"_h,
+        "tbl_asimdtbl_l2_2"_h,
+        "tbl_asimdtbl_l3_3"_h,
+        "tbl_asimdtbl_l4_4"_h,
+        "tbx_asimdtbl_l1_1"_h,
+        "tbx_asimdtbl_l2_2"_h,
+        "tbx_asimdtbl_l3_3"_h,
+        "tbx_asimdtbl_l4_4"_h,
+        "trn1_asimdperm_only"_h,
+        "trn2_asimdperm_only"_h,
+        "uaba_asimdsame_only"_h,
+        "uabal_asimddiff_l"_h,
+        "uabd_asimdsame_only"_h,
+        "uabdl_asimddiff_l"_h,
+        "uadalp_asimdmisc_p"_h,
+        "uaddl_asimddiff_l"_h,
+        "uaddlp_asimdmisc_p"_h,
+        "uaddlv_asimdall_only"_h,
+        "uaddw_asimddiff_w"_h,
+        "ucvtf_asimdmisc_r"_h,
+        "ucvtf_asimdmiscfp16_r"_h,
+        "ucvtf_asimdshf_c"_h,
+        "ucvtf_asisdmisc_r"_h,
+        "ucvtf_asisdmiscfp16_r"_h,
+        "ucvtf_asisdshf_c"_h,
+        "udot_asimdelem_d"_h,
+        "udot_asimdsame2_d"_h,
+        "uhadd_asimdsame_only"_h,
+        "uhsub_asimdsame_only"_h,
+        "umax_asimdsame_only"_h,
+        "umaxp_asimdsame_only"_h,
+        "umaxv_asimdall_only"_h,
+        "umin_asimdsame_only"_h,
+        "uminp_asimdsame_only"_h,
+        "uminv_asimdall_only"_h,
+        "umlal_asimddiff_l"_h,
+        "umlal_asimdelem_l"_h,
+        "umlsl_asimddiff_l"_h,
+        "umlsl_asimdelem_l"_h,
+        "ummla_asimdsame2_g"_h,
+        "umov_asimdins_w_w"_h,
+        "umov_asimdins_x_x"_h,
+        "umull_asimddiff_l"_h,
+        "umull_asimdelem_l"_h,
+        "uqadd_asimdsame_only"_h,
+        "uqadd_asisdsame_only"_h,
+        "uqrshl_asimdsame_only"_h,
+        "uqrshl_asisdsame_only"_h,
+        "uqrshrn_asimdshf_n"_h,
+        "uqrshrn_asisdshf_n"_h,
+        "uqshl_asimdsame_only"_h,
+        "uqshl_asimdshf_r"_h,
+        "uqshl_asisdsame_only"_h,
+        "uqshl_asisdshf_r"_h,
+        "uqshrn_asimdshf_n"_h,
+        "uqshrn_asisdshf_n"_h,
+        "uqsub_asimdsame_only"_h,
+        "uqsub_asisdsame_only"_h,
+        "uqxtn_asimdmisc_n"_h,
+        "uqxtn_asisdmisc_n"_h,
+        "urecpe_asimdmisc_r"_h,
+        "urhadd_asimdsame_only"_h,
+        "urshl_asimdsame_only"_h,
+        "urshl_asisdsame_only"_h,
+        "urshr_asimdshf_r"_h,
+        "urshr_asisdshf_r"_h,
+        "ursqrte_asimdmisc_r"_h,
+        "ursra_asimdshf_r"_h,
+        "ursra_asisdshf_r"_h,
+        "usdot_asimdelem_d"_h,
+        "usdot_asimdsame2_d"_h,
+        "ushl_asimdsame_only"_h,
+        "ushl_asisdsame_only"_h,
+        "ushll_asimdshf_l"_h,
+        "ushr_asimdshf_r"_h,
+        "ushr_asisdshf_r"_h,
+        "usmmla_asimdsame2_g"_h,
+        "usqadd_asimdmisc_r"_h,
+        "usqadd_asisdmisc_r"_h,
+        "usra_asimdshf_r"_h,
+        "usra_asisdshf_r"_h,
+        "usubl_asimddiff_l"_h,
+        "usubw_asimddiff_w"_h,
+        "uzp1_asimdperm_only"_h,
+        "uzp2_asimdperm_only"_h,
+        "xar_vvv2_crypto3_imm6"_h,
+        "xtn_asimdmisc_n"_h,
+        "zip1_asimdperm_only"_h,
+        "zip2_asimdperm_only"_h,
+        "ldnp_q_ldstnapair_offs"_h,
+        "ldp_q_ldstpair_off"_h,
+        "ldp_q_ldstpair_post"_h,
+        "ldp_q_ldstpair_pre"_h,
+        "ldr_q_ldst_immpost"_h,
+        "ldr_q_ldst_immpre"_h,
+        "ldr_q_ldst_pos"_h,
+        "ldr_q_ldst_regoff"_h,
+        "ldr_q_loadlit"_h,
+        "ldur_q_ldst_unscaled"_h,
+        "stnp_q_ldstnapair_offs"_h,
+        "stp_q_ldstpair_off"_h,
+        "stp_q_ldstpair_post"_h,
+        "stp_q_ldstpair_pre"_h,
+        "str_q_ldst_immpost"_h,
+        "str_q_ldst_immpre"_h,
+        "str_q_ldst_pos"_h,
+        "str_q_ldst_regoff"_h,
+        "stur_q_ldst_unscaled"_h,
+        "ldr_b_ldst_immpost"_h,
+        "ldr_b_ldst_immpre"_h,
+        "ldr_b_ldst_pos"_h,
+        "ldr_b_ldst_regoff"_h,
+        "ldr_bl_ldst_regoff"_h,
+        "ldur_b_ldst_unscaled"_h,
+        "str_b_ldst_immpost"_h,
+        "str_b_ldst_immpre"_h,
+        "str_b_ldst_pos"_h,
+        "str_b_ldst_regoff"_h,
+        "str_bl_ldst_regoff"_h,
+        "stur_b_ldst_unscaled"_h}},
+      {CPUFeatures::kI8MM,
+       {"smmla_asimdsame2_g"_h,
+        "sudot_asimdelem_d"_h,
+        "ummla_asimdsame2_g"_h,
+        "usdot_asimdelem_d"_h,
+        "usdot_asimdsame2_d"_h,
+        "usmmla_asimdsame2_g"_h}},
+      {CPUFeatures::kNEONHalf,
+       {"fabd_asimdsamefp16_only"_h,    "fabd_asisdsamefp16_only"_h,
+        "fabs_asimdmiscfp16_r"_h,       "facge_asimdsamefp16_only"_h,
+        "facge_asisdsamefp16_only"_h,   "facgt_asimdsamefp16_only"_h,
+        "facgt_asisdsamefp16_only"_h,   "fadd_asimdsamefp16_only"_h,
+        "faddp_asimdsamefp16_only"_h,   "faddp_asisdpair_only_h"_h,
+        "fcmeq_asimdmiscfp16_fz"_h,     "fcmeq_asimdsamefp16_only"_h,
+        "fcmeq_asisdmiscfp16_fz"_h,     "fcmeq_asisdsamefp16_only"_h,
+        "fcmge_asimdmiscfp16_fz"_h,     "fcmge_asimdsamefp16_only"_h,
+        "fcmge_asisdmiscfp16_fz"_h,     "fcmge_asisdsamefp16_only"_h,
+        "fcmgt_asimdmiscfp16_fz"_h,     "fcmgt_asimdsamefp16_only"_h,
+        "fcmgt_asisdmiscfp16_fz"_h,     "fcmgt_asisdsamefp16_only"_h,
+        "fcmla_asimdelem_c_h"_h,        "fcmle_asimdmiscfp16_fz"_h,
+        "fcmle_asisdmiscfp16_fz"_h,     "fcmlt_asimdmiscfp16_fz"_h,
+        "fcmlt_asisdmiscfp16_fz"_h,     "fcvtas_asimdmiscfp16_r"_h,
+        "fcvtas_asisdmiscfp16_r"_h,     "fcvtau_asimdmiscfp16_r"_h,
+        "fcvtau_asisdmiscfp16_r"_h,     "fcvtms_asimdmiscfp16_r"_h,
+        "fcvtms_asisdmiscfp16_r"_h,     "fcvtmu_asimdmiscfp16_r"_h,
+        "fcvtmu_asisdmiscfp16_r"_h,     "fcvtns_asimdmiscfp16_r"_h,
+        "fcvtns_asisdmiscfp16_r"_h,     "fcvtnu_asimdmiscfp16_r"_h,
+        "fcvtnu_asisdmiscfp16_r"_h,     "fcvtps_asimdmiscfp16_r"_h,
+        "fcvtps_asisdmiscfp16_r"_h,     "fcvtpu_asimdmiscfp16_r"_h,
+        "fcvtpu_asisdmiscfp16_r"_h,     "fcvtzs_asimdmiscfp16_r"_h,
+        "fcvtzs_asisdmiscfp16_r"_h,     "fcvtzu_asimdmiscfp16_r"_h,
+        "fcvtzu_asisdmiscfp16_r"_h,     "fdiv_asimdsamefp16_only"_h,
+        "fmax_asimdsamefp16_only"_h,    "fmaxnm_asimdsamefp16_only"_h,
+        "fmaxnmp_asimdsamefp16_only"_h, "fmaxnmp_asisdpair_only_h"_h,
+        "fmaxnmv_asimdall_only_h"_h,    "fmaxp_asimdsamefp16_only"_h,
+        "fmaxp_asisdpair_only_h"_h,     "fmaxv_asimdall_only_h"_h,
+        "fmin_asimdsamefp16_only"_h,    "fminnm_asimdsamefp16_only"_h,
+        "fminnmp_asimdsamefp16_only"_h, "fminnmp_asisdpair_only_h"_h,
+        "fminnmv_asimdall_only_h"_h,    "fminp_asimdsamefp16_only"_h,
+        "fminp_asisdpair_only_h"_h,     "fminv_asimdall_only_h"_h,
+        "fmla_asimdelem_rh_h"_h,        "fmla_asimdsamefp16_only"_h,
+        "fmla_asisdelem_rh_h"_h,        "fmlal2_asimdelem_lh"_h,
+        "fmlal2_asimdsame_f"_h,         "fmlal_asimdelem_lh"_h,
+        "fmlal_asimdsame_f"_h,          "fmls_asimdelem_rh_h"_h,
+        "fmls_asimdsamefp16_only"_h,    "fmls_asisdelem_rh_h"_h,
+        "fmlsl2_asimdelem_lh"_h,        "fmlsl2_asimdsame_f"_h,
+        "fmlsl_asimdelem_lh"_h,         "fmlsl_asimdsame_f"_h,
+        "fmov_asimdimm_h_h"_h,          "fmul_asimdelem_rh_h"_h,
+        "fmul_asimdsamefp16_only"_h,    "fmul_asisdelem_rh_h"_h,
+        "fmulx_asimdelem_rh_h"_h,       "fmulx_asimdsamefp16_only"_h,
+        "fmulx_asisdelem_rh_h"_h,       "fmulx_asisdsamefp16_only"_h,
+        "fneg_asimdmiscfp16_r"_h,       "frecpe_asimdmiscfp16_r"_h,
+        "frecpe_asisdmiscfp16_r"_h,     "frecps_asimdsamefp16_only"_h,
+        "frecps_asisdsamefp16_only"_h,  "frecpx_asisdmiscfp16_r"_h,
+        "frinta_asimdmiscfp16_r"_h,     "frinti_asimdmiscfp16_r"_h,
+        "frintm_asimdmiscfp16_r"_h,     "frintn_asimdmiscfp16_r"_h,
+        "frintp_asimdmiscfp16_r"_h,     "frintx_asimdmiscfp16_r"_h,
+        "frintz_asimdmiscfp16_r"_h,     "frsqrte_asimdmiscfp16_r"_h,
+        "frsqrte_asisdmiscfp16_r"_h,    "frsqrts_asimdsamefp16_only"_h,
+        "frsqrts_asisdsamefp16_only"_h, "fsqrt_asimdmiscfp16_r"_h,
+        "fsub_asimdsamefp16_only"_h,    "scvtf_asimdmiscfp16_r"_h,
+        "scvtf_asisdmiscfp16_r"_h,      "ucvtf_asimdmiscfp16_r"_h,
+        "ucvtf_asisdmiscfp16_r"_h}},
+      {CPUFeatures::kPAuth, {"autda_64p_dp_1src"_h,    "autdb_64p_dp_1src"_h,
+                             "autdza_64z_dp_1src"_h,   "autdzb_64z_dp_1src"_h,
+                             "autia_64p_dp_1src"_h,    "autib_64p_dp_1src"_h,
+                             "autiza_64z_dp_1src"_h,   "autizb_64z_dp_1src"_h,
+                             "blraa_64p_branch_reg"_h, "blraaz_64_branch_reg"_h,
+                             "blrab_64p_branch_reg"_h, "blrabz_64_branch_reg"_h,
+                             "braa_64p_branch_reg"_h,  "braaz_64_branch_reg"_h,
+                             "brab_64p_branch_reg"_h,  "brabz_64_branch_reg"_h,
+                             "ldraa_64_ldst_pac"_h,    "ldraa_64w_ldst_pac"_h,
+                             "ldrab_64_ldst_pac"_h,    "ldrab_64w_ldst_pac"_h,
+                             "pacda_64p_dp_1src"_h,    "pacdb_64p_dp_1src"_h,
+                             "pacdza_64z_dp_1src"_h,   "pacdzb_64z_dp_1src"_h,
+                             "pacga_64p_dp_2src"_h,    "pacia_64p_dp_1src"_h,
+                             "pacib_64p_dp_1src"_h,    "paciza_64z_dp_1src"_h,
+                             "pacizb_64z_dp_1src"_h,   "retaa_64e_branch_reg"_h,
+                             "retab_64e_branch_reg"_h, "xpacd_64z_dp_1src"_h,
+                             "xpaci_64z_dp_1src"_h}},
+      {CPUFeatures::kPAuthGeneric, {"pacga_64p_dp_2src"_h}},
+      {CPUFeatures::kRCpc,
+       {"ldapr_32l_memop"_h,
+        "ldapr_64l_memop"_h,
+        "ldaprb_32l_memop"_h,
+        "ldaprh_32l_memop"_h,
+        "ldapur_32_ldapstl_unscaled"_h,
+        "ldapur_64_ldapstl_unscaled"_h,
+        "ldapurb_32_ldapstl_unscaled"_h,
+        "ldapurh_32_ldapstl_unscaled"_h,
+        "ldapursb_32_ldapstl_unscaled"_h,
+        "ldapursb_64_ldapstl_unscaled"_h,
+        "ldapursh_32_ldapstl_unscaled"_h,
+        "ldapursh_64_ldapstl_unscaled"_h,
+        "ldapursw_64_ldapstl_unscaled"_h,
+        "stlur_32_ldapstl_unscaled"_h,
+        "stlur_64_ldapstl_unscaled"_h,
+        "stlurb_32_ldapstl_unscaled"_h,
+        "stlurh_32_ldapstl_unscaled"_h}},
+      {CPUFeatures::kRCpcImm,
+       {"ldapur_32_ldapstl_unscaled"_h,
+        "ldapur_64_ldapstl_unscaled"_h,
+        "ldapurb_32_ldapstl_unscaled"_h,
+        "ldapurh_32_ldapstl_unscaled"_h,
+        "ldapursb_32_ldapstl_unscaled"_h,
+        "ldapursb_64_ldapstl_unscaled"_h,
+        "ldapursh_32_ldapstl_unscaled"_h,
+        "ldapursh_64_ldapstl_unscaled"_h,
+        "ldapursw_64_ldapstl_unscaled"_h,
+        "stlur_32_ldapstl_unscaled"_h,
+        "stlur_64_ldapstl_unscaled"_h,
+        "stlurb_32_ldapstl_unscaled"_h,
+        "stlurh_32_ldapstl_unscaled"_h}},
+      {CPUFeatures::kRDM,
+       {"sqrdmlah_asimdelem_r"_h,
+        "sqrdmlah_asimdsame2_only"_h,
+        "sqrdmlah_asisdelem_r"_h,
+        "sqrdmlah_asisdsame2_only"_h,
+        "sqrdmlsh_asimdelem_r"_h,
+        "sqrdmlsh_asimdsame2_only"_h,
+        "sqrdmlsh_asisdelem_r"_h,
+        "sqrdmlsh_asisdsame2_only"_h}},
+      {CPUFeatures::kSHA1,
+       {"sha1c_qsv_cryptosha3"_h,
+        "sha1h_ss_cryptosha2"_h,
+        "sha1m_qsv_cryptosha3"_h,
+        "sha1p_qsv_cryptosha3"_h,
+        "sha1su0_vvv_cryptosha3"_h,
+        "sha1su1_vv_cryptosha2"_h}},
+      {CPUFeatures::kSHA2,
+       {"sha256h2_qqv_cryptosha3"_h,
+        "sha256h_qqv_cryptosha3"_h,
+        "sha256su0_vv_cryptosha2"_h,
+        "sha256su1_vvv_cryptosha3"_h}},
+      {CPUFeatures::kSHA3,
+       {"bcax_vvv16_crypto4"_h,
+        "eor3_vvv16_crypto4"_h,
+        "rax1_vvv2_cryptosha512_3"_h,
+        "xar_vvv2_crypto3_imm6"_h}},
+      {CPUFeatures::kSHA512,
+       {"sha512h2_qqv_cryptosha512_3"_h,
+        "sha512h_qqv_cryptosha512_3"_h,
+        "sha512su0_vv2_cryptosha512_2"_h,
+        "sha512su1_vvv2_cryptosha512_3"_h}},
+      {CPUFeatures::kSM3,
+       {"sm3partw1_vvv4_cryptosha512_3"_h,
+        "sm3partw2_vvv4_cryptosha512_3"_h,
+        "sm3ss1_vvv4_crypto4"_h,
+        "sm3tt1a_vvv4_crypto3_imm2"_h,
+        "sm3tt1b_vvv4_crypto3_imm2"_h,
+        "sm3tt2a_vvv4_crypto3_imm2"_h,
+        "sm3tt2b_vvv_crypto3_imm2"_h}},
+      {CPUFeatures::kSM4,
+       {"sm4e_vv4_cryptosha512_2"_h, "sm4ekey_vvv4_cryptosha512_3"_h}},
+      {CPUFeatures::kSVE,
+       {"abs_z_p_z"_h,
+        "add_z_p_zz"_h,
+        "add_z_zi"_h,
+        "add_z_zz"_h,
+        "addpl_r_ri"_h,
+        "addvl_r_ri"_h,
+        "adr_z_az_d_s32_scaled"_h,
+        "adr_z_az_d_u32_scaled"_h,
+        "adr_z_az_sd_same_scaled"_h,
+        "and_p_p_pp_z"_h,
+        "and_z_p_zz"_h,
+        "and_z_zi"_h,
+        "and_z_zz"_h,
+        "ands_p_p_pp_z"_h,
+        "andv_r_p_z"_h,
+        "asr_z_p_zi"_h,
+        "asr_z_p_zw"_h,
+        "asr_z_p_zz"_h,
+        "asr_z_zi"_h,
+        "asr_z_zw"_h,
+        "asrd_z_p_zi"_h,
+        "asrr_z_p_zz"_h,
+        "bfcvt_z_p_z_s2bf"_h,
+        "bfcvtnt_z_p_z_s2bf"_h,
+        "bic_p_p_pp_z"_h,
+        "bic_z_p_zz"_h,
+        "bic_z_zz"_h,
+        "bics_p_p_pp_z"_h,
+        "brka_p_p_p"_h,
+        "brkas_p_p_p_z"_h,
+        "brkb_p_p_p"_h,
+        "brkbs_p_p_p_z"_h,
+        "brkn_p_p_pp"_h,
+        "brkns_p_p_pp"_h,
+        "brkpa_p_p_pp"_h,
+        "brkpas_p_p_pp"_h,
+        "brkpb_p_p_pp"_h,
+        "brkpbs_p_p_pp"_h,
+        "clasta_r_p_z"_h,
+        "clasta_v_p_z"_h,
+        "clasta_z_p_zz"_h,
+        "clastb_r_p_z"_h,
+        "clastb_v_p_z"_h,
+        "clastb_z_p_zz"_h,
+        "cls_z_p_z"_h,
+        "clz_z_p_z"_h,
+        "cmpeq_p_p_zi"_h,
+        "cmpeq_p_p_zw"_h,
+        "cmpeq_p_p_zz"_h,
+        "cmpge_p_p_zi"_h,
+        "cmpge_p_p_zw"_h,
+        "cmpge_p_p_zz"_h,
+        "cmpgt_p_p_zi"_h,
+        "cmpgt_p_p_zw"_h,
+        "cmpgt_p_p_zz"_h,
+        "cmphi_p_p_zi"_h,
+        "cmphi_p_p_zw"_h,
+        "cmphi_p_p_zz"_h,
+        "cmphs_p_p_zi"_h,
+        "cmphs_p_p_zw"_h,
+        "cmphs_p_p_zz"_h,
+        "cmple_p_p_zi"_h,
+        "cmple_p_p_zw"_h,
+        "cmplo_p_p_zi"_h,
+        "cmplo_p_p_zw"_h,
+        "cmpls_p_p_zi"_h,
+        "cmpls_p_p_zw"_h,
+        "cmplt_p_p_zi"_h,
+        "cmplt_p_p_zw"_h,
+        "cmpne_p_p_zi"_h,
+        "cmpne_p_p_zw"_h,
+        "cmpne_p_p_zz"_h,
+        "cnot_z_p_z"_h,
+        "cnt_z_p_z"_h,
+        "cntb_r_s"_h,
+        "cntd_r_s"_h,
+        "cnth_r_s"_h,
+        "cntp_r_p_p"_h,
+        "cntw_r_s"_h,
+        "compact_z_p_z"_h,
+        "cpy_z_o_i"_h,
+        "cpy_z_p_i"_h,
+        "cpy_z_p_r"_h,
+        "cpy_z_p_v"_h,
+        "ctermeq_rr"_h,
+        "ctermne_rr"_h,
+        "decb_r_rs"_h,
+        "decd_r_rs"_h,
+        "decd_z_zs"_h,
+        "dech_r_rs"_h,
+        "dech_z_zs"_h,
+        "decp_r_p_r"_h,
+        "decp_z_p_z"_h,
+        "decw_r_rs"_h,
+        "decw_z_zs"_h,
+        "dup_z_i"_h,
+        "dup_z_r"_h,
+        "dup_z_zi"_h,
+        "dupm_z_i"_h,
+        "eor_p_p_pp_z"_h,
+        "eor_z_p_zz"_h,
+        "eor_z_zi"_h,
+        "eor_z_zz"_h,
+        "eors_p_p_pp_z"_h,
+        "eorv_r_p_z"_h,
+        "ext_z_zi_des"_h,
+        "fabd_z_p_zz"_h,
+        "fabs_z_p_z"_h,
+        "facge_p_p_zz"_h,
+        "facgt_p_p_zz"_h,
+        "fadd_z_p_zs"_h,
+        "fadd_z_p_zz"_h,
+        "fadd_z_zz"_h,
+        "fadda_v_p_z"_h,
+        "faddv_v_p_z"_h,
+        "fcadd_z_p_zz"_h,
+        "fcmeq_p_p_z0"_h,
+        "fcmeq_p_p_zz"_h,
+        "fcmge_p_p_z0"_h,
+        "fcmge_p_p_zz"_h,
+        "fcmgt_p_p_z0"_h,
+        "fcmgt_p_p_zz"_h,
+        "fcmla_z_p_zzz"_h,
+        "fcmla_z_zzzi_h"_h,
+        "fcmla_z_zzzi_s"_h,
+        "fcmle_p_p_z0"_h,
+        "fcmlt_p_p_z0"_h,
+        "fcmne_p_p_z0"_h,
+        "fcmne_p_p_zz"_h,
+        "fcmuo_p_p_zz"_h,
+        "fcpy_z_p_i"_h,
+        "fcvt_z_p_z_d2h"_h,
+        "fcvt_z_p_z_d2s"_h,
+        "fcvt_z_p_z_h2d"_h,
+        "fcvt_z_p_z_h2s"_h,
+        "fcvt_z_p_z_s2d"_h,
+        "fcvt_z_p_z_s2h"_h,
+        "fcvtzs_z_p_z_d2w"_h,
+        "fcvtzs_z_p_z_d2x"_h,
+        "fcvtzs_z_p_z_fp162h"_h,
+        "fcvtzs_z_p_z_fp162w"_h,
+        "fcvtzs_z_p_z_fp162x"_h,
+        "fcvtzs_z_p_z_s2w"_h,
+        "fcvtzs_z_p_z_s2x"_h,
+        "fcvtzu_z_p_z_d2w"_h,
+        "fcvtzu_z_p_z_d2x"_h,
+        "fcvtzu_z_p_z_fp162h"_h,
+        "fcvtzu_z_p_z_fp162w"_h,
+        "fcvtzu_z_p_z_fp162x"_h,
+        "fcvtzu_z_p_z_s2w"_h,
+        "fcvtzu_z_p_z_s2x"_h,
+        "fdiv_z_p_zz"_h,
+        "fdivr_z_p_zz"_h,
+        "fdup_z_i"_h,
+        "fexpa_z_z"_h,
+        "fmad_z_p_zzz"_h,
+        "fmax_z_p_zs"_h,
+        "fmax_z_p_zz"_h,
+        "fmaxnm_z_p_zs"_h,
+        "fmaxnm_z_p_zz"_h,
+        "fmaxnmv_v_p_z"_h,
+        "fmaxv_v_p_z"_h,
+        "fmin_z_p_zs"_h,
+        "fmin_z_p_zz"_h,
+        "fminnm_z_p_zs"_h,
+        "fminnm_z_p_zz"_h,
+        "fminnmv_v_p_z"_h,
+        "fminv_v_p_z"_h,
+        "fmla_z_p_zzz"_h,
+        "fmla_z_zzzi_d"_h,
+        "fmla_z_zzzi_h"_h,
+        "fmla_z_zzzi_s"_h,
+        "fmls_z_p_zzz"_h,
+        "fmls_z_zzzi_d"_h,
+        "fmls_z_zzzi_h"_h,
+        "fmls_z_zzzi_s"_h,
+        "fmmla_z_zzz_d"_h,
+        "fmmla_z_zzz_s"_h,
+        "fmsb_z_p_zzz"_h,
+        "fmul_z_p_zs"_h,
+        "fmul_z_p_zz"_h,
+        "fmul_z_zz"_h,
+        "fmul_z_zzi_d"_h,
+        "fmul_z_zzi_h"_h,
+        "fmul_z_zzi_s"_h,
+        "fmulx_z_p_zz"_h,
+        "fneg_z_p_z"_h,
+        "fnmad_z_p_zzz"_h,
+        "fnmla_z_p_zzz"_h,
+        "fnmls_z_p_zzz"_h,
+        "fnmsb_z_p_zzz"_h,
+        "frecpe_z_z"_h,
+        "frecps_z_zz"_h,
+        "frecpx_z_p_z"_h,
+        "frinta_z_p_z"_h,
+        "frinti_z_p_z"_h,
+        "frintm_z_p_z"_h,
+        "frintn_z_p_z"_h,
+        "frintp_z_p_z"_h,
+        "frintx_z_p_z"_h,
+        "frintz_z_p_z"_h,
+        "frsqrte_z_z"_h,
+        "frsqrts_z_zz"_h,
+        "fscale_z_p_zz"_h,
+        "fsqrt_z_p_z"_h,
+        "fsub_z_p_zs"_h,
+        "fsub_z_p_zz"_h,
+        "fsub_z_zz"_h,
+        "fsubr_z_p_zs"_h,
+        "fsubr_z_p_zz"_h,
+        "ftmad_z_zzi"_h,
+        "ftsmul_z_zz"_h,
+        "ftssel_z_zz"_h,
+        "incb_r_rs"_h,
+        "incd_r_rs"_h,
+        "incd_z_zs"_h,
+        "inch_r_rs"_h,
+        "inch_z_zs"_h,
+        "incp_r_p_r"_h,
+        "incp_z_p_z"_h,
+        "incw_r_rs"_h,
+        "incw_z_zs"_h,
+        "index_z_ii"_h,
+        "index_z_ir"_h,
+        "index_z_ri"_h,
+        "index_z_rr"_h,
+        "insr_z_r"_h,
+        "insr_z_v"_h,
+        "lasta_r_p_z"_h,
+        "lasta_v_p_z"_h,
+        "lastb_r_p_z"_h,
+        "lastb_v_p_z"_h,
+        "ld1b_z_p_ai_d"_h,
+        "ld1b_z_p_ai_s"_h,
+        "ld1b_z_p_bi_u16"_h,
+        "ld1b_z_p_bi_u32"_h,
+        "ld1b_z_p_bi_u64"_h,
+        "ld1b_z_p_bi_u8"_h,
+        "ld1b_z_p_br_u16"_h,
+        "ld1b_z_p_br_u32"_h,
+        "ld1b_z_p_br_u64"_h,
+        "ld1b_z_p_br_u8"_h,
+        "ld1b_z_p_bz_d_64_unscaled"_h,
+        "ld1b_z_p_bz_d_x32_unscaled"_h,
+        "ld1b_z_p_bz_s_x32_unscaled"_h,
+        "ld1d_z_p_ai_d"_h,
+        "ld1d_z_p_bi_u64"_h,
+        "ld1d_z_p_br_u64"_h,
+        "ld1d_z_p_bz_d_64_scaled"_h,
+        "ld1d_z_p_bz_d_64_unscaled"_h,
+        "ld1d_z_p_bz_d_x32_scaled"_h,
+        "ld1d_z_p_bz_d_x32_unscaled"_h,
+        "ld1h_z_p_ai_d"_h,
+        "ld1h_z_p_ai_s"_h,
+        "ld1h_z_p_bi_u16"_h,
+        "ld1h_z_p_bi_u32"_h,
+        "ld1h_z_p_bi_u64"_h,
+        "ld1h_z_p_br_u16"_h,
+        "ld1h_z_p_br_u32"_h,
+        "ld1h_z_p_br_u64"_h,
+        "ld1h_z_p_bz_d_64_scaled"_h,
+        "ld1h_z_p_bz_d_64_unscaled"_h,
+        "ld1h_z_p_bz_d_x32_scaled"_h,
+        "ld1h_z_p_bz_d_x32_unscaled"_h,
+        "ld1h_z_p_bz_s_x32_scaled"_h,
+        "ld1h_z_p_bz_s_x32_unscaled"_h,
+        "ld1rb_z_p_bi_u16"_h,
+        "ld1rb_z_p_bi_u32"_h,
+        "ld1rb_z_p_bi_u64"_h,
+        "ld1rb_z_p_bi_u8"_h,
+        "ld1rd_z_p_bi_u64"_h,
+        "ld1rh_z_p_bi_u16"_h,
+        "ld1rh_z_p_bi_u32"_h,
+        "ld1rh_z_p_bi_u64"_h,
+        "ld1rob_z_p_bi_u8"_h,
+        "ld1rob_z_p_br_contiguous"_h,
+        "ld1rod_z_p_bi_u64"_h,
+        "ld1rod_z_p_br_contiguous"_h,
+        "ld1roh_z_p_bi_u16"_h,
+        "ld1roh_z_p_br_contiguous"_h,
+        "ld1row_z_p_bi_u32"_h,
+        "ld1row_z_p_br_contiguous"_h,
+        "ld1rqb_z_p_bi_u8"_h,
+        "ld1rqb_z_p_br_contiguous"_h,
+        "ld1rqd_z_p_bi_u64"_h,
+        "ld1rqd_z_p_br_contiguous"_h,
+        "ld1rqh_z_p_bi_u16"_h,
+        "ld1rqh_z_p_br_contiguous"_h,
+        "ld1rqw_z_p_bi_u32"_h,
+        "ld1rqw_z_p_br_contiguous"_h,
+        "ld1rsb_z_p_bi_s16"_h,
+        "ld1rsb_z_p_bi_s32"_h,
+        "ld1rsb_z_p_bi_s64"_h,
+        "ld1rsh_z_p_bi_s32"_h,
+        "ld1rsh_z_p_bi_s64"_h,
+        "ld1rsw_z_p_bi_s64"_h,
+        "ld1rw_z_p_bi_u32"_h,
+        "ld1rw_z_p_bi_u64"_h,
+        "ld1sb_z_p_ai_d"_h,
+        "ld1sb_z_p_ai_s"_h,
+        "ld1sb_z_p_bi_s16"_h,
+        "ld1sb_z_p_bi_s32"_h,
+        "ld1sb_z_p_bi_s64"_h,
+        "ld1sb_z_p_br_s16"_h,
+        "ld1sb_z_p_br_s32"_h,
+        "ld1sb_z_p_br_s64"_h,
+        "ld1sb_z_p_bz_d_64_unscaled"_h,
+        "ld1sb_z_p_bz_d_x32_unscaled"_h,
+        "ld1sb_z_p_bz_s_x32_unscaled"_h,
+        "ld1sh_z_p_ai_d"_h,
+        "ld1sh_z_p_ai_s"_h,
+        "ld1sh_z_p_bi_s32"_h,
+        "ld1sh_z_p_bi_s64"_h,
+        "ld1sh_z_p_br_s32"_h,
+        "ld1sh_z_p_br_s64"_h,
+        "ld1sh_z_p_bz_d_64_scaled"_h,
+        "ld1sh_z_p_bz_d_64_unscaled"_h,
+        "ld1sh_z_p_bz_d_x32_scaled"_h,
+        "ld1sh_z_p_bz_d_x32_unscaled"_h,
+        "ld1sh_z_p_bz_s_x32_scaled"_h,
+        "ld1sh_z_p_bz_s_x32_unscaled"_h,
+        "ld1sw_z_p_ai_d"_h,
+        "ld1sw_z_p_bi_s64"_h,
+        "ld1sw_z_p_br_s64"_h,
+        "ld1sw_z_p_bz_d_64_scaled"_h,
+        "ld1sw_z_p_bz_d_64_unscaled"_h,
+        "ld1sw_z_p_bz_d_x32_scaled"_h,
+        "ld1sw_z_p_bz_d_x32_unscaled"_h,
+        "ld1w_z_p_ai_d"_h,
+        "ld1w_z_p_ai_s"_h,
+        "ld1w_z_p_bi_u32"_h,
+        "ld1w_z_p_bi_u64"_h,
+        "ld1w_z_p_br_u32"_h,
+        "ld1w_z_p_br_u64"_h,
+        "ld1w_z_p_bz_d_64_scaled"_h,
+        "ld1w_z_p_bz_d_64_unscaled"_h,
+        "ld1w_z_p_bz_d_x32_scaled"_h,
+        "ld1w_z_p_bz_d_x32_unscaled"_h,
+        "ld1w_z_p_bz_s_x32_scaled"_h,
+        "ld1w_z_p_bz_s_x32_unscaled"_h,
+        "ld2b_z_p_bi_contiguous"_h,
+        "ld2b_z_p_br_contiguous"_h,
+        "ld2d_z_p_bi_contiguous"_h,
+        "ld2d_z_p_br_contiguous"_h,
+        "ld2h_z_p_bi_contiguous"_h,
+        "ld2h_z_p_br_contiguous"_h,
+        "ld2w_z_p_bi_contiguous"_h,
+        "ld2w_z_p_br_contiguous"_h,
+        "ld3b_z_p_bi_contiguous"_h,
+        "ld3b_z_p_br_contiguous"_h,
+        "ld3d_z_p_bi_contiguous"_h,
+        "ld3d_z_p_br_contiguous"_h,
+        "ld3h_z_p_bi_contiguous"_h,
+        "ld3h_z_p_br_contiguous"_h,
+        "ld3w_z_p_bi_contiguous"_h,
+        "ld3w_z_p_br_contiguous"_h,
+        "ld4b_z_p_bi_contiguous"_h,
+        "ld4b_z_p_br_contiguous"_h,
+        "ld4d_z_p_bi_contiguous"_h,
+        "ld4d_z_p_br_contiguous"_h,
+        "ld4h_z_p_bi_contiguous"_h,
+        "ld4h_z_p_br_contiguous"_h,
+        "ld4w_z_p_bi_contiguous"_h,
+        "ld4w_z_p_br_contiguous"_h,
+        "ldff1b_z_p_ai_d"_h,
+        "ldff1b_z_p_ai_s"_h,
+        "ldff1b_z_p_br_u16"_h,
+        "ldff1b_z_p_br_u32"_h,
+        "ldff1b_z_p_br_u64"_h,
+        "ldff1b_z_p_br_u8"_h,
+        "ldff1b_z_p_bz_d_64_unscaled"_h,
+        "ldff1b_z_p_bz_d_x32_unscaled"_h,
+        "ldff1b_z_p_bz_s_x32_unscaled"_h,
+        "ldff1d_z_p_ai_d"_h,
+        "ldff1d_z_p_br_u64"_h,
+        "ldff1d_z_p_bz_d_64_scaled"_h,
+        "ldff1d_z_p_bz_d_64_unscaled"_h,
+        "ldff1d_z_p_bz_d_x32_scaled"_h,
+        "ldff1d_z_p_bz_d_x32_unscaled"_h,
+        "ldff1h_z_p_ai_d"_h,
+        "ldff1h_z_p_ai_s"_h,
+        "ldff1h_z_p_br_u16"_h,
+        "ldff1h_z_p_br_u32"_h,
+        "ldff1h_z_p_br_u64"_h,
+        "ldff1h_z_p_bz_d_64_scaled"_h,
+        "ldff1h_z_p_bz_d_64_unscaled"_h,
+        "ldff1h_z_p_bz_d_x32_scaled"_h,
+        "ldff1h_z_p_bz_d_x32_unscaled"_h,
+        "ldff1h_z_p_bz_s_x32_scaled"_h,
+        "ldff1h_z_p_bz_s_x32_unscaled"_h,
+        "ldff1sb_z_p_ai_d"_h,
+        "ldff1sb_z_p_ai_s"_h,
+        "ldff1sb_z_p_br_s16"_h,
+        "ldff1sb_z_p_br_s32"_h,
+        "ldff1sb_z_p_br_s64"_h,
+        "ldff1sb_z_p_bz_d_64_unscaled"_h,
+        "ldff1sb_z_p_bz_d_x32_unscaled"_h,
+        "ldff1sb_z_p_bz_s_x32_unscaled"_h,
+        "ldff1sh_z_p_ai_d"_h,
+        "ldff1sh_z_p_ai_s"_h,
+        "ldff1sh_z_p_br_s32"_h,
+        "ldff1sh_z_p_br_s64"_h,
+        "ldff1sh_z_p_bz_d_64_scaled"_h,
+        "ldff1sh_z_p_bz_d_64_unscaled"_h,
+        "ldff1sh_z_p_bz_d_x32_scaled"_h,
+        "ldff1sh_z_p_bz_d_x32_unscaled"_h,
+        "ldff1sh_z_p_bz_s_x32_scaled"_h,
+        "ldff1sh_z_p_bz_s_x32_unscaled"_h,
+        "ldff1sw_z_p_ai_d"_h,
+        "ldff1sw_z_p_br_s64"_h,
+        "ldff1sw_z_p_bz_d_64_scaled"_h,
+        "ldff1sw_z_p_bz_d_64_unscaled"_h,
+        "ldff1sw_z_p_bz_d_x32_scaled"_h,
+        "ldff1sw_z_p_bz_d_x32_unscaled"_h,
+        "ldff1w_z_p_ai_d"_h,
+        "ldff1w_z_p_ai_s"_h,
+        "ldff1w_z_p_br_u32"_h,
+        "ldff1w_z_p_br_u64"_h,
+        "ldff1w_z_p_bz_d_64_scaled"_h,
+        "ldff1w_z_p_bz_d_64_unscaled"_h,
+        "ldff1w_z_p_bz_d_x32_scaled"_h,
+        "ldff1w_z_p_bz_d_x32_unscaled"_h,
+        "ldff1w_z_p_bz_s_x32_scaled"_h,
+        "ldff1w_z_p_bz_s_x32_unscaled"_h,
+        "ldnf1b_z_p_bi_u16"_h,
+        "ldnf1b_z_p_bi_u32"_h,
+        "ldnf1b_z_p_bi_u64"_h,
+        "ldnf1b_z_p_bi_u8"_h,
+        "ldnf1d_z_p_bi_u64"_h,
+        "ldnf1h_z_p_bi_u16"_h,
+        "ldnf1h_z_p_bi_u32"_h,
+        "ldnf1h_z_p_bi_u64"_h,
+        "ldnf1sb_z_p_bi_s16"_h,
+        "ldnf1sb_z_p_bi_s32"_h,
+        "ldnf1sb_z_p_bi_s64"_h,
+        "ldnf1sh_z_p_bi_s32"_h,
+        "ldnf1sh_z_p_bi_s64"_h,
+        "ldnf1sw_z_p_bi_s64"_h,
+        "ldnf1w_z_p_bi_u32"_h,
+        "ldnf1w_z_p_bi_u64"_h,
+        "ldnt1b_z_p_bi_contiguous"_h,
+        "ldnt1b_z_p_br_contiguous"_h,
+        "ldnt1d_z_p_bi_contiguous"_h,
+        "ldnt1d_z_p_br_contiguous"_h,
+        "ldnt1h_z_p_bi_contiguous"_h,
+        "ldnt1h_z_p_br_contiguous"_h,
+        "ldnt1w_z_p_bi_contiguous"_h,
+        "ldnt1w_z_p_br_contiguous"_h,
+        "ldr_p_bi"_h,
+        "ldr_z_bi"_h,
+        "lsl_z_p_zi"_h,
+        "lsl_z_p_zw"_h,
+        "lsl_z_p_zz"_h,
+        "lsl_z_zi"_h,
+        "lsl_z_zw"_h,
+        "lslr_z_p_zz"_h,
+        "lsr_z_p_zi"_h,
+        "lsr_z_p_zw"_h,
+        "lsr_z_p_zz"_h,
+        "lsr_z_zi"_h,
+        "lsr_z_zw"_h,
+        "lsrr_z_p_zz"_h,
+        "mad_z_p_zzz"_h,
+        "mla_z_p_zzz"_h,
+        "mls_z_p_zzz"_h,
+        "movprfx_z_p_z"_h,
+        "movprfx_z_z"_h,
+        "msb_z_p_zzz"_h,
+        "mul_z_p_zz"_h,
+        "mul_z_zi"_h,
+        "nand_p_p_pp_z"_h,
+        "nands_p_p_pp_z"_h,
+        "neg_z_p_z"_h,
+        "nor_p_p_pp_z"_h,
+        "nors_p_p_pp_z"_h,
+        "not_z_p_z"_h,
+        "orn_p_p_pp_z"_h,
+        "orns_p_p_pp_z"_h,
+        "orr_p_p_pp_z"_h,
+        "orr_z_p_zz"_h,
+        "orr_z_zi"_h,
+        "orr_z_zz"_h,
+        "orrs_p_p_pp_z"_h,
+        "orv_r_p_z"_h,
+        "pfalse_p"_h,
+        "pfirst_p_p_p"_h,
+        "pnext_p_p_p"_h,
+        "prfb_i_p_ai_d"_h,
+        "prfb_i_p_ai_s"_h,
+        "prfb_i_p_bi_s"_h,
+        "prfb_i_p_br_s"_h,
+        "prfb_i_p_bz_d_64_scaled"_h,
+        "prfb_i_p_bz_d_x32_scaled"_h,
+        "prfb_i_p_bz_s_x32_scaled"_h,
+        "prfd_i_p_ai_d"_h,
+        "prfd_i_p_ai_s"_h,
+        "prfd_i_p_bi_s"_h,
+        "prfd_i_p_br_s"_h,
+        "prfd_i_p_bz_d_64_scaled"_h,
+        "prfd_i_p_bz_d_x32_scaled"_h,
+        "prfd_i_p_bz_s_x32_scaled"_h,
+        "prfh_i_p_ai_d"_h,
+        "prfh_i_p_ai_s"_h,
+        "prfh_i_p_bi_s"_h,
+        "prfh_i_p_br_s"_h,
+        "prfh_i_p_bz_d_64_scaled"_h,
+        "prfh_i_p_bz_d_x32_scaled"_h,
+        "prfh_i_p_bz_s_x32_scaled"_h,
+        "prfw_i_p_ai_d"_h,
+        "prfw_i_p_ai_s"_h,
+        "prfw_i_p_bi_s"_h,
+        "prfw_i_p_br_s"_h,
+        "prfw_i_p_bz_d_64_scaled"_h,
+        "prfw_i_p_bz_d_x32_scaled"_h,
+        "prfw_i_p_bz_s_x32_scaled"_h,
+        "ptest_p_p"_h,
+        "ptrue_p_s"_h,
+        "ptrues_p_s"_h,
+        "punpkhi_p_p"_h,
+        "punpklo_p_p"_h,
+        "rbit_z_p_z"_h,
+        "rdffr_p_f"_h,
+        "rdffr_p_p_f"_h,
+        "rdffrs_p_p_f"_h,
+        "rdvl_r_i"_h,
+        "rev_p_p"_h,
+        "rev_z_z"_h,
+        "revb_z_z"_h,
+        "revh_z_z"_h,
+        "revw_z_z"_h,
+        "sabd_z_p_zz"_h,
+        "saddv_r_p_z"_h,
+        "scvtf_z_p_z_h2fp16"_h,
+        "scvtf_z_p_z_w2d"_h,
+        "scvtf_z_p_z_w2fp16"_h,
+        "scvtf_z_p_z_w2s"_h,
+        "scvtf_z_p_z_x2d"_h,
+        "scvtf_z_p_z_x2fp16"_h,
+        "scvtf_z_p_z_x2s"_h,
+        "sdiv_z_p_zz"_h,
+        "sdivr_z_p_zz"_h,
+        "sdot_z_zzz"_h,
+        "sdot_z_zzzi_d"_h,
+        "sdot_z_zzzi_s"_h,
+        "sel_p_p_pp"_h,
+        "sel_z_p_zz"_h,
+        "setffr_f"_h,
+        "smax_z_p_zz"_h,
+        "smax_z_zi"_h,
+        "smaxv_r_p_z"_h,
+        "smin_z_p_zz"_h,
+        "smin_z_zi"_h,
+        "sminv_r_p_z"_h,
+        "smmla_z_zzz"_h,
+        "smulh_z_p_zz"_h,
+        "splice_z_p_zz_des"_h,
+        "sqadd_z_zi"_h,
+        "sqadd_z_zz"_h,
+        "sqdecb_r_rs_sx"_h,
+        "sqdecb_r_rs_x"_h,
+        "sqdecd_r_rs_sx"_h,
+        "sqdecd_r_rs_x"_h,
+        "sqdecd_z_zs"_h,
+        "sqdech_r_rs_sx"_h,
+        "sqdech_r_rs_x"_h,
+        "sqdech_z_zs"_h,
+        "sqdecp_r_p_r_sx"_h,
+        "sqdecp_r_p_r_x"_h,
+        "sqdecp_z_p_z"_h,
+        "sqdecw_r_rs_sx"_h,
+        "sqdecw_r_rs_x"_h,
+        "sqdecw_z_zs"_h,
+        "sqincb_r_rs_sx"_h,
+        "sqincb_r_rs_x"_h,
+        "sqincd_r_rs_sx"_h,
+        "sqincd_r_rs_x"_h,
+        "sqincd_z_zs"_h,
+        "sqinch_r_rs_sx"_h,
+        "sqinch_r_rs_x"_h,
+        "sqinch_z_zs"_h,
+        "sqincp_r_p_r_sx"_h,
+        "sqincp_r_p_r_x"_h,
+        "sqincp_z_p_z"_h,
+        "sqincw_r_rs_sx"_h,
+        "sqincw_r_rs_x"_h,
+        "sqincw_z_zs"_h,
+        "sqsub_z_zi"_h,
+        "sqsub_z_zz"_h,
+        "st1b_z_p_ai_d"_h,
+        "st1b_z_p_ai_s"_h,
+        "st1b_z_p_bi"_h,
+        "st1b_z_p_br"_h,
+        "st1b_z_p_bz_d_64_unscaled"_h,
+        "st1b_z_p_bz_d_x32_unscaled"_h,
+        "st1b_z_p_bz_s_x32_unscaled"_h,
+        "st1d_z_p_ai_d"_h,
+        "st1d_z_p_bi"_h,
+        "st1d_z_p_br"_h,
+        "st1d_z_p_bz_d_64_scaled"_h,
+        "st1d_z_p_bz_d_64_unscaled"_h,
+        "st1d_z_p_bz_d_x32_scaled"_h,
+        "st1d_z_p_bz_d_x32_unscaled"_h,
+        "st1h_z_p_ai_d"_h,
+        "st1h_z_p_ai_s"_h,
+        "st1h_z_p_bi"_h,
+        "st1h_z_p_br"_h,
+        "st1h_z_p_bz_d_64_scaled"_h,
+        "st1h_z_p_bz_d_64_unscaled"_h,
+        "st1h_z_p_bz_d_x32_scaled"_h,
+        "st1h_z_p_bz_d_x32_unscaled"_h,
+        "st1h_z_p_bz_s_x32_scaled"_h,
+        "st1h_z_p_bz_s_x32_unscaled"_h,
+        "st1w_z_p_ai_d"_h,
+        "st1w_z_p_ai_s"_h,
+        "st1w_z_p_bi"_h,
+        "st1w_z_p_br"_h,
+        "st1w_z_p_bz_d_64_scaled"_h,
+        "st1w_z_p_bz_d_64_unscaled"_h,
+        "st1w_z_p_bz_d_x32_scaled"_h,
+        "st1w_z_p_bz_d_x32_unscaled"_h,
+        "st1w_z_p_bz_s_x32_scaled"_h,
+        "st1w_z_p_bz_s_x32_unscaled"_h,
+        "st2b_z_p_bi_contiguous"_h,
+        "st2b_z_p_br_contiguous"_h,
+        "st2d_z_p_bi_contiguous"_h,
+        "st2d_z_p_br_contiguous"_h,
+        "st2h_z_p_bi_contiguous"_h,
+        "st2h_z_p_br_contiguous"_h,
+        "st2w_z_p_bi_contiguous"_h,
+        "st2w_z_p_br_contiguous"_h,
+        "st3b_z_p_bi_contiguous"_h,
+        "st3b_z_p_br_contiguous"_h,
+        "st3d_z_p_bi_contiguous"_h,
+        "st3d_z_p_br_contiguous"_h,
+        "st3h_z_p_bi_contiguous"_h,
+        "st3h_z_p_br_contiguous"_h,
+        "st3w_z_p_bi_contiguous"_h,
+        "st3w_z_p_br_contiguous"_h,
+        "st4b_z_p_bi_contiguous"_h,
+        "st4b_z_p_br_contiguous"_h,
+        "st4d_z_p_bi_contiguous"_h,
+        "st4d_z_p_br_contiguous"_h,
+        "st4h_z_p_bi_contiguous"_h,
+        "st4h_z_p_br_contiguous"_h,
+        "st4w_z_p_bi_contiguous"_h,
+        "st4w_z_p_br_contiguous"_h,
+        "stnt1b_z_p_bi_contiguous"_h,
+        "stnt1b_z_p_br_contiguous"_h,
+        "stnt1d_z_p_bi_contiguous"_h,
+        "stnt1d_z_p_br_contiguous"_h,
+        "stnt1h_z_p_bi_contiguous"_h,
+        "stnt1h_z_p_br_contiguous"_h,
+        "stnt1w_z_p_bi_contiguous"_h,
+        "stnt1w_z_p_br_contiguous"_h,
+        "str_p_bi"_h,
+        "str_z_bi"_h,
+        "sub_z_p_zz"_h,
+        "sub_z_zi"_h,
+        "sub_z_zz"_h,
+        "subr_z_p_zz"_h,
+        "subr_z_zi"_h,
+        "sudot_z_zzzi_s"_h,
+        "sunpkhi_z_z"_h,
+        "sunpklo_z_z"_h,
+        "sxtb_z_p_z"_h,
+        "sxth_z_p_z"_h,
+        "sxtw_z_p_z"_h,
+        "tbl_z_zz_1"_h,
+        "trn1_p_pp"_h,
+        "trn1_z_zz"_h,
+        "trn2_p_pp"_h,
+        "trn2_z_zz"_h,
+        "uabd_z_p_zz"_h,
+        "uaddv_r_p_z"_h,
+        "ucvtf_z_p_z_h2fp16"_h,
+        "ucvtf_z_p_z_w2d"_h,
+        "ucvtf_z_p_z_w2fp16"_h,
+        "ucvtf_z_p_z_w2s"_h,
+        "ucvtf_z_p_z_x2d"_h,
+        "ucvtf_z_p_z_x2fp16"_h,
+        "ucvtf_z_p_z_x2s"_h,
+        "udiv_z_p_zz"_h,
+        "udivr_z_p_zz"_h,
+        "udot_z_zzz"_h,
+        "udot_z_zzzi_d"_h,
+        "udot_z_zzzi_s"_h,
+        "umax_z_p_zz"_h,
+        "umax_z_zi"_h,
+        "umaxv_r_p_z"_h,
+        "umin_z_p_zz"_h,
+        "umin_z_zi"_h,
+        "uminv_r_p_z"_h,
+        "ummla_z_zzz"_h,
+        "umulh_z_p_zz"_h,
+        "uqadd_z_zi"_h,
+        "uqadd_z_zz"_h,
+        "uqdecb_r_rs_uw"_h,
+        "uqdecb_r_rs_x"_h,
+        "uqdecd_r_rs_uw"_h,
+        "uqdecd_r_rs_x"_h,
+        "uqdecd_z_zs"_h,
+        "uqdech_r_rs_uw"_h,
+        "uqdech_r_rs_x"_h,
+        "uqdech_z_zs"_h,
+        "uqdecp_r_p_r_uw"_h,
+        "uqdecp_r_p_r_x"_h,
+        "uqdecp_z_p_z"_h,
+        "uqdecw_r_rs_uw"_h,
+        "uqdecw_r_rs_x"_h,
+        "uqdecw_z_zs"_h,
+        "uqincb_r_rs_uw"_h,
+        "uqincb_r_rs_x"_h,
+        "uqincd_r_rs_uw"_h,
+        "uqincd_r_rs_x"_h,
+        "uqincd_z_zs"_h,
+        "uqinch_r_rs_uw"_h,
+        "uqinch_r_rs_x"_h,
+        "uqinch_z_zs"_h,
+        "uqincp_r_p_r_uw"_h,
+        "uqincp_r_p_r_x"_h,
+        "uqincp_z_p_z"_h,
+        "uqincw_r_rs_uw"_h,
+        "uqincw_r_rs_x"_h,
+        "uqincw_z_zs"_h,
+        "uqsub_z_zi"_h,
+        "uqsub_z_zz"_h,
+        "usdot_z_zzz_s"_h,
+        "usdot_z_zzzi_s"_h,
+        "usmmla_z_zzz"_h,
+        "uunpkhi_z_z"_h,
+        "uunpklo_z_z"_h,
+        "uxtb_z_p_z"_h,
+        "uxth_z_p_z"_h,
+        "uxtw_z_p_z"_h,
+        "uzp1_p_pp"_h,
+        "uzp1_z_zz"_h,
+        "uzp2_p_pp"_h,
+        "uzp2_z_zz"_h,
+        "whilele_p_p_rr"_h,
+        "whilelo_p_p_rr"_h,
+        "whilels_p_p_rr"_h,
+        "whilelt_p_p_rr"_h,
+        "wrffr_f_p"_h,
+        "zip1_p_pp"_h,
+        "zip1_z_zz"_h,
+        "zip2_p_pp"_h,
+        "zip2_z_zz"_h}},
+      {CPUFeatures::kSVEBitPerm, {"bdep_z_zz"_h, "bext_z_zz"_h, "bgrp_z_zz"_h}},
+      {CPUFeatures::kSVEF32MM, {"fmmla_z_zzz_s"_h}},
+      {CPUFeatures::kSVEF64MM,
+       {"fmmla_z_zzz_d"_h,
+        "ld1rob_z_p_bi_u8"_h,
+        "ld1rob_z_p_br_contiguous"_h,
+        "ld1rod_z_p_bi_u64"_h,
+        "ld1rod_z_p_br_contiguous"_h,
+        "ld1roh_z_p_bi_u16"_h,
+        "ld1roh_z_p_br_contiguous"_h,
+        "ld1row_z_p_bi_u32"_h,
+        "ld1row_z_p_br_contiguous"_h,
+        "trn1_z_zz_q"_h,
+        "trn2_z_zz_q"_h,
+        "zip1_z_zz_q"_h,
+        "zip2_z_zz_q"_h,
+        "uzp1_z_zz_q"_h,
+        "uzp2_z_zz_q"_h}},
+      {CPUFeatures::kSVEI8MM,
+       {"smmla_z_zzz"_h,
+        "sudot_z_zzzi_s"_h,
+        "ummla_z_zzz"_h,
+        "usdot_z_zzz_s"_h,
+        "usdot_z_zzzi_s"_h,
+        "usmmla_z_zzz"_h}},
+      {CPUFeatures::kSVEPmull128, {"pmullb_z_zz_q"_h, "pmullt_z_zz_q"_h}},
+      {CPUFeatures::kSVE2,
+       {"adclb_z_zzz"_h,
+        "adclt_z_zzz"_h,
+        "addhnb_z_zz"_h,
+        "addhnt_z_zz"_h,
+        "addp_z_p_zz"_h,
+        "bcax_z_zzz"_h,
+        "bdep_z_zz"_h,
+        "bext_z_zz"_h,
+        "bgrp_z_zz"_h,
+        "bsl1n_z_zzz"_h,
+        "bsl2n_z_zzz"_h,
+        "bsl_z_zzz"_h,
+        "cadd_z_zz"_h,
+        "cdot_z_zzz"_h,
+        "cdot_z_zzzi_d"_h,
+        "cdot_z_zzzi_s"_h,
+        "cmla_z_zzz"_h,
+        "cmla_z_zzzi_h"_h,
+        "cmla_z_zzzi_s"_h,
+        "eor3_z_zzz"_h,
+        "eorbt_z_zz"_h,
+        "eortb_z_zz"_h,
+        "ext_z_zi_con"_h,
+        "faddp_z_p_zz"_h,
+        "fcvtlt_z_p_z_h2s"_h,
+        "fcvtlt_z_p_z_s2d"_h,
+        "fcvtnt_z_p_z_d2s"_h,
+        "fcvtnt_z_p_z_s2h"_h,
+        "fcvtx_z_p_z_d2s"_h,
+        "fcvtxnt_z_p_z_d2s"_h,
+        "flogb_z_p_z"_h,
+        "fmaxnmp_z_p_zz"_h,
+        "fmaxp_z_p_zz"_h,
+        "fminnmp_z_p_zz"_h,
+        "fminp_z_p_zz"_h,
+        "fmlalb_z_zzz"_h,
+        "fmlalb_z_zzzi_s"_h,
+        "fmlalt_z_zzz"_h,
+        "fmlalt_z_zzzi_s"_h,
+        "fmlslb_z_zzz"_h,
+        "fmlslb_z_zzzi_s"_h,
+        "fmlslt_z_zzz"_h,
+        "fmlslt_z_zzzi_s"_h,
+        "histcnt_z_p_zz"_h,
+        "histseg_z_zz"_h,
+        "ldnt1b_z_p_ar_d_64_unscaled"_h,
+        "ldnt1b_z_p_ar_s_x32_unscaled"_h,
+        "ldnt1d_z_p_ar_d_64_unscaled"_h,
+        "ldnt1h_z_p_ar_d_64_unscaled"_h,
+        "ldnt1h_z_p_ar_s_x32_unscaled"_h,
+        "ldnt1sb_z_p_ar_d_64_unscaled"_h,
+        "ldnt1sb_z_p_ar_s_x32_unscaled"_h,
+        "ldnt1sh_z_p_ar_d_64_unscaled"_h,
+        "ldnt1sh_z_p_ar_s_x32_unscaled"_h,
+        "ldnt1sw_z_p_ar_d_64_unscaled"_h,
+        "ldnt1w_z_p_ar_d_64_unscaled"_h,
+        "ldnt1w_z_p_ar_s_x32_unscaled"_h,
+        "match_p_p_zz"_h,
+        "mla_z_zzzi_d"_h,
+        "mla_z_zzzi_h"_h,
+        "mla_z_zzzi_s"_h,
+        "mls_z_zzzi_d"_h,
+        "mls_z_zzzi_h"_h,
+        "mls_z_zzzi_s"_h,
+        "mul_z_zz"_h,
+        "mul_z_zzi_d"_h,
+        "mul_z_zzi_h"_h,
+        "mul_z_zzi_s"_h,
+        "nbsl_z_zzz"_h,
+        "nmatch_p_p_zz"_h,
+        "pmul_z_zz"_h,
+        "pmullb_z_zz"_h,
+        "pmullb_z_zz_q"_h,
+        "pmullt_z_zz"_h,
+        "pmullt_z_zz_q"_h,
+        "raddhnb_z_zz"_h,
+        "raddhnt_z_zz"_h,
+        "rshrnb_z_zi"_h,
+        "rshrnt_z_zi"_h,
+        "rsubhnb_z_zz"_h,
+        "rsubhnt_z_zz"_h,
+        "saba_z_zzz"_h,
+        "sabalb_z_zzz"_h,
+        "sabalt_z_zzz"_h,
+        "sabdlb_z_zz"_h,
+        "sabdlt_z_zz"_h,
+        "sadalp_z_p_z"_h,
+        "saddlb_z_zz"_h,
+        "saddlbt_z_zz"_h,
+        "saddlt_z_zz"_h,
+        "saddwb_z_zz"_h,
+        "saddwt_z_zz"_h,
+        "sbclb_z_zzz"_h,
+        "sbclt_z_zzz"_h,
+        "shadd_z_p_zz"_h,
+        "shrnb_z_zi"_h,
+        "shrnt_z_zi"_h,
+        "shsub_z_p_zz"_h,
+        "shsubr_z_p_zz"_h,
+        "sli_z_zzi"_h,
+        "smaxp_z_p_zz"_h,
+        "sminp_z_p_zz"_h,
+        "smlalb_z_zzz"_h,
+        "smlalb_z_zzzi_d"_h,
+        "smlalb_z_zzzi_s"_h,
+        "smlalt_z_zzz"_h,
+        "smlalt_z_zzzi_d"_h,
+        "smlalt_z_zzzi_s"_h,
+        "smlslb_z_zzz"_h,
+        "smlslb_z_zzzi_d"_h,
+        "smlslb_z_zzzi_s"_h,
+        "smlslt_z_zzz"_h,
+        "smlslt_z_zzzi_d"_h,
+        "smlslt_z_zzzi_s"_h,
+        "smulh_z_zz"_h,
+        "smullb_z_zz"_h,
+        "smullb_z_zzi_d"_h,
+        "smullb_z_zzi_s"_h,
+        "smullt_z_zz"_h,
+        "smullt_z_zzi_d"_h,
+        "smullt_z_zzi_s"_h,
+        "splice_z_p_zz_con"_h,
+        "sqabs_z_p_z"_h,
+        "sqadd_z_p_zz"_h,
+        "sqcadd_z_zz"_h,
+        "sqdmlalb_z_zzz"_h,
+        "sqdmlalb_z_zzzi_d"_h,
+        "sqdmlalb_z_zzzi_s"_h,
+        "sqdmlalbt_z_zzz"_h,
+        "sqdmlalt_z_zzz"_h,
+        "sqdmlalt_z_zzzi_d"_h,
+        "sqdmlalt_z_zzzi_s"_h,
+        "sqdmlslb_z_zzz"_h,
+        "sqdmlslb_z_zzzi_d"_h,
+        "sqdmlslb_z_zzzi_s"_h,
+        "sqdmlslbt_z_zzz"_h,
+        "sqdmlslt_z_zzz"_h,
+        "sqdmlslt_z_zzzi_d"_h,
+        "sqdmlslt_z_zzzi_s"_h,
+        "sqdmulh_z_zz"_h,
+        "sqdmulh_z_zzi_d"_h,
+        "sqdmulh_z_zzi_h"_h,
+        "sqdmulh_z_zzi_s"_h,
+        "sqdmullb_z_zz"_h,
+        "sqdmullb_z_zzi_d"_h,
+        "sqdmullb_z_zzi_s"_h,
+        "sqdmullt_z_zz"_h,
+        "sqdmullt_z_zzi_d"_h,
+        "sqdmullt_z_zzi_s"_h,
+        "sqneg_z_p_z"_h,
+        "sqrdcmlah_z_zzz"_h,
+        "sqrdcmlah_z_zzzi_h"_h,
+        "sqrdcmlah_z_zzzi_s"_h,
+        "sqrdmlah_z_zzz"_h,
+        "sqrdmlah_z_zzzi_d"_h,
+        "sqrdmlah_z_zzzi_h"_h,
+        "sqrdmlah_z_zzzi_s"_h,
+        "sqrdmlsh_z_zzz"_h,
+        "sqrdmlsh_z_zzzi_d"_h,
+        "sqrdmlsh_z_zzzi_h"_h,
+        "sqrdmlsh_z_zzzi_s"_h,
+        "sqrdmulh_z_zz"_h,
+        "sqrdmulh_z_zzi_d"_h,
+        "sqrdmulh_z_zzi_h"_h,
+        "sqrdmulh_z_zzi_s"_h,
+        "sqrshl_z_p_zz"_h,
+        "sqrshlr_z_p_zz"_h,
+        "sqrshrnb_z_zi"_h,
+        "sqrshrnt_z_zi"_h,
+        "sqrshrunb_z_zi"_h,
+        "sqrshrunt_z_zi"_h,
+        "sqshl_z_p_zi"_h,
+        "sqshl_z_p_zz"_h,
+        "sqshlr_z_p_zz"_h,
+        "sqshlu_z_p_zi"_h,
+        "sqshrnb_z_zi"_h,
+        "sqshrnt_z_zi"_h,
+        "sqshrunb_z_zi"_h,
+        "sqshrunt_z_zi"_h,
+        "sqsub_z_p_zz"_h,
+        "sqsubr_z_p_zz"_h,
+        "sqxtnb_z_zz"_h,
+        "sqxtnt_z_zz"_h,
+        "sqxtunb_z_zz"_h,
+        "sqxtunt_z_zz"_h,
+        "srhadd_z_p_zz"_h,
+        "sri_z_zzi"_h,
+        "srshl_z_p_zz"_h,
+        "srshlr_z_p_zz"_h,
+        "srshr_z_p_zi"_h,
+        "srsra_z_zi"_h,
+        "sshllb_z_zi"_h,
+        "sshllt_z_zi"_h,
+        "ssra_z_zi"_h,
+        "ssublb_z_zz"_h,
+        "ssublbt_z_zz"_h,
+        "ssublt_z_zz"_h,
+        "ssubltb_z_zz"_h,
+        "ssubwb_z_zz"_h,
+        "ssubwt_z_zz"_h,
+        "stnt1b_z_p_ar_d_64_unscaled"_h,
+        "stnt1b_z_p_ar_s_x32_unscaled"_h,
+        "stnt1d_z_p_ar_d_64_unscaled"_h,
+        "stnt1h_z_p_ar_d_64_unscaled"_h,
+        "stnt1h_z_p_ar_s_x32_unscaled"_h,
+        "stnt1w_z_p_ar_d_64_unscaled"_h,
+        "stnt1w_z_p_ar_s_x32_unscaled"_h,
+        "subhnb_z_zz"_h,
+        "subhnt_z_zz"_h,
+        "suqadd_z_p_zz"_h,
+        "tbl_z_zz_2"_h,
+        "tbx_z_zz"_h,
+        "uaba_z_zzz"_h,
+        "uabalb_z_zzz"_h,
+        "uabalt_z_zzz"_h,
+        "uabdlb_z_zz"_h,
+        "uabdlt_z_zz"_h,
+        "uadalp_z_p_z"_h,
+        "uaddlb_z_zz"_h,
+        "uaddlt_z_zz"_h,
+        "uaddwb_z_zz"_h,
+        "uaddwt_z_zz"_h,
+        "uhadd_z_p_zz"_h,
+        "uhsub_z_p_zz"_h,
+        "uhsubr_z_p_zz"_h,
+        "umaxp_z_p_zz"_h,
+        "uminp_z_p_zz"_h,
+        "umlalb_z_zzz"_h,
+        "umlalb_z_zzzi_d"_h,
+        "umlalb_z_zzzi_s"_h,
+        "umlalt_z_zzz"_h,
+        "umlalt_z_zzzi_d"_h,
+        "umlalt_z_zzzi_s"_h,
+        "umlslb_z_zzz"_h,
+        "umlslb_z_zzzi_d"_h,
+        "umlslb_z_zzzi_s"_h,
+        "umlslt_z_zzz"_h,
+        "umlslt_z_zzzi_d"_h,
+        "umlslt_z_zzzi_s"_h,
+        "umulh_z_zz"_h,
+        "umullb_z_zz"_h,
+        "umullb_z_zzi_d"_h,
+        "umullb_z_zzi_s"_h,
+        "umullt_z_zz"_h,
+        "umullt_z_zzi_d"_h,
+        "umullt_z_zzi_s"_h,
+        "uqadd_z_p_zz"_h,
+        "uqrshl_z_p_zz"_h,
+        "uqrshlr_z_p_zz"_h,
+        "uqrshrnb_z_zi"_h,
+        "uqrshrnt_z_zi"_h,
+        "uqshl_z_p_zi"_h,
+        "uqshl_z_p_zz"_h,
+        "uqshlr_z_p_zz"_h,
+        "uqshrnb_z_zi"_h,
+        "uqshrnt_z_zi"_h,
+        "uqsub_z_p_zz"_h,
+        "uqsubr_z_p_zz"_h,
+        "uqxtnb_z_zz"_h,
+        "uqxtnt_z_zz"_h,
+        "urecpe_z_p_z"_h,
+        "urhadd_z_p_zz"_h,
+        "urshl_z_p_zz"_h,
+        "urshlr_z_p_zz"_h,
+        "urshr_z_p_zi"_h,
+        "ursqrte_z_p_z"_h,
+        "ursra_z_zi"_h,
+        "ushllb_z_zi"_h,
+        "ushllt_z_zi"_h,
+        "usqadd_z_p_zz"_h,
+        "usra_z_zi"_h,
+        "usublb_z_zz"_h,
+        "usublt_z_zz"_h,
+        "usubwb_z_zz"_h,
+        "usubwt_z_zz"_h,
+        "whilege_p_p_rr"_h,
+        "whilegt_p_p_rr"_h,
+        "whilehi_p_p_rr"_h,
+        "whilehs_p_p_rr"_h,
+        "whilerw_p_rr"_h,
+        "whilewr_p_rr"_h,
+        "xar_z_zzi"_h}},
   };
-  return &form_to_visitor;
+
+  for (auto& itm : m) {
+    CPUFeatures::Feature feature = itm.first;
+    const std::unordered_set<uint32_t>& s = m.at(feature);
+    for (const uint32_t& form_hash : s) {
+      if (ftf->count(form_hash) == 0) {
+        ftf->insert(std::make_pair(form_hash, CPUFeatures(feature)));
+      } else {
+        ftf->at(form_hash).Combine(feature);
+      }
+    }
+  }
 }
 
 // Every instruction must update last_instruction_, even if only to clear it,
@@ -220,1795 +2708,133 @@ class CPUFeaturesAuditor::RecordInstructionFeaturesScope {
   CPUFeaturesAuditor* auditor_;
 };
 
-void CPUFeaturesAuditor::LoadStoreHelper(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(LoadStoreMask)) {
-    case LDR_b:
-    case LDR_q:
-    case STR_b:
-    case STR_q:
-      scope.Record(CPUFeatures::kNEON);
-      return;
-    case LDR_h:
-    case LDR_s:
-    case LDR_d:
-    case STR_h:
-    case STR_s:
-    case STR_d:
-      scope.RecordOneOrBothOf(CPUFeatures::kFP, CPUFeatures::kNEON);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::LoadStorePairHelper(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(LoadStorePairMask)) {
-    case LDP_q:
-    case STP_q:
-      scope.Record(CPUFeatures::kNEON);
-      return;
-    case LDP_s:
-    case LDP_d:
-    case STP_s:
-    case STP_d: {
-      scope.RecordOneOrBothOf(CPUFeatures::kFP, CPUFeatures::kNEON);
-      return;
-    }
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitAddSubExtended(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitAddSubImmediate(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitAddSubShifted(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitAddSubWithCarry(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitRotateRightIntoFlags(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(RotateRightIntoFlagsMask)) {
-    case RMIF:
-      scope.Record(CPUFeatures::kFlagM);
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitEvaluateIntoFlags(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(EvaluateIntoFlagsMask)) {
-    case SETF8:
-    case SETF16:
-      scope.Record(CPUFeatures::kFlagM);
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitAtomicMemory(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(AtomicMemoryMask)) {
-    case LDAPRB:
-    case LDAPRH:
-    case LDAPR_w:
-    case LDAPR_x:
-      scope.Record(CPUFeatures::kRCpc);
-      return;
-    default:
-      // Everything else belongs to the Atomics extension.
-      scope.Record(CPUFeatures::kAtomics);
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitBitfield(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitCompareBranch(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitConditionalBranch(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-  if (form_hash_ == "bc_only_condbranch"_h) {
-    scope.Record(CPUFeatures::kHBC);
-  }
-}
-
-void CPUFeaturesAuditor::VisitConditionalCompareImmediate(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitConditionalCompareRegister(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitConditionalSelect(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitCrypto2RegSHA(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  if (form_hash_ == "sha256su0_vv_cryptosha2"_h) {
-    scope.Record(CPUFeatures::kNEON, CPUFeatures::kSHA2);
-  } else {
-    scope.Record(CPUFeatures::kNEON, CPUFeatures::kSHA1);
-  }
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitCrypto3RegSHA(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (form_hash_) {
-    case "sha1c_qsv_cryptosha3"_h:
-    case "sha1m_qsv_cryptosha3"_h:
-    case "sha1p_qsv_cryptosha3"_h:
-    case "sha1su0_vvv_cryptosha3"_h:
-      scope.Record(CPUFeatures::kNEON, CPUFeatures::kSHA1);
-      break;
-    case "sha256h_qqv_cryptosha3"_h:
-    case "sha256h2_qqv_cryptosha3"_h:
-    case "sha256su1_vvv_cryptosha3"_h:
-      scope.Record(CPUFeatures::kNEON, CPUFeatures::kSHA2);
-      break;
-  }
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitCryptoAES(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  scope.Record(CPUFeatures::kNEON, CPUFeatures::kAES);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitCryptoSM3(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  scope.Record(CPUFeatures::kNEON, CPUFeatures::kSM3);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitCryptoSM4(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  scope.Record(CPUFeatures::kNEON, CPUFeatures::kSM4);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitDataProcessing1Source(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(DataProcessing1SourceMask)) {
-    case PACIA:
-    case PACIB:
-    case PACDA:
-    case PACDB:
-    case AUTIA:
-    case AUTIB:
-    case AUTDA:
-    case AUTDB:
-    case PACIZA:
-    case PACIZB:
-    case PACDZA:
-    case PACDZB:
-    case AUTIZA:
-    case AUTIZB:
-    case AUTDZA:
-    case AUTDZB:
-    case XPACI:
-    case XPACD:
-      scope.Record(CPUFeatures::kPAuth);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitDataProcessing2Source(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(DataProcessing2SourceMask)) {
-    case CRC32B:
-    case CRC32H:
-    case CRC32W:
-    case CRC32X:
-    case CRC32CB:
-    case CRC32CH:
-    case CRC32CW:
-    case CRC32CX:
-      scope.Record(CPUFeatures::kCRC32);
-      return;
-    case PACGA:
-      scope.Record(CPUFeatures::kPAuth, CPUFeatures::kPAuthGeneric);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitLoadStoreRCpcUnscaledOffset(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(LoadStoreRCpcUnscaledOffsetMask)) {
-    case LDAPURB:
-    case LDAPURSB_w:
-    case LDAPURSB_x:
-    case LDAPURH:
-    case LDAPURSH_w:
-    case LDAPURSH_x:
-    case LDAPUR_w:
-    case LDAPURSW:
-    case LDAPUR_x:
-
-    // These stores don't actually have RCpc semantics but they're included with
-    // the RCpc extensions.
-    case STLURB:
-    case STLURH:
-    case STLUR_w:
-    case STLUR_x:
-      scope.Record(CPUFeatures::kRCpc, CPUFeatures::kRCpcImm);
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitLoadStorePAC(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-  scope.Record(CPUFeatures::kPAuth);
-}
-
-void CPUFeaturesAuditor::VisitDataProcessing3Source(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitException(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitExtract(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitFPCompare(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require FP.
-  scope.Record(CPUFeatures::kFP);
-  switch (instr->Mask(FPCompareMask)) {
-    case FCMP_h:
-    case FCMP_h_zero:
-    case FCMPE_h:
-    case FCMPE_h_zero:
-      scope.Record(CPUFeatures::kFPHalf);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitFPConditionalCompare(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require FP.
-  scope.Record(CPUFeatures::kFP);
-  switch (instr->Mask(FPConditionalCompareMask)) {
-    case FCCMP_h:
-    case FCCMPE_h:
-      scope.Record(CPUFeatures::kFPHalf);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitFPConditionalSelect(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require FP.
-  scope.Record(CPUFeatures::kFP);
-  if (instr->Mask(FPConditionalSelectMask) == FCSEL_h) {
-    scope.Record(CPUFeatures::kFPHalf);
-  }
-}
-
-void CPUFeaturesAuditor::VisitFPDataProcessing1Source(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require FP.
-  scope.Record(CPUFeatures::kFP);
-  switch (instr->Mask(FPDataProcessing1SourceMask)) {
-    case FMOV_h:
-    case FABS_h:
-    case FNEG_h:
-    case FSQRT_h:
-    case FRINTN_h:
-    case FRINTP_h:
-    case FRINTM_h:
-    case FRINTZ_h:
-    case FRINTA_h:
-    case FRINTX_h:
-    case FRINTI_h:
-      scope.Record(CPUFeatures::kFPHalf);
-      return;
-    case FRINT32X_s:
-    case FRINT32X_d:
-    case FRINT32Z_s:
-    case FRINT32Z_d:
-    case FRINT64X_s:
-    case FRINT64X_d:
-    case FRINT64Z_s:
-    case FRINT64Z_d:
-      scope.Record(CPUFeatures::kFrintToFixedSizedInt);
-      return;
-    default:
-      // No special CPU features.
-      // This category includes some half-precision FCVT instructions that do
-      // not require FPHalf.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitFPDataProcessing2Source(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require FP.
-  scope.Record(CPUFeatures::kFP);
-  switch (instr->Mask(FPDataProcessing2SourceMask)) {
-    case FMUL_h:
-    case FDIV_h:
-    case FADD_h:
-    case FSUB_h:
-    case FMAX_h:
-    case FMIN_h:
-    case FMAXNM_h:
-    case FMINNM_h:
-    case FNMUL_h:
-      scope.Record(CPUFeatures::kFPHalf);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitFPDataProcessing3Source(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require FP.
-  scope.Record(CPUFeatures::kFP);
-  switch (instr->Mask(FPDataProcessing3SourceMask)) {
-    case FMADD_h:
-    case FMSUB_h:
-    case FNMADD_h:
-    case FNMSUB_h:
-      scope.Record(CPUFeatures::kFPHalf);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitFPFixedPointConvert(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require FP.
-  scope.Record(CPUFeatures::kFP);
-  switch (instr->Mask(FPFixedPointConvertMask)) {
-    case FCVTZS_wh_fixed:
-    case FCVTZS_xh_fixed:
-    case FCVTZU_wh_fixed:
-    case FCVTZU_xh_fixed:
-    case SCVTF_hw_fixed:
-    case SCVTF_hx_fixed:
-    case UCVTF_hw_fixed:
-    case UCVTF_hx_fixed:
-      scope.Record(CPUFeatures::kFPHalf);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitFPImmediate(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require FP.
-  scope.Record(CPUFeatures::kFP);
-  if (instr->Mask(FPImmediateMask) == FMOV_h_imm) {
-    scope.Record(CPUFeatures::kFPHalf);
-  }
-}
-
-void CPUFeaturesAuditor::VisitFPIntegerConvert(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(FPIntegerConvertMask)) {
-    case FCVTAS_wh:
-    case FCVTAS_xh:
-    case FCVTAU_wh:
-    case FCVTAU_xh:
-    case FCVTMS_wh:
-    case FCVTMS_xh:
-    case FCVTMU_wh:
-    case FCVTMU_xh:
-    case FCVTNS_wh:
-    case FCVTNS_xh:
-    case FCVTNU_wh:
-    case FCVTNU_xh:
-    case FCVTPS_wh:
-    case FCVTPS_xh:
-    case FCVTPU_wh:
-    case FCVTPU_xh:
-    case FCVTZS_wh:
-    case FCVTZS_xh:
-    case FCVTZU_wh:
-    case FCVTZU_xh:
-    case FMOV_hw:
-    case FMOV_hx:
-    case FMOV_wh:
-    case FMOV_xh:
-    case SCVTF_hw:
-    case SCVTF_hx:
-    case UCVTF_hw:
-    case UCVTF_hx:
-      scope.Record(CPUFeatures::kFP);
-      scope.Record(CPUFeatures::kFPHalf);
-      return;
-    case FMOV_dx:
-      scope.RecordOneOrBothOf(CPUFeatures::kFP, CPUFeatures::kNEON);
-      return;
-    case FMOV_d1_x:
-    case FMOV_x_d1:
-      scope.Record(CPUFeatures::kFP);
-      scope.Record(CPUFeatures::kNEON);
-      return;
-    case FJCVTZS:
-      scope.Record(CPUFeatures::kFP);
-      scope.Record(CPUFeatures::kJSCVT);
-      return;
-    default:
-      scope.Record(CPUFeatures::kFP);
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitLoadLiteral(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(LoadLiteralMask)) {
-    case LDR_s_lit:
-    case LDR_d_lit:
-      scope.RecordOneOrBothOf(CPUFeatures::kFP, CPUFeatures::kNEON);
-      return;
-    case LDR_q_lit:
-      scope.Record(CPUFeatures::kNEON);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitLoadStoreExclusive(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(LoadStoreExclusiveMask)) {
-    case CAS_w:
-    case CASA_w:
-    case CASL_w:
-    case CASAL_w:
-    case CAS_x:
-    case CASA_x:
-    case CASL_x:
-    case CASAL_x:
-    case CASB:
-    case CASAB:
-    case CASLB:
-    case CASALB:
-    case CASH:
-    case CASAH:
-    case CASLH:
-    case CASALH:
-    case CASP_w:
-    case CASPA_w:
-    case CASPL_w:
-    case CASPAL_w:
-    case CASP_x:
-    case CASPA_x:
-    case CASPL_x:
-    case CASPAL_x:
-      scope.Record(CPUFeatures::kAtomics);
-      return;
-    case STLLRB:
-    case LDLARB:
-    case STLLRH:
-    case LDLARH:
-    case STLLR_w:
-    case LDLAR_w:
-    case STLLR_x:
-    case LDLAR_x:
-      scope.Record(CPUFeatures::kLORegions);
-      return;
-    default:
-      // No special CPU features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitLoadStorePairNonTemporal(
-    const Instruction* instr) {
-  LoadStorePairHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLoadStorePairOffset(const Instruction* instr) {
-  LoadStorePairHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLoadStorePairPostIndex(const Instruction* instr) {
-  LoadStorePairHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLoadStorePairPreIndex(const Instruction* instr) {
-  LoadStorePairHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLoadStorePostIndex(const Instruction* instr) {
-  LoadStoreHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLoadStorePreIndex(const Instruction* instr) {
-  LoadStoreHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLoadStoreRegisterOffset(
-    const Instruction* instr) {
-  LoadStoreHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLoadStoreUnscaledOffset(
-    const Instruction* instr) {
-  LoadStoreHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLoadStoreUnsignedOffset(
-    const Instruction* instr) {
-  LoadStoreHelper(instr);
-}
-
-void CPUFeaturesAuditor::VisitLogicalImmediate(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitLogicalShifted(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitMoveWideImmediate(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEON2RegMisc(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  switch (instr->Mask(NEON2RegMiscFPMask)) {
-    case NEON_FABS:
-    case NEON_FNEG:
-    case NEON_FSQRT:
-    case NEON_FCVTL:
-    case NEON_FCVTN:
-    case NEON_FCVTXN:
-    case NEON_FRINTI:
-    case NEON_FRINTX:
-    case NEON_FRINTA:
-    case NEON_FRINTM:
-    case NEON_FRINTN:
-    case NEON_FRINTP:
-    case NEON_FRINTZ:
-    case NEON_FCVTNS:
-    case NEON_FCVTNU:
-    case NEON_FCVTPS:
-    case NEON_FCVTPU:
-    case NEON_FCVTMS:
-    case NEON_FCVTMU:
-    case NEON_FCVTZS:
-    case NEON_FCVTZU:
-    case NEON_FCVTAS:
-    case NEON_FCVTAU:
-    case NEON_SCVTF:
-    case NEON_UCVTF:
-    case NEON_FRSQRTE:
-    case NEON_FRECPE:
-    case NEON_FCMGT_zero:
-    case NEON_FCMGE_zero:
-    case NEON_FCMEQ_zero:
-    case NEON_FCMLE_zero:
-    case NEON_FCMLT_zero:
-      scope.Record(CPUFeatures::kFP);
-      return;
-    case NEON_FRINT32X:
-    case NEON_FRINT32Z:
-    case NEON_FRINT64X:
-    case NEON_FRINT64Z:
-      scope.Record(CPUFeatures::kFP, CPUFeatures::kFrintToFixedSizedInt);
-      return;
-    default:
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEON2RegMiscFP16(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEONHalf.
-  scope.Record(CPUFeatures::kFP, CPUFeatures::kNEON, CPUFeatures::kNEONHalf);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEON3Different(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  if (form_hash_ == "pmull_asimddiff_l"_h) {
-    if (instr->GetNEONSize() == 3) {
-      // Source is 1D or 2D, destination is 1Q.
-      scope.Record(CPUFeatures::kPmull1Q);
-    }
-  }
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEON3Same(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  if (instr->Mask(NEON3SameFPFMask) == NEON3SameFPFixed) {
-    scope.Record(CPUFeatures::kFP);
-  }
-  switch (instr->Mask(NEON3SameFHMMask)) {
-    case NEON_FMLAL:
-    case NEON_FMLAL2:
-    case NEON_FMLSL:
-    case NEON_FMLSL2:
-      scope.Record(CPUFeatures::kFP, CPUFeatures::kNEONHalf, CPUFeatures::kFHM);
-      return;
-    default:
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEON3SameExtra(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  if ((instr->Mask(NEON3SameExtraFCMLAMask) == NEON_FCMLA) ||
-      (instr->Mask(NEON3SameExtraFCADDMask) == NEON_FCADD)) {
-    scope.Record(CPUFeatures::kFP, CPUFeatures::kFcma);
-    if (instr->GetNEONSize() == 1) scope.Record(CPUFeatures::kNEONHalf);
-  } else {
-    switch (instr->Mask(NEON3SameExtraMask)) {
-      case NEON_SDOT:
-      case NEON_UDOT:
-        scope.Record(CPUFeatures::kDotProduct);
-        return;
-      case NEON_SQRDMLAH:
-      case NEON_SQRDMLSH:
-        scope.Record(CPUFeatures::kRDM);
-        return;
-      default:
-        // No additional features.
-        return;
-    }
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEON3SameFP16(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON FP16 support.
-  scope.Record(CPUFeatures::kFP, CPUFeatures::kNEON, CPUFeatures::kNEONHalf);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONAcrossLanes(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  if (instr->Mask(NEONAcrossLanesFP16FMask) == NEONAcrossLanesFP16Fixed) {
-    // FMAXV_H, FMINV_H, FMAXNMV_H, FMINNMV_H
-    scope.Record(CPUFeatures::kFP, CPUFeatures::kNEONHalf);
-  } else if (instr->Mask(NEONAcrossLanesFPFMask) == NEONAcrossLanesFPFixed) {
-    // FMAXV, FMINV, FMAXNMV, FMINNMV
-    scope.Record(CPUFeatures::kFP);
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONByIndexedElement(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  switch (instr->Mask(NEONByIndexedElementMask)) {
-    case NEON_SDOT_byelement:
-    case NEON_UDOT_byelement:
-      scope.Record(CPUFeatures::kDotProduct);
-      return;
-    case NEON_SQRDMLAH_byelement:
-    case NEON_SQRDMLSH_byelement:
-      scope.Record(CPUFeatures::kRDM);
-      return;
-    default:
-      // Fall through to check other instructions.
-      break;
-  }
-  switch (instr->Mask(NEONByIndexedElementFPLongMask)) {
-    case NEON_FMLAL_H_byelement:
-    case NEON_FMLAL2_H_byelement:
-    case NEON_FMLSL_H_byelement:
-    case NEON_FMLSL2_H_byelement:
-      scope.Record(CPUFeatures::kFP, CPUFeatures::kNEONHalf, CPUFeatures::kFHM);
-      return;
-    default:
-      // Fall through to check other instructions.
-      break;
-  }
-  switch (instr->Mask(NEONByIndexedElementFPMask)) {
-    case NEON_FMLA_H_byelement:
-    case NEON_FMLS_H_byelement:
-    case NEON_FMUL_H_byelement:
-    case NEON_FMULX_H_byelement:
-      scope.Record(CPUFeatures::kNEONHalf);
-      VIXL_FALLTHROUGH();
-    case NEON_FMLA_byelement:
-    case NEON_FMLS_byelement:
-    case NEON_FMUL_byelement:
-    case NEON_FMULX_byelement:
-      scope.Record(CPUFeatures::kFP);
-      return;
-    default:
-      switch (instr->Mask(NEONByIndexedElementFPComplexMask)) {
-        case NEON_FCMLA_byelement:
-          scope.Record(CPUFeatures::kFP, CPUFeatures::kFcma);
-          if (instr->GetNEONSize() == 1) scope.Record(CPUFeatures::kNEONHalf);
-          return;
-      }
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONCopy(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONExtract(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONLoadStoreMultiStruct(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONLoadStoreMultiStructPostIndex(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONLoadStoreSingleStruct(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONLoadStoreSingleStructPostIndex(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONModifiedImmediate(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  if (instr->GetNEONCmode() == 0xf) {
-    // FMOV (vector, immediate), double-, single- or half-precision.
-    scope.Record(CPUFeatures::kFP);
-    if (instr->ExtractBit(11)) scope.Record(CPUFeatures::kNEONHalf);
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONPerm(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONScalar2RegMisc(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  switch (instr->Mask(NEONScalar2RegMiscFPMask)) {
-    case NEON_FRECPE_scalar:
-    case NEON_FRECPX_scalar:
-    case NEON_FRSQRTE_scalar:
-    case NEON_FCMGT_zero_scalar:
-    case NEON_FCMGE_zero_scalar:
-    case NEON_FCMEQ_zero_scalar:
-    case NEON_FCMLE_zero_scalar:
-    case NEON_FCMLT_zero_scalar:
-    case NEON_SCVTF_scalar:
-    case NEON_UCVTF_scalar:
-    case NEON_FCVTNS_scalar:
-    case NEON_FCVTNU_scalar:
-    case NEON_FCVTPS_scalar:
-    case NEON_FCVTPU_scalar:
-    case NEON_FCVTMS_scalar:
-    case NEON_FCVTMU_scalar:
-    case NEON_FCVTZS_scalar:
-    case NEON_FCVTZU_scalar:
-    case NEON_FCVTAS_scalar:
-    case NEON_FCVTAU_scalar:
-    case NEON_FCVTXN_scalar:
-      scope.Record(CPUFeatures::kFP);
-      return;
-    default:
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONScalar2RegMiscFP16(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEONHalf.
-  scope.Record(CPUFeatures::kFP, CPUFeatures::kNEON, CPUFeatures::kNEONHalf);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONScalar3Diff(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONScalar3Same(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  if (instr->Mask(NEONScalar3SameFPFMask) == NEONScalar3SameFPFixed) {
-    scope.Record(CPUFeatures::kFP);
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONScalar3SameExtra(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON and RDM.
-  scope.Record(CPUFeatures::kNEON, CPUFeatures::kRDM);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONScalar3SameFP16(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEONHalf.
-  scope.Record(CPUFeatures::kFP, CPUFeatures::kNEON, CPUFeatures::kNEONHalf);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONScalarByIndexedElement(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  switch (instr->Mask(NEONScalarByIndexedElementMask)) {
-    case NEON_SQRDMLAH_byelement_scalar:
-    case NEON_SQRDMLSH_byelement_scalar:
-      scope.Record(CPUFeatures::kRDM);
-      return;
-    default:
-      switch (instr->Mask(NEONScalarByIndexedElementFPMask)) {
-        case NEON_FMLA_H_byelement_scalar:
-        case NEON_FMLS_H_byelement_scalar:
-        case NEON_FMUL_H_byelement_scalar:
-        case NEON_FMULX_H_byelement_scalar:
-          scope.Record(CPUFeatures::kNEONHalf);
-          VIXL_FALLTHROUGH();
-        case NEON_FMLA_byelement_scalar:
-        case NEON_FMLS_byelement_scalar:
-        case NEON_FMUL_byelement_scalar:
-        case NEON_FMULX_byelement_scalar:
-          scope.Record(CPUFeatures::kFP);
-          return;
-      }
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONScalarCopy(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitNEONScalarPairwise(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  switch (instr->Mask(NEONScalarPairwiseMask)) {
-    case NEON_FMAXNMP_h_scalar:
-    case NEON_FADDP_h_scalar:
-    case NEON_FMAXP_h_scalar:
-    case NEON_FMINNMP_h_scalar:
-    case NEON_FMINP_h_scalar:
-      scope.Record(CPUFeatures::kNEONHalf);
-      VIXL_FALLTHROUGH();
-    case NEON_FADDP_scalar:
-    case NEON_FMAXP_scalar:
-    case NEON_FMAXNMP_scalar:
-    case NEON_FMINP_scalar:
-    case NEON_FMINNMP_scalar:
-      scope.Record(CPUFeatures::kFP);
-      return;
-    default:
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONScalarShiftImmediate(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  switch (instr->Mask(NEONScalarShiftImmediateMask)) {
-    case NEON_FCVTZS_imm_scalar:
-    case NEON_FCVTZU_imm_scalar:
-    case NEON_SCVTF_imm_scalar:
-    case NEON_UCVTF_imm_scalar:
-      scope.Record(CPUFeatures::kFP);
-      // If immh is 0b001x then the data type is FP16, and requires kNEONHalf.
-      if ((instr->GetImmNEONImmh() & 0xe) == 0x2) {
-        scope.Record(CPUFeatures::kNEONHalf);
-      }
-      return;
-    default:
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONShiftImmediate(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  switch (instr->Mask(NEONShiftImmediateMask)) {
-    case NEON_SCVTF_imm:
-    case NEON_UCVTF_imm:
-    case NEON_FCVTZS_imm:
-    case NEON_FCVTZU_imm:
-      scope.Record(CPUFeatures::kFP);
-      // If immh is 0b001x then the data type is FP16, and requires kNEONHalf.
-      if ((instr->GetImmNEONImmh() & 0xe) == 0x2) {
-        scope.Record(CPUFeatures::kNEONHalf);
-      }
-      return;
-    default:
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitNEONTable(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  // All of these instructions require NEON.
-  scope.Record(CPUFeatures::kNEON);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitPCRelAddressing(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-// Most SVE visitors require only SVE.
-#define VIXL_SIMPLE_SVE_VISITOR_LIST(V)                          \
-  V(SVE32BitGatherLoad_ScalarPlus32BitUnscaledOffsets)           \
-  V(SVE32BitGatherLoad_VectorPlusImm)                            \
-  V(SVE32BitGatherLoadHalfwords_ScalarPlus32BitScaledOffsets)    \
-  V(SVE32BitGatherLoadWords_ScalarPlus32BitScaledOffsets)        \
-  V(SVE32BitGatherPrefetch_ScalarPlus32BitScaledOffsets)         \
-  V(SVE32BitGatherPrefetch_VectorPlusImm)                        \
-  V(SVE32BitScatterStore_ScalarPlus32BitScaledOffsets)           \
-  V(SVE32BitScatterStore_ScalarPlus32BitUnscaledOffsets)         \
-  V(SVE32BitScatterStore_VectorPlusImm)                          \
-  V(SVE64BitGatherLoad_ScalarPlus32BitUnpackedScaledOffsets)     \
-  V(SVE64BitGatherLoad_ScalarPlus64BitScaledOffsets)             \
-  V(SVE64BitGatherLoad_ScalarPlus64BitUnscaledOffsets)           \
-  V(SVE64BitGatherLoad_ScalarPlusUnpacked32BitUnscaledOffsets)   \
-  V(SVE64BitGatherLoad_VectorPlusImm)                            \
-  V(SVE64BitGatherPrefetch_ScalarPlus64BitScaledOffsets)         \
-  V(SVE64BitGatherPrefetch_ScalarPlusUnpacked32BitScaledOffsets) \
-  V(SVE64BitGatherPrefetch_VectorPlusImm)                        \
-  V(SVE64BitScatterStore_ScalarPlus64BitScaledOffsets)           \
-  V(SVE64BitScatterStore_ScalarPlus64BitUnscaledOffsets)         \
-  V(SVE64BitScatterStore_ScalarPlusUnpacked32BitScaledOffsets)   \
-  V(SVE64BitScatterStore_ScalarPlusUnpacked32BitUnscaledOffsets) \
-  V(SVE64BitScatterStore_VectorPlusImm)                          \
-  V(SVEAddressGeneration)                                        \
-  V(SVEBitwiseLogicalUnpredicated)                               \
-  V(SVEBitwiseShiftUnpredicated)                                 \
-  V(SVEFFRInitialise)                                            \
-  V(SVEFFRWriteFromPredicate)                                    \
-  V(SVEFPAccumulatingReduction)                                  \
-  V(SVEFPArithmeticUnpredicated)                                 \
-  V(SVEFPCompareVectors)                                         \
-  V(SVEFPCompareWithZero)                                        \
-  V(SVEFPComplexAddition)                                        \
-  V(SVEFPComplexMulAdd)                                          \
-  V(SVEFPComplexMulAddIndex)                                     \
-  V(SVEFPFastReduction)                                          \
-  V(SVEFPMulIndex)                                               \
-  V(SVEFPMulAdd)                                                 \
-  V(SVEFPMulAddIndex)                                            \
-  V(SVEFPUnaryOpUnpredicated)                                    \
-  V(SVEIncDecByPredicateCount)                                   \
-  V(SVEIndexGeneration)                                          \
-  V(SVEIntArithmeticUnpredicated)                                \
-  V(SVEIntCompareSignedImm)                                      \
-  V(SVEIntCompareUnsignedImm)                                    \
-  V(SVEIntCompareVectors)                                        \
-  V(SVEIntMulAddPredicated)                                      \
-  V(SVEIntMulAddUnpredicated)                                    \
-  V(SVEIntReduction)                                             \
-  V(SVEIntUnaryArithmeticPredicated)                             \
-  V(SVEMovprfx)                                                  \
-  V(SVEMulIndex)                                                 \
-  V(SVEPermuteVectorExtract)                                     \
-  V(SVEPermuteVectorInterleaving)                                \
-  V(SVEPredicateCount)                                           \
-  V(SVEPredicateLogical)                                         \
-  V(SVEPropagateBreak)                                           \
-  V(SVEStackFrameAdjustment)                                     \
-  V(SVEStackFrameSize)                                           \
-  V(SVEVectorSelect)                                             \
-  V(SVEBitwiseLogical_Predicated)                                \
-  V(SVEBitwiseLogicalWithImm_Unpredicated)                       \
-  V(SVEBitwiseShiftByImm_Predicated)                             \
-  V(SVEBitwiseShiftByVector_Predicated)                          \
-  V(SVEBitwiseShiftByWideElements_Predicated)                    \
-  V(SVEBroadcastBitmaskImm)                                      \
-  V(SVEBroadcastFPImm_Unpredicated)                              \
-  V(SVEBroadcastGeneralRegister)                                 \
-  V(SVEBroadcastIndexElement)                                    \
-  V(SVEBroadcastIntImm_Unpredicated)                             \
-  V(SVECompressActiveElements)                                   \
-  V(SVEConditionallyBroadcastElementToVector)                    \
-  V(SVEConditionallyExtractElementToSIMDFPScalar)                \
-  V(SVEConditionallyExtractElementToGeneralRegister)             \
-  V(SVEConditionallyTerminateScalars)                            \
-  V(SVEConstructivePrefix_Unpredicated)                          \
-  V(SVEContiguousFirstFaultLoad_ScalarPlusScalar)                \
-  V(SVEContiguousLoad_ScalarPlusImm)                             \
-  V(SVEContiguousLoad_ScalarPlusScalar)                          \
-  V(SVEContiguousNonFaultLoad_ScalarPlusImm)                     \
-  V(SVEContiguousNonTemporalLoad_ScalarPlusImm)                  \
-  V(SVEContiguousNonTemporalLoad_ScalarPlusScalar)               \
-  V(SVEContiguousNonTemporalStore_ScalarPlusImm)                 \
-  V(SVEContiguousNonTemporalStore_ScalarPlusScalar)              \
-  V(SVEContiguousPrefetch_ScalarPlusImm)                         \
-  V(SVEContiguousPrefetch_ScalarPlusScalar)                      \
-  V(SVEContiguousStore_ScalarPlusImm)                            \
-  V(SVEContiguousStore_ScalarPlusScalar)                         \
-  V(SVECopySIMDFPScalarRegisterToVector_Predicated)              \
-  V(SVECopyFPImm_Predicated)                                     \
-  V(SVECopyGeneralRegisterToVector_Predicated)                   \
-  V(SVECopyIntImm_Predicated)                                    \
-  V(SVEElementCount)                                             \
-  V(SVEExtractElementToSIMDFPScalarRegister)                     \
-  V(SVEExtractElementToGeneralRegister)                          \
-  V(SVEFPArithmetic_Predicated)                                  \
-  V(SVEFPArithmeticWithImm_Predicated)                           \
-  V(SVEFPConvertPrecision)                                       \
-  V(SVEFPConvertToInt)                                           \
-  V(SVEFPExponentialAccelerator)                                 \
-  V(SVEFPRoundToIntegralValue)                                   \
-  V(SVEFPTrigMulAddCoefficient)                                  \
-  V(SVEFPTrigSelectCoefficient)                                  \
-  V(SVEFPUnaryOp)                                                \
-  V(SVEIncDecRegisterByElementCount)                             \
-  V(SVEIncDecVectorByElementCount)                               \
-  V(SVEInsertSIMDFPScalarRegister)                               \
-  V(SVEInsertGeneralRegister)                                    \
-  V(SVEIntAddSubtractImm_Unpredicated)                           \
-  V(SVEIntAddSubtractVectors_Predicated)                         \
-  V(SVEIntCompareScalarCountAndLimit)                            \
-  V(SVEIntConvertToFP)                                           \
-  V(SVEIntDivideVectors_Predicated)                              \
-  V(SVEIntMinMaxImm_Unpredicated)                                \
-  V(SVEIntMinMaxDifference_Predicated)                           \
-  V(SVEIntMulImm_Unpredicated)                                   \
-  V(SVEIntMulVectors_Predicated)                                 \
-  V(SVELoadAndBroadcastElement)                                  \
-  V(SVELoadAndBroadcastQOWord_ScalarPlusImm)                     \
-  V(SVELoadAndBroadcastQOWord_ScalarPlusScalar)                  \
-  V(SVELoadMultipleStructures_ScalarPlusImm)                     \
-  V(SVELoadMultipleStructures_ScalarPlusScalar)                  \
-  V(SVELoadPredicateRegister)                                    \
-  V(SVELoadVectorRegister)                                       \
-  V(SVEPartitionBreakCondition)                                  \
-  V(SVEPermutePredicateElements)                                 \
-  V(SVEPredicateFirstActive)                                     \
-  V(SVEPredicateInitialize)                                      \
-  V(SVEPredicateNextActive)                                      \
-  V(SVEPredicateReadFromFFR_Predicated)                          \
-  V(SVEPredicateReadFromFFR_Unpredicated)                        \
-  V(SVEPredicateTest)                                            \
-  V(SVEPredicateZero)                                            \
-  V(SVEPropagateBreakToNextPartition)                            \
-  V(SVEReversePredicateElements)                                 \
-  V(SVEReverseVectorElements)                                    \
-  V(SVEReverseWithinElements)                                    \
-  V(SVESaturatingIncDecRegisterByElementCount)                   \
-  V(SVESaturatingIncDecVectorByElementCount)                     \
-  V(SVEStoreMultipleStructures_ScalarPlusImm)                    \
-  V(SVEStoreMultipleStructures_ScalarPlusScalar)                 \
-  V(SVEStorePredicateRegister)                                   \
-  V(SVEStoreVectorRegister)                                      \
-  V(SVETableLookup)                                              \
-  V(SVEUnpackPredicateElements)                                  \
-  V(SVEUnpackVectorElements)                                     \
-  V(SVEVectorSplice)
-
-#define VIXL_DEFINE_SIMPLE_SVE_VISITOR(NAME)                       \
-  void CPUFeaturesAuditor::Visit##NAME(const Instruction* instr) { \
-    RecordInstructionFeaturesScope scope(this);                    \
-    scope.Record(CPUFeatures::kSVE);                               \
-    USE(instr);                                                    \
-  }
-VIXL_SIMPLE_SVE_VISITOR_LIST(VIXL_DEFINE_SIMPLE_SVE_VISITOR)
-#undef VIXL_DEFINE_SIMPLE_SVE_VISITOR
-#undef VIXL_SIMPLE_SVE_VISITOR_LIST
-
-void CPUFeaturesAuditor::VisitSystem(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-
-  CPUFeatures required;
-  switch (form_hash_) {
-    case "pacib1716_hi_hints"_h:
-    case "pacia1716_hi_hints"_h:
-    case "pacibsp_hi_hints"_h:
-    case "paciasp_hi_hints"_h:
-    case "pacibz_hi_hints"_h:
-    case "paciaz_hi_hints"_h:
-    case "autib1716_hi_hints"_h:
-    case "autia1716_hi_hints"_h:
-    case "autibsp_hi_hints"_h:
-    case "autiasp_hi_hints"_h:
-    case "autibz_hi_hints"_h:
-    case "autiaz_hi_hints"_h:
-    case "xpaclri_hi_hints"_h:
-      required.Combine(CPUFeatures::kPAuth);
-      break;
-    case "esb_hi_hints"_h:
-      required.Combine(CPUFeatures::kRAS);
-      break;
-    case "bti_hb_hints"_h:
-      required.Combine(CPUFeatures::kBTI);
-      break;
-  }
-
-  // The instructions above are all HINTs and behave as NOPs if the
-  // corresponding features are not implemented, so we record the corresponding
-  // features only if they are available.
-  if (available_.Has(required)) scope.Record(required);
-
-  switch (form_hash_) {
-    case "cfinv_m_pstate"_h:
-      scope.Record(CPUFeatures::kFlagM);
-      break;
-    case "axflag_m_pstate"_h:
-    case "xaflag_m_pstate"_h:
-      scope.Record(CPUFeatures::kAXFlag);
-      break;
-    case "mrs_rs_systemmove"_h:
-      switch (instr->GetImmSystemRegister()) {
-        case RNDR:
-        case RNDRRS:
-          scope.Record(CPUFeatures::kRNG);
-          break;
-      }
-      break;
-    case "sys_cr_systeminstrs"_h:
-      switch (instr->GetSysOp()) {
-        // DC instruction variants.
-        case CGVAC:
-        case CGDVAC:
-        case CGVAP:
-        case CGDVAP:
-        case CIGVAC:
-        case CIGDVAC:
-        case GVA:
-        case GZVA:
-          scope.Record(CPUFeatures::kMTE);
-          break;
-        case CVAP:
-          scope.Record(CPUFeatures::kDCPoP);
-          break;
-        case CVADP:
-          scope.Record(CPUFeatures::kDCCVADP);
-          break;
-        case IVAU:
-        case CVAC:
-        case CVAU:
-        case CIVAC:
-        case ZVA:
-          // No special CPU features.
-          break;
-        case GCSPUSHM:
-        case GCSSS1:
-          scope.Record(CPUFeatures::kGCS);
-          break;
-      }
-      break;
-    case "sysl_rc_systeminstrs"_h:
-      switch (instr->GetSysOp()) {
-        case GCSPOPM:
-        case GCSSS2:
-          scope.Record(CPUFeatures::kGCS);
-          break;
-      }
-      break;
-  }
-}
-
-void CPUFeaturesAuditor::VisitTestBranch(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitUnallocated(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitUnconditionalBranch(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitUnconditionalBranchToRegister(
-    const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  switch (instr->Mask(UnconditionalBranchToRegisterMask)) {
-    case BRAAZ:
-    case BRABZ:
-    case BLRAAZ:
-    case BLRABZ:
-    case RETAA:
-    case RETAB:
-    case BRAA:
-    case BRAB:
-    case BLRAA:
-    case BLRAB:
-      scope.Record(CPUFeatures::kPAuth);
-      return;
-    default:
-      // No additional features.
-      return;
-  }
-}
-
-void CPUFeaturesAuditor::VisitReserved(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
-void CPUFeaturesAuditor::VisitUnimplemented(const Instruction* instr) {
-  RecordInstructionFeaturesScope scope(this);
-  USE(instr);
-}
-
 void CPUFeaturesAuditor::Visit(Metadata* metadata, const Instruction* instr) {
-  VIXL_ASSERT(metadata->count("form") > 0);
-  const std::string& form = (*metadata)["form"];
+  VIXL_ASSERT(!metadata->form.empty());
+  const std::string& form = metadata->form;
   form_hash_ = Hash(form.c_str());
-  const FormToVisitorFnMap* fv = CPUFeaturesAuditor::GetFormToVisitorFnMap();
-  FormToVisitorFnMap::const_iterator it = fv->find(form_hash_);
-  if (it == fv->end()) {
-    RecordInstructionFeaturesScope scope(this);
-    std::map<uint32_t, const CPUFeatures> features = {
-        {"adclb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"adclt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"addhnb_z_zz"_h, CPUFeatures::kSVE2},
-        {"addhnt_z_zz"_h, CPUFeatures::kSVE2},
-        {"addp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"bcax_z_zzz"_h, CPUFeatures::kSVE2},
-        {"bdep_z_zz"_h,
-         CPUFeatures(CPUFeatures::kSVE2, CPUFeatures::kSVEBitPerm)},
-        {"bext_z_zz"_h,
-         CPUFeatures(CPUFeatures::kSVE2, CPUFeatures::kSVEBitPerm)},
-        {"bgrp_z_zz"_h,
-         CPUFeatures(CPUFeatures::kSVE2, CPUFeatures::kSVEBitPerm)},
-        {"bsl1n_z_zzz"_h, CPUFeatures::kSVE2},
-        {"bsl2n_z_zzz"_h, CPUFeatures::kSVE2},
-        {"bsl_z_zzz"_h, CPUFeatures::kSVE2},
-        {"cadd_z_zz"_h, CPUFeatures::kSVE2},
-        {"cdot_z_zzz"_h, CPUFeatures::kSVE2},
-        {"cdot_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"cdot_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"cmla_z_zzz"_h, CPUFeatures::kSVE2},
-        {"cmla_z_zzzi_h"_h, CPUFeatures::kSVE2},
-        {"cmla_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"eor3_z_zzz"_h, CPUFeatures::kSVE2},
-        {"eorbt_z_zz"_h, CPUFeatures::kSVE2},
-        {"eortb_z_zz"_h, CPUFeatures::kSVE2},
-        {"ext_z_zi_con"_h, CPUFeatures::kSVE2},
-        {"faddp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"fcvtlt_z_p_z_h2s"_h, CPUFeatures::kSVE2},
-        {"fcvtlt_z_p_z_s2d"_h, CPUFeatures::kSVE2},
-        {"fcvtnt_z_p_z_d2s"_h, CPUFeatures::kSVE2},
-        {"fcvtnt_z_p_z_s2h"_h, CPUFeatures::kSVE2},
-        {"fcvtx_z_p_z_d2s"_h, CPUFeatures::kSVE2},
-        {"fcvtxnt_z_p_z_d2s"_h, CPUFeatures::kSVE2},
-        {"flogb_z_p_z"_h, CPUFeatures::kSVE2},
-        {"fmaxnmp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"fmaxp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"fminnmp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"fminp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"fmlalb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"fmlalb_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"fmlalt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"fmlalt_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"fmlslb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"fmlslb_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"fmlslt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"fmlslt_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"histcnt_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"histseg_z_zz"_h, CPUFeatures::kSVE2},
-        {"ldnt1b_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1b_z_p_ar_s_x32_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1d_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1h_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1h_z_p_ar_s_x32_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1sb_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1sb_z_p_ar_s_x32_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1sh_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1sh_z_p_ar_s_x32_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1sw_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1w_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"ldnt1w_z_p_ar_s_x32_unscaled"_h, CPUFeatures::kSVE2},
-        {"match_p_p_zz"_h, CPUFeatures::kSVE2},
-        {"mla_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"mla_z_zzzi_h"_h, CPUFeatures::kSVE2},
-        {"mla_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"mls_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"mls_z_zzzi_h"_h, CPUFeatures::kSVE2},
-        {"mls_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"mul_z_zz"_h, CPUFeatures::kSVE2},
-        {"mul_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"mul_z_zzi_h"_h, CPUFeatures::kSVE2},
-        {"mul_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"nbsl_z_zzz"_h, CPUFeatures::kSVE2},
-        {"nmatch_p_p_zz"_h, CPUFeatures::kSVE2},
-        {"pmul_z_zz"_h, CPUFeatures::kSVE2},
-        {"pmullb_z_zz"_h, CPUFeatures::kSVE2},
-        {"pmullt_z_zz"_h, CPUFeatures::kSVE2},
-        {"raddhnb_z_zz"_h, CPUFeatures::kSVE2},
-        {"raddhnt_z_zz"_h, CPUFeatures::kSVE2},
-        {"rshrnb_z_zi"_h, CPUFeatures::kSVE2},
-        {"rshrnt_z_zi"_h, CPUFeatures::kSVE2},
-        {"rsubhnb_z_zz"_h, CPUFeatures::kSVE2},
-        {"rsubhnt_z_zz"_h, CPUFeatures::kSVE2},
-        {"saba_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sabalb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sabalt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sabdlb_z_zz"_h, CPUFeatures::kSVE2},
-        {"sabdlt_z_zz"_h, CPUFeatures::kSVE2},
-        {"sadalp_z_p_z"_h, CPUFeatures::kSVE2},
-        {"saddlb_z_zz"_h, CPUFeatures::kSVE2},
-        {"saddlbt_z_zz"_h, CPUFeatures::kSVE2},
-        {"saddlt_z_zz"_h, CPUFeatures::kSVE2},
-        {"saddwb_z_zz"_h, CPUFeatures::kSVE2},
-        {"saddwt_z_zz"_h, CPUFeatures::kSVE2},
-        {"sbclb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sbclt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"shadd_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"shrnb_z_zi"_h, CPUFeatures::kSVE2},
-        {"shrnt_z_zi"_h, CPUFeatures::kSVE2},
-        {"shsub_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"shsubr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sli_z_zzi"_h, CPUFeatures::kSVE2},
-        {"smaxp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sminp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"smlalb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"smlalb_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"smlalb_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"smlalt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"smlalt_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"smlalt_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"smlslb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"smlslb_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"smlslb_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"smlslt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"smlslt_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"smlslt_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"smulh_z_zz"_h, CPUFeatures::kSVE2},
-        {"smullb_z_zz"_h, CPUFeatures::kSVE2},
-        {"smullb_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"smullb_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"smullt_z_zz"_h, CPUFeatures::kSVE2},
-        {"smullt_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"smullt_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"splice_z_p_zz_con"_h, CPUFeatures::kSVE2},
-        {"sqabs_z_p_z"_h, CPUFeatures::kSVE2},
-        {"sqadd_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sqcadd_z_zz"_h, CPUFeatures::kSVE2},
-        {"sqdmlalb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqdmlalb_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"sqdmlalb_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"sqdmlalbt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqdmlalt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqdmlalt_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"sqdmlalt_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"sqdmlslb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqdmlslb_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"sqdmlslb_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"sqdmlslbt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqdmlslt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqdmlslt_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"sqdmlslt_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"sqdmulh_z_zz"_h, CPUFeatures::kSVE2},
-        {"sqdmulh_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"sqdmulh_z_zzi_h"_h, CPUFeatures::kSVE2},
-        {"sqdmulh_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"sqdmullb_z_zz"_h, CPUFeatures::kSVE2},
-        {"sqdmullb_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"sqdmullb_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"sqdmullt_z_zz"_h, CPUFeatures::kSVE2},
-        {"sqdmullt_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"sqdmullt_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"sqneg_z_p_z"_h, CPUFeatures::kSVE2},
-        {"sqrdcmlah_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqrdcmlah_z_zzzi_h"_h, CPUFeatures::kSVE2},
-        {"sqrdcmlah_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"sqrdmlah_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqrdmlah_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"sqrdmlah_z_zzzi_h"_h, CPUFeatures::kSVE2},
-        {"sqrdmlah_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"sqrdmlsh_z_zzz"_h, CPUFeatures::kSVE2},
-        {"sqrdmlsh_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"sqrdmlsh_z_zzzi_h"_h, CPUFeatures::kSVE2},
-        {"sqrdmlsh_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"sqrdmulh_z_zz"_h, CPUFeatures::kSVE2},
-        {"sqrdmulh_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"sqrdmulh_z_zzi_h"_h, CPUFeatures::kSVE2},
-        {"sqrdmulh_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"sqrshl_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sqrshlr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sqrshrnb_z_zi"_h, CPUFeatures::kSVE2},
-        {"sqrshrnt_z_zi"_h, CPUFeatures::kSVE2},
-        {"sqrshrunb_z_zi"_h, CPUFeatures::kSVE2},
-        {"sqrshrunt_z_zi"_h, CPUFeatures::kSVE2},
-        {"sqshl_z_p_zi"_h, CPUFeatures::kSVE2},
-        {"sqshl_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sqshlr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sqshlu_z_p_zi"_h, CPUFeatures::kSVE2},
-        {"sqshrnb_z_zi"_h, CPUFeatures::kSVE2},
-        {"sqshrnt_z_zi"_h, CPUFeatures::kSVE2},
-        {"sqshrunb_z_zi"_h, CPUFeatures::kSVE2},
-        {"sqshrunt_z_zi"_h, CPUFeatures::kSVE2},
-        {"sqsub_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sqsubr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sqxtnb_z_zz"_h, CPUFeatures::kSVE2},
-        {"sqxtnt_z_zz"_h, CPUFeatures::kSVE2},
-        {"sqxtunb_z_zz"_h, CPUFeatures::kSVE2},
-        {"sqxtunt_z_zz"_h, CPUFeatures::kSVE2},
-        {"srhadd_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"sri_z_zzi"_h, CPUFeatures::kSVE2},
-        {"srshl_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"srshlr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"srshr_z_p_zi"_h, CPUFeatures::kSVE2},
-        {"srsra_z_zi"_h, CPUFeatures::kSVE2},
-        {"sshllb_z_zi"_h, CPUFeatures::kSVE2},
-        {"sshllt_z_zi"_h, CPUFeatures::kSVE2},
-        {"ssra_z_zi"_h, CPUFeatures::kSVE2},
-        {"ssublb_z_zz"_h, CPUFeatures::kSVE2},
-        {"ssublbt_z_zz"_h, CPUFeatures::kSVE2},
-        {"ssublt_z_zz"_h, CPUFeatures::kSVE2},
-        {"ssubltb_z_zz"_h, CPUFeatures::kSVE2},
-        {"ssubwb_z_zz"_h, CPUFeatures::kSVE2},
-        {"ssubwt_z_zz"_h, CPUFeatures::kSVE2},
-        {"stnt1b_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"stnt1b_z_p_ar_s_x32_unscaled"_h, CPUFeatures::kSVE2},
-        {"stnt1d_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"stnt1h_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"stnt1h_z_p_ar_s_x32_unscaled"_h, CPUFeatures::kSVE2},
-        {"stnt1w_z_p_ar_d_64_unscaled"_h, CPUFeatures::kSVE2},
-        {"stnt1w_z_p_ar_s_x32_unscaled"_h, CPUFeatures::kSVE2},
-        {"subhnb_z_zz"_h, CPUFeatures::kSVE2},
-        {"subhnt_z_zz"_h, CPUFeatures::kSVE2},
-        {"suqadd_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"tbl_z_zz_2"_h, CPUFeatures::kSVE2},
-        {"tbx_z_zz"_h, CPUFeatures::kSVE2},
-        {"uaba_z_zzz"_h, CPUFeatures::kSVE2},
-        {"uabalb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"uabalt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"uabdlb_z_zz"_h, CPUFeatures::kSVE2},
-        {"uabdlt_z_zz"_h, CPUFeatures::kSVE2},
-        {"uadalp_z_p_z"_h, CPUFeatures::kSVE2},
-        {"uaddlb_z_zz"_h, CPUFeatures::kSVE2},
-        {"uaddlt_z_zz"_h, CPUFeatures::kSVE2},
-        {"uaddwb_z_zz"_h, CPUFeatures::kSVE2},
-        {"uaddwt_z_zz"_h, CPUFeatures::kSVE2},
-        {"uhadd_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uhsub_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uhsubr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"umaxp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uminp_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"umlalb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"umlalb_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"umlalb_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"umlalt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"umlalt_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"umlalt_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"umlslb_z_zzz"_h, CPUFeatures::kSVE2},
-        {"umlslb_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"umlslb_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"umlslt_z_zzz"_h, CPUFeatures::kSVE2},
-        {"umlslt_z_zzzi_d"_h, CPUFeatures::kSVE2},
-        {"umlslt_z_zzzi_s"_h, CPUFeatures::kSVE2},
-        {"umulh_z_zz"_h, CPUFeatures::kSVE2},
-        {"umullb_z_zz"_h, CPUFeatures::kSVE2},
-        {"umullb_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"umullb_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"umullt_z_zz"_h, CPUFeatures::kSVE2},
-        {"umullt_z_zzi_d"_h, CPUFeatures::kSVE2},
-        {"umullt_z_zzi_s"_h, CPUFeatures::kSVE2},
-        {"uqadd_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uqrshl_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uqrshlr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uqrshrnb_z_zi"_h, CPUFeatures::kSVE2},
-        {"uqrshrnt_z_zi"_h, CPUFeatures::kSVE2},
-        {"uqshl_z_p_zi"_h, CPUFeatures::kSVE2},
-        {"uqshl_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uqshlr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uqshrnb_z_zi"_h, CPUFeatures::kSVE2},
-        {"uqshrnt_z_zi"_h, CPUFeatures::kSVE2},
-        {"uqsub_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uqsubr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"uqxtnb_z_zz"_h, CPUFeatures::kSVE2},
-        {"uqxtnt_z_zz"_h, CPUFeatures::kSVE2},
-        {"urecpe_z_p_z"_h, CPUFeatures::kSVE2},
-        {"urhadd_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"urshl_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"urshlr_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"urshr_z_p_zi"_h, CPUFeatures::kSVE2},
-        {"ursqrte_z_p_z"_h, CPUFeatures::kSVE2},
-        {"ursra_z_zi"_h, CPUFeatures::kSVE2},
-        {"ushllb_z_zi"_h, CPUFeatures::kSVE2},
-        {"ushllt_z_zi"_h, CPUFeatures::kSVE2},
-        {"usqadd_z_p_zz"_h, CPUFeatures::kSVE2},
-        {"usra_z_zi"_h, CPUFeatures::kSVE2},
-        {"usublb_z_zz"_h, CPUFeatures::kSVE2},
-        {"usublt_z_zz"_h, CPUFeatures::kSVE2},
-        {"usubwb_z_zz"_h, CPUFeatures::kSVE2},
-        {"usubwt_z_zz"_h, CPUFeatures::kSVE2},
-        {"whilege_p_p_rr"_h, CPUFeatures::kSVE2},
-        {"whilegt_p_p_rr"_h, CPUFeatures::kSVE2},
-        {"whilehi_p_p_rr"_h, CPUFeatures::kSVE2},
-        {"whilehs_p_p_rr"_h, CPUFeatures::kSVE2},
-        {"whilerw_p_rr"_h, CPUFeatures::kSVE2},
-        {"whilewr_p_rr"_h, CPUFeatures::kSVE2},
-        {"xar_z_zzi"_h, CPUFeatures::kSVE2},
-        {"smmla_z_zzz"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEI8MM)},
-        {"ummla_z_zzz"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEI8MM)},
-        {"usmmla_z_zzz"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEI8MM)},
-        {"fmmla_z_zzz_s"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF32MM)},
-        {"fmmla_z_zzz_d"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"smmla_asimdsame2_g"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kI8MM)},
-        {"ummla_asimdsame2_g"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kI8MM)},
-        {"usmmla_asimdsame2_g"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kI8MM)},
-        {"ld1row_z_p_bi_u32"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"ld1row_z_p_br_contiguous"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"ld1rod_z_p_bi_u64"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"ld1rod_z_p_br_contiguous"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"ld1rob_z_p_bi_u8"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"ld1rob_z_p_br_contiguous"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"ld1roh_z_p_bi_u16"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"ld1roh_z_p_br_contiguous"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEF64MM)},
-        {"usdot_asimdsame2_d"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kI8MM)},
-        {"sudot_asimdelem_d"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kI8MM)},
-        {"usdot_asimdelem_d"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kI8MM)},
-        {"usdot_z_zzz_s"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEI8MM)},
-        {"usdot_z_zzzi_s"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEI8MM)},
-        {"sudot_z_zzzi_s"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kSVEI8MM)},
-        {"addg_64_addsub_immtags"_h, CPUFeatures::kMTE},
-        {"gmi_64g_dp_2src"_h, CPUFeatures::kMTE},
-        {"irg_64i_dp_2src"_h, CPUFeatures::kMTE},
-        {"ldg_64loffset_ldsttags"_h, CPUFeatures::kMTE},
-        {"st2g_64soffset_ldsttags"_h, CPUFeatures::kMTE},
-        {"st2g_64spost_ldsttags"_h, CPUFeatures::kMTE},
-        {"st2g_64spre_ldsttags"_h, CPUFeatures::kMTE},
-        {"stgp_64_ldstpair_off"_h, CPUFeatures::kMTE},
-        {"stgp_64_ldstpair_post"_h, CPUFeatures::kMTE},
-        {"stgp_64_ldstpair_pre"_h, CPUFeatures::kMTE},
-        {"stg_64soffset_ldsttags"_h, CPUFeatures::kMTE},
-        {"stg_64spost_ldsttags"_h, CPUFeatures::kMTE},
-        {"stg_64spre_ldsttags"_h, CPUFeatures::kMTE},
-        {"stz2g_64soffset_ldsttags"_h, CPUFeatures::kMTE},
-        {"stz2g_64spost_ldsttags"_h, CPUFeatures::kMTE},
-        {"stz2g_64spre_ldsttags"_h, CPUFeatures::kMTE},
-        {"stzg_64soffset_ldsttags"_h, CPUFeatures::kMTE},
-        {"stzg_64spost_ldsttags"_h, CPUFeatures::kMTE},
-        {"stzg_64spre_ldsttags"_h, CPUFeatures::kMTE},
-        {"subg_64_addsub_immtags"_h, CPUFeatures::kMTE},
-        {"subps_64s_dp_2src"_h, CPUFeatures::kMTE},
-        {"subp_64s_dp_2src"_h, CPUFeatures::kMTE},
-        {"cpyen_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyern_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyewn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpye_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfen_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfern_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfewn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfe_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfmn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfmrn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfmwn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfm_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfpn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfprn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfpwn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyfp_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpymn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpymrn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpymwn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpym_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpypn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyprn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpypwn_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"cpyp_cpy_memcms"_h, CPUFeatures::kMOPS},
-        {"seten_set_memcms"_h, CPUFeatures::kMOPS},
-        {"sete_set_memcms"_h, CPUFeatures::kMOPS},
-        {"setgen_set_memcms"_h,
-         CPUFeatures(CPUFeatures::kMOPS, CPUFeatures::kMTE)},
-        {"setge_set_memcms"_h,
-         CPUFeatures(CPUFeatures::kMOPS, CPUFeatures::kMTE)},
-        {"setgmn_set_memcms"_h,
-         CPUFeatures(CPUFeatures::kMOPS, CPUFeatures::kMTE)},
-        {"setgm_set_memcms"_h,
-         CPUFeatures(CPUFeatures::kMOPS, CPUFeatures::kMTE)},
-        {"setgpn_set_memcms"_h,
-         CPUFeatures(CPUFeatures::kMOPS, CPUFeatures::kMTE)},
-        {"setgp_set_memcms"_h,
-         CPUFeatures(CPUFeatures::kMOPS, CPUFeatures::kMTE)},
-        {"setmn_set_memcms"_h, CPUFeatures::kMOPS},
-        {"setm_set_memcms"_h, CPUFeatures::kMOPS},
-        {"setpn_set_memcms"_h, CPUFeatures::kMOPS},
-        {"setp_set_memcms"_h, CPUFeatures::kMOPS},
-        {"abs_32_dp_1src"_h, CPUFeatures::kCSSC},
-        {"abs_64_dp_1src"_h, CPUFeatures::kCSSC},
-        {"cnt_32_dp_1src"_h, CPUFeatures::kCSSC},
-        {"cnt_64_dp_1src"_h, CPUFeatures::kCSSC},
-        {"ctz_32_dp_1src"_h, CPUFeatures::kCSSC},
-        {"ctz_64_dp_1src"_h, CPUFeatures::kCSSC},
-        {"smax_32_dp_2src"_h, CPUFeatures::kCSSC},
-        {"smax_64_dp_2src"_h, CPUFeatures::kCSSC},
-        {"smin_32_dp_2src"_h, CPUFeatures::kCSSC},
-        {"smin_64_dp_2src"_h, CPUFeatures::kCSSC},
-        {"umax_32_dp_2src"_h, CPUFeatures::kCSSC},
-        {"umax_64_dp_2src"_h, CPUFeatures::kCSSC},
-        {"umin_32_dp_2src"_h, CPUFeatures::kCSSC},
-        {"umin_64_dp_2src"_h, CPUFeatures::kCSSC},
-        {"smax_32_minmax_imm"_h, CPUFeatures::kCSSC},
-        {"smax_64_minmax_imm"_h, CPUFeatures::kCSSC},
-        {"smin_32_minmax_imm"_h, CPUFeatures::kCSSC},
-        {"smin_64_minmax_imm"_h, CPUFeatures::kCSSC},
-        {"umax_32u_minmax_imm"_h, CPUFeatures::kCSSC},
-        {"umax_64u_minmax_imm"_h, CPUFeatures::kCSSC},
-        {"umin_32u_minmax_imm"_h, CPUFeatures::kCSSC},
-        {"umin_64u_minmax_imm"_h, CPUFeatures::kCSSC},
-        {"bcax_vvv16_crypto4"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kSHA3)},
-        {"eor3_vvv16_crypto4"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kSHA3)},
-        {"rax1_vvv2_cryptosha512_3"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kSHA3)},
-        {"xar_vvv2_crypto3_imm6"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kSHA3)},
-        {"sha512h_qqv_cryptosha512_3"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kSHA512)},
-        {"sha512h2_qqv_cryptosha512_3"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kSHA512)},
-        {"sha512su0_vv2_cryptosha512_2"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kSHA512)},
-        {"sha512su1_vvv2_cryptosha512_3"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kSHA512)},
-        {"pmullb_z_zz_q"_h,
-         CPUFeatures(CPUFeatures::kSVE2, CPUFeatures::kSVEPmull128)},
-        {"pmullt_z_zz_q"_h,
-         CPUFeatures(CPUFeatures::kSVE2, CPUFeatures::kSVEPmull128)},
-        {"bfcvt_bs_floatdp1"_h,
-         CPUFeatures(CPUFeatures::kFP, CPUFeatures::kBF16)},
-        {"bfcvtn_asimdmisc_4s"_h,
-         CPUFeatures(CPUFeatures::kNEON, CPUFeatures::kBF16)},
-        {"bfcvt_z_p_z_s2bf"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kBF16)},
-        {"bfcvtnt_z_p_z_s2bf"_h,
-         CPUFeatures(CPUFeatures::kSVE, CPUFeatures::kBF16)},
-    };
 
-    if (features.count(form_hash_) > 0) {
-      scope.Record(features[form_hash_]);
+  static const std::unordered_set<uint32_t> neon_or_fp =
+      {"fmov_d64_float2int"_h,     "ldnp_d_ldstnapair_offs"_h,
+       "ldnp_s_ldstnapair_offs"_h, "ldp_d_ldstpair_off"_h,
+       "ldp_d_ldstpair_post"_h,    "ldp_d_ldstpair_pre"_h,
+       "ldp_s_ldstpair_off"_h,     "ldp_s_ldstpair_post"_h,
+       "ldp_s_ldstpair_pre"_h,     "ldr_d_ldst_immpost"_h,
+       "ldr_d_ldst_immpre"_h,      "ldr_d_ldst_pos"_h,
+       "ldr_d_ldst_regoff"_h,      "ldr_d_loadlit"_h,
+       "ldr_h_ldst_immpost"_h,     "ldr_h_ldst_immpre"_h,
+       "ldr_h_ldst_pos"_h,         "ldr_h_ldst_regoff"_h,
+       "ldr_s_ldst_immpost"_h,     "ldr_s_ldst_immpre"_h,
+       "ldr_s_ldst_pos"_h,         "ldr_s_ldst_regoff"_h,
+       "ldr_s_loadlit"_h,          "ldur_d_ldst_unscaled"_h,
+       "ldur_d_ldst_unscaled"_h,   "ldur_h_ldst_unscaled"_h,
+       "ldur_s_ldst_unscaled"_h,   "stur_d_ldst_unscaled"_h,
+       "stur_h_ldst_unscaled"_h,   "stur_s_ldst_unscaled"_h,
+       "ldur_s_ldst_unscaled"_h,   "stnp_d_ldstnapair_offs"_h,
+       "stnp_s_ldstnapair_offs"_h, "stp_d_ldstpair_off"_h,
+       "stp_d_ldstpair_post"_h,    "stp_d_ldstpair_pre"_h,
+       "stp_s_ldstpair_off"_h,     "stp_s_ldstpair_post"_h,
+       "stp_s_ldstpair_pre"_h,     "str_d_ldst_immpost"_h,
+       "str_d_ldst_immpre"_h,      "str_d_ldst_pos"_h,
+       "str_d_ldst_regoff"_h,      "str_s_ldst_immpost"_h,
+       "str_h_ldst_immpost"_h,     "str_h_ldst_immpre"_h,
+       "str_h_ldst_pos"_h,         "str_h_ldst_regoff"_h,
+       "str_s_ldst_immpre"_h,      "str_s_ldst_pos"_h,
+       "str_s_ldst_regoff"_h,      "stur_d_ldst_unscaled"_h,
+       "stur_s_ldst_unscaled"_h};
+
+  RecordInstructionFeaturesScope scope(this);
+  if (neon_or_fp.count(form_hash_) > 0) {
+    scope.RecordOneOrBothOf(CPUFeatures::kFP, CPUFeatures::kNEON);
+  }
+
+  if (form_to_features_.count(form_hash_) > 0) {
+    scope.Record(form_to_features_.at(form_hash_));
+  }
+
+  using InFormFeaturesMap = std::unordered_map<
+      uint32_t,
+      std::pair<uint32_t,
+                std::unordered_map<uint32_t, enum CPUFeatures::Feature>>>;
+
+  const uint32_t kImmh31_mask = 0x00700000;
+  const uint32_t kSysReg_mask = 0x000fffc0;
+  static const InFormFeaturesMap in_form_features =
+      {{"pmull_asimddiff_l"_h,
+        {NEONSize_mask, {{0x00c00000, CPUFeatures::kPmull1Q}}}},
+       {"fcadd_asimdsame2_c"_h,
+        {NEONSize_mask, {{0x00400000, CPUFeatures::kNEONHalf}}}},
+       {"fcmla_asimdsame2_c"_h,
+        {NEONSize_mask, {{0x00400000, CPUFeatures::kNEONHalf}}}},
+       {"scvtf_asimdshf_c"_h,
+        {kImmh31_mask, {{0x00100000, CPUFeatures::kNEONHalf}}}},
+       {"scvtf_asisdshf_c"_h,
+        {kImmh31_mask, {{0x00100000, CPUFeatures::kNEONHalf}}}},
+       {"ucvtf_asimdshf_c"_h,
+        {kImmh31_mask, {{0x00100000, CPUFeatures::kNEONHalf}}}},
+       {"ucvtf_asisdshf_c"_h,
+        {kImmh31_mask, {{0x00100000, CPUFeatures::kNEONHalf}}}},
+       {"fcvtzs_asimdshf_c"_h,
+        {kImmh31_mask, {{0x00100000, CPUFeatures::kNEONHalf}}}},
+       {"fcvtzs_asisdshf_c"_h,
+        {kImmh31_mask, {{0x00100000, CPUFeatures::kNEONHalf}}}},
+       {"fcvtzu_asimdshf_c"_h,
+        {kImmh31_mask, {{0x00100000, CPUFeatures::kNEONHalf}}}},
+       {"fcvtzu_asisdshf_c"_h,
+        {kImmh31_mask, {{0x00100000, CPUFeatures::kNEONHalf}}}},
+       {"mrs_rs_systemmove"_h,
+        {kSysReg_mask, {{0x000b2400, CPUFeatures::kRNG}}}},
+       {"sys_cr_systeminstrs"_h,
+        {
+            SysOp_mask,
+            {{0x00037c20, CPUFeatures::kDCPoP},
+             {0x00037d20, CPUFeatures::kDCCVADP},
+             {0x00037460, CPUFeatures::kMTE},  // GVA
+             {0x00037480, CPUFeatures::kMTE},  // GZVA
+             {0x00037a60, CPUFeatures::kMTE},  // CGVAC
+             {0x00037aa0, CPUFeatures::kMTE},  // CGDVAC
+             {0x00037c60, CPUFeatures::kMTE},  // CGVAP
+             {0x00037ca0, CPUFeatures::kMTE},  // CGDVAP
+             {0x00037e60, CPUFeatures::kMTE},  // CIGVAC
+             {0x00037ea0, CPUFeatures::kMTE},  // CIGDVAC
+             {0x00037700, CPUFeatures::kGCS},  // GCSPUSHM
+             {0x00037740, CPUFeatures::kGCS}}  // GCSSS1
+        }},
+       {"sysl_rc_systeminstrs"_h,
+        {
+            SysOp_mask,
+            {{0x00037720, CPUFeatures::kGCS},  // GCSPOPM
+             {0x00037760, CPUFeatures::kGCS}}  // GCSSS2
+        }}};
+
+  using HintMap = std::unordered_map<uint32_t, enum CPUFeatures::Feature>;
+  static const HintMap hints = {{"pacib1716_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"pacia1716_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"pacibsp_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"paciasp_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"pacibz_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"paciaz_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"autib1716_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"autia1716_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"autibsp_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"autiasp_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"autibz_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"autiaz_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"xpaclri_hi_hints"_h, CPUFeatures::kPAuth},
+                                {"esb_hi_hints"_h, CPUFeatures::kRAS},
+                                {"bti_hb_hints"_h, CPUFeatures::kBTI}};
+
+  if (in_form_features.count(form_hash_) > 0) {
+    const auto& [mask, feats] = in_form_features.at(form_hash_);
+    uint32_t instr_field = instr->Mask(mask);
+    if (feats.count(instr_field) > 0) {
+      scope.Record(feats.at(instr_field));
     }
-  } else {
-    (it->second)(this, instr);
+  } else if (hints.count(form_hash_) > 0) {
+    // The instructions in this map are all HINTs and behave as NOPs if the
+    // corresponding features are not implemented, so we record the
+    // corresponding features only if they are available.
+    CPUFeatures required = hints.at(form_hash_);
+    if (available_.Has(required)) scope.Record(required);
   }
 }
 

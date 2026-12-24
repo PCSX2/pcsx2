@@ -27,8 +27,9 @@
 #ifndef VIXL_AARCH64_DECODER_AARCH64_H_
 #define VIXL_AARCH64_DECODER_AARCH64_H_
 
+#include <initializer_list>
 #include <list>
-#include <map>
+#include <mutex>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -43,7 +44,7 @@
   V(Unallocated)                    \
   V(Unimplemented)
 
-#define SIM_AUD_VISITOR_LIST_THAT_RETURN(V)                      \
+#define SIM_VISITOR_LIST_THAT_RETURN(V)                          \
   V(NEONScalar2RegMiscFP16)                                      \
   V(NEONScalar3SameFP16)                                         \
   V(NEONScalar3SameExtra)                                        \
@@ -275,14 +276,17 @@
   VISITOR_LIST_THAT_RETURN(V) \
   VISITOR_LIST_THAT_DONT_RETURN(V)
 
-#define SIM_AUD_VISITOR_LIST(V) \
-  VISITOR_LIST(V)               \
-  SIM_AUD_VISITOR_LIST_THAT_RETURN(V)
+#define SIM_VISITOR_LIST(V) \
+  VISITOR_LIST(V)           \
+  SIM_VISITOR_LIST_THAT_RETURN(V)
 
 namespace vixl {
 namespace aarch64 {
 
-using Metadata = std::map<std::string, std::string>;
+struct Metadata {
+  std::string form;
+  bool unallocated = false;
+};
 
 // The Visitor interface consists only of the Visit() method. User classes
 // that inherit from this one must provide an implementation of the method.
@@ -308,20 +312,164 @@ class DecoderVisitor {
   const VisitorConstness constness_;
 };
 
-class DecodeNode;
-class CompiledDecodeNode;
+class Decoder;
+
+typedef void (Decoder::*DecodeFnPtr)(const Instruction*);
+typedef uint32_t (Instruction::*BitExtractFn)(void) const;
+
+// A Visitor node maps the name of a visitor to the function that handles it.
+struct VisitorNode {
+  const char* name;
+  const DecodeFnPtr visitor_fn;
+};
+
+// DecodePattern and DecodeMapping represent the input data to the decoder
+// compilation stage. After compilation, the decoder is embodied in the graph
+// of CompiledDecodeNodes pointer to by compiled_decoder_root_.
+
+// A DecodePattern maps a pattern of set/unset/don't care (1, 0, x) bits to the
+// hash of its handler name.
+// Patterns are encoded as packed mask/value in a uint32_t:
+//   pattern = (mask << 16) | value
+// where each character contributes one bit in sample-order.
+struct DecodePattern {
+  uint32_t pattern;
+  uint32_t handler;
+};
+
+// A DecodeMapping consists of the bits sampled in the instruction by that
+// handler, and a mapping from the pattern that those sampled bits match to the
+// corresponding hash of the name of a node.
+struct DecodeMapping {
+  static constexpr uint32_t GenerateSampledBitsMask(
+      std::initializer_list<uint8_t> sampled_bits) {
+    uint32_t mask = 0;
+    for (uint8_t bit : sampled_bits) {
+      mask |= 1U << bit;
+    }
+    return mask;
+  }
+
+  const uint32_t sampled_bits_mask;
+  const std::vector<DecodePattern> mapping;
+};
+
+// For speed, before nodes can be used for decoding instructions, they must
+// be compiled. This converts the mapping "bit pattern strings to decoder name
+// string" stored in kDecodeMapping to an array look up for the pointer to the
+// next node, stored in CompiledDecodeNodes. Compilation may also apply other
+// optimisations for simple decode patterns.
+class CompiledDecodeNode {
+ public:
+  // Constructor for decode node, containing a decode table and pointer to a
+  // function that extracts the bits to be sampled.
+  CompiledDecodeNode(BitExtractFn bit_extract_fn, size_t decode_table_size)
+      : bit_extract_fn_(bit_extract_fn), decode_table_size_(decode_table_size) {
+    decode_table_ = new CompiledDecodeNode*[decode_table_size_];
+    memset(decode_table_, 0, decode_table_size_ * sizeof(decode_table_[0]));
+  }
+
+  // Constructor for wrappers around decoded instructions. These require no
+  // decoding, so no bit extraction function or decode table is assigned.
+  explicit CompiledDecodeNode(uint32_t hash)
+      : bit_extract_fn_(NULL), decode_table_(NULL), hash_(hash) {}
+
+  ~CompiledDecodeNode() VIXL_NEGATIVE_TESTING_ALLOW_EXCEPTION {
+    // Free the decode table, if this is a compiled, non-leaf node.
+    if (decode_table_ != NULL) {
+      VIXL_ASSERT(!IsLeafNode());
+      delete[] decode_table_;
+    }
+  }
+
+  // Decode the instruction by either sampling the bits using the bit extract
+  // function to find the next node, or, if we're at a leaf, calling the visitor
+  // function.
+  void Decode(const Instruction* instr, Decoder* decoder) const;
+
+  // A leaf node represents a completely decoded instruction.
+  bool IsLeafNode() const { return bit_extract_fn_ == NULL; }
+
+  // Get a pointer to the next node required in the decode process, based on the
+  // bits sampled by the current node.
+  CompiledDecodeNode* GetNodeForBits(uint32_t bits) const {
+    VIXL_ASSERT(bits < decode_table_size_);
+    return decode_table_[bits];
+  }
+
+  // Set the next node in the decode process for the pattern of sampled bits in
+  // the current node.
+  void SetNodeForBits(uint32_t bits, CompiledDecodeNode* n) {
+    VIXL_ASSERT(bits < decode_table_size_);
+    VIXL_ASSERT(n != NULL);
+    decode_table_[bits] = n;
+  }
+
+  void AddUnallocatedMaskValue(uint64_t mv) {
+    VIXL_ASSERT(IsLeafNode());
+    unallocated_masks_.push_back(mv);
+  }
+
+  bool IsUnallocated(const Instruction* instr) {
+    for (uint64_t mv : unallocated_masks_) {
+      uint32_t mask = mv >> 32;
+      uint32_t value = mv & 0xffffffff;
+      if (instr->Mask(mask) == value) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+ private:
+  BitExtractFn GetBitExtractFunction() const {
+    VIXL_ASSERT(!IsLeafNode());
+    VIXL_ASSERT(bit_extract_fn_ != NULL);
+    return bit_extract_fn_;
+  }
+
+  uint32_t GetHash() const {
+    VIXL_ASSERT(IsLeafNode());
+    return hash_;
+  }
+
+  // Pointer to an instantiated template function for extracting the bits
+  // sampled by this node. Set to NULL for leaf nodes.
+  const BitExtractFn bit_extract_fn_;
+
+  // Mapping table from instruction bits to next decode stage.
+  CompiledDecodeNode** decode_table_;
+
+  // If this is a leaf node, there is no decode table, so reuse the size storage
+  // for the hash of the leaf node's instruction form.
+  union {
+    const size_t decode_table_size_;
+    const uint32_t hash_;
+  };
+
+  std::vector<uint64_t> unallocated_masks_;
+};
 
 // The instruction decoder is constructed from a graph of decode nodes. At each
 // node, a number of bits are sampled from the instruction being decoded. The
 // resulting value is used to look up the next node in the graph, which then
-// samples other bits, and moves to other decode nodes. Eventually, a visitor
+// samples other bits, and moves to other decode nodes. Eventually, a leaf
 // node is reached, and the corresponding visitor function is called, which
 // handles the instruction.
 class Decoder {
  public:
   Decoder() {
-    ConstructDecodeGraph();
-    PopulatePerInstructionUnallocatedMap(&form_to_unalloc_);
+    std::lock_guard<std::mutex> guard(decoder_mtx_);
+
+    if (compiled_decoder_root_ == NULL) {
+      VIXL_ASSERT(hash_to_form_ == NULL);
+      hash_to_form_ = GetHashToFormMap();
+
+      ConstructDecodeGraph();
+      PopulateGraphUnallocatedFields();
+    } else {
+      VIXL_ASSERT(hash_to_form_ != NULL);
+    }
   }
 
   // Top-level wrappers around the actual decoding function.
@@ -375,226 +523,22 @@ class Decoder {
   // of visitors stored by the decoder.
   void RemoveVisitor(DecoderVisitor* visitor);
 
-  void VisitNamedInstruction(const Instruction* instr, const std::string& name);
+  void VisitNamedInstruction(const Instruction* instr, uint32_t form_hash);
 
   std::list<DecoderVisitor*>* visitors() { return &visitors_; }
 
-  // Get a DecodeNode by name from the Decoder's map.
-  DecodeNode* GetDecodeNode(std::string name);
+  // Compile the representation of the decoding tree stored in kDecodeMapping
+  // to a tree of CompiledDecodeNodes. Returns a pointer to the node at the
+  // root of the compiled tree (or subtree).
+  CompiledDecodeNode* Compile(uint32_t hash);
 
- private:
-  // Decodes an instruction and calls the visitor functions registered with the
-  // Decoder class.
-  void DecodeInstruction(const Instruction* instr);
+  bool NodeIsCompiled(uint32_t hash) { return compiled_nodes_.count(hash) > 0; }
 
-  // Add an initialised DecodeNode to the decode_node_ map.
-  void AddDecodeNode(const DecodeNode& node);
+  bool IsLeafNode(uint32_t hash) { return hash_to_form_->count(hash) > 0; }
 
-  // Visitors are registered in a list.
-  std::list<DecoderVisitor*> visitors_;
-
-  // Compile the dynamically generated decode graph based on the static
-  // information in kDecodeMapping and kVisitorNodes.
-  void ConstructDecodeGraph();
-
-  // Root node for the compiled decoder graph, stored here to avoid a map lookup
-  // for every instruction decoded.
-  CompiledDecodeNode* compiled_decoder_root_;
-
-  // Map of node names to DecodeNodes.
-  std::map<std::string, DecodeNode> decode_nodes_;
-
-  // Map from instruction form strings to a mask/value of encodings for that
-  // form.
-  using FormToUnallocMap = std::unordered_multimap<uint32_t, uint64_t>;
-  FormToUnallocMap form_to_unalloc_;
-
-  static void PopulatePerInstructionUnallocatedMap(FormToUnallocMap* ftm);
-};
-
-typedef void (Decoder::*DecodeFnPtr)(const Instruction*);
-typedef uint32_t (Instruction::*BitExtractFn)(void) const;
-
-// A Visitor node maps the name of a visitor to the function that handles it.
-struct VisitorNode {
-  const char* name;
-  const DecodeFnPtr visitor_fn;
-};
-
-// DecodePattern and DecodeMapping represent the input data to the decoder
-// compilation stage. After compilation, the decoder is embodied in the graph
-// of CompiledDecodeNodes pointer to by compiled_decoder_root_.
-
-// A DecodePattern maps a pattern of set/unset/don't care (1, 0, x) bits encoded
-// as uint32_t to its handler.
-// The encoding uses two bits per symbol: 0 => 0b00, 1 => 0b01, x => 0b10.
-// 0b11 marks the edge of the most-significant bits of the pattern, which is
-// required to determine the length. For example, the pattern "1x01"_b is
-// encoded in a uint32_t as 0b11_01_10_00_01.
-struct DecodePattern {
-  uint32_t pattern;
-  const char* handler;
-};
-
-// A DecodeMapping consists of the name of a handler, the bits sampled in the
-// instruction by that handler, and a mapping from the pattern that those
-// sampled bits match to the corresponding name of a node.
-struct DecodeMapping {
-  const char* name;
-  const std::vector<uint8_t> sampled_bits;
-  const std::vector<DecodePattern> mapping;
-};
-
-// For speed, before nodes can be used for decoding instructions, they must
-// be compiled. This converts the mapping "bit pattern strings to decoder name
-// string" stored in DecodeNodes to an array look up for the pointer to the next
-// node, stored in CompiledDecodeNodes. Compilation may also apply other
-// optimisations for simple decode patterns.
-class CompiledDecodeNode {
- public:
-  // Constructor for decode node, containing a decode table and pointer to a
-  // function that extracts the bits to be sampled.
-  CompiledDecodeNode(BitExtractFn bit_extract_fn, size_t decode_table_size)
-      : bit_extract_fn_(bit_extract_fn),
-        instruction_name_("node"),
-        decode_table_size_(decode_table_size),
-        decoder_(NULL) {
-    decode_table_ = new CompiledDecodeNode*[decode_table_size_];
-    memset(decode_table_, 0, decode_table_size_ * sizeof(decode_table_[0]));
-  }
-
-  // Constructor for wrappers around visitor functions. These require no
-  // decoding, so no bit extraction function or decode table is assigned.
-  explicit CompiledDecodeNode(std::string iname, Decoder* decoder)
-      : bit_extract_fn_(NULL),
-        instruction_name_(iname),
-        decode_table_(NULL),
-        decode_table_size_(0),
-        decoder_(decoder) {}
-
-  ~CompiledDecodeNode() VIXL_NEGATIVE_TESTING_ALLOW_EXCEPTION {
-    // Free the decode table, if this is a compiled, non-leaf node.
-    if (decode_table_ != NULL) {
-      VIXL_ASSERT(!IsLeafNode());
-      delete[] decode_table_;
-    }
-  }
-
-  // Decode the instruction by either sampling the bits using the bit extract
-  // function to find the next node, or, if we're at a leaf, calling the visitor
-  // function.
-  void Decode(const Instruction* instr) const;
-
-  // A leaf node is a wrapper for a visitor function.
-  bool IsLeafNode() const {
-    VIXL_ASSERT(((instruction_name_ == "node") && (bit_extract_fn_ != NULL)) ||
-                ((instruction_name_ != "node") && (bit_extract_fn_ == NULL)));
-    return bit_extract_fn_ == NULL;
-  }
-
-  // Get a pointer to the next node required in the decode process, based on the
-  // bits sampled by the current node.
-  CompiledDecodeNode* GetNodeForBits(uint32_t bits) const {
-    VIXL_ASSERT(bits < decode_table_size_);
-    return decode_table_[bits];
-  }
-
-  // Set the next node in the decode process for the pattern of sampled bits in
-  // the current node.
-  void SetNodeForBits(uint32_t bits, CompiledDecodeNode* n) {
-    VIXL_ASSERT(bits < decode_table_size_);
-    VIXL_ASSERT(n != NULL);
-    decode_table_[bits] = n;
-  }
-
- private:
-  // Pointer to an instantiated template function for extracting the bits
-  // sampled by this node. Set to NULL for leaf nodes.
-  const BitExtractFn bit_extract_fn_;
-
-  // Visitor function that handles the instruction identified. Set only for
-  // leaf nodes, where no extra decoding is required, otherwise NULL.
-  std::string instruction_name_;
-
-  // Mapping table from instruction bits to next decode stage.
-  CompiledDecodeNode** decode_table_;
-  const size_t decode_table_size_;
-
-  // Pointer to the decoder containing this node, used to call its visitor
-  // function for leaf nodes. Set to NULL for non-leaf nodes.
-  Decoder* decoder_;
-};
-
-class DecodeNode {
- public:
-  // Default constructor needed for map initialisation.
-  DecodeNode()
-      : sampled_bits_(DecodeNode::kEmptySampledBits),
-        pattern_table_(DecodeNode::kEmptyPatternTable),
-        compiled_node_(NULL) {}
-
-  // Constructor for DecodeNode wrappers around visitor functions. These are
-  // marked as "compiled", as there is no decoding left to do.
-  explicit DecodeNode(const std::string& iname, Decoder* decoder)
-      : name_(iname),
-        sampled_bits_(DecodeNode::kEmptySampledBits),
-        instruction_name_(iname),
-        pattern_table_(DecodeNode::kEmptyPatternTable),
-        decoder_(decoder),
-        compiled_node_(NULL) {}
-
-  // Constructor for DecodeNodes that map bit patterns to other DecodeNodes.
-  explicit DecodeNode(const DecodeMapping& map, Decoder* decoder = NULL)
-      : name_(map.name),
-        sampled_bits_(map.sampled_bits),
-        instruction_name_("node"),
-        pattern_table_(map.mapping),
-        decoder_(decoder),
-        compiled_node_(NULL) {
-    // With the current two bits per symbol encoding scheme, the maximum pattern
-    // length is (32 - 2) / 2 = 15 bits.
-    VIXL_CHECK(GetPatternLength(map.mapping[0].pattern) <= 15);
-    for (const DecodePattern& p : map.mapping) {
-      VIXL_CHECK(GetPatternLength(p.pattern) == map.sampled_bits.size());
-    }
-  }
-
-  ~DecodeNode() {
-    // Delete the compiled version of this node, if one was created.
-    if (compiled_node_ != NULL) {
-      delete compiled_node_;
-    }
-  }
-
-  // Get the bits sampled from the instruction by this node.
-  const std::vector<uint8_t>& GetSampledBits() const { return sampled_bits_; }
-
-  // Get the number of bits sampled from the instruction by this node.
-  size_t GetSampledBitsCount() const { return sampled_bits_.size(); }
-
-  // A leaf node is a DecodeNode that wraps the visitor function for the
-  // identified instruction class.
-  bool IsLeafNode() const { return instruction_name_ != "node"; }
-
-  std::string GetName() const { return name_; }
-
-  // Create a CompiledDecodeNode of specified table size that uses
-  // bit_extract_fn to sample bits from the instruction.
-  void CreateCompiledNode(BitExtractFn bit_extract_fn, size_t table_size) {
-    VIXL_ASSERT(bit_extract_fn != NULL);
-    VIXL_ASSERT(table_size > 0);
-    compiled_node_ = new CompiledDecodeNode(bit_extract_fn, table_size);
-  }
-
-  // Create a CompiledDecodeNode wrapping a visitor function. No decoding is
-  // required for this node; the visitor function is called instead.
-  void CreateVisitorNode() {
-    compiled_node_ = new CompiledDecodeNode(instruction_name_, decoder_);
-  }
-
-  // Find and compile the DecodeNode named "name", and set it as the node for
-  // the pattern "bits".
-  void CompileNodeForBits(Decoder* decoder, std::string name, uint32_t bits);
+  // Extract mask and value from a packed (mask << 16) | value pattern.
+  using MaskValuePair = std::pair<Instr, Instr>;
+  MaskValuePair GenerateMaskValuePair(uint32_t pattern) const;
 
   // Get a pointer to an instruction method that extracts the instruction bits
   // specified by the mask argument, and returns those sampled bits as a
@@ -612,99 +556,44 @@ class DecodeNode {
     return GetBitExtractFunctionHelper(value, mask);
   }
 
-  // Compile this DecodeNode into a new CompiledDecodeNode and returns a pointer
-  // to it. This pointer is also stored inside the DecodeNode itself. Destroying
-  // a DecodeNode frees its associated CompiledDecodeNode.
-  CompiledDecodeNode* Compile(Decoder* decoder);
-
-  // Get a pointer to the CompiledDecodeNode associated with this DecodeNode.
-  // Returns NULL if the node has not been compiled yet.
-  CompiledDecodeNode* GetCompiledNode() const { return compiled_node_; }
-  bool IsCompiled() const { return GetCompiledNode() != NULL; }
-
-  enum class PatternSymbol { kSymbol0 = 0, kSymbol1 = 1, kSymbolX = 2 };
-  static const uint32_t kEndOfPattern = 3;
-  static const uint32_t kPatternSymbolMask = 3;
-
-  size_t GetPatternLength(uint32_t pattern) const {
-    uint32_t hsb = HighestSetBitPosition(pattern);
-    // The pattern length is signified by two set bits in a two bit-aligned
-    // position. Ensure that the pattern has a highest set bit, it's at an odd
-    // bit position, and that the bit to the right of the hsb is also set.
-    VIXL_ASSERT(((hsb % 2) == 1) && (pattern >> (hsb - 1)) == kEndOfPattern);
-    return hsb / 2;
-  }
-
-  bool PatternContainsSymbol(uint32_t pattern, PatternSymbol symbol) const {
-    while ((pattern & kPatternSymbolMask) != kEndOfPattern) {
-      if (static_cast<PatternSymbol>(pattern & kPatternSymbolMask) == symbol)
-        return true;
-      pattern >>= 2;
-    }
-    return false;
-  }
-
-  PatternSymbol GetSymbolAt(uint32_t pattern, size_t pos) const {
-    size_t len = GetPatternLength(pattern);
-    VIXL_ASSERT((pos < 15) && (pos < len));
-    uint32_t shift = static_cast<uint32_t>(2 * (len - pos - 1));
-    uint32_t sym = (pattern >> shift) & kPatternSymbolMask;
-    return static_cast<PatternSymbol>(sym);
-  }
-
  private:
-  // Generate a mask and value pair from a pattern constructed from 0, 1 and x
-  // (don't care) 2-bit symbols.
-  // For example "10x1"_b should return mask = 0b1101, value = 0b1001.
-  typedef std::pair<Instr, Instr> MaskValuePair;
-  MaskValuePair GenerateMaskValuePair(uint32_t pattern) const;
+  // Decodes an instruction and calls the visitor functions registered with the
+  // Decoder class.
+  void DecodeInstruction(const Instruction* instr);
 
-  // Generate a pattern ordered by the bit positions sampled by this node.
-  // The symbol corresponding to the lowest sample position is placed in the
-  // least-significant bits of the result pattern.
-  // For example, a pattern of "1x0"_b expected when sampling bits 31, 1 and 30
-  // returns the pattern "x01"_b; bit 1 should be 'x', bit 30 '0' and bit 31
-  // '1'.
-  // This output makes comparisons easier between the pattern and bits sampled
-  // from an instruction using the fast "compress" algorithm. See
-  // Instruction::Compress().
-  uint32_t GenerateOrderedPattern(uint32_t pattern) const;
+  // Visitors are registered in a list.
+  std::list<DecoderVisitor*> visitors_;
+  Metadata metadata_;
 
-  // Generate a mask with a bit set at each sample position.
-  uint32_t GenerateSampledBitsMask() const;
+  // Compile the dynamically generated decode graph based on the static
+  // information in kDecodeMapping.
+  void ConstructDecodeGraph();
 
-  // Try to compile a more optimised decode operation for this node, returning
-  // true if successful.
-  bool TryCompileOptimisedDecodeTable(Decoder* decoder);
+  // Root node for the compiled decoder graph, stored here to avoid a map lookup
+  // for every instruction decoded.
+  inline static CompiledDecodeNode* compiled_decoder_root_ = NULL;
+  inline static std::mutex decoder_mtx_;
+
+  // Map of node name hashes to CompiledDecodeNodes.
+  inline static std::unordered_map<uint32_t, CompiledDecodeNode*>
+      compiled_nodes_;
+
+  static void PopulateGraphUnallocatedFields();
+
+  // Map from hash of instruction form to its string.
+  using HashToFormMap = std::unordered_map<uint32_t, std::string>;
+  inline static const HashToFormMap* hash_to_form_ = NULL;
+
+  static const HashToFormMap* GetHashToFormMap();
 
   // Helper function that returns a bit extracting function. If y is zero,
   // x is a bit extraction mask. Otherwise, y is the mask, and x is the value
   // to match after masking.
   BitExtractFn GetBitExtractFunctionHelper(uint32_t x, uint32_t y);
 
-  // Name of this decoder node, used to construct edges in the decode graph.
-  std::string name_;
-
-  // Vector of bits sampled from an instruction to determine which node to look
-  // up next in the decode process.
-  const std::vector<uint8_t>& sampled_bits_;
-  static const std::vector<uint8_t> kEmptySampledBits;
-
-  // For leaf nodes, this is the name of the instruction form that the node
-  // represents. For other nodes, this is always set to "node".
-  std::string instruction_name_;
-
-  // Source mapping from bit pattern to name of next decode stage.
-  const std::vector<DecodePattern>& pattern_table_;
-  static const std::vector<DecodePattern> kEmptyPatternTable;
-
-  // Pointer to the decoder containing this node, used to call its visitor
-  // function for leaf nodes.
-  Decoder* decoder_;
-
-  // Pointer to the compiled version of this node. Is this node hasn't been
-  // compiled yet, this pointer is NULL.
-  CompiledDecodeNode* compiled_node_;
+  // Try to compile a more optimised decode operation for the mapping. Returns
+  // a compiled node if successful, NULL otherwise.
+  CompiledDecodeNode* TryCompileOptimisedDecodeTable(const DecodeMapping& d);
 };
 
 }  // namespace aarch64

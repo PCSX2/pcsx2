@@ -65,11 +65,14 @@ class CPUFeaturesAuditor : public DecoderVisitor {
       Decoder* decoder, const CPUFeatures& available = CPUFeatures::None())
       : available_(available), decoder_(decoder) {
     if (decoder_ != NULL) decoder_->AppendVisitor(this);
+    PopulateFormToFeaturesMap(&form_to_features_);
   }
 
   explicit CPUFeaturesAuditor(
       const CPUFeatures& available = CPUFeatures::None())
-      : available_(available), decoder_(NULL) {}
+      : available_(available), decoder_(NULL) {
+    PopulateFormToFeaturesMap(&form_to_features_);
+  }
 
   virtual ~CPUFeaturesAuditor() {
     if (decoder_ != NULL) decoder_->RemoveVisitor(this);
@@ -110,26 +113,17 @@ class CPUFeaturesAuditor : public DecoderVisitor {
  private:
   class RecordInstructionFeaturesScope;
 
-#define DECLARE(A) virtual void Visit##A(const Instruction* instr);
-  SIM_AUD_VISITOR_LIST(DECLARE)
-#undef DECLARE
-  void VisitCryptoSM3(const Instruction* instr);
-  void VisitCryptoSM4(const Instruction* instr);
-
-  void LoadStoreHelper(const Instruction* instr);
-  void LoadStorePairHelper(const Instruction* instr);
-
   CPUFeatures seen_;
   CPUFeatures last_instruction_;
   CPUFeatures available_;
 
   Decoder* decoder_;
 
-  using FormToVisitorFnMap = std::unordered_map<
-      uint32_t,
-      std::function<void(CPUFeaturesAuditor*, const Instruction*)>>;
-  static const FormToVisitorFnMap* GetFormToVisitorFnMap();
   uint32_t form_hash_;
+
+  using FormToFeaturesMap = std::unordered_map<uint32_t, CPUFeatures>;
+  static void PopulateFormToFeaturesMap(FormToFeaturesMap* ftf);
+  FormToFeaturesMap form_to_features_;
 };
 
 }  // namespace aarch64
