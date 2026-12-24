@@ -9752,6 +9752,12 @@ __ri void GSRendererHW::DrawPrims(GSTextureCache::Target* rt, GSTextureCache::Ta
 
 	m_conf.drawarea = m_channel_shuffle ? scissor : scissor.rintersect(ComputeBoundingBoxRT(rtsize, rtscale));
 
+	if (m_conf.drawlist_bbox && rt && rt->m_scale > 1.0f)
+	{
+		const int expand = static_cast<int>(std::ceil(rt->m_scale));
+		m_conf.drawarea += GSVector4i(-expand, -expand, expand, expand).rintersect(rt->GetTexture()->GetRect());
+	}
+
 	const GSVector4i tex_region = tex ? tex->GetRegionRect() : GSVector4i::zero();
 	m_conf.samplearea = m_channel_shuffle ? scissor :
 		GSVector4i::loadh(texsize).rintersect(ComputeBoundingBoxTex(texsize, tmm.coverage, tex_region, texscale));
