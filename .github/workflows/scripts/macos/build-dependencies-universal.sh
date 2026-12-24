@@ -46,26 +46,26 @@ fi
 QT=6.12.1
 QTAPNG=1.3.0
 
-FREETYPE=2.14.3
+FREETYPE=2.15.0
 SDLMINOR=3.4.22
 SDL=SDL3-$SDLMINOR
-HARFBUZZ=14.2.0
-ZSTD=1.5.7
-LZ4=1.10.0
-LIBPNG=1.6.58
-LIBJPEGTURBO=3.2.0
+HARFBUZZ=15.2.0
+ZSTD=1.6.0
+LZ4=1.11.1
+LIBPNG=1.6.59
+LIBJPEGTURBO=3.2.2
 LIBWEBP=1.6.0
 FFMPEG=9.0.1
 MOLTENVK=1.4.1
-KDDOCKWIDGETS=2.4.1
+KDDOCKWIDGETS=2.5.1
 PLUTOVG=1.3.3
 PLUTOSVG=0.0.8
-RAPIDYAML=0.12.1
+RAPIDYAML=0.16.0
 
-SHADERC=2026.2
-SHADERC_GLSLANG=275822a6261ee689aadb1da5f09a0ec2f058685c
-SHADERC_SPIRVHEADERS=58006c901d1d5c37dece6b6610e9af87fa951375
-SHADERC_SPIRVTOOLS=6337eb62cadd7d124ac6789bf39c0f71148f0a73
+SHADERC=2026.5
+SHADERC_GLSLANG=09a3ada069909a4d14d9a52567fff79a36237400
+SHADERC_SPIRVHEADERS=ce4f29cd5a7b810166292fcf2bb0f7fb9918c60e
+SHADERC_SPIRVTOOLS=893d515ff6a15780e0e08702984e839fe3833ddc
 
 mkdir -p deps-build
 cd deps-build
@@ -93,26 +93,26 @@ cd837bb9fd631e20439a04eaa0c2f252f19ad92fdf5adf10229d0fbc2fab2d53  qtbase-everywh
 5d537a0b849df9a0586fb20435ce232bc3e21e95025134f6ea8f5cc19622158a  qttranslations-everywhere-src-$QT.tar.xz
 f1d3be3489f758efe1a8f12118a212febbe611aa670af32e0159fa3c1feab2a6  QtApng-$QTAPNG.tar.gz
 
-36bc4f1cc413335368ee656c42afca65c5a3987e8768cc28cf11ba775e785a5f  freetype-$FREETYPE.tar.xz
+93cd47eb719c325107f2d3cf087d06299e944c3b48a40b55537302304dea1dd5  freetype-$FREETYPE.tar.xz
 60311d7eb782ba4db8dcf29c01c25e04071973a464a31dd96016dcdbe3ec9427  $SDL.tar.gz
-c652d5d94971031654ab3989891a490a895d3e3f2b71171c62692b28e94b1b93  harfbuzz-$HARFBUZZ.tar.gz
-eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3  zstd-$ZSTD.tar.gz
-537512904744b35e232912055ccf8ec66d768639ff3abe5788d90d792ec5f48b  lz4-$LZ4.tar.gz
-28eb403f51f0f7405249132cecfe82ea5c0ef97f1b32c5a65828814ae0d34775  libpng-$LIBPNG.tar.xz
+4e0a74d85b38a5ade5e4556e00d07fbfb9fa6b0ef24816949d46518fea89e2df  harfbuzz-$HARFBUZZ.tar.gz
+2ba599ae2a257976278e7e71e998433a387bfd18aa7b78678229fd5d84f5e9b8  zstd-$ZSTD.tar.gz
+683fed08a844ad012196381e40badf80c0bbe4962959761416d41c9e67d77ec7  lz4-$LZ4.tar.gz
+d80dd2a38a37f803cb9b6ac7b14bd6e74ddc3b654780a8380bdf93523fdb4389  libpng-$LIBPNG.tar.xz
 e4ab7009bf0629fd11982d4c2aa83964cf244cffba7347ecd39019a9e38c4564  libwebp-$LIBWEBP.tar.gz
-eee7dea22ed502868017971c86c63c4ed1e6085de0baebfdcc3d3322f00f3eb0  libpng-$LIBPNG-apng.patch.gz
-6f30092cef9fb839779646608f4ee14ae3cbac989c47fa05e841b0841f09878e  libjpeg-turbo-$LIBJPEGTURBO.tar.gz
+29693a9c9953ca1e88e25401ee500ed959e73f93dc98163fa967df71d3e7a990  libpng-$LIBPNG-apng.patch.gz
+6d47c2b56790451c118a7a5d6a905c7a0f0ca51ba7adeaf5321f576d95ed385a  libjpeg-turbo-$LIBJPEGTURBO.tar.gz
 cf38e0e28c7e5605942c4a77755349b0145804a397af37eb1fb4c77cb237f635  ffmpeg-$FFMPEG.tar.xz
 9985f141902a17de818e264d17c1ce334b748e499ee02fcb4703e4dc0038f89c  MoltenVK-$MOLTENVK.tar.gz
-5cd9495d9316cf6cc937bb328a7fd491c3248ef2469cfa42511f1039f6148aca  KDDockWidgets-$KDDOCKWIDGETS.tar.gz
+d86c86c7a186a16400e08f78da2c6d0ac792d45822ced5cba29e3537edee952a  KDDockWidgets-$KDDOCKWIDGETS.tar.gz
 2b0d17a6e016f47b86f9c00e2cb82600041b1ea1f7d2a00c2d46ae542cbfed3c  plutovg-$PLUTOVG.tar.gz
 49d5cfe772d3aa10cd4879f2f6e189f5083c08e4c8ea01bf3d5b87c97dfca7d2  plutosvg-$PLUTOSVG.tar.gz
-e9efcdd17f86287748793cf21d106e461fcad8d103a3e5a23632afe93828660d  rapidyaml-$RAPIDYAML-src.tgz
+a0ce80a8f4211580c8703e57acb813a28ca6ec80908f6eb926be94be8e98d39d  rapidyaml.v$RAPIDYAML.src.tgz
 
-f924178e75e3293082481b25ed64d5e48a795b479dac3bd3c83d23070855df42  shaderc-$SHADERC.tar.gz
-971848a1cc639ce8dc244e778b17efe0f690e32ac398a75e31d1c67ad06d3e0a  shaderc-glslang-$SHADERC_GLSLANG.tar.gz
-a6cb1b300bb8171795e116457e858e555334749f9cacaed8068ae0ef8681110c  shaderc-spirv-headers-$SHADERC_SPIRVHEADERS.tar.gz
-e156be0bd81c8812f1bff8e520422bfa9df61b3045587b9eb483185f1074a7b2  shaderc-spirv-tools-$SHADERC_SPIRVTOOLS.tar.gz
+3fc77a44b18ab866009575675fb0cfd0c2953677d78d78e99b787f898c8b0d4b  shaderc-$SHADERC.tar.gz
+f63246bf1587a7a473079465af5c97784ed278e165f94f1406bda38b86a7d902  shaderc-glslang-$SHADERC_GLSLANG.tar.gz
+afe2249c7e7245a5081d7f44f35abbbba72b3fb81d4fae12ed66fa620e5f50de  shaderc-spirv-headers-$SHADERC_SPIRVHEADERS.tar.gz
+f0ca942f325a99e17e02b769b5632b4868bb40c892f27bf7e596c3670b593044  shaderc-spirv-tools-$SHADERC_SPIRVTOOLS.tar.gz
 EOF
 
 if ! shasum -sa 256 --check SHASUMS 2> /dev/null; then
@@ -141,7 +141,7 @@ if ! shasum -sa 256 --check SHASUMS 2> /dev/null; then
 		-O "https://github.com/KDAB/KDDockWidgets/archive/v$KDDOCKWIDGETS/KDDockWidgets-$KDDOCKWIDGETS.tar.gz" \
 		-O "https://github.com/sammycage/plutovg/archive/v$PLUTOVG/plutovg-$PLUTOVG.tar.gz" \
 		-O "https://github.com/sammycage/plutosvg/archive/v$PLUTOSVG/plutosvg-$PLUTOSVG.tar.gz" \
-		-O "https://github.com/biojppm/rapidyaml/releases/download/v$RAPIDYAML/rapidyaml-$RAPIDYAML-src.tgz"
+		-O "https://github.com/biojppm/rapidyaml/releases/download/v$RAPIDYAML/rapidyaml.v$RAPIDYAML.src.tgz"
 fi
 
 shasum -a 256 --check --strict SHASUMS
@@ -436,9 +436,9 @@ make -C build install
 cd ..
 
 echo "Building RapidYAML..."
-rm -fr "rapidyaml-$RAPIDYAML-src"
-tar xf "rapidyaml-$RAPIDYAML-src.tgz"
-cd "rapidyaml-$RAPIDYAML-src"
+rm -fr "rapidyaml.v$RAPIDYAML"
+tar xf "rapidyaml.v$RAPIDYAML.src.tgz"
+cd "rapidyaml.v$RAPIDYAML"
 cmake "${CMAKE_COMMON[@]}" "$CMAKE_ARCH_UNIVERSAL" -DBUILD_SHARED_LIBS=ON -B build
 make -C build "-j$NPROCS"
 make -C build install

@@ -65,7 +65,7 @@
     "unallocated"_h, &VISITORCLASS::VisitUnallocated                          \
   }
 
-#define SIM_AUD_VISITOR_MAP(VISITORCLASS)                                      \
+#define SIM_VISITOR_MAP(VISITORCLASS)                                          \
   {"autia1716_hi_hints"_h, &VISITORCLASS::VisitSystem},                        \
       {"autiasp_hi_hints"_h, &VISITORCLASS::VisitSystem},                      \
       {"autiaz_hi_hints"_h, &VISITORCLASS::VisitSystem},                       \
@@ -87,7 +87,6 @@
       {"pacibz_hi_hints"_h, &VISITORCLASS::VisitSystem},                       \
       {"sev_hi_hints"_h, &VISITORCLASS::VisitSystem},                          \
       {"sevl_hi_hints"_h, &VISITORCLASS::VisitSystem},                         \
-      {"ssbb_only_barriers"_h, &VISITORCLASS::VisitSystem},                    \
       {"wfe_hi_hints"_h, &VISITORCLASS::VisitSystem},                          \
       {"wfi_hi_hints"_h, &VISITORCLASS::VisitSystem},                          \
       {"xaflag_m_pstate"_h, &VISITORCLASS::VisitSystem},                       \
@@ -818,6 +817,12 @@
       {"uzp2_z_zz"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},       \
       {"zip1_z_zz"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},       \
       {"zip2_z_zz"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},       \
+      {"trn1_z_zz_q"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},     \
+      {"trn2_z_zz_q"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},     \
+      {"uzp1_z_zz_q"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},     \
+      {"uzp2_z_zz_q"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},     \
+      {"zip1_z_zz_q"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},     \
+      {"zip2_z_zz_q"_h, &VISITORCLASS::VisitSVEPermuteVectorInterleaving},     \
       {"cntp_r_p_p"_h, &VISITORCLASS::VisitSVEPredicateCount},                 \
       {"pnext_p_p_p"_h, &VISITORCLASS::VisitSVEPredicateNextActive},           \
       {"rdffrs_p_p_f"_h,                                                       \

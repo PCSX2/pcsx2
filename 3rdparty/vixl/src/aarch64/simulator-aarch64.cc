@@ -105,7 +105,7 @@ SimSystemRegister SimSystemRegister::DefaultValueFor(SystemRegister id) {
 const Simulator::FormToVisitorFnMap* Simulator::GetFormToVisitorFnMap() {
   static const FormToVisitorFnMap form_to_visitor = {
       DEFAULT_FORM_TO_VISITOR_MAP(Simulator),
-      SIM_AUD_VISITOR_MAP(Simulator),
+      SIM_VISITOR_MAP(Simulator),
       {"fmov_h_floatdp1"_h, &Simulator::SimulateFPConvert},
       {"fmov_s_floatdp1"_h, &Simulator::SimulateFPConvert},
       {"fmov_d_floatdp1"_h, &Simulator::SimulateFPConvert},
@@ -980,7 +980,6 @@ void Simulator::ExtractFromSimVRegister(VectorFormat vform,
                                         SimPRegister& pd,
                                         SimVRegister vreg) {
   SimVRegister zero;
-  dup_immediate(kFormatVnB, zero, 0);
   SVEIntCompareVectorsHelper(ne,
                              vform,
                              pd,
@@ -2304,14 +2303,14 @@ void Simulator::PrintTakenBranch(const Instruction* target) {
 
 
 void Simulator::Visit(Metadata* metadata, const Instruction* instr) {
-  VIXL_ASSERT(metadata->count("form") > 0);
+  VIXL_ASSERT(!metadata->form.empty());
   // Check for unallocated encodings.
-  if (metadata->count("unallocated") > 0) {
+  if (metadata->unallocated) {
     VisitUnallocated(instr);
     return;
   }
 
-  std::string form = (*metadata)["form"];
+  std::string form = metadata->form;
   form_hash_ = Hash(form.c_str());
   const FormToVisitorFnMap* fv = Simulator::GetFormToVisitorFnMap();
   FormToVisitorFnMap::const_iterator it = fv->find(form_hash_);
@@ -2576,7 +2575,6 @@ void Simulator::Simulate_ZdH_PgM_ZnS(const Instruction* instr) {
   SimVRegister& zn = ReadVRegister(instr->GetRn());
   SimVRegister result, zd_b, zero;
 
-  zero.Clear();
   pack_even_elements(kFormatVnH, zd_b, zd);
 
   switch (form_hash_) {
@@ -2605,7 +2603,6 @@ void Simulator::Simulate_ZdS_PgM_ZnD(const Instruction* instr) {
   SimVRegister& zn = ReadVRegister(instr->GetRn());
   SimVRegister result, zero, zd_b;
 
-  zero.Clear();
   pack_even_elements(kFormatVnS, zd_b, zd);
 
   switch (form_hash_) {
@@ -2921,7 +2918,6 @@ void Simulator::SimulateSVENarrow(const Instruction* instr) {
   } else {
     // Zero odd elements, replace even elements with the results.
     SimVRegister zero;
-    zero.Clear();
     zip1(vform, zd, result, zero);
   }
 }
@@ -3120,7 +3116,6 @@ void Simulator::SimulateSVEAddSubHigh(const Instruction* instr) {
   } else {
     // Zero odd elements, replace even elements with the results.
     SimVRegister zero;
-    zero.Clear();
     zip1(vform, zd, result, zero);
   }
 }
@@ -3329,10 +3324,10 @@ void Simulator::Simulate_ZdaT_PgM_ZnTb(const Instruction* instr) {
 
   switch (form_hash_) {
     case "sadalp_z_p_z"_h:
-      sadalp(vform, result, zn);
+      sadalp(vform, result, zn, zda);
       break;
     case "uadalp_z_p_z"_h:
-      uadalp(vform, result, zn);
+      uadalp(vform, result, zn, zda);
       break;
     default:
       VIXL_UNIMPLEMENTED();
@@ -3460,7 +3455,6 @@ void Simulator::Simulate_ZdaT_ZnTb_ZmTb(const Instruction* instr) {
   SimVRegister& zn = ReadVRegister(instr->GetRn());
 
   SimVRegister zero, zn_b, zm_b, zn_t, zm_t;
-  zero.Clear();
 
   VectorFormat vform_half = VectorFormatHalfWidth(vform);
   uzp1(vform_half, zn_b, zn, zero);
@@ -5704,10 +5698,12 @@ void Simulator::VisitDataProcessing1Source(const Instruction* instr) {
       WriteXRegister(dst, StripPAC(ReadXRegister(dst), kDataPointer));
       break;
     case "rbit_32_dp_1src"_h:
-      WriteWRegister(dst, ReverseBits(ReadWRegister(src)));
+      WriteWRegister(dst,
+                     ReverseBits(static_cast<uint32_t>(ReadWRegister(src))));
       break;
     case "rbit_64_dp_1src"_h:
-      WriteXRegister(dst, ReverseBits(ReadXRegister(src)));
+      WriteXRegister(dst,
+                     ReverseBits(static_cast<uint64_t>(ReadXRegister(src))));
       break;
     case "rev16_32_dp_1src"_h:
       WriteWRegister(dst, ReverseBytes(ReadWRegister(src), 1));
@@ -7808,10 +7804,10 @@ void Simulator::VisitNEON2RegMisc(const Instruction* instr) {
       uaddlp(vf_lp, rd, rn);
       break;
     case "sadalp_asimdmisc_p"_h:
-      sadalp(vf_lp, rd, rn);
+      sadalp(vf_lp, rd, rn, rd);
       break;
     case "uadalp_asimdmisc_p"_h:
-      uadalp(vf_lp, rd, rn);
+      uadalp(vf_lp, rd, rn, rd);
       break;
     case "not_asimdmisc_r"_h:
       not_(vf_log, rd, rn);
@@ -11029,7 +11025,6 @@ void Simulator::VisitSVEFPCompareWithZero(const Instruction* instr) {
 
   SimVRegister result;
   SimVRegister zeros;
-  dup_immediate(kFormatVnD, zeros, 0);
 
   switch (instr->Mask(SVEFPCompareWithZeroMask)) {
     case FCMEQ_p_p_z0:
@@ -13848,7 +13843,6 @@ void Simulator::VisitSVEUnpackPredicateElements(const Instruction* instr) {
 
   SimVRegister temp = Simulator::ExpandToSimVRegister(pn);
   SimVRegister zero;
-  dup_immediate(kFormatVnB, zero, 0);
 
   switch (instr->Mask(SVEUnpackPredicateElementsMask)) {
     case PUNPKHI_p_p:
@@ -13941,23 +13935,49 @@ void Simulator::VisitSVEPermuteVectorInterleaving(const Instruction* instr) {
   SimVRegister& zn = ReadVRegister(instr->GetRn());
   SimVRegister& zm = ReadVRegister(instr->GetRm());
 
-  switch (instr->Mask(SVEPermuteVectorInterleavingMask)) {
-    case TRN1_z_zz:
+  bool disallow_q = GetVectorLengthInBits() < 256;
+
+  switch (form_hash_) {
+    case "trn1_z_zz_q"_h:
+      if (disallow_q) return VisitUnallocated(instr);
+      vform = kFormatVnQ;
+      VIXL_FALLTHROUGH();
+    case "trn1_z_zz"_h:
       trn1(vform, zd, zn, zm);
       break;
-    case TRN2_z_zz:
+    case "trn2_z_zz_q"_h:
+      if (disallow_q) return VisitUnallocated(instr);
+      vform = kFormatVnQ;
+      VIXL_FALLTHROUGH();
+    case "trn2_z_zz"_h:
       trn2(vform, zd, zn, zm);
       break;
-    case UZP1_z_zz:
+    case "uzp1_z_zz_q"_h:
+      if (disallow_q) return VisitUnallocated(instr);
+      vform = kFormatVnQ;
+      VIXL_FALLTHROUGH();
+    case "uzp1_z_zz"_h:
       uzp1(vform, zd, zn, zm);
       break;
-    case UZP2_z_zz:
+    case "uzp2_z_zz_q"_h:
+      if (disallow_q) return VisitUnallocated(instr);
+      vform = kFormatVnQ;
+      VIXL_FALLTHROUGH();
+    case "uzp2_z_zz"_h:
       uzp2(vform, zd, zn, zm);
       break;
-    case ZIP1_z_zz:
+    case "zip1_z_zz_q"_h:
+      if (disallow_q) return VisitUnallocated(instr);
+      vform = kFormatVnQ;
+      VIXL_FALLTHROUGH();
+    case "zip1_z_zz"_h:
       zip1(vform, zd, zn, zm);
       break;
-    case ZIP2_z_zz:
+    case "zip2_z_zz_q"_h:
+      if (disallow_q) return VisitUnallocated(instr);
+      vform = kFormatVnQ;
+      VIXL_FALLTHROUGH();
+    case "zip2_z_zz"_h:
       zip2(vform, zd, zn, zm);
       break;
     default:
@@ -15232,7 +15252,6 @@ void Simulator::DoPrintf(const Instruction* instr) {
 }
 
 
-#ifdef VIXL_HAS_SIMULATED_RUNTIME_CALL_SUPPORT
 void Simulator::DoRuntimeCall(const Instruction* instr) {
   VIXL_STATIC_ASSERT(kRuntimeCallAddressSize == sizeof(uintptr_t));
   // The appropriate `Simulator::SimulateRuntimeCall()` wrapper and the function
@@ -15278,12 +15297,6 @@ void Simulator::DoRuntimeCall(const Instruction* instr) {
   }
   WritePc(reinterpret_cast<Instruction*>(addr));
 }
-#else
-void Simulator::DoRuntimeCall(const Instruction* instr) {
-  USE(instr);
-  VIXL_UNREACHABLE();
-}
-#endif
 
 
 void Simulator::DoConfigureCPUFeatures(const Instruction* instr) {

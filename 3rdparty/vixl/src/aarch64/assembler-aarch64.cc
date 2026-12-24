@@ -3255,6 +3255,7 @@ void Assembler::mvn(const Register& rd, const Operand& operand) {
 
 
 void Assembler::mrs(const Register& xt, SystemRegister sysreg) {
+  VIXL_ASSERT(!xt.IsSP());
   VIXL_ASSERT(xt.Is64Bits());
   VIXL_ASSERT(CPUHas(sysreg));
   Emit(MRS | ImmSystemRegister(sysreg) | Rt(xt));
@@ -3262,6 +3263,7 @@ void Assembler::mrs(const Register& xt, SystemRegister sysreg) {
 
 
 void Assembler::msr(SystemRegister sysreg, const Register& xt) {
+  VIXL_ASSERT(!xt.IsSP());
   VIXL_ASSERT(xt.Is64Bits());
   VIXL_ASSERT(CPUHas(sysreg));
   Emit(MSR | Rt(xt) | ImmSystemRegister(sysreg));
@@ -4801,7 +4803,7 @@ void Assembler::sudot(const VRegister& vd,
   VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kI8MM));
   VIXL_ASSERT((vd.Is2S() && vn.Is8B() && vm.Is1S4B()) ||
               (vd.Is4S() && vn.Is16B() && vm.Is1S4B()));
-  int q = vd.Is4S() ? (1U << NEONQ_offset) : 0;
+  Instr q = vd.Is4S() ? (1U << NEONQ_offset) : 0;
   int index_num_bits = 2;
   Emit(q | 0x0f00f000 | ImmNEONHLM(vm_index, index_num_bits) | Rm(vm) | Rn(vn) |
        Rd(vd));
@@ -4815,10 +4817,80 @@ void Assembler::usdot(const VRegister& vd,
   VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kI8MM));
   VIXL_ASSERT((vd.Is2S() && vn.Is8B() && vm.Is1S4B()) ||
               (vd.Is4S() && vn.Is16B() && vm.Is1S4B()));
-  int q = vd.Is4S() ? (1U << NEONQ_offset) : 0;
+  Instr q = vd.Is4S() ? (1U << NEONQ_offset) : 0;
   int index_num_bits = 2;
   Emit(q | 0x0f80f000 | ImmNEONHLM(vm_index, index_num_bits) | Rm(vm) | Rn(vn) |
        Rd(vd));
+}
+
+void Assembler::bfdot(const VRegister& vd,
+                      const VRegister& vn,
+                      const VRegister& vm) {
+  VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kBF16));
+  VIXL_ASSERT((vd.Is2S() && vn.Is4H()) || (vd.Is4S() && vn.Is8H()));
+  VIXL_ASSERT(AreSameFormat(vn, vm));
+  Instr q = vd.Is4S() ? (1U << NEONQ_offset) : 0;
+  Emit(q | 0x2e40fc00 | Rm(vm) | Rn(vn) | Rd(vd));
+}
+
+void Assembler::bfdot(const VRegister& vd,
+                      const VRegister& vn,
+                      const VRegister& vm,
+                      int vm_index) {
+  VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kBF16));
+  VIXL_ASSERT((vd.Is2S() && vn.Is4H()) || (vd.Is4S() && vn.Is8H()));
+  Instr q = vd.Is4S() ? (1U << NEONQ_offset) : 0;
+  int index_num_bits = 2;
+  Emit(q | 0x0f40f000 | ImmNEONHLM(vm_index, index_num_bits) | Rm(vm) | Rn(vn) |
+       Rd(vd));
+}
+
+void Assembler::bfmlalb(const VRegister& vd,
+                        const VRegister& vn,
+                        const VRegister& vm) {
+  VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kBF16));
+  VIXL_ASSERT(vd.Is4S() && vn.Is8H() && vm.Is8H());
+  Emit(0x2ec0fc00 | Rm(vm) | Rn(vn) | Rd(vd));
+}
+
+void Assembler::bfmlalt(const VRegister& vd,
+                        const VRegister& vn,
+                        const VRegister& vm) {
+  VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kBF16));
+  VIXL_ASSERT(vd.Is4S() && vn.Is8H() && vm.Is8H());
+  Emit(0x6ec0fc00 | Rm(vm) | Rn(vn) | Rd(vd));
+}
+
+void Assembler::bfmlalb(const VRegister& vd,
+                        const VRegister& vn,
+                        const VRegister& vm,
+                        int vm_index) {
+  VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kBF16));
+  VIXL_ASSERT(vd.Is4S() && vn.Is8H() && vm.IsH());
+  VIXL_ASSERT(vm.GetCode() < 16);
+  int index_num_bits = 3;
+  Emit(0x0fc0f000 | ImmNEONHLM(vm_index, index_num_bits) | Rm(vm) | Rn(vn) |
+       Rd(vd));
+}
+
+void Assembler::bfmlalt(const VRegister& vd,
+                        const VRegister& vn,
+                        const VRegister& vm,
+                        int vm_index) {
+  VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kBF16));
+  VIXL_ASSERT(vd.Is4S() && vn.Is8H() && vm.IsH());
+  VIXL_ASSERT(vm.GetCode() < 16);
+  int index_num_bits = 3;
+  Emit(0x4fc0f000 | ImmNEONHLM(vm_index, index_num_bits) | Rm(vm) | Rn(vn) |
+       Rd(vd));
+}
+
+void Assembler::bfmmla(const VRegister& vd,
+                       const VRegister& vn,
+                       const VRegister& vm) {
+  VIXL_ASSERT(CPUHas(CPUFeatures::kNEON, CPUFeatures::kBF16));
+  VIXL_ASSERT(vd.Is4S() && vn.Is8H() && vm.Is8H());
+  Emit(0x6e40ec00 | Rm(vm) | Rn(vn) | Rd(vd));
 }
 
 // clang-format off
@@ -7044,11 +7116,9 @@ bool Assembler::IsImmLogical(uint64_t value,
   //    11110s     2    UInt(s)
   //
   // So we 'or' (2 * -d) with our computed s to form imms.
-  if ((n != NULL) || (imm_s != NULL) || (imm_r != NULL)) {
-    *n = out_n;
-    *imm_s = ((2 * -d) | (s - 1)) & 0x3f;
-    *imm_r = r;
-  }
+  if (imm_s != NULL) *imm_s = ((2 * -d) | (s - 1)) & 0x3f;
+  if (imm_r != NULL) *imm_r = r;
+  if (n != NULL) *n = out_n;
 
   return true;
 }
