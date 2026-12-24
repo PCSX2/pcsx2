@@ -1067,11 +1067,63 @@ void FullscreenUI::DoChangeDiscFromFile()
 		std::string(Path::GetDirectory(s_current_disc_path)));
 }
 
+void FullscreenUI::DoChangeDisc()
+{
+	std::vector<GameList::DiscSetEntry> discs = GameList::GetDiscSetEntries(s_current_disc_serial, s_current_disc_path);
+	if (discs.empty())
+	{
+		DoChangeDiscFromFile();
+		return;
+	}
+
+	ImGuiFullscreen::ChoiceDialogOptions options;
+	options.reserve(discs.size() + 1);
+	options.emplace_back(FSUI_STR("From File..."), false);
+
+	// TODO: Include filenames like Qt once the text overlap with the checkmark is fixed.
+	for (const GameList::DiscSetEntry& disc : discs)
+	{
+		if (disc.path.empty())
+			options.emplace_back(fmt::format(FSUI_FSTR("Disc {}: Not found"), disc.disc_number), false);
+		else
+			options.emplace_back(fmt::format(FSUI_FSTR("Disc {}"), disc.disc_number), disc.is_current);
+	}
+
+	auto callback = [discs = std::move(discs)](s32 index, const std::string& title, bool checked) {
+		if (index == 0)
+		{
+			CloseChoiceDialog();
+			DoChangeDiscFromFile();
+			return;
+		}
+
+		if (index > 0)
+		{
+			const GameList::DiscSetEntry& disc = discs[index - 1];
+			if (disc.path.empty())
+			{
+				ShowToast(ICON_FA_TRIANGLE_EXCLAMATION,
+					fmt::format(FSUI_FSTR("Disc {0} ({1}) was not found in the game list."), disc.disc_number, disc.serial));
+			}
+			else if (!disc.is_current)
+			{
+				Host::RunOnCPUThread([path = disc.path]() { VMManager::ChangeDisc(CDVD_SourceType::Iso, path); });
+			}
+		}
+
+		CloseChoiceDialog();
+		ReturnToPreviousWindow();
+		ClosePauseMenu();
+	};
+
+	OpenChoiceDialog(FSUI_ICONSTR(ICON_FA_COMPACT_DISC, "Select Disc Image"), false, std::move(options), std::move(callback));
+}
+
 void FullscreenUI::RequestChangeDisc()
 {
 	ConfirmShutdownIfMemcardBusy([](bool result) {
 		if (result)
-			DoChangeDiscFromFile();
+			DoChangeDisc();
 		else
 			ClosePauseMenu();
 	});

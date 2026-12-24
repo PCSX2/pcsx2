@@ -329,6 +329,7 @@ namespace FullscreenUI
 	void DoShutdown(bool save_state);
 	void RequestReset();
 	void DoReset();
+	void DoChangeDisc();
 	void DoChangeDiscFromFile();
 	void RequestChangeDisc();
 	void DoRequestExit();

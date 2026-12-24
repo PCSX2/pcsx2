@@ -294,6 +294,15 @@ void GameDatabase::parseAndInsert(const std::string_view serial, const ryml::Nod
 		}
 	}
 
+	// Disc Set - checked in initDatabase() once all entries are loaded
+	if (node.has_child("discSet") && node["discSet"].has_children())
+	{
+		for (const auto& n : node["discSet"].children())
+		{
+			gameEntry.discSet.emplace_back(n.val().str, n.val().len);
+		}
+	}
+
 	// Game Patches
 	if (node.has_child("patches") && node["patches"].has_children())
 	{
@@ -1031,6 +1040,46 @@ void GameDatabaseSchema::GameEntry::applyGSHardwareFixes(Pcsx2Config::GSOptions&
 	}
 }
 
+static bool isDiscSetValid(const std::string& serial, const std::vector<std::string>& disc_set)
+{
+	if (disc_set.size() < 2)
+	{
+		Console.ErrorFmt("GameDB: Invalid disc set specified for serial: '{}', at least two discs are required. Dropping!", serial);
+		return false;
+	}
+
+	if (std::none_of(disc_set.begin(), disc_set.end(), [&serial](const std::string& disc) { return StringUtil::compareNoCase(disc, serial); }))
+	{
+		Console.ErrorFmt("GameDB: Disc set for serial: '{}' does not include itself. Dropping!", serial);
+		return false;
+	}
+
+	for (const std::string& disc : disc_set)
+	{
+		if (std::count_if(disc_set.begin(), disc_set.end(), [&disc](const std::string& other) { return StringUtil::compareNoCase(other, disc); }) > 1)
+		{
+			Console.ErrorFmt("GameDB: Duplicate disc '{}' in disc set for serial: '{}'. Dropping!", disc, serial);
+			return false;
+		}
+
+		const auto iter = s_game_db.find(StringUtil::toLower(disc));
+		if (iter == s_game_db.end())
+		{
+			Console.ErrorFmt("GameDB: Unknown disc '{}' in disc set for serial: '{}'. Dropping!", disc, serial);
+			return false;
+		}
+
+		const std::vector<std::string>& other_set = iter->second.discSet;
+		if (!std::equal(disc_set.begin(), disc_set.end(), other_set.begin(), other_set.end(), StringUtil::compareNoCase))
+		{
+			Console.ErrorFmt("GameDB: Disc set for serial: '{}' does not match the disc set for '{}'. Dropping!", serial, disc);
+			return false;
+		}
+	}
+
+	return true;
+}
+
 void GameDatabase::initDatabase()
 {
 	const std::string path(Path::Combine(EmuFolders::Resources, GAMEDB_YAML_FILE_NAME));
@@ -1074,6 +1123,15 @@ void GameDatabase::initDatabase()
 		{
 			parseAndInsert(serial, n);
 		}
+	}
+
+	// Disc sets are validated after all entries have been loaded, as each set references other serials.
+	//
+	// If validation fails, the disc set is removed from all discs in the set.
+	for (auto& [serial, entry] : s_game_db)
+	{
+		if (!entry.discSet.empty() && !isDiscSetValid(serial, entry.discSet))
+			entry.discSet.clear();
 	}
 }
 

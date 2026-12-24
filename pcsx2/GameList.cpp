@@ -867,6 +867,50 @@ u32 GameList::GetEntryCount()
 	return static_cast<u32>(s_entries.size());
 }
 
+std::vector<GameList::DiscSetEntry> GameList::GetDiscSetEntries(const std::string_view current_serial, const std::string_view current_path)
+{
+	std::vector<DiscSetEntry> ret;
+
+	const GameDatabaseSchema::GameEntry* db_entry = GameDatabase::findGame(current_serial);
+	if (!db_entry || db_entry->discSet.empty())
+		return ret;
+
+	const std::string_view current_dir = Path::GetDirectory(current_path);
+
+	std::unique_lock lock(s_mutex);
+	ret.reserve(db_entry->discSet.size());
+	for (const std::string& serial : db_entry->discSet)
+	{
+		DiscSetEntry& disc = ret.emplace_back();
+		disc.serial = serial;
+		disc.disc_number = static_cast<u32>(ret.size());
+		disc.is_current = StringUtil::compareNoCase(serial, current_serial);
+		if (disc.is_current)
+		{
+			disc.path = current_path;
+			continue;
+		}
+
+		// If there's more than one image, prefer the one next to the running disc.
+		const Entry* same_dir_entry = nullptr;
+		const Entry* other_entry = nullptr;
+		for (const Entry& entry : s_entries)
+		{
+			if (entry.type != EntryType::PS2Disc || !StringUtil::compareNoCase(entry.serial, serial))
+				continue;
+
+			const Entry*& match = StringUtil::compareNoCase(Path::GetDirectory(entry.path), current_dir) ? same_dir_entry : other_entry;
+			if (!match || entry.path < match->path)
+				match = &entry;
+		}
+
+		if (const Entry* entry = same_dir_entry ? same_dir_entry : other_entry)
+			disc.path = entry->path;
+	}
+
+	return ret;
+}
+
 void GameList::Refresh(bool invalidate_cache, bool only_cache, ProgressCallback* progress /* = nullptr */)
 {
 	if (!progress)
