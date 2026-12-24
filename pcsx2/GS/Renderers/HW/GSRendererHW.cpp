@@ -5869,6 +5869,13 @@ void GSRendererHW::EmulateZbuffer(const GSTextureCache::Target* ds)
 			m_conf.ps.zclamp = true;
 		}
 	}
+
+	// No shader depth write for broken Intel drivers.
+	if (g_gs_device->Features().broken_intel_drivers)
+	{
+		m_conf.ps.zfloor = false;
+		m_conf.ps.zclamp = false;
+	}
 }
 
 void GSRendererHW::CalculateAlphaRange(GSTextureCache::Target* rt, GSTextureCache::Target* ds,
@@ -9231,7 +9238,7 @@ void GSRendererHW::EmulateAlphaTest(DATEOptions& date_options)
 	const bool free_fbfetch_feedback = features.framebuffer_fetch && !afail_needs_depth;
 
 	// Determine if we have the correct features for depth feedback.
-	const bool depth_feedback_supported = features.feedback_loops();
+	const bool depth_feedback_supported = features.feedback_loops() && !features.broken_intel_drivers;
 
 	// We need depth feedback but do not have the correct features.
 	const bool avoid_feedback = afail_needs_depth && !depth_feedback_supported;
