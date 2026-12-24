@@ -272,8 +272,8 @@ void Pad::SetDefaultHotkeyConfig(SettingsInterface& si)
 
 static const Pad::ControllerInfo* s_controller_info[] = {
 	&PadNotConnected::ControllerInfo,
-	&PadDualshock1::ControllerInfo,
 	&PadDualshock2::ControllerInfo,
+	&PadDualshock1::ControllerInfo,
 	&PadGuitar::ControllerInfo,
 	&PadJogcon::ControllerInfo,
 	&PadNegcon::ControllerInfo,
@@ -512,11 +512,11 @@ PadBase* Pad::CreatePad(u8 unifiedSlot, ControllerType controllerType, size_t ej
 {
 	switch (controllerType)
 	{
-		case ControllerType::DualShock1:
-			s_controllers[unifiedSlot] = std::make_unique<PadDualshock1>(unifiedSlot, ejectTicks);
-			break;
 		case ControllerType::DualShock2:
 			s_controllers[unifiedSlot] = std::make_unique<PadDualshock2>(unifiedSlot, ejectTicks);
+			break;
+		case ControllerType::DualShock1:
+			s_controllers[unifiedSlot] = std::make_unique<PadDualshock1>(unifiedSlot, ejectTicks);
 			break;
 		case ControllerType::Guitar:
 			s_controllers[unifiedSlot] = std::make_unique<PadGuitar>(unifiedSlot, ejectTicks);
