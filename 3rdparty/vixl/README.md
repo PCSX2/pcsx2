@@ -36,17 +36,26 @@ Licence
 This software is covered by the licence described in the [LICENCE](LICENCE)
 file.
 
-Contributions, as pull requests or via other means, are accepted under the terms
-of the same [LICENCE](LICENCE).
+
+Contributions
+=============
+
+Contributions are accepted as merge requests for this repository, but fork
+creation is disabled by default. You can request that they are enabled for your
+account - see [this user guide][contrib-guide].
+
+Contributions are accepted under the terms of the [LICENCE](LICENCE) mentioned
+above.
+
 
 Requirements
 ============
 
 To build VIXL the following software is required:
 
- 1. Python 3.5+
- 2. SCons 2.0
- 3. GCC 4.8+ or Clang 4.0+
+ 1. Python 3.8+
+ 2. SCons 3.1+
+ 3. GCC 9.4+ or Clang 10.0+
 
 A 64-bit host machine is required, implementing an LP64 data model. VIXL has
 been tested using GCC on AArch64 Debian, GCC and Clang on amd64 Ubuntu
@@ -58,9 +67,6 @@ To run the code formatting stages of the tests, the following software is also r
  2. clang-tidy 11+
 
 Refer to the 'Usage' section for details.
-
-Note that in Ubuntu 18.04, clang-tidy-4.0 will only work if the clang-4.0
-package is also installed.
 
 Versioning
 ==========
@@ -218,10 +224,9 @@ with VIXL, in both release and debug mode. It is a useful script for verifying
 that all of VIXL's dependencies are in place and that VIXL is working as it
 should.
 
-By default, `tools/test.py` tests code formatting using `clang-format-4.0`,
-and performs static analysis using `clang-tidy-4.0`. If you don't have these
-tools, disable the test using `--noclang-format` or `--noclang-tidy`,
-respectively.
+By default, `tools/test.py` tests code formatting using `clang-format`, and
+performs static analysis using `clang-tidy`. If you don't have these tools,
+disable the test using `--noclang-format` or `--noclang-tidy`, respectively.
 
 Also note that the tests for the tracing features depend upon external `diff`
 and `sed` tools. If these tools are not available in `PATH`, these tests will
@@ -252,3 +257,6 @@ aarch32_examples` or `scons aarch64_examples` from the root directory, or use
 
 [getting-started-aarch64]: doc/aarch64/getting-started-aarch64.md
                            "Introduction to VIXL for AArch64."
+
+[contrib-guide]: https://gitlab.arm.com/groups/documentation/-/wikis/user-guide#requesting-fork-permissions
+                 "Requesting Fork Permissions."

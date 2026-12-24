@@ -2455,8 +2455,8 @@ LogicVRegister Simulator::rev64(VectorFormat vform,
 LogicVRegister Simulator::addlp(VectorFormat vform,
                                 LogicVRegister dst,
                                 const LogicVRegister& src,
-                                bool is_signed,
-                                bool do_accumulate) {
+                                const LogicVRegister& acc,
+                                bool is_signed) {
   VectorFormat vformsrc = VectorFormatHalfWidthDoubleLanes(vform);
   VIXL_ASSERT(LaneSizeInBitsFromFormat(vformsrc) <= kSRegSize);
 
@@ -2465,17 +2465,16 @@ LogicVRegister Simulator::addlp(VectorFormat vform,
   for (int i = 0; i < lane_count; i++) {
     if (is_signed) {
       result[i] = static_cast<uint64_t>(src.Int(vformsrc, 2 * i) +
-                                        src.Int(vformsrc, 2 * i + 1));
+                                        src.Int(vformsrc, 2 * i + 1) +
+                                        acc.Int(vform, i));
     } else {
-      result[i] = src.Uint(vformsrc, 2 * i) + src.Uint(vformsrc, 2 * i + 1);
+      result[i] = src.Uint(vformsrc, 2 * i) + src.Uint(vformsrc, 2 * i + 1) +
+                  acc.Uint(vform, i);
     }
   }
 
   dst.ClearForWrite(vform);
   for (int i = 0; i < lane_count; ++i) {
-    if (do_accumulate) {
-      result[i] += dst.Uint(vform, i);
-    }
     dst.SetUint(vform, i, result[i]);
   }
 
@@ -2486,28 +2485,36 @@ LogicVRegister Simulator::addlp(VectorFormat vform,
 LogicVRegister Simulator::saddlp(VectorFormat vform,
                                  LogicVRegister dst,
                                  const LogicVRegister& src) {
-  return addlp(vform, dst, src, true, false);
+  bool is_signed = true;
+  SimVRegister zero;
+  return addlp(vform, dst, src, zero, is_signed);
 }
 
 
 LogicVRegister Simulator::uaddlp(VectorFormat vform,
                                  LogicVRegister dst,
                                  const LogicVRegister& src) {
-  return addlp(vform, dst, src, false, false);
+  bool is_signed = false;
+  SimVRegister zero;
+  return addlp(vform, dst, src, zero, is_signed);
 }
 
 
 LogicVRegister Simulator::sadalp(VectorFormat vform,
                                  LogicVRegister dst,
-                                 const LogicVRegister& src) {
-  return addlp(vform, dst, src, true, true);
+                                 const LogicVRegister& src,
+                                 const LogicVRegister& acc) {
+  bool is_signed = true;
+  return addlp(vform, dst, src, acc, is_signed);
 }
 
 
 LogicVRegister Simulator::uadalp(VectorFormat vform,
                                  LogicVRegister dst,
-                                 const LogicVRegister& src) {
-  return addlp(vform, dst, src, false, true);
+                                 const LogicVRegister& src,
+                                 const LogicVRegister& acc) {
+  bool is_signed = false;
+  return addlp(vform, dst, src, acc, is_signed);
 }
 
 LogicVRegister Simulator::ror(VectorFormat vform,
@@ -2757,7 +2764,6 @@ LogicVRegister Simulator::cadd(VectorFormat vform,
   SimVRegister src1_r, src1_i;
   SimVRegister src2_r, src2_i;
   SimVRegister zero;
-  zero.Clear();
   uzp1(vform, src1_r, src1, zero);
   uzp2(vform, src1_i, src1, zero);
   uzp1(vform, src2_r, src2, zero);
@@ -2796,7 +2802,6 @@ LogicVRegister Simulator::cmla(VectorFormat vform,
   SimVRegister src2_a, src2_b;
   SimVRegister srca_i, srca_r;
   SimVRegister zero, temp;
-  zero.Clear();
 
   if ((rot == 0) || (rot == 180)) {
     uzp1(vform, src1_a, src1, zero);
@@ -3079,7 +3084,6 @@ LogicVRegister Simulator::mov_zeroing(VectorFormat vform,
                                       const SimPRegister& pg,
                                       const LogicVRegister& src) {
   SimVRegister zero;
-  dup_immediate(vform, zero, 0);
   return sel(vform, dst, pg, src, zero);
 }
 
@@ -4108,7 +4112,6 @@ LogicVRegister Simulator::sqrdcmlah(VectorFormat vform,
   SimVRegister src2_a, src2_b;
   SimVRegister srca_i, srca_r;
   SimVRegister zero, temp;
-  zero.Clear();
 
   if ((rot == 0) || (rot == 180)) {
     uzp1(vform, src1_a, src1, zero);
@@ -4363,17 +4366,13 @@ LogicVRegister Simulator::trn1(VectorFormat vform,
                                LogicVRegister dst,
                                const LogicVRegister& src1,
                                const LogicVRegister& src2) {
-  uint64_t result[kZRegMaxSizeInBytes] = {};
   int lane_count = LaneCountFromFormat(vform);
-  int pairs = lane_count / 2;
-  for (int i = 0; i < pairs; ++i) {
-    result[2 * i] = src1.Uint(vform, 2 * i);
-    result[(2 * i) + 1] = src2.Uint(vform, 2 * i);
-  }
-
   dst.ClearForWrite(vform);
-  for (int i = 0; i < lane_count; ++i) {
-    dst.SetUint(vform, i, result[i]);
+  for (int p = 0; p < lane_count; p += 2) {
+    // The pairs are updated in reverse order to avoid overwriting src2 before
+    // reading it when dst == src2.
+    dst.SetUint(vform, p + 1, src2.Uint128(vform, p));
+    dst.SetUint(vform, p, src1.Uint128(vform, p));
   }
   return dst;
 }
@@ -4383,17 +4382,11 @@ LogicVRegister Simulator::trn2(VectorFormat vform,
                                LogicVRegister dst,
                                const LogicVRegister& src1,
                                const LogicVRegister& src2) {
-  uint64_t result[kZRegMaxSizeInBytes] = {};
   int lane_count = LaneCountFromFormat(vform);
-  int pairs = lane_count / 2;
-  for (int i = 0; i < pairs; ++i) {
-    result[2 * i] = src1.Uint(vform, (2 * i) + 1);
-    result[(2 * i) + 1] = src2.Uint(vform, (2 * i) + 1);
-  }
-
   dst.ClearForWrite(vform);
-  for (int i = 0; i < lane_count; ++i) {
-    dst.SetUint(vform, i, result[i]);
+  for (int p = 0; p < lane_count; p += 2) {
+    dst.SetUint(vform, p, src1.Uint128(vform, p + 1));
+    dst.SetUint(vform, p + 1, src2.Uint128(vform, p + 1));
   }
   return dst;
 }
@@ -4403,17 +4396,15 @@ LogicVRegister Simulator::zip1(VectorFormat vform,
                                LogicVRegister dst,
                                const LogicVRegister& src1,
                                const LogicVRegister& src2) {
-  uint64_t result[kZRegMaxSizeInBytes] = {};
   int lane_count = LaneCountFromFormat(vform);
   int pairs = lane_count / 2;
-  for (int i = 0; i < pairs; ++i) {
-    result[2 * i] = src1.Uint(vform, i);
-    result[(2 * i) + 1] = src2.Uint(vform, i);
-  }
-
   dst.ClearForWrite(vform);
-  for (int i = 0; i < lane_count; ++i) {
-    dst.SetUint(vform, i, result[i]);
+  // Decrementing to avoid write before read on aliased registers.
+  for (int i = pairs - 1; i >= 0; i--) {
+    // The pairs are updated in reverse order to avoid overwriting src2 before
+    // reading it when dst == src2.
+    dst.SetUint(vform, (2 * i) + 1, src2.Uint128(vform, i));
+    dst.SetUint(vform, 2 * i, src1.Uint128(vform, i));
   }
   return dst;
 }
@@ -4423,17 +4414,12 @@ LogicVRegister Simulator::zip2(VectorFormat vform,
                                LogicVRegister dst,
                                const LogicVRegister& src1,
                                const LogicVRegister& src2) {
-  uint64_t result[kZRegMaxSizeInBytes] = {};
   int lane_count = LaneCountFromFormat(vform);
   int pairs = lane_count / 2;
-  for (int i = 0; i < pairs; ++i) {
-    result[2 * i] = src1.Uint(vform, pairs + i);
-    result[(2 * i) + 1] = src2.Uint(vform, pairs + i);
-  }
-
   dst.ClearForWrite(vform);
-  for (int i = 0; i < lane_count; ++i) {
-    dst.SetUint(vform, i, result[i]);
+  for (int i = 0; i < pairs; ++i) {
+    dst.SetUint(vform, 2 * i, src1.Uint128(vform, pairs + i));
+    dst.SetUint(vform, (2 * i) + 1, src2.Uint128(vform, pairs + i));
   }
   return dst;
 }
@@ -4443,17 +4429,31 @@ LogicVRegister Simulator::uzp1(VectorFormat vform,
                                LogicVRegister dst,
                                const LogicVRegister& src1,
                                const LogicVRegister& src2) {
-  uint64_t result[kZRegMaxSizeInBytes * 2];
   int lane_count = LaneCountFromFormat(vform);
-  for (int i = 0; i < lane_count; ++i) {
-    result[i] = src1.Uint(vform, i);
-    result[lane_count + i] = src2.Uint(vform, i);
-  }
+  int lane_count_bits = WhichPowerOf2(lane_count);
+  int pairs = lane_count / 2;
 
-  dst.ClearForWrite(vform);
-  for (int i = 0; i < lane_count; ++i) {
-    dst.SetUint(vform, i, result[2 * i]);
+  // Use bit-reversed counting to update the destination register in an order
+  // that won't corrupt the source, if registers alias. For example, the
+  // read/write order for an eight-element uzp2 will be:
+  //
+  //  i = 3 (011)  dst_i1 = 7 (111)  dst_i0 = 3 (011)  src_i = 6 (110)
+  //      2 (010)           5 (101)           1 (001)          2 (010)
+  //      1 (001)           6 (110)           2 (010)          4 (100)
+  //      0 (000)           4 (100)           0 (000)          0 (000)
+  //
+  // For all operations, every element is written only after it may have been
+  // read as a source element, so registers can safely alias.
+  for (int i = pairs - 1; i >= 0; i--) {
+    uint32_t idx = static_cast<uint32_t>(i);
+    uint32_t dst_i0 = ReverseBits(2 * idx, lane_count_bits);
+    uint32_t dst_i1 = ReverseBits(2 * idx + 1, lane_count_bits);
+    uint32_t src_i = ReverseBits(idx, lane_count_bits);
+
+    dst.SetUint(vform, dst_i1, src2.Uint128(vform, src_i));
+    dst.SetUint(vform, dst_i0, src1.Uint128(vform, src_i));
   }
+  dst.ClearForWrite(vform);
   return dst;
 }
 
@@ -4462,17 +4462,31 @@ LogicVRegister Simulator::uzp2(VectorFormat vform,
                                LogicVRegister dst,
                                const LogicVRegister& src1,
                                const LogicVRegister& src2) {
-  uint64_t result[kZRegMaxSizeInBytes * 2];
   int lane_count = LaneCountFromFormat(vform);
-  for (int i = 0; i < lane_count; ++i) {
-    result[i] = src1.Uint(vform, i);
-    result[lane_count + i] = src2.Uint(vform, i);
-  }
+  int lane_count_bits = WhichPowerOf2(lane_count);
+  int pairs = lane_count / 2;
 
-  dst.ClearForWrite(vform);
-  for (int i = 0; i < lane_count; ++i) {
-    dst.SetUint(vform, i, result[(2 * i) + 1]);
+  // Use bit-reversed counting to update the destination register in an order
+  // that won't corrupt the source, if registers alias. For example, the
+  // read/write order for an eight-element uzp2 will be:
+  //
+  //  i = 0 (000)  dst_i0 = 0 (000)  dst_i1 = 4 (100)  src_i = 1 (001)
+  //      1 (001)           2 (010)           6 (110)          5 (101)
+  //      2 (010)           1 (001)           5 (101)          3 (011)
+  //      3 (011)           3 (011)           7 (111)          7 (111)
+  //
+  // For all operations, every element is written only after it may have been
+  // read as a source element, so registers can safely alias.
+  for (int i = 0; i < pairs; i++) {
+    uint32_t idx = static_cast<uint32_t>(i);
+    uint32_t dst_i0 = ReverseBits(2 * idx, lane_count_bits);
+    uint32_t dst_i1 = ReverseBits(2 * idx + 1, lane_count_bits);
+    uint32_t src_i = ReverseBits(idx + pairs, lane_count_bits);
+
+    dst.SetUint(vform, dst_i0, src1.Uint128(vform, src_i));
+    dst.SetUint(vform, dst_i1, src2.Uint128(vform, src_i));
   }
+  dst.ClearForWrite(vform);
   return dst;
 }
 
@@ -5209,18 +5223,14 @@ LogicVRegister Simulator::fcmp_zero(VectorFormat vform,
                                     LogicVRegister dst,
                                     const LogicVRegister& src,
                                     Condition cond) {
-  SimVRegister temp;
+  SimVRegister temp, zero;
   if (LaneSizeInBitsFromFormat(vform) == kHRegSize) {
-    LogicVRegister zero_reg =
-        dup_immediate(vform, temp, Float16ToRawbits(SimFloat16(0.0)));
-    fcmp<SimFloat16>(vform, dst, src, zero_reg, cond);
+    fcmp<SimFloat16>(vform, dst, src, zero, cond);
   } else if (LaneSizeInBitsFromFormat(vform) == kSRegSize) {
-    LogicVRegister zero_reg = dup_immediate(vform, temp, FloatToRawbits(0.0));
-    fcmp<float>(vform, dst, src, zero_reg, cond);
+    fcmp<float>(vform, dst, src, zero, cond);
   } else {
     VIXL_ASSERT(LaneSizeInBitsFromFormat(vform) == kDRegSize);
-    LogicVRegister zero_reg = dup_immediate(vform, temp, DoubleToRawbits(0.0));
-    fcmp<double>(vform, dst, src, zero_reg, cond);
+    fcmp<double>(vform, dst, src, zero, cond);
   }
   return dst;
 }
@@ -6675,7 +6685,6 @@ LogicVRegister Simulator::FTMaddHelper(VectorFormat vform,
                                        uint64_t coeff_pos,
                                        uint64_t coeff_neg) {
   SimVRegister zero;
-  dup_immediate(kFormatVnB, zero, 0);
 
   SimVRegister cf;
   SimVRegister cfn;
@@ -7786,7 +7795,6 @@ LogicVRegister Simulator::pack_odd_elements(VectorFormat vform,
                                             LogicVRegister dst,
                                             const LogicVRegister& src) {
   SimVRegister zero;
-  zero.Clear();
   return uzp2(vform, dst, src, zero);
 }
 
@@ -7794,7 +7802,6 @@ LogicVRegister Simulator::pack_even_elements(VectorFormat vform,
                                              LogicVRegister dst,
                                              const LogicVRegister& src) {
   SimVRegister zero;
-  zero.Clear();
   return uzp1(vform, dst, src, zero);
 }
 

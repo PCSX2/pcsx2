@@ -544,14 +544,16 @@ int BitCount(uint64_t value);
 
 
 template <typename T>
-T ReverseBits(T value) {
-  VIXL_ASSERT((sizeof(value) == 1) || (sizeof(value) == 2) ||
-              (sizeof(value) == 4) || (sizeof(value) == 8));
+T ReverseBits(T value, size_t bit_width = sizeof(T) * 8) {
+  VIXL_STATIC_ASSERT(std::is_unsigned_v<T>);
+  VIXL_ASSERT((bit_width > 0) && (bit_width <= sizeof(value) * 8));
+  VIXL_ASSERT(IsUintN(static_cast<unsigned>(bit_width), value));
   T result = 0;
-  for (unsigned i = 0; i < (sizeof(value) * 8); i++) {
+  for (unsigned i = 0; i < bit_width; i++) {
     result = (result << 1) | (value & 1);
     value >>= 1;
   }
+  VIXL_ASSERT(IsUintN(static_cast<unsigned>(bit_width), result));
   return result;
 }
 
