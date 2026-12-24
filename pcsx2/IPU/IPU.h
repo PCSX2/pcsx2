@@ -13,6 +13,39 @@
 #define IPU_INT_TO( cycles )  if (!(cpuRegs.interrupt & (1<<4))) CPU_INT( DMAC_TO_IPU, cycles )
 #define IPU_INT_FROM( cycles )  CPU_INT( DMAC_FROM_IPU, cycles )
 #define IPU_INT_PROCESS( cycles ) if (!(cpuRegs.interrupt & (1 << IPU_PROCESS))) CPU_INT( IPU_PROCESS, cycles )
+
+// IPU timing in EE cycles, measured on hardware.
+// FirstOutput: Time from command write to the first QW appearing in the IPU output FIFO.
+// IDEC/CSC produces each macroblock's output over IDEC/CSC Cycles, then idle before the next one,
+// and the next macroblock doesn't start until the previous one has finished draining out of the IPU output FIFO.
+// BDEC only ever makes one macroblock, so the "FirstOutput" is the decoding time, the rest of the command time is based on IPU from FIFO drain speed.
+namespace IPUTiming
+{
+	static constexpr u32 FromIPUCyclesPerQW = 8; // IPU0 (fromIPU) DMA drain rate
+
+	static constexpr u32 BDECFirstOutputCycles = 946;
+
+	static constexpr u32 IDECFirstOutputCycles = 1190;
+	static constexpr u32 IDECCyclesRGB32 = 563; // 64 QW
+	static constexpr u32 IDECCyclesRGB16 = 523; // 32 QW
+	static constexpr u32 IDECIdleCycles = 267;
+
+	static constexpr u32 CSCFirstOutputCycles = 516;
+	static constexpr u32 CSCCyclesRGB32 = 610; // 64 QW
+	static constexpr u32 CSCCyclesRGB16 = 544; // 32 QW
+	static constexpr u32 CSCIdleCyclesRGB32 = 120;
+	static constexpr u32 CSCIdleCyclesRGB16 = 140;
+
+	static constexpr u32 PACKFirstOutputCyclesRGB16 = 277;
+	static constexpr u32 PACKFirstOutputCyclesINDX4 = 2207;
+	static constexpr u32 PACKChunkCyclesRGB16 = 198; // per 8 QW, 32 QW per MB
+	static constexpr u32 PACKChunkCyclesINDX4 = 2056; // per 8 QW, 8 QW per MB
+
+	// SETIQ/SETVQ Per QW. TableTail is end of command delay.
+	static constexpr u32 TableCyclesPerQW = 38;
+	static constexpr u32 TableTailCycles = 51;
+}
+
 //
 // Bitfield Structures
 //
@@ -22,7 +55,7 @@ union tIPU_CMD
 	struct
 	{
 		u32 DATA;
-		u32 BUSY;
+		u32 BUSY; // Busy during actual processing of the command (draining at end not included)
 	};
 	u64 _u64;
 
@@ -48,7 +81,7 @@ union tIPU_CTRL {
 		u32 PCT : 3;	// Picture Type
 		u32 resv1 : 3;
 		u32 RST : 1;	// Reset
-		u32 BUSY : 1;	// Busy
+		u32 BUSY : 1;	// Busy until command and draining complete
 	};
 	u32 _u32;
 

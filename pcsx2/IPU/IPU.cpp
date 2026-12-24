@@ -93,9 +93,8 @@ void ipuReset()
 	std::memset(&ipuRegs, 0, sizeof(ipuRegs));
 	std::memset(&g_BP, 0, sizeof(g_BP));
 	std::memset(&decoder, 0, sizeof(decoder));
-	IPUCoreStatus.DataRequested = false;
-	IPUCoreStatus.WaitingOnIPUFrom= false;
-	IPUCoreStatus.WaitingOnIPUTo = false;
+	IPUCoreStatus = {};
+	IPUCoreStatus.FromIPUDrainEnd = cpuRegs.cycle;
 
 	decoder.picture_structure = FRAME_PICTURE;      //default: progressive...my guess:P
 
@@ -324,6 +323,11 @@ void ipuSoftReset()
 	ipuRegs.ctrl.reset();
 	ipuRegs.top = 0;
 	ipu_cmd.clear();
+	IPUCoreStatus.OutProcessing = false;
+	IPUCoreStatus.OutHasMacroBlock = false;
+	IPUCoreStatus.Draining = false;
+	IPUCoreStatus.TableTailCycles = false;
+	decoder.ipu0_data = 0;
 	ipuRegs.cmd.BUSY = 0;
 	ipuRegs.cmd.DATA = 0; // required for Enthusia - Professional Racing after fix, or will freeze at start of next video.
 
@@ -442,8 +446,7 @@ static __ri void ipuBDEC(tIPU_CMD_BDEC bdec)
 	decoder.dcr					= bdec.DCR;
 	decoder.macroblock_modes	|= bdec.MBI ? MACROBLOCK_INTRA : MACROBLOCK_PATTERN;
 
-	std::memset(&decoder.mb8, 0, sizeof(decoder.mb8));
-	std::memset(&decoder.mb16, 0, sizeof(decoder.mb16));
+	// mb8/mb16 are cleared when decoding starts: a BDEC accepted while the last one drains mustn't clear its output.
 }
 
 static void ipuSETTH(u32 val)
@@ -457,16 +460,75 @@ static void ipuSETTH(u32 val)
 //  IPU Worker / Dispatcher
 // --------------------------------------------------------------------------------------
 
-// When a command is written, we set some various busy flags and clear some other junk.
+// Set up the output timing for a new command (see IPUTiming in IPU.h).
+static void ipuTimingBegin(u32 first_output, u32 processing_cycles, u32 idle)
+{
+	IPUCoreStatus.OutProcessing = false;
+	IPUCoreStatus.OutHasMacroBlock = false;
+	IPUCoreStatus.Draining = false;
+	IPUCoreStatus.TableTailCycles = false;
+	IPUCoreStatus.NextOutputCycle = cpuRegs.cycle + first_output;
+	IPUCoreStatus.OutProcessingStartCycle = cpuRegs.cycle;
+	IPUCoreStatus.OutMBCycles = processing_cycles;
+	IPUCoreStatus.OutMBQW = 0;
+	IPUCoreStatus.OutIdleCycles = idle;
+
+	// Don't carry a stale drain time over from an earlier command.
+	const s64 drain_left = static_cast<s64>(IPUCoreStatus.FromIPUDrainEnd - cpuRegs.cycle);
+	if (drain_left < 0 || drain_left > 0x100000)
+		IPUCoreStatus.FromIPUDrainEnd = cpuRegs.cycle;
+}
+
+// If a command is written while the IPU is currently BUSY with another command, it will get dropped.
+static bool ipuAcceptWhileBusy(u32 cmd)
+{
+	if (ipuRegs.cmd.BUSY)
+		return false;
+
+	switch (ipu_cmd.CMD)
+	{
+		case SCE_IPU_IDEC:
+		case SCE_IPU_BDEC:
+			return cmd == ipu_cmd.CMD || cmd == SCE_IPU_VDEC || cmd == SCE_IPU_FDEC;
+
+		case SCE_IPU_CSC:
+			return cmd == SCE_IPU_CSC;
+
+		case SCE_IPU_SETIQ:
+		case SCE_IPU_SETVQ:
+			return true;
+
+		// Accepted earlier alongside an IDEC/BDEC's output, which is still draining.
+		case SCE_IPU_VDEC:
+		case SCE_IPU_FDEC:
+			return cmd == SCE_IPU_VDEC || cmd == SCE_IPU_FDEC;
+
+		default:
+			return false;
+	}
+}
+
 // The actual decoding will be handled by IPUworker.
 __fi void IPUCMD_WRITE(u32 val)
 {
-	// don't process anything if currently busy
-	//if (ipuRegs.ctrl.BUSY) Console.WriteLn("IPU BUSY!"); // wait for thread
+	const bool cmd_busy = ipuRegs.ctrl.BUSY;
+	if (cmd_busy && !ipuAcceptWhileBusy(val >> 28))
+	{
+		IPU_LOG("IPU_CMD 0x%08X dropped, 0x%08X busy", val, ipu_cmd.current);
+		return;
+	}
+
+	// A SETIQ/SETVQ tail delay has no output to keep, but new command can be issued.
+	const bool synchronous_cmd = cmd_busy && !IPUCoreStatus.TableTailCycles;
+
 	ipuRegs.ctrl.ECD = 0;
 	ipuRegs.ctrl.SCD = 0;
 	ipu_cmd.clear();
 	ipu_cmd.current = val;
+
+	// Commands issued while one is busy keeps earlier command's timing.
+	if (!synchronous_cmd)
+		ipuTimingBegin(0, 0, 0);
 
 	switch (ipu_cmd.CMD)
 	{
@@ -487,12 +549,17 @@ __fi void IPUCMD_WRITE(u32 val)
 		case SCE_IPU_IDEC:
 			g_BP.Advance(val & 0x3F);
 			ipuIDEC(val);
+			if (!synchronous_cmd)
+				ipuTimingBegin(IPUTiming::IDECFirstOutputCycles,
+					decoder.ofm ? IPUTiming::IDECCyclesRGB16 : IPUTiming::IDECCyclesRGB32, IPUTiming::IDECIdleCycles);
 			ipuRegs.SetTopBusy();
 			break;
 
 		case SCE_IPU_BDEC:
 			g_BP.Advance(val & 0x3F);
 			ipuBDEC(val);
+			if (!synchronous_cmd)
+				ipuTimingBegin(IPUTiming::BDECFirstOutputCycles, 0, 0);
 			ipuRegs.SetTopBusy();
 			break;
 
@@ -517,7 +584,14 @@ __fi void IPUCMD_WRITE(u32 val)
 			break;
 
 		case SCE_IPU_CSC:
+		{
+			const tIPU_CMD_CSC csc(val);
+			if (!synchronous_cmd)
+				ipuTimingBegin(IPUTiming::CSCFirstOutputCycles,
+					csc.OFM ? IPUTiming::CSCCyclesRGB16 : IPUTiming::CSCCyclesRGB32,
+					csc.OFM ? IPUTiming::CSCIdleCyclesRGB16 : IPUTiming::CSCIdleCyclesRGB32);
 			break;
+		}
 
 		case SCE_IPU_PACK:
 			break;
@@ -525,16 +599,11 @@ __fi void IPUCMD_WRITE(u32 val)
 		jNO_DEFAULT;
 	}
 
+	ipuRegs.cmd.BUSY = 0x80000000;
 	ipuRegs.ctrl.BUSY = 1;
 
-	// Have a short delay immitating the time it takes to run IDEC/BDEC, other commands are near instant.
-	// Mana Khemia/Metal Saga start IDEC then change IPU0 expecting there to be a delay before IDEC sends data.
-	if (ipu_cmd.CMD == SCE_IPU_IDEC || ipu_cmd.CMD == SCE_IPU_BDEC)
-	{
-		IPUCoreStatus.WaitingOnIPUFrom = false;
-		IPUCoreStatus.WaitingOnIPUTo = false;
-		IPU_INT_PROCESS(64);
-	}
-	else
-		IPUWorker();
+	// Start parsing straight away. Output is delayed by the timing set up above.
+	IPUCoreStatus.WaitingOnIPUFrom = false;
+	IPUCoreStatus.WaitingOnIPUTo = false;
+	IPUWorker();
 }
