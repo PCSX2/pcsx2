@@ -44,9 +44,6 @@
 #include <shellapi.h>
 #endif
 
-// Interval at which HTTP requests are polled.
-static constexpr u32 HTTP_POLL_INTERVAL = 10;
-
 #if defined(_WIN32)
 #define UPDATE_PLATFORM_STR "Windows"
 #elif defined(__linux__)
@@ -186,7 +183,7 @@ bool AutoUpdaterDialog::ensureHttpReady()
 	if (!m_http_poll_timer->isActive())
 	{
 		m_http_poll_timer->setSingleShot(false);
-		m_http_poll_timer->setInterval(HTTP_POLL_INTERVAL);
+		m_http_poll_timer->setInterval(HTTPDownloader::DEFAULT_POLL_INTERVAL);
 		m_http_poll_timer->start();
 	}
 
@@ -523,7 +520,8 @@ void AutoUpdaterDialog::downloadUpdateClicked()
 	// Block until completion.
 	while (m_http->HasAnyRequests())
 	{
-		QApplication::processEvents(QEventLoop::AllEvents, HTTP_POLL_INTERVAL);
+		QApplication::processEvents();
+		m_http->WaitForEvent();
 		m_http->PollRequests();
 	}
 

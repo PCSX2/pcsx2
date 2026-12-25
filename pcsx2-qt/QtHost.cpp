@@ -1620,8 +1620,6 @@ bool QtHost::SaveGameSettings(SettingsInterface* sif, bool delete_if_empty)
 
 std::optional<bool> QtHost::DownloadFile(QWidget* parent, const QString& title, std::string url, std::vector<u8>* data)
 {
-	static constexpr u32 HTTP_POLL_INTERVAL = 10;
-
 	std::unique_ptr<HTTPDownloader> http = HTTPDownloader::Create(Host::GetHTTPUserAgent());
 	if (!http)
 	{
@@ -1668,7 +1666,8 @@ std::optional<bool> QtHost::DownloadFile(QWidget* parent, const QString& title, 
 	// Block until completion.
 	while (http->HasAnyRequests())
 	{
-		QApplication::processEvents(QEventLoop::AllEvents, HTTP_POLL_INTERVAL);
+		QApplication::processEvents();
+		http->WaitForEvent();
 		http->PollRequests();
 	}
 
