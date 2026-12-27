@@ -7766,8 +7766,7 @@ __fi void GSRendererHW::SetupDualSourceBlend()
 	{
 		m_conf.blend_multi_pass.no_color1 = !m_conf.blend_multi_pass.blend.HasDualSourceBlendFactor();
 	}
-	const GSDevice::FeatureSupport& features = g_gs_device->Features();
-	pxAssert(m_conf.ps.no_color1 || !features.framebuffer_fetch); // No DSB with FB fetch.
+	pxAssert(m_conf.ps.no_color1 || !g_gs_device->Features().framebuffer_fetch); // No DSB with FB fetch.
 	pxAssert(m_conf.ps.no_color1 || !m_conf.ps.HasColorROV()); // No DSB with color ROV.
 	pxAssert(m_conf.ps.no_color1 || !(m_conf.require_full_barrier ||
 		(m_conf.require_one_barrier && m_prim_overlap == PRIM_OVERLAP_NO))); // No DSB with barriers.
