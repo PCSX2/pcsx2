@@ -8529,7 +8529,7 @@ SCPS-11009:
   gsHWFixes:
     halfPixelOffset: 2 # Fixes blurriness.
 SCPS-11010:
-  name: "夜明けのマリコ パフォーマンスパック {マイク同梱版}"
+  name: "夜明けのマリコ パフォーマンスパック [マイク同梱版]"
   name-sort: "よあけのまりこ ぱふぉーまんすぱっく [まいくどうこんばん]"
   name-en: "Yoake no Mariko [with Microphone]"
   region: "NTSC-J"
@@ -38249,9 +38249,9 @@ SLPM-62182:
   name-en: "Top Gun - Ace of the Sky"
   region: "NTSC-J"
 SLPM-62183:
-  name: "真・三國無双 [コーエースプリングパック]"
-  name-sort: "しんさんごくむそう [コーエースプリングパック]"
-  name-en: "Shin Sangoku Musou [KOEI Spring Pack]"
+  name: "真・三國無双 [真・三國無双 & 真・三國無双2 コーエー2002スプリングパック]"
+  name-sort: "しんさんごくむそう [しん さんごくむそう & しん さんごくむそう2 こーえー2002すぷりんぐぱっく]"
+  name-en: "Shin Sangoku Musou [KOEI 2002 Spring Pack]"
   region: "NTSC-J"
 SLPM-62184:
   name: "三國志Ⅷ [三國志Ⅷ & 三國志Ⅶ コーエー2002スプリングパック]"
@@ -42380,9 +42380,9 @@ SLPM-65145:
   name-en: "Tokimeki Memorial - Girl's Side"
   region: "NTSC-J"
 SLPM-65146:
-  name: "真・三國無双2 [コーエースプリングパック]"
-  name-sort: "しんさんごくむそう2 [こーえーすぷりんぐぱっく]"
-  name-en: "Shin Sangoku Musou 2 [KOEI Spring Pack]"
+  name: "真・三國無双2 [真・三國無双 & 真・三國無双2 コーエー2002スプリングパック]"
+  name-sort: "しんさんごくむそう2 [しん さんごくむそう & しん さんごくむそう2 こーえー2002すぷりんぐぱっく]"
+  name-en: "Shin Sangoku Musou 2 [KOEI 2002 Spring Pack]"
   region: "NTSC-J"
 SLPM-65148:
   name: "電車でGO！ ～旅情編～"
@@ -53847,7 +53847,7 @@ SLPM-67011:
     halfPixelOffset: 5 # Corrects misaligned effects.
     autoFlush: 1 # Fixes sun going through walls.
 SLPM-67012:
-  name: "ゴッド・オブ・ウォー [Best Price"
+  name: "ゴッド・オブ・ウォー [Best Price]"
   name-sort: "ごっど・おぶ・うぉー [Best Price]"
   name-en: "God of War [Best Price]"
   region: "NTSC-J"
@@ -58836,8 +58836,8 @@ SLPS-25153:
   name-en: "Disney's Lilo and Stitch - Stitch no Daibouken"
   region: "NTSC-J"
 SLPS-25154:
-  name: "花と太陽と雨と Victor the Best"
-  name-sort: "はなとたいようとあめと Victor the Best"
+  name: "花と太陽と雨と [Victor the Best]"
+  name-sort: "はなとたいようとあめと [Victor the Best]"
   name-en: "Flower, Sun, and Rain [Victor The Best]"
   region: "NTSC-J"
   gsHWFixes:
@@ -59622,6 +59622,11 @@ SLPS-25283:
   name-sort: "いんたーるーど"
   name-en: "Interlude"
   region: "NTSC-J"
+SLPS-25284:
+  name: "機動戦士ガンダム めぐりあい宇宙 [通常版]"
+  name-sort: "きどうせんしがんだむ めぐりあいそら [つうじょうばん]"
+  name-en: "Kidou Senshi Gundam - Meguriai Sora [Standard Edition]"
+  region: "NTSC-J"
 SLPS-25287:
   name: "はじめの一歩2 VICTORIOUS ROAD"
   name-sort: "はじめのいっぽ2 VICTORIOUS ROAD"
@@ -59853,6 +59858,11 @@ SLPS-25324:
   name: "西風の狂詩曲 [初回限定版]"
   name-sort: "にしかぜのらぷそでぃ [しょかいげんていばん]"
   name-en: "Rhapsody of Zephyr, The [First Limited Edition]"
+  region: "NTSC-J"
+SLPS-25325:
+  name: "西風の狂詩曲 [通常版]"
+  name-sort: "にしかぜのらぷそでぃ [つうじょうばん]"
+  name-en: "Rhapsody of Zephyr, The [Standard Edition]"
   region: "NTSC-J"
 SLPS-25326:
   name: "エキサイティングプロレス 5 [限定版]"
@@ -60395,8 +60405,8 @@ SLPS-25404:
   name-en: "RPG Maker 3"
   region: "NTSC-J"
 SLPS-25405:
-  name: "東京魔人學園外法帖血風録 Best Collection"
-  name-sort: "とうきょうまじんがくえんげほうちょうけっぷうろく Best Collection"
+  name: "東京魔人學園外法帖血風録 [Best Collection]"
+  name-sort: "とうきょうまじんがくえんげほうちょうけっぷうろく [Best Collection]"
   name-en: "Tokyo Majin Gakuen - Kaihoujyou Kefurokou [Best Collection]"
   region: "NTSC-J"
 SLPS-25406:
@@ -60692,8 +60702,8 @@ SLPS-25450:
   gsHWFixes:
     estimateTextureRegion: 1 # Improves performance and reduces hash cache size.
 SLPS-25451:
-  name: "花と太陽と雨と Super Best Collection"
-  name-sort: "はなとたいようとあめと Super Best Collection"
+  name: "花と太陽と雨と [Super Best Collection]"
+  name-sort: "はなとたいようとあめと [Super Best Collection]"
   name-en: "Hana to Taiyou to Ame to [Super Best Collection]"
   region: "NTSC-J"
   gsHWFixes:
@@ -62850,8 +62860,8 @@ SLPS-25793:
   name-en: "Garou - Mark of the Wolves [NeoGeo Online Collection the Best]"
   region: "NTSC-J"
 SLPS-25794:
-  name: "クラスターエッジ～君を待つ未来への証～ Best Collection"
-  name-sort: "くらすたーえっじ きみをまつみらいへのあかし Best Collection"
+  name: "クラスターエッジ～君を待つ未来への証～ [Best Collection]"
+  name-sort: "くらすたーえっじ きみをまつみらいへのあかし [Best Collection]"
   name-en: "Cluster Edge [Best Collection]"
   region: "NTSC-J"
 SLPS-25795:
@@ -63190,8 +63200,8 @@ SLPS-25845:
   name-en: "Last Escort 2 - Shiya no Amai Toge"
   region: "NTSC-J"
 SLPS-25847:
-  name: "雨格子の館 一柳和、最初の受難 The Best Price"
-  name-sort: "あめこうしのやかた いちやなぎなごむ さいしょのじゅなん The Best Price"
+  name: "雨格子の館 一柳和、最初の受難 [The Best Price]"
+  name-sort: "あめこうしのやかた いちやなぎなごむ さいしょのじゅなん [The Best Price]"
   name-en: "Amekoushi no Kan [The Best Price]"
   region: "NTSC-J"
 SLPS-25848:
@@ -63272,9 +63282,9 @@ SLPS-25858:
   name-en: "Dengeki SP - Shakugan no Shana [Dengeki SP]"
   region: "NTSC-J"
 SLPS-25859:
-  name: "オレンジハニー 僕はキミに恋してる Best Collection"
-  name-sort: "おれんじはにー ぼくはきみにこいしてる Best Collection"
-  name-en: "Orange Honey - Boku ha Kimi ni Koishiteru [Best Version]"
+  name: "オレンジハニー 僕はキミに恋してる [Best Collection]"
+  name-sort: "おれんじはにー ぼくはきみにこいしてる [Best Collection]"
+  name-en: "Orange Honey - Boku ha Kimi ni Koishiteru [Best Collection]"
   region: "NTSC-J"
 SLPS-25860:
   name: "コードギアス 反逆のルルーシュ LOST COLORS"
@@ -64444,7 +64454,7 @@ SLPS-73222:
   name-en: "Harvest Moon - A Wonderful Life [PlayStation2 the Best]"
   region: "NTSC-J"
 SLPS-73223:
-  name: "鉄拳5 PlayStation 2 the Best"
+  name: "鉄拳5 [PlayStation2 the Best]"
   name-sort: "てっけん5 [PlayStation2 the Best]"
   name-en: "Tekken 5 [PlayStation2 the Best]"
   region: "NTSC-J"
