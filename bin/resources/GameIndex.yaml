@@ -42,6 +42,11 @@ ALCH-00003:
   name-sort: "しょこら maid cafe curio [げんていばん]"
   name-en: "Chocolat Maid Cafe Curio [Limited Edition]"
   region: "NTSC-J"
+ALCH-00004:
+  name: "デュエルセイヴァー ディスティニー [メサイアボックス]"
+  name-sort: "でゅえるせいゔぁー でぃすてぃにー [めさいあぼっくす]"
+  name-en: "Duel Savior Destiny [Messiah Box]"
+  region: "NTSC-J"
 ALCH-00005:
   name: "はるのあしおと -Step of Spring- パクパクパック [限定版]"
   name-sort: "はるのあしおと Step of Spring ぱくぱくぱっく [げんていばん]"
@@ -106,11 +111,6 @@ ALCH-00028:
   name: "花と乙女に祝福を ～春風の贈り物～ [聖ルピナスBOX]"
   name-sort: "はなとおとめにしゅくふくを はるかぜのおくりもの [せいんとるぴなすBOX]"
   name-en: "Hana to Otome ni Shukufuku wo - Harukaze no Okurimono [Saint Box]"
-  region: "NTSC-J"
-ALCH-0004:
-  name: "デュエルセイヴァー ディスティニー [メサイアボックス]"
-  name-sort: "でゅえるせいゔぁー でぃすてぃにー [めさいあぼっくす]"
-  name-en: "Duel Savior Destiny [Messiah Box]"
   region: "NTSC-J"
 CPCS-01005:
   name: "ガンサバイバー4 バイオハザード ヒーローズ ネバー ダイ WITH ガンコン2"
@@ -1985,8 +1985,8 @@ SCAJ-20118:
     halfPixelOffset: 4 # Fixes misalignment bloom effects.
     nativeScaling: 2 # Fixes bloom alignment.
 SCAJ-20119:
-  name: "グラディエーター - ロード トゥー フリーダム"
-  name-sort: "ぐらでぃえーたー  - ろーど とぅー ふりーだむ"
+  name: "グラディエーター -ロード トゥー フリーダム-"
+  name-sort: "ぐらでぃえーたー  -ろーど とぅー ふりーだむ-"
   name-en: "Gladiator - Road to Freedom"
   region: "NTSC-J"
   gsHWFixes:
@@ -2382,8 +2382,8 @@ SCAJ-20170:
   clampModes: *gran-turismo-4-clamp-modes
   gsHWFixes: *gran-turismo-4-gs-fixes
 SCAJ-20171:
-  name: "絶体絶命都市2 - 凍てついた記憶たち"
-  name-sort: "ぜったいぜつめいとし いてついたきおくたち"
+  name: "絶体絶命都市2 -凍てついた記憶たち-"
+  name-sort: "ぜったいぜつめいとし -いてついたきおくたち-"
   name-en: "Zettai Zetsumei Toshi 2 - Itetsuita Kioku Tachi"
   region: "NTSC-J"
   gsHWFixes:
@@ -8403,9 +8403,9 @@ SCPM-85301:
   region: "NTSC-J"
   gsHWFixes: *gran-turismo-3-gs-fixes
 SCPM-85302:
-  name: "みんなのGOLF オンライン"
-  name-sort: "みんなのごるふ おんらいん"
-  name-en: "Minna no Golf Online"
+  name: "みんなのGOLF オンライン - β版"
+  name-sort: "みんなのごるふ おんらいん - べーたばん"
+  name-en: "Minna no Golf Online - β Version"
   region: "NTSC-J"
 SCPM-85303:
   name: "スペサルディスク2003"
@@ -48278,8 +48278,8 @@ SLPM-66131:
     nativeScaling: 2 # Fixes post effect position and alignment.
     autoFlush: 1 # Fixes light glow and alignment.
 SLPM-66132:
-  name: "グラディエーター ～ロード トゥー フリーダム REMIX～"
-  name-sort: "ぐらでぃえーたー ～ろーど とぅー ふりーだむ りみっくす～"
+  name: "グラディエーター -ロード トゥー フリーダム REMIX-"
+  name-sort: "ぐらでぃえーたー -ろーど とぅー ふりーだむ りみっくす-"
   name-en: "Gladiator - Road to Freedom Remix"
   region: "NTSC-J"
   gsHWFixes:
@@ -51136,8 +51136,8 @@ SLPM-66576:
   gsHWFixes:
     halfPixelOffset: 5 # Aligns post effects.
 SLPM-66577:
-  name: "グラディエーター ～ロード トゥー フリーダム REMIX～ [ERTAIN BEST]"
-  name-sort: "ぐらでぃえーたー ～ろーど とぅー ふりーだむ りみっくす～ [ERTAIN BEST]"
+  name: "グラディエーター -ロード トゥー フリーダム REMIX- [ERTAIN BEST]"
+  name-sort: "ぐらでぃえーたー -ろーど とぅー ふりーだむ りみっくす- [ERTAIN BEST]"
   name-en: "Gladiator - Road to Freedom Remix [ErtAin Best]"
   region: "NTSC-J"
   gsHWFixes:
@@ -54208,6 +54208,11 @@ SLPM-68505:
   gsHWFixes:
     textureInsideRT: 1 # Fixes half screen.
     halfPixelOffset: 4 # Fixes post effects.
+SLPM-68506:
+  name: "機動戦士ガンダム ギレンの野望 ジオン独立戦争記  [講談社9誌連合企画特別版]"
+  name-sort: "きどうせんしがんだむ ぎれんのやぼう じおんどくりつせんそうき [こうだんしゃ9しれんごうきかくとくべつばん]"
+  name-en: "Gundam Gihren's Ambition [Koudansha 9-shi Rengou Kikaku Special Edition]"
+  region: "NTSC-J"
 SLPM-68509:
   name: "頭文字D Special Stage [講談社懸賞品]"
   name-sort: "いにしゃるD すぺしゃる すてーじ [こうだんしゃけんしょうひん]"
@@ -60688,8 +60693,8 @@ SLPS-25455:
   name-en: "Sanyo Pachinko Paradise 11"
   region: "NTSC-J"
 SLPS-25456:
-  name: "グラディエーター ～ロード トゥー フリーダム～"
-  name-sort: "ぐらでぃえーたー ～ろーど とぅー ふりーだむ～"
+  name: "グラディエーター -ロード トゥー フリーダム-"
+  name-sort: "ぐらでぃえーたー -ろーど とぅー ふりーだむ-"
   name-en: "Gladiator - Road to Freedom"
   region: "NTSC-J"
   gsHWFixes:
