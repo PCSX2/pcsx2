@@ -2267,8 +2267,8 @@ Unread messages: {2}</source>
     <name>AutoUpdaterDialog</name>
     <message>
         <location filename="../AutoUpdaterDialog.ui" line="17"/>
-        <location filename="../AutoUpdaterDialog.cpp" line="489"/>
-        <location filename="../AutoUpdaterDialog.cpp" line="554"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="486"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="552"/>
         <source>Automatic Updater</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2308,68 +2308,68 @@ Unread messages: {2}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="172"/>
-        <location filename="../AutoUpdaterDialog.cpp" line="683"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="169"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="681"/>
         <source>Updater Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="402"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="399"/>
         <source>&lt;h2&gt;Changes:&lt;/h2&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="436"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="433"/>
         <source>&lt;h2&gt;Save State Warning&lt;/h2&gt;&lt;p&gt;Installing this update will make your save states &lt;b&gt;incompatible&lt;/b&gt;. Please ensure you have saved your games to a Memory Card before installing this update or you will lose progress.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="446"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="443"/>
         <source>&lt;h2&gt;Settings Warning&lt;/h2&gt;&lt;p&gt;Installing this update will reset your program configuration. Please note that you will have to reconfigure your settings after this update.&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="472"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="469"/>
         <source>Savestate Warning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="473"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="470"/>
         <source>&lt;h1&gt;WARNING&lt;/h1&gt;&lt;p style=&apos;font-size:12pt;&apos;&gt;Installing this update will make your &lt;b&gt;save states incompatible&lt;/b&gt;, &lt;i&gt;be sure to save any progress to your memory cards before proceeding&lt;/i&gt;.&lt;/p&gt;&lt;p&gt;Do you wish to continue?&lt;/p&gt;</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="490"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="487"/>
         <source>Downloading %1...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="555"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="553"/>
         <source>No updates are currently available. Please try again later.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="573"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="571"/>
         <source>Current Version: %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="574"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="572"/>
         <source>New Version: %1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="575"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="573"/>
         <source>Download Size: %1 MB</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="576"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="574"/>
         <source>Loading...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../AutoUpdaterDialog.cpp" line="683"/>
+        <location filename="../AutoUpdaterDialog.cpp" line="681"/>
         <source>Failed to remove updater exe after update.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -6778,35 +6778,35 @@ Do you want to overwrite?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1628"/>
-        <location filename="../QtHost.cpp" line="1648"/>
-        <location filename="../QtHost.cpp" line="1656"/>
-        <location filename="../QtHost.cpp" line="1690"/>
+        <location filename="../QtHost.cpp" line="1626"/>
+        <location filename="../QtHost.cpp" line="1646"/>
+        <location filename="../QtHost.cpp" line="1654"/>
+        <location filename="../QtHost.cpp" line="1689"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1628"/>
+        <location filename="../QtHost.cpp" line="1626"/>
         <source>Failed to create HTTPDownloader.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1636"/>
+        <location filename="../QtHost.cpp" line="1634"/>
         <source>Downloading %1...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1649"/>
+        <location filename="../QtHost.cpp" line="1647"/>
         <source>Download failed with HTTP status code %1.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1657"/>
+        <location filename="../QtHost.cpp" line="1655"/>
         <source>Download failed: Data is empty.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1691"/>
+        <location filename="../QtHost.cpp" line="1690"/>
         <source>Failed to write downloaded data to file &apos;%1&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24604,7 +24604,7 @@ Ejecting {2} and replacing it with {3}.</source>
 <context>
     <name>QtHost</name>
     <message>
-        <location filename="../QtHost.cpp" line="2469"/>
+        <location filename="../QtHost.cpp" line="2468"/>
         <source>Startup Error</source>
         <translation type="unfinished"></translation>
     </message>
@@ -24632,27 +24632,27 @@ Ejecting {2} and replacing it with {3}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1773"/>
+        <location filename="../QtHost.cpp" line="1772"/>
         <source>Controller {} connected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1786"/>
+        <location filename="../QtHost.cpp" line="1785"/>
         <source>System paused because controller {} was disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="1799"/>
+        <location filename="../QtHost.cpp" line="1798"/>
         <source>Controller {} disconnected.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="2042"/>
+        <location filename="../QtHost.cpp" line="2041"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../QtHost.cpp" line="2477"/>
+        <location filename="../QtHost.cpp" line="2476"/>
         <source>Open Setup Guide</source>
         <translation type="unfinished"></translation>
     </message>
