@@ -4899,6 +4899,13 @@ void GSState::CalculatePrimitiveCoversWithoutGaps()
 	else if (m_vt.m_primclass == GS_TRIANGLE_CLASS)
 	{
 		m_primitive_covers_without_gaps = ((m_index->tail == 6 || ((m_index->tail % 6) == 0 && m_primitive_covers_without_gaps == FullCover)) && TrianglesAreQuads()) ? m_primitive_covers_without_gaps : GapsFound;
+		// A single sloped quad can leave part of its bounding box uncovered (GTA Vice City).
+		if (m_index->tail == 6 && m_primitive_covers_without_gaps == FullCover)
+		{
+			TriangleOrdering tri0, tri1;
+			if (!AreTrianglesQuad<0, 0>(m_vertex->buff, m_index->buff, m_index->buff + 3, &tri0, &tri1))
+				m_primitive_covers_without_gaps = GapsFound;
+		}
 		return;
 	}
 	else if (m_vt.m_primclass != GS_SPRITE_CLASS)
