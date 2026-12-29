@@ -4266,7 +4266,7 @@ GSState::PRIM_OVERLAP GSState::GetPrimitiveOverlapDrawlistImpl(bool save_drawlis
 			bboxf = bboxf.floor().xyzw(bboxf.ceil());
 			bbox = GSVector4i(bboxf);
 		}
-		// floor min, ceil max, and +1 on all sides for bilinear.
+		// Floor min, ceil max, and +1 on bottom-right for bilinear.
 		bbox = (bbox + GSVector4i(-0x10, -0x10, 0x1F, 0x1F)).sra32<4>();
 		return bbox;
 	};
