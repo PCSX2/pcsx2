@@ -9664,6 +9664,12 @@ __ri void GSRendererHW::DrawPrims(GSTextureCache::Target* rt, GSTextureCache::Ta
 
 	m_conf.drawarea = m_channel_shuffle ? scissor : scissor.rintersect(ComputeBoundingBoxRT(rtsize, rtscale));
 
+	if (m_conf.drawlist_bbox && rt && rt->m_scale > 1.0f &&
+		g_gs_device->Features().multidraw_fb_copy)
+	{
+		ExpandDrawlistBBoxesForUpscaling(rt->m_scale);
+	}
+
 	const GSVector4i tex_region = tex ? tex->GetRegionRect() : GSVector4i::zero();
 	m_conf.samplearea = m_channel_shuffle ? scissor :
 		GSVector4i::loadh(texsize).rintersect(ComputeBoundingBoxTex(texsize, tmm.coverage, tex_region, texscale));
@@ -11291,6 +11297,20 @@ std::size_t GSRendererHW::ComputeDrawlistGetSize(float scale)
 		GetPrimitiveOverlapDrawlist(true, save_bbox, scale);
 	}
 	return m_drawlist.size();
+}
+
+void GSRendererHW::ExpandDrawlistBBoxesForUpscaling(float scale)
+{
+	const int expand = static_cast<int>(std::ceil(scale));
+	const GSVector4i vexpand(-expand, -expand, expand, expand);
+	const GSVector4i rt_rect = m_conf.rt->GetRect();
+
+	m_conf.drawarea = (m_conf.drawarea + vexpand).rintersect(rt_rect);
+
+	for (GSVector4i& bbox : m_drawlist_bbox)
+	{
+		bbox = (bbox + vexpand).rintersect(rt_rect);
+	}
 }
 
 bool GSRendererHW::IsCoverageAlphaSupported()

@@ -417,6 +417,9 @@ public:
 	/// Compute the drawlist (if not already present) and bounding boxes for the current draw.
 	std::size_t ComputeDrawlistGetSize(float scale);
 
+	/// Expand bboxes and draw area by 1 GS pixel to account for upscaling hacks.
+	void ExpandDrawlistBBoxesForUpscaling(float scale);
+
 	/// Does the current draw allow using AA1 coverage (if AA1 is enabled).
 	bool IsCoverageAlphaSupported() override;
 };
