@@ -286,6 +286,7 @@ public:
 
 		/// Resizes target texture, DOES NOT RESCALE.
 		bool ResizeTexture(int new_unscaled_width, int new_unscaled_height, bool recycle_old = true, bool require_new_rect = false, GSVector4i new_rect = GSVector4i::zero(), bool keep_old = false);
+		bool RescaleTarget(float new_scale, const GSVector2i& new_unscaled_size, const bool use_bilinear = false);
 
 	private:
 		void UpdateTextureDebugName();
