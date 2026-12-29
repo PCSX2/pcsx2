@@ -6,6 +6,7 @@
 #include "FullscreenUI.h"
 #include "ImGuiFullscreen.h"
 
+#include "GS/LibrashaderParams.h"
 #include "common/Timer.h"
 #include "Input/InputManager.h"
 
@@ -180,6 +181,7 @@ namespace FullscreenUI
 		BIOS,
 		Emulation,
 		Graphics,
+		PostProcessing,
 		OSD,
 		Audio,
 		MemoryCard,
@@ -209,7 +211,6 @@ namespace FullscreenUI
 		HardwareFixes,
 		UpscalingFixes,
 		TextureReplacement,
-		PostProcessing,
 		MediaCapture,
 		Advanced,
 	};
@@ -429,6 +430,19 @@ namespace FullscreenUI
 	static constexpr double INPUT_BINDING_TIMEOUT_SECONDS = 5.0;
 	static constexpr u32 NUM_MEMORY_CARD_PORTS = 2;
 
+	struct LibrashaderParamsState
+	{
+		std::string preset_path;
+		LibrashaderParamsContext context;
+		std::vector<LibrashaderParam> parameters;
+		bool has_game_overrides = false;
+		bool show_parameters = false;
+		std::string search;
+		std::vector<size_t> visible_params;
+		std::optional<size_t> editing_param;
+		float editing_value = 0.0f;
+	};
+
 	void SwitchToSettings();
 	void SwitchToGameSettings();
 	void SwitchToGameSettings(const std::string& path);
@@ -446,9 +460,17 @@ namespace FullscreenUI
 	void DrawGraphicsHardwareFixesSettings(SettingsInterface* bsi);
 	void DrawGraphicsUpscalingFixesSettings(SettingsInterface* bsi);
 	void DrawGraphicsTextureReplacementSettings(SettingsInterface* bsi);
-	void DrawGraphicsPostProcessingSettings(SettingsInterface* bsi);
 	void DrawGraphicsMediaCaptureSettings(SettingsInterface* bsi);
 	void DrawGraphicsAdvancedSettings(SettingsInterface* bsi, GSRendererType effective_renderer, bool supports_extended_upscales);
+	void DrawPostProcessingSettingsPage();
+	void CloseLibrashaderParams();
+#ifdef ENABLE_LIBRASHADER
+	void OpenLibrashaderParams(const std::string& preset_path);
+	bool LoadLibrashaderParams();
+	void SearchLibrashaderParams(std::string search);
+	void CommitLibrashaderParams(bool reset = false);
+	void DrawLibrashaderParamsPage();
+#endif
 	void DrawOSDSettingsPage();
 	void DrawAudioSettingsPage();
 	void DrawMemoryCardSettingsPage();
@@ -500,6 +522,8 @@ namespace FullscreenUI
 	void DrawFloatRangeSetting(SettingsInterface* bsi, const char* title, const char* summary, const char* section, const char* key,
 		float default_value, float min_value, float max_value, const char* format = "%f", float multiplier = 1.0f, bool enabled = true,
 		float height = ImGuiFullscreen::LAYOUT_MENU_BUTTON_HEIGHT, std::pair<ImFont*, float> font = g_large_font, std::pair<ImFont*, float> summary_font = g_medium_font);
+	bool DrawFloatRangePopup(
+		const char* title, float* value, float min_value, float max_value, const char* format, float step = 0.0f);
 	void DrawFloatSpinBoxSetting(SettingsInterface* bsi, const char* title, const char* summary, const char* section,
 		const char* key, float default_value, float min_value, float max_value, float step_value, float multiplier,
 		const char* format = "%f", bool enabled = true, float height = ImGuiFullscreen::LAYOUT_MENU_BUTTON_HEIGHT,
@@ -563,6 +587,7 @@ namespace FullscreenUI
 	inline SidebarState s_controller_sidebar;
 	inline GraphicsCategory s_graphics_category = GraphicsCategory::Display;
 	inline SidebarState s_graphics_sidebar;
+	inline LibrashaderParamsState s_librashader;
 	inline std::unique_ptr<INISettingsInterface> s_game_settings_interface;
 	inline std::unique_ptr<GameList::Entry> s_game_settings_entry;
 	inline std::vector<std::pair<std::string, bool>> s_game_list_directories_cache;

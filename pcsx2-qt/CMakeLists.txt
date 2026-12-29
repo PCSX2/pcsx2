@@ -125,7 +125,6 @@ target_sources(pcsx2-qt PRIVATE
 	Settings/GraphicsHardwareFixesSettingsTab.ui
 	Settings/GraphicsHardwareRenderingSettingsTab.ui
 	Settings/GraphicsMediaCaptureSettingsTab.ui
-	Settings/GraphicsPostProcessingSettingsTab.ui
 	Settings/GraphicsSettingsHeader.ui
 	Settings/GraphicsSettingsWidget.cpp
 	Settings/GraphicsSettingsWidget.h
@@ -159,6 +158,9 @@ target_sources(pcsx2-qt PRIVATE
 	Settings/OsdFontPickerDialog.cpp
 	Settings/OsdFontPickerDialog.h
 	Settings/OsdFontPickerDialog.ui
+	Settings/PostProcessingSettingsWidget.cpp
+	Settings/PostProcessingSettingsWidget.h
+	Settings/PostProcessingSettingsWidget.ui
 	Settings/DEV9DnsHostDialog.cpp
 	Settings/DEV9DnsHostDialog.h
 	Settings/DEV9DnsHostDialog.ui

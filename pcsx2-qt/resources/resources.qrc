@@ -107,6 +107,7 @@
 		<file>icons/black/svg/usb-fill.svg</file>
 		<file>icons/black/svg/volume-mute-fill.svg</file>
 		<file>icons/black/svg/volume-up-fill.svg</file>
+		<file>icons/black/svg/wand-sparkles-fill.svg</file>
 		<file>icons/black/svg/warning-fill.svg</file>
 		<file>icons/black/svg/wheel-fill.svg</file>
 		<file>icons/black/svg/enbiggen-fill.svg</file>
@@ -221,6 +222,7 @@
 		<file>icons/white/svg/usb-fill.svg</file>
 		<file>icons/white/svg/volume-mute-fill.svg</file>
 		<file>icons/white/svg/volume-up-fill.svg</file>
+		<file>icons/white/svg/wand-sparkles-fill.svg</file>
 		<file>icons/white/svg/warning-fill.svg</file>
 		<file>icons/white/svg/wheel-fill.svg</file>
 		<file>icons/white/svg/enbiggen-fill.svg</file>

@@ -800,6 +800,24 @@ void FullscreenUI::DrawFloatRangeSetting(SettingsInterface* bsi, const char* tit
 	if (MenuButtonWithValue(title, summary, value_text.c_str(), enabled, height, font, summary_font))
 		ImGui::OpenPopup(title);
 
+	const float current_value = value.value_or(default_value) * multiplier;
+	float dlg_value = current_value;
+	DrawFloatRangePopup(title, &dlg_value, min_value * multiplier, max_value * multiplier, format);
+	if (dlg_value != current_value)
+	{
+		dlg_value /= multiplier;
+		if (game_settings && dlg_value == default_value)
+			bsi->DeleteValue(section, key);
+		else
+			bsi->SetFloatValue(section, key, dlg_value);
+
+		SetSettingsChanged(bsi);
+	}
+}
+
+bool FullscreenUI::DrawFloatRangePopup(
+	const char* title, float* value, float min_value, float max_value, const char* format, float step)
+{
 	ImGui::SetNextWindowSize(LayoutScale(500.0f, 190.0f));
 	ImGui::SetNextWindowPos(ImGui::GetIO().DisplaySize * 0.5f, ImGuiCond_Always, ImVec2(0.5f, 0.5f));
 
@@ -810,14 +828,14 @@ void FullscreenUI::DrawFloatRangeSetting(SettingsInterface* bsi, const char* tit
 	ImGui::PushStyleVar(ImGuiStyleVar_FramePadding,
 		LayoutScale(ImGuiFullscreen::LAYOUT_MENU_BUTTON_X_PADDING, ImGuiFullscreen::LAYOUT_MENU_BUTTON_Y_PADDING));
 
-	bool is_open = true;
+	bool confirmed = false;
+	bool is_open = !WantsToCloseMenu();
 	if (ImGui::BeginPopupModal(title, &is_open, ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoResize | ImGuiWindowFlags_NoMove | ImGuiWindowFlags_NoScrollbar))
 	{
 		BeginMenuButtons();
 
 		const float end = ImGui::GetCurrentWindow()->WorkRect.GetWidth();
 		ImGui::SetNextItemWidth(end);
-		float dlg_value = value.value_or(default_value) * multiplier;
 
 		ImGui::PushStyleVar(ImGuiStyleVar_FrameRounding, LayoutScale(ImGuiFullscreen::LAYOUT_FRAME_ROUNDING));
 		ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, LayoutScale(1.0f));
@@ -830,16 +848,16 @@ void FullscreenUI::DrawFloatRangeSetting(SettingsInterface* bsi, const char* tit
 		ImGui::PushStyleColor(ImGuiCol_SliderGrabActive, ImVec4(0.55f, 0.75f, 1.0f, 1.0f));
 		ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1.0f, 1.0f, 1.0f, 1.0f));
 
-		if (ImGui::SliderFloat("##value", &dlg_value, min_value * multiplier, max_value * multiplier, format, ImGuiSliderFlags_NoInput))
+		if (step > 0.0f)
 		{
-			dlg_value /= multiplier;
-
-			if (IsEditingGameSettings(bsi) && dlg_value == default_value)
-				bsi->DeleteValue(section, key);
-			else
-				bsi->SetFloatValue(section, key, dlg_value);
-
-			SetSettingsChanged(bsi);
+			int index = static_cast<int>(std::lround((*value - min_value) / step));
+			const int max_index = static_cast<int>(std::lround((max_value - min_value) / step));
+			if (ImGui::SliderInt("##value", &index, 0, max_index, SmallString::from_sprintf(format, *value).c_str(), ImGuiSliderFlags_NoInput))
+				*value = std::min(min_value + static_cast<float>(index) * step, max_value);
+		}
+		else
+		{
+			ImGui::SliderFloat("##value", value, min_value, max_value, format, ImGuiSliderFlags_NoInput);
 		}
 
 		ImGui::PopStyleColor(7);
@@ -848,6 +866,7 @@ void FullscreenUI::DrawFloatRangeSetting(SettingsInterface* bsi, const char* tit
 		ImGui::SetCursorPosY(ImGui::GetCursorPosY() + LayoutScale(10.0f));
 		if (MenuButtonWithoutSummary(FSUI_CSTR("OK"), true, LAYOUT_MENU_BUTTON_HEIGHT_NO_SUMMARY, g_large_font, ImVec2(0.5f, 0.0f)))
 		{
+			confirmed = true;
 			ImGui::CloseCurrentPopup();
 		}
 		EndMenuButtons();
@@ -857,6 +876,7 @@ void FullscreenUI::DrawFloatRangeSetting(SettingsInterface* bsi, const char* tit
 
 	ImGui::PopStyleVar(4);
 	ImGui::PopFont();
+	return confirmed;
 }
 
 void FullscreenUI::DrawFloatSpinBoxSetting(SettingsInterface* bsi, const char* title, const char* summary, const char* section,
@@ -1915,6 +1935,7 @@ void FullscreenUI::DrawSettingsWindow()
 			ICON_PF_MICROCHIP,
 			ICON_PF_GEARS_OPTIONS_SETTINGS,
 			ICON_PF_PICTURE,
+			ICON_FA_WAND_MAGIC_SPARKLES,
 			ICON_FA_GAUGE,
 			ICON_PF_SOUND,
 			ICON_PF_MEMORY_CARD,
@@ -1930,6 +1951,7 @@ void FullscreenUI::DrawSettingsWindow()
 			ICON_FA_BANDAGE,
 			ICON_PF_INFINITY,
 			ICON_PF_PICTURE,
+			ICON_FA_WAND_MAGIC_SPARKLES,
 			ICON_FA_GAUGE,
 			ICON_PF_SOUND,
 			ICON_PF_MEMORY_CARD,
@@ -1940,6 +1962,7 @@ void FullscreenUI::DrawSettingsWindow()
 			SettingsPage::BIOS,
 			SettingsPage::Emulation,
 			SettingsPage::Graphics,
+			SettingsPage::PostProcessing,
 			SettingsPage::OSD,
 			SettingsPage::Audio,
 			SettingsPage::MemoryCard,
@@ -1955,6 +1978,7 @@ void FullscreenUI::DrawSettingsWindow()
 			SettingsPage::Patches,
 			SettingsPage::Cheats,
 			SettingsPage::Graphics,
+			SettingsPage::PostProcessing,
 			SettingsPage::OSD,
 			SettingsPage::Audio,
 			SettingsPage::MemoryCard,
@@ -1966,6 +1990,7 @@ void FullscreenUI::DrawSettingsWindow()
 			FSUI_NSTR("BIOS Settings"),
 			FSUI_NSTR("Emulation Settings"),
 			FSUI_NSTR("Graphics Settings"),
+			FSUI_NSTR("Post-Processing Settings"),
 			FSUI_NSTR("On-Screen Display Settings"),
 			FSUI_NSTR("Audio Settings"),
 			FSUI_NSTR("Memory Card Settings"),
@@ -2019,7 +2044,9 @@ void FullscreenUI::DrawSettingsWindow()
 
 		if (NavButton(ICON_PF_BACKWARD, true, true))
 		{
-			if (VMManager::HasValidVM())
+			if (s_librashader.show_parameters)
+				CloseLibrashaderParams();
+			else if (VMManager::HasValidVM())
 				ReturnToPreviousWindow();
 			else
 				SwitchToLanding();
@@ -2069,8 +2096,16 @@ void FullscreenUI::DrawSettingsWindow()
 	{
 		ResetFocusHere();
 
+		if (s_settings_page != SettingsPage::PostProcessing && s_librashader.show_parameters)
+			s_librashader = {};
+
 		if (ImGui::IsWindowFocused(ImGuiFocusedFlags_ChildWindows | ImGuiFocusedFlags_NoPopupHierarchy) && WantsToCloseMenu())
-			ReturnToPreviousWindow();
+		{
+			if (s_librashader.show_parameters)
+				CloseLibrashaderParams();
+			else
+				ReturnToPreviousWindow();
+		}
 
 		auto lock = Host::GetSettingsLock();
 
@@ -2094,6 +2129,10 @@ void FullscreenUI::DrawSettingsWindow()
 
 			case SettingsPage::Graphics:
 				DrawGraphicsSettingsPage(bsi, show_advanced_settings);
+				break;
+
+			case SettingsPage::PostProcessing:
+				DrawPostProcessingSettingsPage();
 				break;
 
 			case SettingsPage::OSD:
@@ -3028,7 +3067,6 @@ void FullscreenUI::DrawGraphicsSettingsPage(SettingsInterface* bsi, bool show_ad
 	}
 	if (is_hardware)
 		sidebar_item(GraphicsCategory::TextureReplacement, FSUI_CSTR("Texture Replacement"), ICON_FA_IMAGES);
-	sidebar_item(GraphicsCategory::PostProcessing, FSUI_CSTR("Post-Processing"), ICON_FA_WAND_MAGIC_SPARKLES);
 	sidebar_item(GraphicsCategory::MediaCapture, FSUI_CSTR("Media Capture"), ICON_FA_CAMERA);
 	if (show_advanced_settings)
 		sidebar_item(GraphicsCategory::Advanced, FSUI_CSTR("Advanced"), ICON_FA_GEARS);
@@ -3058,10 +3096,6 @@ void FullscreenUI::DrawGraphicsSettingsPage(SettingsInterface* bsi, bool show_ad
 
 			case GraphicsCategory::TextureReplacement:
 				DrawGraphicsTextureReplacementSettings(bsi);
-				break;
-
-			case GraphicsCategory::PostProcessing:
-				DrawGraphicsPostProcessingSettings(bsi);
 				break;
 
 			case GraphicsCategory::MediaCapture:
@@ -3549,59 +3583,6 @@ void FullscreenUI::DrawGraphicsTextureReplacementSettings(SettingsInterface* bsi
 	EndMenuButtons();
 }
 
-void FullscreenUI::DrawGraphicsPostProcessingSettings(SettingsInterface* bsi)
-{
-	BeginMenuButtons();
-
-	MenuHeading(FSUI_CSTR("Sharpening/Anti-Aliasing"));
-	{
-		static constexpr const char* s_cas_options[] = {
-			FSUI_NSTR("None (Default)"),
-			FSUI_NSTR("Sharpen Only (Internal Resolution)"),
-			FSUI_NSTR("Sharpen and Resize (Display Resolution)"),
-		};
-		const bool cas_active = (GetEffectiveIntSetting(bsi, "EmuCore/GS", "CASMode", 0) != static_cast<int>(GSCASMode::Disabled));
-
-		DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_EYE, "FXAA"), FSUI_CSTR("Applies the FXAA anti-aliasing algorithm to improve the visual quality of games."), "EmuCore/GS", "fxaa", false);
-		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_SUN, "Contrast Adaptive Sharpening"), FSUI_CSTR("Enables FidelityFX Contrast Adaptive Sharpening."),
-			"EmuCore/GS", "CASMode", static_cast<int>(GSCASMode::Disabled), s_cas_options, std::size(s_cas_options), true);
-		DrawIntSpinBoxSetting(bsi, FSUI_ICONSTR(ICON_FA_PENCIL, "Sharpness"),
-			FSUI_CSTR("Determines the intensity the sharpening effect in CAS post-processing."), "EmuCore/GS", "CASSharpness", 50, 0, 100,
-			1, FSUI_CSTR("%d%%"), cas_active);
-	}
-
-	MenuHeading(FSUI_CSTR("Filters"));
-	{
-		const bool shadeboost_active = GetEffectiveBoolSetting(bsi, "EmuCore/GS", "ShadeBoost", false);
-
-		DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_GEM, "Shade Boost"), FSUI_CSTR("Enables brightness/contrast/gamma/saturation adjustment."), "EmuCore/GS",
-			"ShadeBoost", false);
-		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_SUN, "Brightness"), FSUI_CSTR("Adjusts brightness. 50 is normal."), "EmuCore/GS",
-			"ShadeBoost_Brightness", 50, 1, 100, "%d", shadeboost_active);
-		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_LIGHTBULB, "Contrast"), FSUI_CSTR("Adjusts contrast. 50 is normal."), "EmuCore/GS",
-			"ShadeBoost_Contrast", 50, 1, 100, "%d", shadeboost_active);
-		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_DROPLET_SLASH, "Gamma"), FSUI_CSTR("Adjusts gamma. 50 is normal."), "EmuCore/GS",
-			"ShadeBoost_Gamma", 50, 1, 100, "%d", shadeboost_active);
-		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_DROPLET, "Saturation"), FSUI_CSTR("Adjusts saturation. 50 is normal."), "EmuCore/GS",
-			"ShadeBoost_Saturation", 50, 1, 100, "%d", shadeboost_active);
-
-		static constexpr const char* s_tv_shaders[] = {
-			FSUI_NSTR("None (Default)"),
-			FSUI_NSTR("Scanline Filter"),
-			FSUI_NSTR("Diagonal Filter"),
-			FSUI_NSTR("Triangular Filter"),
-			FSUI_NSTR("Wave Filter"),
-			FSUI_NSTR("Lottes CRT"),
-			FSUI_NSTR("4xRGSS"),
-			FSUI_NSTR("NxAGSS"),
-		};
-		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_TV, "TV Shader"), FSUI_CSTR("Applies a shader which replicates the visual effects of different styles of television sets."), "EmuCore/GS", "TVShader", 0,
-			s_tv_shaders, std::size(s_tv_shaders), true);
-	}
-
-	EndMenuButtons();
-}
-
 void FullscreenUI::DrawGraphicsMediaCaptureSettings(SettingsInterface* bsi)
 {
 	static constexpr const char* s_screenshot_sizes[] = {
@@ -3856,6 +3837,302 @@ void FullscreenUI::DrawGraphicsAdvancedSettings(SettingsInterface* bsi, GSRender
 		"EmuCore/GS", "DisableShaderCache", false);
 	DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_BAN, "Disable Vertex Shader Expand"), FSUI_CSTR("Falls back to the CPU for expanding sprites/lines."),
 		"EmuCore/GS", "DisableVertexShaderExpand", false);
+
+	EndMenuButtons();
+}
+
+void FullscreenUI::CloseLibrashaderParams()
+{
+	s_librashader = {};
+	QueueResetFocus(FocusResetType::WindowChanged);
+}
+
+#ifdef ENABLE_LIBRASHADER
+void FullscreenUI::OpenLibrashaderParams(const std::string& preset_path)
+{
+	s_librashader = {};
+	s_librashader.preset_path = preset_path;
+	if (s_game_settings_entry)
+	{
+		const GameList::Entry& entry = *s_game_settings_entry;
+		s_librashader.context = {(entry.type != GameList::EntryType::ELF) ? entry.serial : std::string(), entry.crc, true};
+	}
+
+	if (!LoadLibrashaderParams())
+		return;
+
+	s_librashader.show_parameters = true;
+	QueueResetFocus(FocusResetType::WindowChanged);
+}
+
+bool FullscreenUI::LoadLibrashaderParams()
+{
+	LibrashaderPresetInfo preset = LoadLibrashaderPreset(s_librashader.preset_path, s_librashader.context);
+	if (preset.error != LibrashaderLoadError::None)
+	{
+		ShowToast(ICON_FA_TRIANGLE_EXCLAMATION,
+			fmt::format(FSUI_FSTR("Failed to load shader preset '{}'."), Path::GetFileName(s_librashader.preset_path)));
+		return false;
+	}
+
+	s_librashader.parameters = std::move(preset.parameters);
+	s_librashader.has_game_overrides = HasLibrashaderGameOverrides(s_librashader.preset_path, s_librashader.context);
+	SearchLibrashaderParams(s_librashader.search);
+	return true;
+}
+
+void FullscreenUI::SearchLibrashaderParams(std::string search)
+{
+	s_librashader.search = std::move(search);
+	s_librashader.visible_params = FilterLibrashaderParams(s_librashader.parameters, s_librashader.search);
+}
+
+void FullscreenUI::CommitLibrashaderParams(bool reset)
+{
+	LibrashaderParamsState& state = s_librashader;
+	const bool saved = reset ? ResetLibrashaderParams(state.preset_path, state.parameters, state.context) :
+	                           SaveLibrashaderParams(state.preset_path, state.parameters, state.context);
+	if (!saved)
+	{
+		ShowToast(ICON_FA_TRIANGLE_EXCLAMATION, FSUI_STR("Failed to save shader parameters."));
+		return;
+	}
+
+	state.has_game_overrides = HasLibrashaderGameOverrides(state.preset_path, state.context);
+
+	Host::RunOnCPUThread([]() { VMManager::ApplySettings(); });
+}
+
+void FullscreenUI::DrawLibrashaderParamsPage()
+{
+	LibrashaderParamsState& state = s_librashader;
+	BeginMenuButtons();
+
+	if (MenuButton(FSUI_ICONSTR(ICON_PF_BACKWARD, "Back"), FSUI_CSTR("Return to Post-Processing settings.")))
+	{
+		CloseLibrashaderParams();
+		EndMenuButtons();
+		return;
+	}
+
+	MenuHeading(std::string(Path::GetFileName(state.preset_path)).c_str());
+
+	if (MenuButtonWithValue(FSUI_ICONSTR(ICON_FA_MAGNIFYING_GLASS, "Search Parameters"),
+			FSUI_CSTR("Searches for parameters by name or description."),
+			state.search.empty() ? FSUI_CSTR("None") : state.search.c_str()))
+	{
+		OpenInputStringDialog(FSUI_ICONSTR(ICON_FA_MAGNIFYING_GLASS, "Search Parameters"),
+			FSUI_CSTR("Enter a parameter name or description."), std::string(), FSUI_ICONSTR(ICON_FA_CHECK, "OK"),
+			SearchLibrashaderParams, state.search);
+	}
+
+	if (!state.search.empty() &&
+		MenuButton(FSUI_ICONSTR(ICON_FA_XMARK, "Clear Search"), FSUI_CSTR("Shows all shader parameters.")))
+	{
+		SearchLibrashaderParams({});
+	}
+
+	if (MenuButton(FSUI_ICONSTR(ICON_FA_ROTATE_LEFT, "Reset Parameters"),
+			FSUI_CSTR("Resets all parameters to the preset defaults."), !state.parameters.empty()))
+	{
+		CommitLibrashaderParams(true);
+	}
+
+	if (state.context.IsPerGame() &&
+		MenuButton(FSUI_ICONSTR(ICON_FA_GLOBE, "Use Global Values"),
+			FSUI_CSTR("Removes this game's parameter overrides for the selected preset."), state.has_game_overrides))
+	{
+		if (ClearLibrashaderGameOverrides(state.preset_path, state.context))
+		{
+			Host::RunOnCPUThread([]() { VMManager::ApplySettings(); });
+			if (!LoadLibrashaderParams())
+				CloseLibrashaderParams();
+		}
+		else
+		{
+			ShowToast(ICON_FA_TRIANGLE_EXCLAMATION, FSUI_STR("Failed to clear shader parameter overrides."));
+		}
+	}
+
+	if (state.parameters.empty())
+		ActiveButton(FSUI_CSTR("This preset has no adjustable parameters."), false, false);
+	else if (state.visible_params.empty())
+		ActiveButton(FSUI_CSTR("No matching parameters found."), false, false);
+
+	bool open_popup = false;
+	ImGuiListClipper clipper;
+	clipper.Begin(static_cast<int>(state.visible_params.size()));
+	while (clipper.Step())
+	{
+		for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; i++)
+		{
+			const size_t index = state.visible_params[i];
+			LibrashaderParam& param = state.parameters[index];
+			const std::string label = param.GetLabel();
+			ImGui::PushID(static_cast<int>(index));
+			switch (param.GetControl())
+			{
+				case LibrashaderParam::Control::Label:
+					ActiveButton(label.c_str(), false, false, LAYOUT_MENU_BUTTON_HEIGHT);
+					break;
+
+				case LibrashaderParam::Control::Bool:
+				{
+					bool value = param.GetBoolValue();
+					if (ToggleButton(label.c_str(), nullptr, &value))
+					{
+						param.SetBoolValue(value);
+						CommitLibrashaderParams();
+					}
+					break;
+				}
+
+				case LibrashaderParam::Control::Float:
+					if (MenuButtonWithValue(label.c_str(), nullptr, param.FormatValue(param.value).c_str()))
+					{
+						state.editing_param = index;
+						state.editing_value = param.value;
+						open_popup = true;
+					}
+					break;
+
+				case LibrashaderParam::Control::Spacer:
+					break;
+			}
+			ImGui::PopID();
+		}
+	}
+
+	EndMenuButtons();
+
+	if (state.editing_param.has_value())
+	{
+		const size_t index = state.editing_param.value();
+		LibrashaderParam& param = state.parameters[index];
+		const std::string title = fmt::format("{}##LibrashaderParam{}", param.GetLabel(), index);
+		if (open_popup)
+			ImGui::OpenPopup(title.c_str());
+
+		const bool confirmed = DrawFloatRangePopup(
+			title.c_str(), &state.editing_value, param.minimum, param.maximum, param.SliderFormat(), param.step);
+		if (confirmed && state.editing_value != param.value)
+		{
+			param.value = state.editing_value;
+			CommitLibrashaderParams();
+		}
+		if (!ImGui::IsPopupOpen(title.c_str()))
+			state.editing_param.reset();
+	}
+}
+#endif
+
+void FullscreenUI::DrawPostProcessingSettingsPage()
+{
+	SettingsInterface* bsi = GetEditingSettingsInterface();
+
+#ifdef ENABLE_LIBRASHADER
+	if (s_librashader.show_parameters)
+	{
+		DrawLibrashaderParamsPage();
+		return;
+	}
+#endif
+
+	BeginMenuButtons();
+
+	MenuHeading(FSUI_CSTR("Sharpening/Anti-Aliasing"));
+	{
+		static constexpr const char* s_cas_options[] = {
+			FSUI_NSTR("None (Default)"),
+			FSUI_NSTR("Sharpen Only (Internal Resolution)"),
+			FSUI_NSTR("Sharpen and Resize (Display Resolution)"),
+		};
+		const bool cas_active = (GetEffectiveIntSetting(bsi, "EmuCore/GS", "CASMode", 0) != static_cast<int>(GSCASMode::Disabled));
+
+		DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_EYE, "FXAA"), FSUI_CSTR("Applies the FXAA anti-aliasing algorithm to improve the visual quality of games."), "EmuCore/GS", "fxaa", false);
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_SUN, "Contrast Adaptive Sharpening"), FSUI_CSTR("Enables FidelityFX Contrast Adaptive Sharpening."),
+			"EmuCore/GS", "CASMode", static_cast<int>(GSCASMode::Disabled), s_cas_options, std::size(s_cas_options), true);
+		DrawIntSpinBoxSetting(bsi, FSUI_ICONSTR(ICON_FA_PENCIL, "Sharpness"),
+			FSUI_CSTR("Determines the intensity the sharpening effect in CAS post-processing."), "EmuCore/GS", "CASSharpness", 50, 0, 100,
+			1, FSUI_CSTR("%d%%"), cas_active);
+	}
+
+	MenuHeading(FSUI_CSTR("Filters"));
+	{
+		const bool shadeboost_active = GetEffectiveBoolSetting(bsi, "EmuCore/GS", "ShadeBoost", false);
+
+		DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_GEM, "Shade Boost"), FSUI_CSTR("Enables brightness/contrast/gamma/saturation adjustment."), "EmuCore/GS",
+			"ShadeBoost", false);
+		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_SUN, "Brightness"), FSUI_CSTR("Adjusts brightness. 50 is normal."), "EmuCore/GS",
+			"ShadeBoost_Brightness", 50, 1, 100, "%d", shadeboost_active);
+		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_LIGHTBULB, "Contrast"), FSUI_CSTR("Adjusts contrast. 50 is normal."), "EmuCore/GS",
+			"ShadeBoost_Contrast", 50, 1, 100, "%d", shadeboost_active);
+		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_DROPLET_SLASH, "Gamma"), FSUI_CSTR("Adjusts gamma. 50 is normal."), "EmuCore/GS",
+			"ShadeBoost_Gamma", 50, 1, 100, "%d", shadeboost_active);
+		DrawIntRangeSetting(bsi, FSUI_ICONSTR(ICON_FA_DROPLET, "Saturation"), FSUI_CSTR("Adjusts saturation. 50 is normal."), "EmuCore/GS",
+			"ShadeBoost_Saturation", 50, 1, 100, "%d", shadeboost_active);
+
+		static constexpr const char* s_tv_shaders[] = {
+			FSUI_NSTR("None (Default)"),
+			FSUI_NSTR("Scanline Filter"),
+			FSUI_NSTR("Diagonal Filter"),
+			FSUI_NSTR("Triangular Filter"),
+			FSUI_NSTR("Wave Filter"),
+			FSUI_NSTR("Lottes CRT"),
+			FSUI_NSTR("4xRGSS"),
+			FSUI_NSTR("NxAGSS"),
+		};
+		DrawIntListSetting(bsi, FSUI_ICONSTR(ICON_FA_TV, "TV Shader"), FSUI_CSTR("Applies a shader which replicates the visual effects of different styles of television sets."), "EmuCore/GS", "TVShader", 0,
+			s_tv_shaders, std::size(s_tv_shaders), true);
+	}
+
+#ifdef ENABLE_LIBRASHADER
+	MenuHeading(FSUI_CSTR("Shader Preset"));
+	{
+		const bool librashader_active = GetEffectiveBoolSetting(bsi, "EmuCore/GS", "LibrashaderEnabled", false);
+		const std::string preset_path =
+			Path::ToNativePath(StringUtil::StripWhitespace(GetEffectiveStringSetting(bsi, "EmuCore/GS", "LibrashaderPreset", "")));
+
+		DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_WAND_MAGIC_SPARKLES, "Enable Shader Preset"),
+			FSUI_CSTR("Applies the selected shader preset. Some presets may reduce performance."), "EmuCore/GS", "LibrashaderEnabled", false);
+
+		const bool game_settings = IsEditingGameSettings(bsi);
+		const bool inherited = game_settings && !bsi->ContainsValue("EmuCore/GS", "LibrashaderPreset");
+		const char* summary = inherited ? FSUI_CSTR("Use Global Setting") :
+		                                  (preset_path.empty() ? FSUI_CSTR("None") : preset_path.c_str());
+		if (MenuButton(FSUI_ICONSTR(ICON_FA_FILE, "Shader Preset File"), summary, librashader_active))
+		{
+			auto callback = [game_settings](const std::string& path) {
+				if (path.empty())
+					return;
+
+				auto lock = Host::GetSettingsLock();
+				SettingsInterface* bsi = GetEditingSettingsInterface(game_settings);
+				bsi->SetStringValue("EmuCore/GS", "LibrashaderPreset", path.c_str());
+				SetSettingsChanged(bsi);
+				CloseFileSelector();
+			};
+
+			OpenFileSelector(FSUI_CSTR("Select Shader Preset"), false, std::move(callback), {"*.slangp"},
+				std::string(Path::GetDirectory(preset_path)));
+		}
+
+		if (!inherited && (game_settings || !preset_path.empty()) &&
+			MenuButton(FSUI_ICONSTR(ICON_FA_XMARK, "Clear Shader Preset"),
+				game_settings ? FSUI_CSTR("Uses the global shader preset.") : FSUI_CSTR("Removes the selected shader preset."),
+				librashader_active))
+		{
+			bsi->DeleteValue("EmuCore/GS", "LibrashaderPreset");
+			SetSettingsChanged(bsi);
+		}
+
+		if (MenuButton(FSUI_ICONSTR(ICON_FA_SLIDERS, "Shader Parameters"),
+				FSUI_CSTR("Adjusts the parameters of the selected preset."), librashader_active && !preset_path.empty()))
+		{
+			OpenLibrashaderParams(preset_path);
+		}
+	}
+#endif
 
 	EndMenuButtons();
 }

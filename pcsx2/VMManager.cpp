@@ -666,6 +666,8 @@ void VMManager::LoadCoreSettings(SettingsInterface& si)
 	EmuConfig.GS.MaskUserHacks();
 	EmuConfig.GS.MaskUpscalingHacks();
 
+	EmuConfig.GS.LoadLibrashaderPresetParams(GetSerialForGameSettings(), GetDiscCRC());
+
 	// Force MTVU off when playing back GS dumps, it doesn't get used.
 	if (GSDumpReplayer::IsReplayingDump())
 	{

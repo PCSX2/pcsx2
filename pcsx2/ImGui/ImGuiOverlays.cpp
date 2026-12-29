@@ -799,7 +799,29 @@ __ri void ImGuiManager::DrawShaderCompileIndicator(float scale, float margin, fl
 	static bool s_indicator_was_visible = false;
 	static double s_indicator_fade_in_start = 0.0;
 
-	if (!GSConfig.OsdShowGPUShadersStats || !GSShaderCompileIndicator::IsVisible())
+	const bool show_shaders = GSShaderCompileIndicator::IsVisible();
+	bool show_preset = false;
+#ifdef ENABLE_LIBRASHADER
+	float preset_alpha = 1.0f;
+	GSDevice::LibrashaderStatus preset;
+	if (g_gs_device && GSConfig.LibrashaderEnabled)
+	{
+		preset = g_gs_device->GetLibrashaderStatus();
+		if (preset.state == GSDevice::LibrashaderState::Compiling)
+		{
+			show_preset = true;
+		}
+		else if (preset.state != GSDevice::LibrashaderState::Idle)
+		{
+			const u64 elapsed = Common::Timer::GetCurrentValue() - preset.finish_time;
+			const u64 hold = GSShaderCompileIndicator::GetRecentCompileHold();
+			show_preset = (elapsed < hold);
+			preset_alpha = 1.0f - static_cast<float>(elapsed) / static_cast<float>(hold);
+		}
+	}
+#endif
+
+	if (!GSConfig.OsdShowGPUShadersStats || (!show_shaders && !show_preset))
 	{
 		s_indicator_was_visible = false;
 		return;
@@ -813,60 +835,99 @@ __ri void ImGuiManager::DrawShaderCompileIndicator(float scale, float margin, fl
 	constexpr double fade_in_seconds = 0.12;
 	const float fade_in_alpha = static_cast<float>(
 		std::min(1.0, (imgui_time - s_indicator_fade_in_start) / fade_in_seconds));
-	const float fade_out_alpha = GSShaderCompileIndicator::GetFadeAlpha();
-	const float alpha = std::clamp(fade_in_alpha * fade_out_alpha, 0.0f, 1.0f);
-	const ImU32 text_col = IM_COL32(255, 255, 255, static_cast<int>(std::lround(255.0f * alpha)));
-	const ImU32 shadow_col = IM_COL32(0, 0, 0, static_cast<int>(std::lround(100.0f * alpha)));
-	const ImU32 spinner_track_col = IM_COL32(255, 255, 255, static_cast<int>(std::lround(45.0f * alpha)));
-
-	static constexpr const char* COMPILED_ONE =
-		TRANSLATE_NOOP("ImGuiOverlays", "Compiled {0} shader in {1}ms");
-	static constexpr const char* COMPILED_MANY =
-		TRANSLATE_NOOP("ImGuiOverlays", "Compiled {0} shaders in {1}ms");
-
-	const u32 count = GSShaderCompileIndicator::GetCount();
-	const u32 time_ms = GSShaderCompileIndicator::GetTimeMs();
-	const std::string label = (count == 1) ?
-	                              fmt::format(TRANSLATE_FS("ImGuiOverlays", COMPILED_ONE), count, time_ms) :
-	                              fmt::format(TRANSLATE_FS("ImGuiOverlays", COMPILED_MANY), count, time_ms);
 
 	ImFont* const font = ImGuiManager::GetOSDFont();
 	const float font_size = ImGuiManager::GetFontSizeStandard();
 	const float baseline_y =
 		GetWindowHeight() - margin - (GSConfig.OsdShowSettings ? font_size : 0.0f);
 	const float radius = std::ceil(10.0f * scale);
-	const float cx = GetWindowWidth() - margin - radius;
-	const float cy = baseline_y - spacing - radius;
-	const ImVec2 center(cx, cy);
-
-	const ImVec2 text_size = font->CalcTextSizeA(
-		font_size, std::numeric_limits<float>::max(), -1.0f, label.c_str(), label.c_str() + label.length(), nullptr);
-	const float shadow_offset = std::ceil(scale);
-	const float text_gap = std::ceil(6.0f * scale);
-	const float text_x = cx - radius - text_gap - text_size.x;
-	const float text_y = cy - font_size * 0.5f;
-
-	ImDrawList* const dl = ImGui::GetBackgroundDrawList();
-	const float a0 = static_cast<float>(ImGui::GetTime()) * 10.0f;
-	const float a1 = a0 + IM_PI * 1.12f;
 	const float thickness = std::ceil(2.5f * scale);
+	ImDrawList* const dl = ImGui::GetBackgroundDrawList();
 
-	dl->AddText(font, font_size, ImVec2(text_x + shadow_offset, text_y + shadow_offset), shadow_col,
-		label.c_str(), label.c_str() + label.length());
-	dl->AddText(font, font_size, ImVec2(text_x, text_y), text_col, label.c_str(), label.c_str() + label.length());
-	if (GSConfig.OsdBoldText)
+	const auto draw_indicator = [&](const std::string& label, float alpha, bool spinning, float bottom_y) {
+		const ImU32 text_col = IM_COL32(255, 255, 255, static_cast<int>(std::lround(255.0f * alpha)));
+		const ImU32 shadow_col = IM_COL32(0, 0, 0, static_cast<int>(std::lround(100.0f * alpha)));
+		const ImU32 spinner_track_col = IM_COL32(255, 255, 255, static_cast<int>(std::lround(45.0f * alpha)));
+
+		const float cx = GetWindowWidth() - margin - radius;
+		const float cy = bottom_y - spacing - radius;
+		const ImVec2 center(cx, cy);
+
+		const ImVec2 text_size = font->CalcTextSizeA(
+			font_size, std::numeric_limits<float>::max(), -1.0f, label.c_str(), label.c_str() + label.length(), nullptr);
+		const float shadow_offset = std::ceil(scale);
+		const float text_gap = std::ceil(6.0f * scale);
+		const float text_x = cx - radius - text_gap - text_size.x;
+		const float text_y = cy - font_size * 0.5f;
+
+		dl->AddText(font, font_size, ImVec2(text_x + shadow_offset, text_y + shadow_offset), shadow_col,
+			label.c_str(), label.c_str() + label.length());
+		dl->AddText(font, font_size, ImVec2(text_x, text_y), text_col, label.c_str(), label.c_str() + label.length());
+		if (GSConfig.OsdBoldText)
+		{
+			dl->AddText(font, font_size, ImVec2(text_x + 0.6f, text_y), text_col, label.c_str(),
+				label.c_str() + label.length());
+		}
+
+		dl->PathClear();
+		dl->PathArcTo(center, radius, 0.0f, 2.0f * IM_PI, 32);
+		dl->PathStroke(spinner_track_col, std::max(1.0f, thickness * 0.65f), false);
+
+		if (spinning)
+		{
+			const float a0 = static_cast<float>(ImGui::GetTime()) * 10.0f;
+			const float a1 = a0 + IM_PI * 1.12f;
+			dl->PathClear();
+			dl->PathArcTo(center, radius, a0, a1, 24);
+			dl->PathStroke(text_col, thickness, false);
+		}
+	};
+
+	float bottom_y = baseline_y;
+#ifdef ENABLE_LIBRASHADER
+	if (show_preset)
 	{
-		dl->AddText(font, font_size, ImVec2(text_x + 0.6f, text_y), text_col, label.c_str(),
-			label.c_str() + label.length());
+		static constexpr const char* PRESET_COMPILING =
+			TRANSLATE_NOOP("ImGuiOverlays", "Compiling shader preset '{0}'...");
+		static constexpr const char* PRESET_COMPILED =
+			TRANSLATE_NOOP("ImGuiOverlays", "Compiled shader preset '{0}' in {1}ms");
+		static constexpr const char* PRESET_FAILED =
+			TRANSLATE_NOOP("ImGuiOverlays", "Failed to compile shader preset '{0}'");
+
+		if (preset.state == GSDevice::LibrashaderState::Compiling)
+		{
+			draw_indicator(fmt::format(TRANSLATE_FS("ImGuiOverlays", PRESET_COMPILING), preset.name), 1.0f, true, bottom_y);
+		}
+		else
+		{
+			const std::string label = (preset.state == GSDevice::LibrashaderState::Ready) ?
+			                              fmt::format(TRANSLATE_FS("ImGuiOverlays", PRESET_COMPILED), preset.name, preset.time_ms) :
+			                              fmt::format(TRANSLATE_FS("ImGuiOverlays", PRESET_FAILED), preset.name);
+			draw_indicator(label, std::clamp(fade_in_alpha * preset_alpha, 0.0f, 1.0f), false, bottom_y);
+		}
+
+		bottom_y -= radius * 2.0f + spacing + std::ceil(4.0f * scale);
 	}
+#endif
 
-	dl->PathClear();
-	dl->PathArcTo(center, radius, 0.0f, 2.0f * IM_PI, 32);
-	dl->PathStroke(spinner_track_col, std::max(1.0f, thickness * 0.65f), false);
+	if (show_shaders)
+	{
+		const float fade_out_alpha = GSShaderCompileIndicator::GetFadeAlpha();
+		const float alpha = std::clamp(fade_in_alpha * fade_out_alpha, 0.0f, 1.0f);
 
-	dl->PathClear();
-	dl->PathArcTo(center, radius, a0, a1, 24);
-	dl->PathStroke(text_col, thickness, false);
+		static constexpr const char* COMPILED_ONE =
+			TRANSLATE_NOOP("ImGuiOverlays", "Compiled {0} shader in {1}ms");
+		static constexpr const char* COMPILED_MANY =
+			TRANSLATE_NOOP("ImGuiOverlays", "Compiled {0} shaders in {1}ms");
+
+		const u32 count = GSShaderCompileIndicator::GetCount();
+		const u32 time_ms = GSShaderCompileIndicator::GetTimeMs();
+		const std::string label = (count == 1) ?
+		                              fmt::format(TRANSLATE_FS("ImGuiOverlays", COMPILED_ONE), count, time_ms) :
+		                              fmt::format(TRANSLATE_FS("ImGuiOverlays", COMPILED_MANY), count, time_ms);
+
+		draw_indicator(label, alpha, true, bottom_y);
+	}
 }
 
 __ri void ImGuiManager::DrawSettingsOverlay(float scale, float margin, float spacing)
@@ -1006,6 +1067,11 @@ __ri void ImGuiManager::DrawSettingsOverlay(float scale, float margin, float spa
 		if (GSConfig.HWSpinCPUForReadbacks)
 			APPEND("RBSC ");
 	}
+
+	if (GSConfig.LibrashaderEnabled)
+		APPEND("LSHD ");
+	if (GSConfig.FXAA || GSConfig.ShadeBoost || GSConfig.CASMode != GSCASMode::Disabled || GSConfig.TVShader != 0)
+		APPEND("PSHD ");
 
 #undef APPEND
 

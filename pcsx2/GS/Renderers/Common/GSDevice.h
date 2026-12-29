@@ -1401,6 +1401,24 @@ public:
 		Performance
 	};
 
+#ifdef ENABLE_LIBRASHADER
+	enum class LibrashaderState : u8
+	{
+		Idle,
+		Compiling,
+		Ready,
+		Failed
+	};
+
+	struct LibrashaderStatus
+	{
+		LibrashaderState state = LibrashaderState::Idle;
+		std::string name;
+		u32 time_ms = 0;
+		u64 finish_time = 0;
+	};
+#endif
+
 	// clang-format off
 	struct FeatureSupport
 	{
@@ -1514,6 +1532,15 @@ protected:
 
 	GSVector4 m_blur_source_rect = GSVector4::zero();
 
+#ifdef ENABLE_LIBRASHADER
+	GSTexture* m_librashader = nullptr;
+
+	u32 m_librashader_frame_count = 0;
+	std::string m_librashader_preset;
+	std::vector<std::pair<std::string, float>> m_librashader_applied_params;
+	LibrashaderStatus m_librashader_status;
+#endif
+
 	bool AcquireWindow(bool recreate_window);
 
 	virtual GSTexture* CreateSurface(GSTexture::Usage usage, int width, int height, int levels, GSTexture::Format format) = 0;
@@ -1531,6 +1558,13 @@ protected:
 
 	/// Applies Gaussian blur and writes to the destination texture.
 	void DoGaussianBlur(GSTexture* sTex, const GSVector4& sRect, GSTexture* dTex, GSTexture* tempTex);
+
+#ifdef ENABLE_LIBRASHADER
+	virtual bool CreateLibrashaderFilterChain(const std::string& preset_path) { return false; }
+	virtual void DestroyLibrashaderFilterChain() {}
+	virtual bool DoLibrashader(GSTexture* sTex, GSTexture* dTex) { return false; }
+	virtual void ApplyLibrashaderChainParams(const std::vector<std::pair<std::string, float>>& params) {}
+#endif
 
 	/// Perform texture operations for ImGui
 	void UpdateImGuiTextures();
@@ -1738,6 +1772,11 @@ public:
 	void Resize(int width, int height);
 
 	void CAS(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect, bool sharpen_only);
+#ifdef ENABLE_LIBRASHADER
+	void Librashader(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect);
+	const LibrashaderStatus& GetLibrashaderStatus() const { return m_librashader_status; }
+#endif
+
 	bool GaussianBlur(GSTexture*& tex, GSVector4& src_uv, const GSVector4& draw_rect, float scale, bool refresh);
 
 	bool ResizeRenderTarget(GSTexture** t, int w, int h, bool preserve_contents, bool recycle);

@@ -15,6 +15,7 @@
 #include "common/SmallString.h"
 #include "common/StringUtil.h"
 #include "common/Threading.h"
+#include "common/Timer.h"
 
 #include "imgui.h"
 
@@ -256,6 +257,9 @@ GSDevice::~GSDevice()
 {
 	// should've been cleaned up in Destroy()
 	pxAssert(m_pool[0].empty() && m_pool[1].empty() && !m_merge && !m_weavebob && !m_blend && !m_mad && !m_target_tmp && !m_cas && !m_blur);
+#ifdef ENABLE_LIBRASHADER
+	pxAssert(!m_librashader);
+#endif
 }
 
 const char* GSDevice::RenderAPIToString(RenderAPI api)
@@ -465,6 +469,13 @@ void GSDevice::Destroy()
 {
 	ClearCurrent();
 	PurgePool();
+#ifdef ENABLE_LIBRASHADER
+	DestroyLibrashaderFilterChain();
+	m_librashader_frame_count = 0;
+	m_librashader_preset.clear();
+	m_librashader_applied_params.clear();
+	m_librashader_status = {};
+#endif
 }
 
 bool GSDevice::AcquireWindow(bool recreate_window)
@@ -1012,6 +1023,9 @@ void GSDevice::ClearCurrent()
 	delete m_target_tmp;
 	delete m_cas;
 	delete m_blur;
+#ifdef ENABLE_LIBRASHADER
+	delete m_librashader;
+#endif
 
 	m_merge = nullptr;
 	m_weavebob = nullptr;
@@ -1020,6 +1034,9 @@ void GSDevice::ClearCurrent()
 	m_target_tmp = nullptr;
 	m_cas = nullptr;
 	m_blur = nullptr;
+#ifdef ENABLE_LIBRASHADER
+	m_librashader = nullptr;
+#endif
 }
 
 void GSDevice::Merge(GSTexture* sTex[3], GSVector4* sRect, GSVector4* dRect, const GSVector2i& fs, const GSRegPMODE& PMODE, const GSRegEXTBUF& EXTBUF, u32 c)
@@ -1393,6 +1410,89 @@ void GSDevice::CAS(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, con
 	src_rect = GSVector4i(0, 0, dst_width, dst_height);
 	src_uv = GSVector4(0.0f, 0.0f, 1.0f, 1.0f);
 }
+
+#ifdef ENABLE_LIBRASHADER
+void GSDevice::Librashader(GSTexture*& tex, GSVector4i& src_rect, GSVector4& src_uv, const GSVector4& draw_rect)
+{
+	const bool params_changed = (m_librashader_applied_params != GSConfig.LibrashaderPresetParams);
+
+	// librashader has no way to reset params, need a new chain
+	bool need_reset = false;
+	if (params_changed)
+	{
+		for (const auto& old_param : m_librashader_applied_params)
+		{
+			need_reset |= std::none_of(GSConfig.LibrashaderPresetParams.begin(), GSConfig.LibrashaderPresetParams.end(),
+				[&old_param](const auto& param) { return param.first == old_param.first; });
+		}
+	}
+
+	if (m_librashader_preset != GSConfig.LibrashaderPreset || need_reset)
+	{
+		DestroyLibrashaderFilterChain();
+		m_librashader_preset = GSConfig.LibrashaderPreset;
+		m_librashader_applied_params.clear();
+		m_librashader_frame_count = 0;
+		m_librashader_status = {};
+		if (m_librashader_preset.empty())
+			return;
+
+		m_librashader_status.state = LibrashaderState::Compiling;
+		m_librashader_status.name = Path::GetFileName(m_librashader_preset);
+		return;
+	}
+
+	if (m_librashader_status.state == LibrashaderState::Compiling)
+	{
+		const Common::Timer timer;
+		const bool created = CreateLibrashaderFilterChain(m_librashader_preset);
+		m_librashader_status.state = created ? LibrashaderState::Ready : LibrashaderState::Failed;
+		m_librashader_status.time_ms = static_cast<u32>(timer.GetTimeMilliseconds());
+		m_librashader_status.finish_time = Common::Timer::GetCurrentValue();
+	}
+
+	if (m_librashader_status.state != LibrashaderState::Ready)
+		return;
+
+	if (params_changed)
+	{
+		ApplyLibrashaderChainParams(GSConfig.LibrashaderPresetParams);
+		m_librashader_applied_params = GSConfig.LibrashaderPresetParams;
+	}
+
+	const int dst_width = static_cast<int>(std::ceil(draw_rect.z - draw_rect.x));
+	const int dst_height = static_cast<int>(std::ceil(draw_rect.w - draw_rect.y));
+	if (dst_width <= 0 || dst_height <= 0 || src_rect.rempty())
+		return;
+
+	if (!ResizeRenderTarget(&m_librashader, dst_width, dst_height, false, false))
+		return;
+
+	// librashader wants the whole texture, crop it ourselves
+	GSTexture* src_tex = tex;
+	if (!src_rect.eq(tex->GetRect()))
+	{
+		src_tex = CreateRenderTarget(src_rect.width(), src_rect.height(), GSTexture::Format::Color, false);
+		if (!src_tex)
+			return;
+
+		StretchRect(tex, src_uv, src_tex, GSVector4(src_tex->GetRect()), ShaderConvert::COPY, Nearest);
+	}
+
+	const bool success = DoLibrashader(src_tex, m_librashader);
+	if (src_tex != tex)
+		Recycle(src_tex);
+
+	if (!success)
+		return;
+
+	m_librashader->SetState(GSTexture::State::Dirty);
+	tex = m_librashader;
+	src_rect = GSVector4i(0, 0, dst_width, dst_height);
+	src_uv = GSVector4(0.0f, 0.0f, 1.0f, 1.0f);
+	++m_librashader_frame_count;
+}
+#endif
 
 void GSDevice::DoGaussianBlur(GSTexture* sTex, const GSVector4& sRect, GSTexture* dTex, GSTexture* tempTex)
 {
