@@ -8,6 +8,8 @@
 #include "Debugger/SymbolTree/NewSymbolDialogs.h"
 #include "Debugger/SymbolTree/SymbolTreeDelegates.h"
 
+#include <algorithm>
+
 #include <QtGui/QActionGroup>
 #include <QtGui/QClipboard>
 #include <QtWidgets/QMenu>
@@ -848,9 +850,37 @@ void FunctionTreeView::configureColumns()
 	m_ui.treeView->setColumnHidden(SymbolTreeModel::LIVENESS, true);
 	m_ui.treeView->setColumnHidden(SymbolTreeModel::VALUE, true);
 
-	m_ui.treeView->header()->setSectionResizeMode(SymbolTreeModel::NAME, QHeaderView::Stretch);
+	// Keep the dividers interactive and adjust Name only when the dock changes width.
+	QHeaderView* header = m_ui.treeView->header();
+	connect(header, &QHeaderView::geometriesChanged, header, [header, previousWidth = 0, shortfall = 0]() mutable {
+		const int width = header->viewport()->width();
+		if (!header->isVisible() || width == previousWidth)
+			return;
 
-	m_ui.treeView->header()->setStretchLastSection(false);
+		const int minimum = header->minimumSectionSize();
+		int target;
+		if (!previousWidth)
+		{
+			// Reserve room for Size even when it's hidden.
+			const int side = std::min(header->defaultSectionSize(), width / 3);
+			if (!side)
+				return;
+
+			header->resizeSection(SymbolTreeModel::LOCATION, side);
+			header->resizeSection(SymbolTreeModel::SIZE, minimum);
+			target = width - 2 * side;
+		}
+		else
+		{
+			// Restore space lost at the minimum unless the user has since widened Name.
+			const int name = header->sectionSize(SymbolTreeModel::NAME);
+			target = name + (width - previousWidth) - (name == minimum ? shortfall : 0);
+		}
+
+		shortfall = std::max(0, minimum - target);
+		header->resizeSection(SymbolTreeModel::NAME, std::max(minimum, target));
+		previousWidth = width;
+	}, Qt::QueuedConnection);
 }
 
 void FunctionTreeView::onNewButtonPressed()
