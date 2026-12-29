@@ -4386,12 +4386,7 @@ void GSRendererHW::Draw()
 
 		if (ds && ds->m_scale != target_scale)
 		{
-			const GSVector2i unscaled_size(ds->m_unscaled_size.x, ds->m_unscaled_size.y);
-			ds->m_scale = 1;
-			ds->ResizeTexture(ds->m_unscaled_size.x * target_scale, ds->m_unscaled_size.y * target_scale, true, true, GSVector4i::loadh(ds->m_unscaled_size * target_scale));
-			// Slightly abusing the texture resize.
-			ds->m_scale = target_scale;
-			ds->m_unscaled_size = unscaled_size;
+			ds->RescaleTarget(target_scale, ds->m_unscaled_size);
 			ds->m_downscaled = rt->m_downscaled;
 		}
 		// The target might have previously been a C32 format with valid alpha. If we're switching to C24, we need to preserve it.
