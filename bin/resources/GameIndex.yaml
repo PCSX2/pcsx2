@@ -69689,6 +69689,8 @@ SLUS-20916:
   name: "Dance Dance Revolution EXTREME"
   region: "NTSC-U"
   compat: 5
+  gameFixes:
+    - EETimingHack # Fixes EE running too fast and getting ahead of the GIF DMA.
 SLUS-20917:
   name: "Sonic Mega Collection Plus"
   region: "NTSC-U"
@@ -71286,6 +71288,8 @@ SLUS-21174:
   name: "Dance Dance Revolution EXTREME 2"
   region: "NTSC-U"
   compat: 5
+  gameFixes:
+    - EETimingHack # Fixes EE running too fast and getting ahead of the GIF DMA.
 SLUS-21175:
   name: "The Bible Game"
   name-sort: "Bible Game, The"
