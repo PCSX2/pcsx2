@@ -268,7 +268,7 @@
        </widget>
       </item>
       <item row="6" column="1">
-       <layout class="QHBoxLayout" name="lowLatencyBufferLayout" stretch="1,0">
+       <layout class="QHBoxLayout" name="lowLatencyBufferLayout" stretch="1,0,0">
         <item>
          <widget class="QSlider" name="lowLatencyBufferMS">
           <property name="minimum">
@@ -301,6 +301,16 @@
          <widget class="QLabel" name="lowLatencyBufferMSLabel">
           <property name="text">
            <string>20 ms</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QToolButton" name="resetLowLatencyBufferMS">
+          <property name="toolTip">
+           <string>Reset</string>
+          </property>
+          <property name="icon">
+           <iconset theme="restart-line"/>
           </property>
          </widget>
         </item>
@@ -469,6 +479,7 @@
   <tabstop>bufferMS</tabstop>
   <tabstop>resetBufferMS</tabstop>
   <tabstop>lowLatencyBufferMS</tabstop>
+  <tabstop>resetLowLatencyBufferMS</tabstop>
   <tabstop>outputLatencyMS</tabstop>
   <tabstop>resetOutputLatencyMS</tabstop>
   <tabstop>standardVolume</tabstop>

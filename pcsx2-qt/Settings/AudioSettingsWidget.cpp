@@ -54,7 +54,7 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* settings_dialog, QWidge
 		Pcsx2Config::SPU2Options::DEFAULT_SYNC_MODE);
 	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.bufferMS, m_ui.resetBufferMS, "SPU2/Output", "BufferMS",
 		AudioStreamParameters::DEFAULT_BUFFER_MS);
-	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.lowLatencyBufferMS, "SPU2/Output", "LowLatencyBufferMS",
+	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.lowLatencyBufferMS, m_ui.resetLowLatencyBufferMS, "SPU2/Output", "LowLatencyBufferMS",
 		AudioStreamParameters::DEFAULT_LOW_LATENCY_BUFFER_MS);
 	SettingWidgetBinder::BindWidgetToIntSetting(sif, m_ui.outputLatencyMS, m_ui.resetOutputLatencyMS, "SPU2/Output", "OutputLatencyMS",
 		AudioStreamParameters::DEFAULT_OUTPUT_LATENCY_MS);
@@ -71,6 +71,7 @@ AudioSettingsWidget::AudioSettingsWidget(SettingsWindow* settings_dialog, QWidge
 	connect(m_ui.lowLatencyBufferMS, &QSlider::valueChanged, this, &AudioSettingsWidget::updateLatencyLabel);
 	connect(m_ui.outputLatencyMS, &QSlider::valueChanged, this, &AudioSettingsWidget::updateLatencyLabel);
 	connect(m_ui.resetBufferMS, &QToolButton::clicked, this, &AudioSettingsWidget::updateLatencyLabel);
+	connect(m_ui.resetLowLatencyBufferMS, &QToolButton::clicked, this, &AudioSettingsWidget::updateLatencyLabel);
 	connect(m_ui.resetOutputLatencyMS, &QToolButton::clicked, this, &AudioSettingsWidget::updateLatencyLabel);
 	updateLatencyLabel();
 
@@ -189,6 +190,7 @@ void AudioSettingsWidget::onSyncModeChanged()
 	m_ui.lowLatencyBufferLabel->setVisible(low_latency);
 	m_ui.lowLatencyBufferMS->setVisible(low_latency);
 	m_ui.lowLatencyBufferMSLabel->setVisible(low_latency);
+	m_ui.resetLowLatencyBufferMS->setVisible(low_latency);
 	updateLatencyLabel();
 }
 
