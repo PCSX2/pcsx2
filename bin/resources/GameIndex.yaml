@@ -20930,6 +20930,8 @@ SLES-52598:
   name: "Dancing Stage Fusion"
   region: "PAL-M5"
   compat: 5
+  gameFixes:
+    - EETimingHack # Fixes EE running too fast and getting ahead of the GIF DMA.
 SLES-52599:
   name: "Metal Slug 3"
   region: "PAL-M5"
@@ -22891,6 +22893,8 @@ SLES-53203:
 SLES-53218:
   name: "Dancing Stage MAX"
   region: "PAL-M5"
+  gameFixes:
+    - EETimingHack # Fixes EE running too fast and getting ahead of the GIF DMA.
 SLES-53219:
   name: "Winx Club"
   region: "PAL-M5"
@@ -43606,6 +43610,8 @@ SLPM-65358:
   name: "Dance Dance Revolution EXTREME"
   name-sort: "だんすだんすれぼりゅーしょん えくすとりーむ"
   name-en: "Dance Dance Revolution EXTREME"
+  gameFixes:
+    - EETimingHack # Fixes EE running too fast and getting ahead of the GIF DMA.
   region: "NTSC-J"
   compat: 5
 SLPM-65359:
@@ -49019,6 +49025,8 @@ SLPM-66242:
   name-en: "Dance Dance Revolution Strike"
   region: "NTSC-J"
   compat: 5
+  gameFixes:
+    - EETimingHack # Fixes EE running too fast and getting ahead of the GIF DMA.
 SLPM-66243:
   name: "ギャラクシーエンジェルⅡ ～絶対領域の扉～ [通常版]"
   name-sort: "ぎゃらくしーえんじぇる2 ぜったいりょういきのとびら [つうじょうばん]"
