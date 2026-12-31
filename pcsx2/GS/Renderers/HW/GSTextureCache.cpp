@@ -4070,6 +4070,36 @@ bool GSTextureCache::PreloadTarget(GIFRegTEX0 TEX0, const GSVector2i& size, cons
 	return hw_clear.value_or(false);
 }
 
+GSTexture* GSTextureCache::CreateGPU24Output(GIFRegTEX0 TEX0, const GSVector2i& size, float scale)
+{
+	const GSVector4i rect = GSVector4i::loadh(size).ralign<Align_Outside>(GSLocalMemory::m_psm[PSGPU24].bs);
+
+	GSTexture* gpu24_tex = g_gs_device->CreateRenderTarget(ScaleRenderTargetSize(GSVector2i(rect.width(), rect.height()), scale), GSTexture::Format::Color, false);
+
+	if (gpu24_tex)
+	{
+		const int pitch = rect.width() * sizeof(u32);
+		g_gs_renderer->m_mem.ReadTexture(g_gs_renderer->m_mem.GetOffset(TEX0.TBP0, TEX0.TBW, PSGPU24), rect, s_unswizzle_buffer, pitch, GIFRegTEXA{});
+		
+		if (scale != 1.0f)
+		{
+			// If we're upscaled, the output needs to be scaled up for the display (like we do on normal target lookups).
+			GSDevice::RecycledTexture temp_tex(g_gs_device->CreateTexture(rect.width(), rect.height(), 1, GSTexture::Format::Color));
+			if (temp_tex)
+			{
+				temp_tex->Update(rect, s_unswizzle_buffer, pitch);
+				g_gs_device->StretchRect(temp_tex.get(), gpu24_tex, ShaderConvert::COPY, BilnIf(GSConfig.UserHacks_BilinearHack != GSBilinearDirtyMode::ForceNearest));
+			}
+			else // If we can't make a texture for scaling, we can at least have an unscaled one. But this should never happen.
+				gpu24_tex->Update(rect, s_unswizzle_buffer, pitch);
+		}
+		else
+			gpu24_tex->Update(rect, s_unswizzle_buffer, pitch);
+	}
+
+	return gpu24_tex;
+}
+
 GSTextureCache::Target* GSTextureCache::LookupDisplayTarget(GIFRegTEX0 TEX0, const GSVector2i& size, float scale, bool is_feedback)
 {
 	const u32 bp = TEX0.TBP0;

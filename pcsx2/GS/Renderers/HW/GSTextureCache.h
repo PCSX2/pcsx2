@@ -549,6 +549,8 @@ public:
 		const GSVector4i draw_rc = GSVector4i::zero(), GSTextureCache::Source* src = nullptr);
 
 	Target* LookupDisplayTarget(GIFRegTEX0 TEX0, const GSVector2i& size, float scale, bool is_feedback);
+	// Creates temporary output texture for PS1 modes weird PS-GPU24 format.
+	GSTexture* CreateGPU24Output(GIFRegTEX0 TEX0, const GSVector2i& size, float scale);
 
 	Target* LookupDrawTarget(GIFRegTEX0 TEX0, const GSVector2i& size, float scale, int type, bool used = true, u32 fbmask = 0,
 		bool preload = GSConfig.PreloadFrameWithGSData, bool preserve_rgb = true, bool preserve_alpha = true,

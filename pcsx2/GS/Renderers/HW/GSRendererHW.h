@@ -203,6 +203,9 @@ private:
 		}
 	};
 
+	/// PS1 GPU24 temp texture, cleared at the end of vsync.
+	GSDevice::RecycledTexture m_temp_gpu24_output;
+
 	bool HasEEUpload(GSVector4i r);
 	CLUTDrawTestResult PossibleCLUTDraw();
 	CLUTDrawTestResult PossibleCLUTDrawAggressive();
