@@ -12,6 +12,7 @@
 #include "IopBios.h"
 #include "IopHw.h"
 #include "IopDma.h"
+#include "Mdec.h"
 #include "CDVD/Ps1CD.h"
 #include "CDVD/CDVD.h"
 
@@ -191,7 +192,7 @@ static __fi void _psxTestInterrupts()
 	// The following ints are rarely called.  Encasing them in a conditional
 	// as follows helps speed up most games.
 
-	if( psxRegs.interrupt & ((1 << IopEvt_Cdvd) | (1 << IopEvt_Dma11) | (1 << IopEvt_Dma12)
+	if (psxRegs.interrupt & ((1 << IopEvt_Cdvd) | (1 << IopEvt_MdecOut) | (1 << IopEvt_Dma11) | (1 << IopEvt_Dma12)
 		| (1 << IopEvt_Cdrom) | (1 << IopEvt_CdromRead) | (1 << IopEvt_DEV9) | (1 << IopEvt_USB)))
 	{
 		IopTestEvent(IopEvt_Cdvd,		cdvdActionInterrupt);
@@ -199,6 +200,7 @@ static __fi void _psxTestInterrupts()
 		IopTestEvent(IopEvt_Dma12,		psxDMA12Interrupt);	// SIO2
 		IopTestEvent(IopEvt_Cdrom,		cdrInterrupt);
 		IopTestEvent(IopEvt_CdromRead,	cdrReadInterrupt);
+		IopTestEvent(IopEvt_MdecOut,	psxDma1Interrupt);
 		IopTestEvent(IopEvt_DEV9,		dev9Interrupt);
 		IopTestEvent(IopEvt_USB,		usbInterrupt);
 	}

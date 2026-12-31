@@ -10,6 +10,7 @@
 #define MDEC_RGB24 0x02000000
 #define MDEC_STP 0x00800000
 
+#define MDEC_CMD_16BIT 0x08000000
 
 #define CONST_BITS  8
 #define PASS1_BITS  2
@@ -75,6 +76,7 @@ extern u32  mdecRead0();
 extern u32  mdecRead1();
 extern void psxDma0(u32 madr, u32 bcr, u32 chcr);
 extern void psxDma1(u32 madr, u32 bcr, u32 chcr);
+extern void psxDma1Interrupt();
 //int  mdecFreeze(gzFile f, int Mode);
 
 
