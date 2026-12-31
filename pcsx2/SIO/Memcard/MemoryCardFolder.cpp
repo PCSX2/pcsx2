@@ -2200,6 +2200,20 @@ void FileAccessHelper::FlushAll()
 	for (auto it = m_files.begin(); it != m_files.end(); ++it)
 	{
 		std::fflush(it->second.fileHandle);
+
+		// If a save was overwritten with a smaller one, the host file still has
+		// its old size with stale data at the end. Cut it down to the entry
+		// length, otherwise the card reloads at the old size on restart.
+		const MemoryCardFileEntry* entry = it->second.fileRef ? it->second.fileRef->entry : nullptr;
+		if (entry && entry->IsFile())
+		{
+			const s64 entryLength = static_cast<s64>(entry->entry.data.length);
+			if (FileSystem::FSize64(it->second.fileHandle) > entryLength &&
+				!FileSystem::FTruncate64(it->second.fileHandle, entryLength))
+			{
+				Console.ErrorFmt("[MemoryCard] Failed to truncate '{}' to {} bytes.", it->second.hostFilePath, entryLength);
+			}
+		}
 	}
 }
 
