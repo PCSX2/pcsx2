@@ -459,6 +459,7 @@ void V_Core::WriteRegPS1(u32 mem, u16 value)
 					SPU2::ConLog("voice %x ADSR.Value write: %x\n", voice, Voices[voice].ADSR.Value);
 				break;
 			case 0xe:
+				Voices[voice].LoopMode = 1;
 				Voices[voice].LoopStartA = map_spu1to2(value);
 				//ConLog("voice %x LoopStartA write: %x\n", voice, Voices[voice].LoopStartA);
 				break;
