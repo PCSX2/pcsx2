@@ -3431,6 +3431,10 @@ void GSDevice11::SendHWDraw(const GSHWDrawConfig& config,
 		blend_multi_pass_ps.blend_hw = config.blend_multi_pass.blend_hw;
 		blend_multi_pass_ps.dither = config.blend_multi_pass.dither;
 
+		// Depth write setup.
+		OMDepthStencilSelector disable_depth_write = config.depth;
+		disable_depth_write.zwe = 0;
+
 		// Full barrier
 		if (blend_multipass_full_barrier)
 		{
@@ -3446,12 +3450,12 @@ void GSDevice11::SendHWDraw(const GSHWDrawConfig& config,
 				// Normal draw
 				// If adding blend multipass with alpha second pass add SetupPS, SetupOM.
 				SetupPS(config.ps, &config.cb_ps, config.sampler);
-				SetupOM(config.depth, OMBlendSelector(config.colormask, config.blend), config.blend.constant);
+				SetupOM(config.blend_multi_pass.swap_zwe ? disable_depth_write : config.depth, OMBlendSelector(config.colormask, config.blend), config.blend.constant);
 				Draw(config, p, count);
 
 				// Blend multipass draw
 				SetupPS(blend_multi_pass_ps, &config.cb_ps, config.sampler);
-				SetupOM(config.depth, OMBlendSelector(config.colormask, config.blend_multi_pass.blend), config.blend_multi_pass.blend.constant);
+				SetupOM(config.blend_multi_pass.swap_zwe ? config.depth : disable_depth_write, OMBlendSelector(config.colormask, config.blend_multi_pass.blend), config.blend_multi_pass.blend.constant);
 				Draw(config, p, count);
 
 				p += count;
@@ -3465,11 +3469,12 @@ void GSDevice11::SendHWDraw(const GSHWDrawConfig& config,
 		{
 			// Normal draw
 			// If adding blend multipass with alpha second pass add SetupPS, SetupOM.
+			SetupOM(config.blend_multi_pass.swap_zwe ? disable_depth_write : config.depth, OMBlendSelector(config.colormask, config.blend), config.blend.constant);
 			Draw(config);
 
 			// Blend multipass draw
 			SetupPS(blend_multi_pass_ps, &config.cb_ps, config.sampler);
-			SetupOM(config.depth, OMBlendSelector(config.colormask, config.blend_multi_pass.blend), config.blend_multi_pass.blend.constant);
+			SetupOM(config.blend_multi_pass.swap_zwe ? config.depth : disable_depth_write, OMBlendSelector(config.colormask, config.blend_multi_pass.blend), config.blend_multi_pass.blend.constant);
 			Draw(config);
 
 			return;

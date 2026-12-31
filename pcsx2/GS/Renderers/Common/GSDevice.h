@@ -1316,6 +1316,7 @@ struct alignas(16) GSHWDrawConfig
 	{
 		BlendState blend;
 		bool require_full_barrier : 1;
+		bool swap_zwe : 1;
 		u8 no_color1 : 1;
 		u8 blend_hw : 3; // HWBlendType
 		u8 dither : 2;

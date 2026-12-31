@@ -7706,6 +7706,11 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 			}
 
 			m_conf.blend_multi_pass.require_full_barrier = !(no_prim_overlap || m_conf.ps.shuffle || m_channel_shuffle);
+
+			// Handle depth write, we don't want to write depth twice since that will give us an incorrect destination depth to compare with on the second pass.
+			// We want to swap the depth write for ZTST_GREATER case and write in the second pass instead of first,
+			// rest of the cases turn off depth write on the second pass.
+			m_conf.blend_multi_pass.swap_zwe = m_conf.depth.zwe && m_conf.blend_multi_pass.blend.enable && m_cached_ctx.TEST.ZTE && m_cached_ctx.TEST.ZTST == ZTST_GREATER;
 		}
 
 		if (!m_conf.blend_multi_pass.blend.enable && blend_flag & BLEND_HW1)

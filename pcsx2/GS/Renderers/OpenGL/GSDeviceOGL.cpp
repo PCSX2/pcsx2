@@ -3524,6 +3524,10 @@ void GSDeviceOGL::SendHWDraw(const GSHWDrawConfig& config,
 		blend_multi_pass_ps.blend_hw = config.blend_multi_pass.blend_hw;
 		blend_multi_pass_ps.dither = config.blend_multi_pass.dither;
 
+		// Depth write setup.
+		OMDepthStencilSelector disable_depth_write = config.depth;
+		disable_depth_write.zwe = 0;
+
 		// Full barrier
 		if (blend_multipass_full_barrier)
 		{
@@ -3543,6 +3547,7 @@ void GSDeviceOGL::SendHWDraw(const GSHWDrawConfig& config,
 					s_gl_blend_factors[config.blend.src_factor_alpha], s_gl_blend_factors[config.blend.dst_factor_alpha],
 					config.blend.constant_enable, config.blend.constant);
 				psel.ps = config.ps;
+				SetupOM(config.blend_multi_pass.swap_zwe ? disable_depth_write : config.depth);
 				SetupPipeline(psel);
 				Draw(config, p, count);
 
@@ -3552,6 +3557,7 @@ void GSDeviceOGL::SendHWDraw(const GSHWDrawConfig& config,
 					s_gl_blend_factors[config.blend_multi_pass.blend.src_factor_alpha], s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor_alpha],
 					config.blend_multi_pass.blend.constant_enable, config.blend_multi_pass.blend.constant);
 				psel.ps = blend_multi_pass_ps;
+				SetupOM(config.blend_multi_pass.swap_zwe ? config.depth : disable_depth_write);
 				SetupPipeline(psel);
 				Draw(config, p, count);
 
@@ -3566,6 +3572,7 @@ void GSDeviceOGL::SendHWDraw(const GSHWDrawConfig& config,
 		{
 			// Normal draw
 			// If adding blend multipass with alpha second pass add OMSetBlendState, SetupPipeline.
+			SetupOM(config.blend_multi_pass.swap_zwe ? disable_depth_write : config.depth);
 			Draw(config);
 
 			// Blend multipass draw
@@ -3574,6 +3581,7 @@ void GSDeviceOGL::SendHWDraw(const GSHWDrawConfig& config,
 				s_gl_blend_factors[config.blend_multi_pass.blend.src_factor_alpha], s_gl_blend_factors[config.blend_multi_pass.blend.dst_factor_alpha],
 				config.blend_multi_pass.blend.constant_enable, config.blend_multi_pass.blend.constant);
 			psel.ps = blend_multi_pass_ps;
+			SetupOM(config.blend_multi_pass.swap_zwe ? config.depth : disable_depth_write);
 			SetupPipeline(psel);
 			Draw(config);
 

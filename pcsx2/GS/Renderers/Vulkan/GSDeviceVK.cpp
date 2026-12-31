@@ -6937,7 +6937,12 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 	if (!date_image || colclip_rt)
 		UploadHWDrawVerticesAndIndices(config);
 
-	// now we can do the actual draw
+	// Depth write setup for blend multipass.
+	GSHWDrawConfig::DepthStencilSelector disable_depth_write = config.depth;
+	disable_depth_write.zwe = 0;
+	pipe.dss = config.blend_multi_pass.blend.IsEffective(config.colormask) && config.blend_multi_pass.swap_zwe ? disable_depth_write : config.depth;
+
+	// Now we can do the actual draw.
 	if (BindDrawPipeline(pipe))
 		SendHWDraw(config, pipe.IsRTFeedbackLoop() ? fb.rt : nullptr,
 			pipe.IsDepthFeedbackLoop() ? depth_for_barrier : nullptr,
@@ -6953,6 +6958,7 @@ void GSDeviceVK::RenderHW(GSHWDrawConfig& config)
 		pipe.ps.no_color1 = config.blend_multi_pass.no_color1;
 		pipe.ps.blend_hw = config.blend_multi_pass.blend_hw;
 		pipe.ps.dither = config.blend_multi_pass.dither;
+		pipe.dss = config.blend_multi_pass.swap_zwe ? config.depth : disable_depth_write;
 		if (BindDrawPipeline(pipe))
 			Draw(config);
 	}
