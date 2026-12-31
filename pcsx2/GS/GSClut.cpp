@@ -145,16 +145,32 @@ bool GSClut::InvalidateRange(u32 start_block, u32 end_block, bool is_draw)
 	GIFRegTEX0 next_cbp;
 	next_cbp.U64 = m_write.next_tex0;
 
+	u32 clut_start = next_cbp.CBP;
+	u32 clut_end = next_cbp.CBP + 3U;
+
+	// CSM2 needs to recalculate the start/end points.
+	if (next_cbp.CSM)
+	{
+		const int left = m_write.TEXCLUT.COU << 4;
+		const int top = m_write.TEXCLUT.COV;
+		const GSVector4i rect(left, top, left + GSLocalMemory::m_psm[next_cbp.PSM].pal, top + 1);
+		clut_start = GSLocalMemory::GetStartBlockAddress(next_cbp.CBP, m_write.TEXCLUT.CBW, next_cbp.CPSM, rect);
+		clut_end = GSLocalMemory::GetUnwrappedEndBlockAddress(next_cbp.CBP, m_write.TEXCLUT.CBW, next_cbp.CPSM, rect);
+	}
+
 	// Handle wrapping writes. Star Wars Battlefront 2 does this.
 	if ((end_block & 0xFFE0) < (start_block & 0xFFE0))
 	{
-		if ((next_cbp.CBP + 3U) <= end_block)
-			next_cbp.CBP += 0x4000;
+		if (clut_end <= end_block)
+		{
+			clut_start += 0x4000;
+			clut_end += 0x4000;
+		}
 
 		end_block += 0x4000;
 	}
 
-	if ((next_cbp.CBP + 3U) >= start_block && end_block >= next_cbp.CBP)
+	if (clut_end >= start_block && end_block >= clut_start)
 	{
 		m_write.dirty |= is_draw ? 2 : 1;
 	}
