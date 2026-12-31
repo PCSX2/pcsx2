@@ -1084,20 +1084,24 @@ void GSLocalMemoryFunctions::ReadTexture24(GSLocalMemory& mem, const GSOffset& o
 
 void GSLocalMemoryFunctions::ReadTextureGPU24(GSLocalMemory& mem, const GSOffset& off, const GSVector4i& r, u8* dst, int dstpitch, const GIFRegTEXA& TEXA)
 {
-	foreachBlock(off.assertSizesMatch(GSLocalMemory::swizzle16), mem, r, dst, dstpitch, 16, [&](u8* read_dst, const u8* src)
+	const GSVector4i packed_r(r.left, r.top, r.left + Common::AlignUpPow2(r.width() * 3 / 2, 16), r.bottom);
+
+	foreachBlock(off.assertSizesMatch(GSLocalMemory::swizzle16), mem, packed_r, dst, dstpitch, 16, [&](u8* read_dst, const u8* src)
 	{
 		GSBlock::ReadBlock16(src, read_dst, dstpitch);
 	});
 
 	// Convert packed RGB scanline to 32 bits RGBA
 	pxAssert(dstpitch >= r.width() * 4);
-	for (int y = r.top; y < r.bottom; y++)
+	const int width = r.width();
+	const int height = r.height();
+	for (int y = 0; y < height; y++)
 	{
 		u8* line = dst + y * dstpitch;
 
-		for (int x = r.right; x >= r.left; x--)
+		for (int x = width - 1; x >= 0; x--)
 		{
-			*(u32*)&line[x * 4] = *(u32*)&line[x * 3] & 0xFFFFFF;
+			*(u32*)&line[x * 4] = (*(u32*)&line[x * 3] & 0xFFFFFF) | 0x80000000;
 		}
 	}
 }
