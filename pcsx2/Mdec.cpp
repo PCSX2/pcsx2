@@ -279,7 +279,7 @@ void psxDma1(u32 adr, u32 bcr, u32 chcr)
 
 	image = (u16*)mdecArr2; //(u16*)PSXM(0); //image = (u16*)PSXM(adr);
 
-	if (mdec.command & 0x08000000)
+	if (mdec.command & MDEC_CMD_16BIT)
 	{
 		for (; size > 0; size -= (16 * 16) / 2, image += (16 * 16))
 		{
@@ -302,6 +302,18 @@ void psxDma1(u32 adr, u32 bcr, u32 chcr)
 		if (i < 20)
 			MDEC_LOG(" data %08X  %08X ", iopMemRead32((adr & 0x00FFFFFF) + (i * 4)), mdecArr2[i]);
 	}
+
+	// The PS1 SDK rates the MDEC at a maximum of 9000 macroblocks per second.
+	const int macroblock_words = (mdec.command & MDEC_CMD_16BIT) ? ((16 * 16) / 2) : ((24 * 16) / 2);
+	const int macroblocks = (size2 + macroblock_words - 1) / macroblock_words;
+
+	PSX_INT(IopEvt_MdecOut, macroblocks * static_cast<int>(PSXCLK / 9000));
+}
+
+void psxDma1Interrupt()
+{
+	if (!(HW_DMA1_CHCR & 0x01000000))
+		return; // stopped in the meantime
 
 	HW_DMA1_CHCR &= ~0x01000000;
 	psxDmaInterrupt(1);
