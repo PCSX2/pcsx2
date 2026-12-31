@@ -183,6 +183,7 @@ private Q_SLOTS:
 	void onChangeDiscMenuAboutToHide();
 	void onLoadStateMenuAboutToShow();
 	void onSaveStateMenuAboutToShow();
+	void onSaveStateManagerTriggered();
 	void onStartFullscreenUITriggered();
 	void onFullscreenUIStateChange(bool running);
 	void onViewToolbarActionToggled(bool checked);
@@ -202,7 +203,6 @@ private Q_SLOTS:
 	void onAboutActionTriggered();
 	void onToolsOpenDataDirectoryTriggered();
 	void onToolsCoverDownloaderTriggered();
-	void onToolsSaveStateManagerTriggered();
 	void onToolsControllerTesterTriggered();
 	void onShowFavoriteIconsTriggered(bool enabled);
 	void onShowCustomSettingsIconsTriggered(bool enabled);

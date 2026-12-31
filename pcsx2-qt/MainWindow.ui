@@ -270,6 +270,7 @@
    <addaction name="separator"/>
    <addaction name="actionToolbarLoadState"/>
    <addaction name="actionToolbarSaveState"/>
+   <addaction name="actionToolbarSaveStateManager"/>
    <addaction name="separator"/>
    <addaction name="actionToolbarFullscreen"/>
    <addaction name="separator"/>
@@ -418,6 +419,14 @@
    </property>
    <property name="text">
     <string comment="In Toolbar">Save State</string>
+   </property>
+  </action>
+  <action name="actionToolbarSaveStateManager">
+   <property name="icon">
+    <iconset theme="save-3-line"/>
+   </property>
+   <property name="text">
+    <string comment="In Toolbar">State Manager</string>
    </property>
   </action>
   <action name="actionExit">
@@ -1082,7 +1091,7 @@
     <iconset theme="save-3-line"/>
    </property>
    <property name="text">
-    <string>&amp;Save State Manager</string>
+    <string>Save State &amp;Manager</string>
    </property>
   </action>
   <action name="actionControllerTester">

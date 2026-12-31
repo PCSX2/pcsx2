@@ -104,11 +104,12 @@ void SaveStateManagerWindow::reloadGameList()
 		if (std::regex_match(filename, match, pattern))
 		{
 			const std::string serial = match[1].str();
-			const std::string crc = match[2].str();
+			const std::string crc_string = match[2].str();
+			const u32 crc = std::stoul(crc_string, nullptr, 16);
 			const std::string slot = match[3].str();
 			const bool is_backup = (extension == "backup");
 
-			const std::string key = serial + "_" + crc;
+			const std::string key = serial + "_" + crc_string;
 			auto it = games.find(key);
 			if (it == games.end())
 			{
@@ -130,7 +131,7 @@ void SaveStateManagerWindow::reloadGameList()
 				new_game.crc = crc;
 
 				auto lock = GameList::GetLock();
-				const GameList::Entry* game_list_entry = GameList::GetEntryBySerialAndCRC(serial, std::stoul(crc, nullptr, 16));
+				const GameList::Entry* game_list_entry = GameList::GetEntryBySerialAndCRC(serial, crc);
 				new_game.is_in_game_list = game_list_entry ? true : false;
 
 				it = games.emplace(key, std::move(new_game)).first;
@@ -198,10 +199,10 @@ void SaveStateManagerWindow::reloadGameList()
 		m_ui.saveStatesContainer->addWidget(m_save_states[key]);
 
 		QListWidgetItem* item = new QListWidgetItem();
-		QString text = tr("%1\n%2 (%3)\nSave States %4")
+		QString text = tr("%1\n%2 (%3)\nSave States: %4")
 				.arg(game.title)
 				.arg(game.serial)
-				.arg(game.crc)
+				.arg(fmt::format("{:08X}", game.crc))
 				.arg(game.save_states.size());
 		item->setText(text);
 		item->setIcon(QIcon::fromTheme("save-3-line"));

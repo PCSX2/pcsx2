@@ -133,7 +133,7 @@ SaveStateDetailsWidget::~SaveStateDetailsWidget() = default;
 void SaveStateDetailsWidget::loadSaveState()
 {
 	auto lock = GameList::GetLock();
-	const GameList::Entry* game_list_entry = GameList::GetEntryBySerialAndCRC(m_game.serial, std::stoul(m_game.crc, nullptr, 16));
+	const GameList::Entry* game_list_entry = GameList::GetEntryBySerialAndCRC(m_game.serial, m_game.crc);
 
 	if (game_list_entry == nullptr)
 	{

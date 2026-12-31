@@ -22,7 +22,7 @@ struct Game
 	std::string title;
 	std::string title_sort;
 	std::string serial;
-	std::string crc;
+	u32 crc;
 
 	bool is_in_game_list = false;
 
