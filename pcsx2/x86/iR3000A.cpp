@@ -1226,7 +1226,7 @@ static void iPsxBranchTest(u32 newpc, u32 cpuBranch)
 	{
 		xMOV(rax, ptr64[&psxRegs.cycle]);
 		xMOV(rcx, rax);
-		xMOV(rdx, ptr32[&psxRegs.iopCycleEE]);
+		xMOVSX(rdx, ptr32[&psxRegs.iopCycleEE]);
 		xADD(rdx, 7);
 		xSHR(rdx, 3);
 		xADD(rax, rdx);
