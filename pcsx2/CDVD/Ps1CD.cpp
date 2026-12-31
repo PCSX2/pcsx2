@@ -677,11 +677,10 @@ void cdrWrite0(u8 rt)
 	}
 }
 
-void setPs1CDVDSpeed(int speed)
+void setPs1CDVDSpeed()
 {
-	//Console.Warning(L"SPEED: %dX", speed);
-	cdReadTime = (PSXCLK / (75 * speed));
-	//Console.Warning(L"cdReadTime: %d", unsigned(cdReadTime));
+	// Fixed single speed value here, the interrupts themselves check the double speed setting in cdr_mode.
+	cdReadTime = PSXCLK /75;
 }
 
 u8 cdrRead1(void)
@@ -868,7 +867,7 @@ void cdrWrite1(u8 rt)
 				cdvd.DiscType = CDVD_TYPE_PSCDDA;
 			}
 
-			setPs1CDVDSpeed(cdvd.Speed);
+			setPs1CDVDSpeed();
 			AddIrqQueue(cdr.Cmd, 0x800);
 			break;
 

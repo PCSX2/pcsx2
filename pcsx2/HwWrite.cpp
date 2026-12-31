@@ -180,7 +180,7 @@ void _hwWrite32( u32 mem, u32 value )
 						psxReset();
 						PSXCLK =  33868800;
 						SPU2::Reset(true);
-						setPs1CDVDSpeed(cdvd.Speed);
+						setPs1CDVDSpeed();
 						psxHu32(HW_ICFG) = 0x8;
 						psxHu32(HW_ICTRL) = 1;
 						psxRegs.cycle = cycle;
