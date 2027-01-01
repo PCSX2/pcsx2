@@ -1148,8 +1148,10 @@ static __fi u32 psxRecClearMem(u32 pc)
 
 static __fi void recClearIOP(u32 Addr, u32 Size)
 {
-	u32 pc = Addr;
-	while (pc < Addr + Size * 4)
+	u32 pc = Addr & 0x7FFFFFFF;
+	const u32 end = pc + Size * 4;
+
+	while (pc < end)
 		pc += PSXREC_CLEARM(pc);
 }
 
