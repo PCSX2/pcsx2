@@ -21,6 +21,8 @@ namespace usb_pad
 		void SetFrictionForce(const parsed_ff_data& ff) override;
 		void SetAutoCenter(int value) override;
 		void DisableForce(EffectID force) override;
+		void DisableAllForces() override;
+		void SetPaused(bool paused) override;
 
 	private:
 		SDLFFDevice(SDL_Haptic* haptic);

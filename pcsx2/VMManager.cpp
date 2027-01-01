@@ -292,6 +292,7 @@ void VMManager::SetState(VMState state)
 		}
 
 		SPU2::SetOutputPaused(paused);
+		USB::SetPaused(paused);
 		Achievements::OnVMPaused(paused);
 
 		UpdateInhibitScreensaver(!paused && EmuConfig.InhibitScreensaver);

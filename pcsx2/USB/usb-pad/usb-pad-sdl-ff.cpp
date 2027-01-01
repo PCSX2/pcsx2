@@ -217,7 +217,10 @@ namespace usb_pad
 		//                     This is the reason for use_ffb_dropout_workaround.
 		if (!m_constant_effect_running || use_ffb_dropout_workaround)
 		{
-			if (SDL_RunHapticEffect(m_haptic, m_constant_effect_id, SDL_HAPTIC_INFINITY))
+			// lg4ff puts iterations in an int, so SDL_HAPTIC_INFINITY ends up being -1, and stops the effect instead.
+			// The length is already infinite, so just do it once.
+			// https://github.com/libsdl-org/SDL/blob/release-3.4.22/src/haptic/hidapi/SDL_hidapihaptic_lg4ff.c#L305-L329
+			if (SDL_RunHapticEffect(m_haptic, m_constant_effect_id, 1))
 				m_constant_effect_running = true;
 			else
 				Console.Error("SDL_RunHapticEffect() for constant failed: %s", SDL_GetError());
@@ -253,7 +256,7 @@ namespace usb_pad
 
 		if (!m_spring_effect_running)
 		{
-			if (SDL_RunHapticEffect(m_haptic, m_spring_effect_id, SDL_HAPTIC_INFINITY))
+			if (SDL_RunHapticEffect(m_haptic, m_spring_effect_id, 1))
 				m_spring_effect_running = true;
 			else
 				Console.Error("SDL_RunHapticEffect() for spring failed: %s", SDL_GetError());
@@ -277,7 +280,7 @@ namespace usb_pad
 
 		if (!m_damper_effect_running)
 		{
-			if (SDL_RunHapticEffect(m_haptic, m_damper_effect_id, SDL_HAPTIC_INFINITY))
+			if (SDL_RunHapticEffect(m_haptic, m_damper_effect_id, 1))
 				m_damper_effect_running = true;
 			else
 				Console.Error("SDL_RunHapticEffect() for damper failed: %s", SDL_GetError());
@@ -297,11 +300,14 @@ namespace usb_pad
 		m_friction_effect.condition.center[0] = ClampS16(ff.u.condition.center);
 
 		if (!SDL_UpdateHapticEffect(m_haptic, m_friction_effect_id, &m_friction_effect))
+			Console.Warning("SDL_UpdateHapticEffect() for friction failed: %s", SDL_GetError());
+
+		if (!m_friction_effect_running)
 		{
-			if (!m_friction_effect_running && SDL_RunHapticEffect(m_haptic, m_friction_effect_id, SDL_HAPTIC_INFINITY))
+			if (SDL_RunHapticEffect(m_haptic, m_friction_effect_id, 1))
 				m_friction_effect_running = true;
 			else
-				Console.Error("SDL_UpdateHapticEffect() for friction failed: %s", SDL_GetError());
+				Console.Error("SDL_RunHapticEffect() for friction failed: %s", SDL_GetError());
 		}
 	}
 
@@ -364,6 +370,41 @@ namespace usb_pad
 
 			default:
 				break;
+		}
+	}
+
+	void SDLFFDevice::DisableAllForces()
+	{
+		DisableForce(EFF_CONSTANT);
+		DisableForce(EFF_SPRING);
+		DisableForce(EFF_DAMPER);
+		DisableForce(EFF_FRICTION);
+	}
+
+	void SDLFFDevice::SetPaused(bool paused)
+	{
+		// Keep the running flags set so the effects can resume later.
+		if (paused)
+		{
+			if (m_constant_effect_running)
+				SDL_StopHapticEffect(m_haptic, m_constant_effect_id);
+			if (m_spring_effect_running)
+				SDL_StopHapticEffect(m_haptic, m_spring_effect_id);
+			if (m_damper_effect_running)
+				SDL_StopHapticEffect(m_haptic, m_damper_effect_id);
+			if (m_friction_effect_running)
+				SDL_StopHapticEffect(m_haptic, m_friction_effect_id);
+		}
+		else
+		{
+			if (m_constant_effect_running && !SDL_RunHapticEffect(m_haptic, m_constant_effect_id, 1))
+				Console.Error("SDL_RunHapticEffect() for constant failed: %s", SDL_GetError());
+			if (m_spring_effect_running && !SDL_RunHapticEffect(m_haptic, m_spring_effect_id, 1))
+				Console.Error("SDL_RunHapticEffect() for spring failed: %s", SDL_GetError());
+			if (m_damper_effect_running && !SDL_RunHapticEffect(m_haptic, m_damper_effect_id, 1))
+				Console.Error("SDL_RunHapticEffect() for damper failed: %s", SDL_GetError());
+			if (m_friction_effect_running && !SDL_RunHapticEffect(m_haptic, m_friction_effect_id, 1))
+				Console.Error("SDL_RunHapticEffect() for friction failed: %s", SDL_GetError());
 		}
 	}
 

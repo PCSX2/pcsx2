@@ -652,6 +652,15 @@ void USB::InputDeviceDisconnected(const std::string_view identifier)
 	}
 }
 
+void USB::SetPaused(bool paused)
+{
+	for (u32 i = 0; i < NUM_PORTS; i++)
+	{
+		if (s_usb_device[i])
+			s_usb_device_proxy[i]->SetPaused(s_usb_device[i], paused);
+	}
+}
+
 std::string USB::GetConfigDevice(const SettingsInterface& si, u32 port)
 {
 	return si.GetStringValue(GetConfigSection(port).c_str(), "Type", "None");
