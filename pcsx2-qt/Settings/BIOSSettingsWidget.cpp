@@ -24,6 +24,7 @@ BIOSSettingsWidget::BIOSSettingsWidget(SettingsWindow* settings_dialog, QWidget*
 
 	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.fastBoot, "EmuCore", "EnableFastBoot", true);
 	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.fastBootFastForward, "EmuCore", "EnableFastBootFastForward", false);
+	SettingWidgetBinder::BindWidgetToBoolSetting(sif, m_ui.skipRegionCheck, "EmuCore", "EnableRegionCheckSkip", false);
 	SettingWidgetBinder::BindWidgetToFolderSetting(sif, m_ui.searchDirectory, m_ui.browseSearchDirectory, m_ui.openSearchDirectory,
 		m_ui.resetSearchDirectory, "Folders", "Bios", Path::Combine(EmuFolders::DataRoot, "bios"));
 
@@ -32,6 +33,10 @@ BIOSSettingsWidget::BIOSSettingsWidget(SettingsWindow* settings_dialog, QWidget*
 
 	dialog()->registerWidgetHelp(m_ui.fastBootFastForward, tr("Fast Forward Boot"), tr("Unchecked"),
 		tr("Removes emulation speed throttle until the game starts to reduce startup time."));
+
+	dialog()->registerWidgetHelp(m_ui.skipRegionCheck, tr("Skip Region Check"), tr("Unchecked"),
+		tr("Patches the BIOS to skip the console's region check.<br><br>"
+		   "NOTE: Your PlayStation 2 logo will look corrupted when booting a different region game, this is normal due to the decrypt key being different per region."));
 
 	dialog()->registerWidgetHelp(m_ui.searchDirectory, tr("BIOS Directory"), tr("Default"),
 		tr("The directory searched by PCSX2 to detect valid PlayStation 2 BIOS ROM images."));

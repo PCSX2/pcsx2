@@ -645,6 +645,14 @@ static void intExecute()
 				{
 					eeloadHook2();
 				}
+				// Skip BIOS region check.
+				else if (g_inPS2Logo && EmuConfig.EnableRegionCheckSkip && 
+						memRead32(cpuRegs.pc) == 0x24030001 &&			   // li v1, 1
+						memRead32(cpuRegs.pc + 4) == 0x10430008 &&		   // beq v0, v1, startpc + 0x28
+						memRead32(cpuRegs.pc + 16) == 0x10400005)		   // beqz v0, startpc + 0x28 (v0 is the result of the check)
+				{
+					memWrite32(cpuRegs.pc + 4, 0x10000008);				   // b startpc + 0x28
+				}
 				else if (cpuRegs.pc == elf_entry_point)
 				{
 					VMManager::Internal::EntryPointCompilingOnCPUThread();

@@ -2268,6 +2268,15 @@ static void recRecompile(const u32 startpc)
 	if (g_eeloadExec && HWADDR(startpc) == HWADDR(g_eeloadExec))
 		xFastCall((void*)eeloadHook2);
 
+	// Skip BIOS region check.
+	if (g_inPS2Logo && EmuConfig.EnableRegionCheckSkip && 
+		memRead32(startpc) == 0x24030001 &&				   // li v1, 1
+		memRead32(startpc + 4) == 0x10430008 &&			   // beq v0, v1, startpc + 0x28
+		memRead32(startpc + 16) == 0x10400005)			   // beqz v0, startpc + 0x28 (v0 is the result of the check)
+	{
+		memWrite32(startpc + 4, 0x10000008);			   // b startpc + 0x28
+	}
+
 	g_branch = 0;
 
 	// reset recomp state variables
