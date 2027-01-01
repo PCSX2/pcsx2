@@ -2037,11 +2037,45 @@ void MainWindow::onRemoveDiscActionTriggered()
 
 void MainWindow::onChangeDiscMenuAboutToShow()
 {
-	// TODO: This is where we would populate the playlist if there is one.
+	const std::vector<GameList::DiscSetEntry> discs =
+		GameList::GetDiscSetEntries(s_current_disc_serial.toStdString(), s_current_disc_path.toStdString());
+	for (const GameList::DiscSetEntry& disc : discs)
+	{
+		QString title;
+		if (disc.path.empty())
+			title = tr("Disc %1: Not found (%2)").arg(disc.disc_number).arg(QString::fromStdString(disc.serial));
+		else
+			title = tr("Disc %1: %2").arg(disc.disc_number).arg(QtUtils::StringViewToQString(Path::GetFileName(disc.path)));
+
+		QAction* action = m_ui.actionGroupChangeDiscSubImages->addAction(title);
+		action->setCheckable(true);
+		action->setChecked(disc.is_current);
+		action->setEnabled(!disc.path.empty());
+		m_ui.menuChangeDisc->addAction(action);
+
+		if (disc.is_current || disc.path.empty())
+			continue;
+
+		connect(action, &QAction::triggered, [this, path = QString::fromStdString(disc.path)]() {
+			const auto lock = pauseAndLockVM();
+
+			// Check if memcard is busy, we should deny if so.
+			if (shouldAbortForMemcardBusy(lock))
+				return;
+
+			g_emu_thread->changeDisc(CDVD_SourceType::Iso, path);
+		});
+	}
 }
 
 void MainWindow::onChangeDiscMenuAboutToHide()
 {
+	for (QAction* action : m_ui.actionGroupChangeDiscSubImages->actions())
+	{
+		m_ui.actionGroupChangeDiscSubImages->removeAction(action);
+		m_ui.menuChangeDisc->removeAction(action);
+		action->deleteLater();
+	}
 }
 
 void MainWindow::onLoadStateMenuAboutToShow()

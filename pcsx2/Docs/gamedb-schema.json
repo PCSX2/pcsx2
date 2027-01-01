@@ -350,6 +350,15 @@
           "minItems": 1,
           "uniqueItems": true
         },
+        "discSet": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[A-Z\\d]+-[A-Z\\d]+$"
+          },
+          "minItems": 2,
+          "uniqueItems": true
+        },
         "speedHacks": {
           "type": "object",
           "properties": {

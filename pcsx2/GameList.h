@@ -106,6 +106,14 @@ namespace GameList
 		__fi bool IsDisc() const { return (type == EntryType::PS1Disc || type == EntryType::PS2Disc); }
 	};
 
+	struct DiscSetEntry
+	{
+		std::string serial;
+		std::string path; // empty if the disc isn't in the game list
+		u32 disc_number = 0;
+		bool is_current = false;
+	};
+
 	const char* EntryTypeToString(EntryType type, bool translate);
 	const char* RegionToString(Region region, bool translate);
 	const char* RegionToFlagFilename(Region region);
@@ -125,6 +133,10 @@ namespace GameList
 	const Entry* GetEntryByCRC(u32 crc);
 	const Entry* GetEntryBySerialAndCRC(const std::string_view serial, u32 crc);
 	u32 GetEntryCount();
+
+	/// Returns the current disc's GameDB disc set in disc order, or an empty list if none exists.
+	/// Uses current_path for the current disc and looks up the remaining discs by serial.
+	std::vector<DiscSetEntry> GetDiscSetEntries(const std::string_view current_serial, const std::string_view current_path);
 
 	/// Populates the game list with files in the configured directories.
 	/// If invalidate_cache is set, all files will be re-scanned.

@@ -2,6 +2,8 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "Achievements.h"
+#include "CDVD/CDVDcommon.h"
+#include "GameList.h"
 #include "GS.h"
 #include "Host.h"
 #include "IconsFontAwesome.h"
@@ -12,6 +14,7 @@
 #include "SPU2/spu2.h"
 #include "VMManager.h"
 #include "SIO/Memcard/MemoryCardFile.h"
+#include "SIO/Sio.h"
 
 #include "common/Assertions.h"
 #include "common/Error.h"
@@ -115,6 +118,35 @@ static void HotkeySaveStateSlot(s32 slot)
 	VMManager::SaveStateToSlot(slot, true, [slot](const std::string& error) {
 		FullscreenUI::ReportStateSaveError(error, slot);
 	});
+}
+
+static void HotkeySwitchToNextDisc()
+{
+	if (MemcardBusy::IsBusy())
+	{
+		Host::AddIconOSDMessage("ChangeDisc", ICON_FA_TRIANGLE_EXCLAMATION,
+			TRANSLATE_STR("Hotkeys", "The memory card is busy, so the disc change operation has been cancelled to prevent data loss."),
+			Host::OSD_WARNING_DURATION);
+		return;
+	}
+
+	const std::vector<GameList::DiscSetEntry> discs = GameList::GetDiscSetEntries(VMManager::GetDiscSerial(), VMManager::GetDiscPath());
+	const size_t current = std::distance(discs.begin(),
+		std::find_if(discs.begin(), discs.end(), [](const GameList::DiscSetEntry& disc) { return disc.is_current; }));
+
+	// Skip discs we don't have, and go back to disc 1 after the last one.
+	for (size_t i = 1; i < discs.size(); i++)
+	{
+		const GameList::DiscSetEntry& disc = discs[(current + i) % discs.size()];
+		if (!disc.path.empty())
+		{
+			VMManager::ChangeDisc(CDVD_SourceType::Iso, disc.path);
+			return;
+		}
+	}
+
+	Host::AddIconOSDMessage("ChangeDisc", ICON_FA_COMPACT_DISC, TRANSLATE_STR("Hotkeys", "No other discs found."),
+		Host::OSD_INFO_DURATION);
 }
 
 static bool CanPause()
@@ -256,6 +288,11 @@ DEFINE_HOTKEY("SwapMemCards", TRANSLATE_NOOP("Hotkeys", "System"),
 			Host::RunOnCPUThread([]() {
 				FileMcd_Swap();
 			});
+	})
+DEFINE_HOTKEY("SwitchToNextDisc", TRANSLATE_NOOP("Hotkeys", "System"),
+	TRANSLATE_NOOP("Hotkeys", "Switch to Next Disc"), [](s32 pressed) {
+		if (!pressed && VMManager::HasValidVM())
+			Host::RunOnCPUThread(HotkeySwitchToNextDisc);
 	})
 DEFINE_HOTKEY("InputRecToggleMode", TRANSLATE_NOOP("Hotkeys", "System"),
 	TRANSLATE_NOOP("Hotkeys", "Toggle Input Recording Mode"), [](s32 pressed) {
