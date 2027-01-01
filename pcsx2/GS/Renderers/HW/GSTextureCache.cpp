@@ -8641,8 +8641,8 @@ bool GSTextureCache::Target::RescaleTarget(float new_scale, const GSVector2i& ne
 
 	// If we're changing resolution scale, just toss the texture, it's not going to get reused.
 	// TODO: Check this is true.
-	if (!tex->IsDepthLike() && (!GSConfig.UserHacks_NativePaletteDraw && !m_downscaled && new_scale != 1.0f) ||
-		(m_scale != 1.0f && new_scale != 1.0f))
+	if (!tex->IsDepthLike() && ((!GSConfig.UserHacks_NativePaletteDraw && !m_downscaled && new_scale != 1.0f) ||
+		(m_scale != 1.0f && new_scale != 1.0f)))
 		delete m_texture;
 	else
 		g_gs_device->Recycle(m_texture);
