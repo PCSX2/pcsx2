@@ -47,6 +47,7 @@ bool eeEventTestIsActive = false;
 EE_intProcessStatus eeRunInterruptScan = INT_NOT_RUNNING;
 
 u32 g_eeloadMain = 0, g_eeloadExec = 0, g_osdsys_str = 0;
+bool g_inPS2Logo = false;
 
 /* I don't know how much space for args there is in the memory block used for args in full boot mode,
 but in fast boot mode, the block we use can fit at least 16 argv pointers (varies with BIOS version).
@@ -84,6 +85,7 @@ void cpuReset()
 	AllowParams2 = !VMManager::Internal::IsFastBootInProgress();
 	ParamsRead = false;
 
+	g_inPS2Logo = false;
 	g_eeloadMain = 0;
 	g_eeloadExec = 0;
 	g_osdsys_str = 0;
@@ -713,6 +715,8 @@ void eeloadHook()
 			AllowParams2 = true;
 		}
 	}
+
+	g_inPS2Logo = (elfname == "rom0:PS2LOGO");
 
 	VMManager::Internal::ELFLoadingOnCPUThread(std::move(elfname));
 

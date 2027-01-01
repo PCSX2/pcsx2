@@ -298,6 +298,7 @@ const u32 EENULL_START		= 0x81FC0;
 const u32 EELOAD_START		= 0x82000;
 const u32 EELOAD_SIZE		= 0x20000; // overestimate for searching
 extern u32 g_eeloadMain, g_eeloadExec;
+extern bool g_inPS2Logo;
 
 extern void eeloadHook();
 extern void eeloadHook2();
