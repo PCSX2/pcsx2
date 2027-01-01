@@ -1077,7 +1077,7 @@ void psxDma3(u32 madr, u32 bcr, u32 chcr)
 				break;
 			}
 
-			cdsize = std::min((bcr & 0xffff) * 4, cdr.TransferRemaining);
+			cdsize = std::min(GetBCRCount(bcr) * 4, cdr.TransferRemaining);
 			if (cdsize != 0)
 			{
 				memcpy(iopPhysMem(madr), cdr.pTransfer, cdsize);
