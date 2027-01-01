@@ -23,6 +23,7 @@ public:
 	static constexpr int FavoriteRole = Qt::UserRole + 1;
 	static constexpr int FavoriteIconRole = Qt::UserRole + 2;
 	static constexpr int CustomSettingsIconRole = Qt::UserRole + 3;
+	static constexpr int AchievementsProgressRole = Qt::UserRole + 4;
 	enum Column : int
 	{
 		Column_Type,
@@ -36,6 +37,7 @@ public:
 		Column_Region,
 		Column_Compatibility,
 		Column_Cover,
+		Column_Achievements,
 
 		Column_Count
 	};
