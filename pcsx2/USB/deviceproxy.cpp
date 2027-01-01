@@ -62,6 +62,10 @@ void DeviceProxy::InputDeviceDisconnected(USBDevice* dev, const std::string_view
 {
 }
 
+void DeviceProxy::SetPaused(USBDevice* dev, bool paused) const
+{
+}
+
 void RegisterDevice::Register()
 {
 	auto& inst = RegisterDevice::instance();

@@ -243,6 +243,8 @@ namespace usb_pad
 	{
 		data.steering = steering_range;
 		mFFstate = {};
+		if (mFFdev)
+			mFFdev->DisableAllForces();
 	}
 
 	int PadState::TokenIn(u8* buf, int len)
@@ -880,6 +882,13 @@ namespace usb_pad
 		PadState* s = USB_CONTAINER_OF(dev, PadState, dev);
 		if (s->mFFdevName == identifier)
 			s->mFFdev.reset();
+	}
+
+	void PadDevice::SetPaused(USBDevice* dev, bool paused) const
+	{
+		PadState* s = USB_CONTAINER_OF(dev, PadState, dev);
+		if (s->mFFdev)
+			s->mFFdev->SetPaused(paused);
 	}
 
 	// ---- Rock Band drum kit ----

@@ -66,6 +66,8 @@ public:
 
 	virtual void InputDeviceConnected(USBDevice* dev, const std::string_view identifier) const;
 	virtual void InputDeviceDisconnected(USBDevice* dev, const std::string_view identifier) const;
+
+	virtual void SetPaused(USBDevice* dev, bool paused) const;
 };
 
 class RegisterDevice

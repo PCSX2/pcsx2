@@ -44,6 +44,9 @@ namespace USB
 	/// Called when an input device is disconnected.
 	void InputDeviceDisconnected(const std::string_view identifier);
 
+	/// Called when the VM is paused or resumed.
+	void SetPaused(bool paused);
+
 	std::string GetConfigSection(int port);
 	std::string GetConfigDevice(const SettingsInterface& si, u32 port);
 	void SetConfigDevice(SettingsInterface& si, u32 port, const char* devname);

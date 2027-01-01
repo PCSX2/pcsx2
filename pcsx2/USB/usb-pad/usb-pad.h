@@ -79,6 +79,7 @@ namespace usb_pad
 		void SetBindingValue(USBDevice* dev, u32 bind_index, float value) const override;
 		void InputDeviceConnected(USBDevice* dev, const std::string_view identifier) const override;
 		void InputDeviceDisconnected(USBDevice* dev, const std::string_view identifier) const override;
+		void SetPaused(USBDevice* dev, bool paused) const override;
 		std::span<const char*> SubTypes() const override;
 		std::span<const InputBindingInfo> Bindings(u32 subtype) const override;
 		std::span<const SettingInfo> Settings(u32 subtype) const override;
@@ -291,6 +292,8 @@ namespace usb_pad
 		virtual void SetAutoCenter(int value) = 0;
 		//virtual void SetGain(int gain) = 0;
 		virtual void DisableForce(EffectID force) = 0;
+		virtual void DisableAllForces() = 0;
+		virtual void SetPaused(bool paused) = 0;
 
 		bool use_ffb_dropout_workaround = false;
 	};
