@@ -94,6 +94,10 @@ void psxJ()
 
 void psxJAL()
 {
+	// Skip PS1 mode region check.
+	if (psxRegs.pc == 0x30014 && EmuConfig.EnableRegionCheckSkip && iopMemRead32(0x30290) == 0xAC2F10C0)
+		iopMemWrite32(0x30290, 0xAC2010C0); // sw t7, 0x10C0(at) -> sw zero, 0x10C0(at)
+
 	_SetLink(31);
 	doBranch(_JumpTarget_);
 }
@@ -226,13 +230,9 @@ static __fi void execI()
 		}
 	}
 
-	// Skip PS1 mode region check.
-	if (psxRegs.pc == 0x30000 && EmuConfig.EnableRegionCheckSkip && iopMemRead32(0x30290) == 0xAC2F10C0)
-		iopMemWrite32(0x30290, 0xAC2010C0); // sw t7, 0x10C0(at) -> sw zero, 0x10C0(at)
-
 	psxRegs.code = iopMemRead32(psxRegs.pc);
 
-		PSXCPU_LOG("%s", disR3000AF(psxRegs.code, psxRegs.pc));
+	PSXCPU_LOG("%s", disR3000AF(psxRegs.code, psxRegs.pc));
 
 	psxRegs.pc+= 4;
 	psxRegs.cycle++;

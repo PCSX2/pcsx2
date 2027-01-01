@@ -4,7 +4,6 @@
 #include "R3000A.h"
 #include "IopGte.h"
 #include "IopMem.h"
-
 #include "common/Console.h"
 
 // Note: Branch instructions of the Interpreter are defined externally because
