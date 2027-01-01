@@ -7195,15 +7195,15 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 		// Enable blend multipass when there's no overlap or when multidraw fb copy is supported, just so blend levels are consistent accross renderers.
 		(no_prim_overlap || features.multidraw_fb_copy) &&
 		// Let's check when blend multipass can fully replace sw blending:
-		// If destination format is 16-bit then we don't need to worry about bits being masked or dithering.
-		// On 16-bit destination format Ad blends are fine only if we are subtracting in the equation since Alpha won't be above 128.
-		// On 16-bit destination format As, Af blends are fine only if we are subtracting and the Alpha is 128 or less.
-		((m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16) || ((blend_ad || alpha_eq_less_one || alpha_eq_one) && blend.op != GSDevice::OP_ADD));
+		// 16-bit destination format hw blend will never be accurate because we need to mask the lower bits.
+		// We can allow hw blend on lower levels on 16bit destination since it's faster but if we want to keep Direct3D11/OpenGL accuracy consistent between
+		// VK/Direct3D12 then let's exclude 16bit destination.
+		(m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16);
 
 	// Clear color blending setup. Depending on the alpha, format, formula we can fully hw emulate it.
 	const bool blend_hw1 = !!(blend_flag & (BLEND_HW1) && !(blend_ad && alpha_c1_high_no_rta_correct) && m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16);
 	const bool blend_hw2 = !!(blend_flag & (BLEND_HW2) && (alpha_eq_less_one || m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16));
-	const bool blend_hw1_hw2 = blend_hw1 || blend_hw2;
+	bool blend_hw1_hw2 = blend_hw1 || blend_hw2;
 
 	const bool one_barrier = m_conf.require_one_barrier || blend_ad_alpha_masked;
 	// Condition 1: Require full sw blend for full barrier.
@@ -7235,7 +7235,13 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 	{
 		case AccBlendLevel::Maximum:
 			sw_blending |= true;
-			accumulation_blend &= !barriers_supported || (GSLocalMemory::m_psm[m_cached_ctx.FRAME.PSM].bpp == 32);
+			// 16 bit destination format, make sure we use sw blend because we are masking the lower 3 bits, hw blend will always be wrong.
+			accumulation_blend &= !barriers_supported || ((GSLocalMemory::m_psm[m_cached_ctx.FRAME.PSM].bpp == 32) && (m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16));
+			color_dest_blend &= (m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16);
+			color_dest_blend2 &= (m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16);
+			blend_zero_to_one_range &= (m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16);
+			blend_hw1_hw2 &= (m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16);
+			//blend_multi_pass_support &= (m_conf.ps.dst_fmt != GSLocalMemory::PSM_FMT_16);
 			[[fallthrough]];
 		case AccBlendLevel::Full:
 			sw_blending |= m_conf.ps.blend_a != m_conf.ps.blend_b && alpha_c0_high_max_one;
@@ -7258,6 +7264,7 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 			color_dest_blend2 &= !(prefer_sw_blend || m_conf.ps.dither);
 			blend_zero_to_one_range &= !(prefer_sw_blend || m_conf.ps.dither);
 			accumulation_blend &= !prefer_sw_blend;
+			blend_hw1_hw2 &= !(prefer_sw_blend || m_conf.ps.dither);
 			blend_multi_pass_support &= !prefer_sw_blend;
 			// Enable sw blending for barriers.
 			sw_blending |= blend_requires_barrier || prefer_sw_blend;
@@ -7292,10 +7299,12 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 	{
 		sw_blending = true;
 		color_dest_blend = false;
-		accumulation_blend = false;
-		blend_mix = false;
 		color_dest_blend2 = false;
 		blend_zero_to_one_range = false;
+		accumulation_blend = false;
+		blend_mix = false;
+		blend_hw1_hw2 = false;
+		blend_multi_pass_support = false;
 	}
 
 	// Color clip
@@ -7719,6 +7728,11 @@ void GSRendererHW::EmulateBlending(int rt_alpha_min, int rt_alpha_max, DATEOptio
 			}
 
 			m_conf.blend_multi_pass.require_full_barrier = !(no_prim_overlap || m_conf.ps.shuffle || m_channel_shuffle);
+
+			// Handle depth write, we don't want to write depth twice since that will give us an incorrect destination depth to compare with on the second pass.
+			// We want to swap the depth write for ZTST_GREATER case and write in the second pass instead of first,
+			// rest of the cases turn off depth write on the second pass.
+			m_conf.blend_multi_pass.swap_zwe = m_conf.depth.zwe && m_conf.blend_multi_pass.blend.enable && m_cached_ctx.TEST.ZTE && m_cached_ctx.TEST.ZTST == ZTST_GREATER;
 		}
 
 		if (!m_conf.blend_multi_pass.blend.enable && blend_flag & BLEND_HW1)
