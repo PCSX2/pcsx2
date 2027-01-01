@@ -47,7 +47,7 @@ int16_t ff_lg_get_condition_coef(uint8_t caps, unsigned char k, unsigned char s,
 {
 
 	s_coef coef = ff_lg_get_force_coefficient(caps, k);
-	int value = (s ? -max : max) * coef.num / coef.den;
+	int value = ((s & 1) ? -max : max) * coef.num / coef.den;
 	return value;
 }
 
