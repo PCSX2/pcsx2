@@ -1649,7 +1649,7 @@ static void iopRecRecompile(const u32 startpc)
 	}
 
 	// Skip PS1 mode region check.
-	if (startpc == 0x30000 && iopMemRead32(0x30290) == 0xAC2F10C0)
+	if (startpc == 0x30000 && EmuConfig.EnableRegionCheckSkip && iopMemRead32(0x30290) == 0xAC2F10C0)
 		iopMemWrite32(0x30290, 0xAC2010C0); // sw t7, 0x10C0(at) -> sw zero, 0x10C0(at)
 
 	pxAssert(startpc);

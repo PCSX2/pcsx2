@@ -1362,6 +1362,7 @@ struct Pcsx2Config
 		EnableWideScreenPatches : 1,
 		EnableNoInterlacingPatches : 1,
 		EnableFastBoot : 1,
+		EnableRegionCheckSkip : 1,
 		EnableFastBootFastForward : 1,
 		EnableThreadPinning : 1,
 		// TODO - Vaser - where are these settings exposed in the Qt UI?

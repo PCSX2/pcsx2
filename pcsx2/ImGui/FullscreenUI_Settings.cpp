@@ -2633,6 +2633,11 @@ void FullscreenUI::DrawBIOSSettingsPage()
 		FSUI_CSTR("Removes emulation speed throttle until the game starts to reduce startup time."),
 		"EmuCore", "EnableFastBootFastForward", false, fast_boot_enabled);
 
+	MenuHeading(FSUI_CSTR("BIOS Region Options"));
+	DrawToggleSetting(bsi, FSUI_ICONSTR(ICON_FA_FLAG, "Skip Region Check"), FSUI_CSTR("Patches the BIOS to skip the console's region check.\n\n"
+		   "NOTE: Your PlayStation 2 logo will look corrupted when booting a different region game, this is normal due to the decrypt key being different per region."),
+		"EmuCore", "EnableRegionCheckSkip", false);
+	
 	EndMenuButtons();
 }
 
