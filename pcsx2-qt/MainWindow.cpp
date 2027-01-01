@@ -3135,10 +3135,10 @@ void MainWindow::createDisplayWidget(bool fullscreen, bool render_to_main)
 		while (!m_is_closing && !isFullScreen())
 			QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
 	}
-#endif
-
-	// We need the surface visible.
+#else
+	// On Cocoa, sync() only pumps events and can re-enter AppKit during launch.
 	QGuiApplication::sync();
+#endif
 }
 
 void MainWindow::displayResizeRequested(qint32 width, qint32 height)
