@@ -522,8 +522,10 @@ QIcon GameListModel::getIconForType(const GameList::EntryType type)
 	switch (type)
 	{
 		case GameList::EntryType::PS2Disc:
+			return QIcon::fromTheme("ps2-fill");
+
 		case GameList::EntryType::PS1Disc:
-			return QIcon::fromTheme("disc-fill");
+			return QIcon::fromTheme("ps1-fill");
 
 		case GameList::EntryType::ELF:
 		default:
