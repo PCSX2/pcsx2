@@ -321,6 +321,9 @@ namespace VMManager
 		/// Returns true if the current ELF has started executing.
 		bool HasBootedELF();
 
+		/// Called from HwWrite when entering PS1 mode.
+		void HasEnteredPS1Mode();
+
 		/// Returns the PC of the currently-executing ELF's entry point.
 		u32 GetCurrentELFEntryPoint();
 

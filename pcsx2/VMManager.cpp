@@ -179,6 +179,7 @@ static u32 s_elf_entry_point = 0xFFFFFFFFu;
 static std::string s_elf_path;
 static std::pair<u32, u32> s_elf_text_range;
 static bool s_elf_executed = false;
+static bool s_ps1_mode = false;
 static std::string s_elf_override;
 static std::string s_game_settings_override;
 static std::string s_input_profile_name;
@@ -734,11 +735,30 @@ void VMManager::ApplyGameFixes()
 {
 	if (!HasBootedELF() && !GSDumpReplayer::IsReplayingDump())
 	{
-		// Instant DMA needs to be on for this BIOS (font rendering is broken without it, possible cache issues).
-		EmuConfig.Gamefixes.InstantDMAHack = true;
-
-		// Disable user's manual hardware fixes, it might be problematic.
-		EmuConfig.GS.ManualUserHacks = false;
+		if (s_ps1_mode)
+		{
+			// Allow manual fixes in PS1 mode, though have a set of defaults when they are off.
+			if (!EmuConfig.GS.ManualUserHacks)
+			{
+				EmuConfig.GS.UserHacks_HalfPixelOffset = GSHalfPixelOffset::NativeWTexOffset;
+				EmuConfig.GS.UserHacks_RoundSprite = 1; // Half round.
+				EmuConfig.GS.PreloadFrameWithGSData = true;
+				EmuConfig.Gamefixes.InstantDMAHack = false; // Needs to be killed after the BIOS ends.
+			}
+		}
+		else // Disable user's manual hardware fixes, it might be problematic.
+		{
+			EmuConfig.GS.ManualUserHacks = false;
+			// Instant DMA needs to be on for this BIOS (font rendering is broken without it, possible cache issues).
+			EmuConfig.Gamefixes.InstantDMAHack = true;
+			// BIOS System Configuration screen crystal effect and depth blur.
+			EmuConfig.GS.UserHacks_AutoFlush = GSHWAutoFlushLevel::SpritesOnly;
+			EmuConfig.GS.UserHacks_NativeScaling = GSNativeScaling::Aggressive;
+			// BIOS cube smoothness.
+			EmuConfig.GS.HWAA1 = true;
+			// Fixes BIOS alignment with upscaling.
+			EmuConfig.GS.UserHacks_HalfPixelOffset = GSHalfPixelOffset::NativeWTexOffset;
+		}
 		return;
 	}
 
@@ -1386,6 +1406,7 @@ VMBootResult VMManager::Initialize(const VMBootParameters& boot_params, Error* e
 
 		s_elf_override = {};
 		s_game_settings_override = {};
+		s_ps1_mode = false;
 		ClearELFInfo();
 		ClearDiscDetails();
 
@@ -1721,6 +1742,7 @@ void VMManager::Shutdown(bool save_resume_state)
 	SaveSessionTime(s_disc_serial);
 	s_elf_override = {};
 	s_game_settings_override = {};
+	s_ps1_mode = false;
 	ClearELFInfo();
 	CDVDsys_ClearFiles();
 
@@ -2352,6 +2374,15 @@ void VMManager::Internal::Throttle(bool vsync_start)
 		// Finally, set our next frame start to when this one ends
 		s_limiter_frame_start = uExpectedEnd;
 	}
+}
+
+void VMManager::Internal::HasEnteredPS1Mode()
+{
+	s_ps1_mode = true;
+	// Make sure to load any per-game settings, usual route won't for PS1 games since it's in emulation.
+	ReloadGameSettings();
+	ApplyGameFixes();
+	MTGS::ApplySettings();
 }
 
 void VMManager::Internal::FrameRateChanged()
