@@ -5,6 +5,9 @@
 
 #include "common/Pcsx2Defs.h"
 
+// BCR wraps around if zero is passed.
+__inline u32 GetBCRCount(u32 bcr) { return (bcr & 0xffff) ? (bcr & 0xffff) : 0x10000; }
+
 extern void psxDma2(u32 madr, u32 bcr, u32 chcr);
 extern void psxDma3(u32 madr, u32 bcr, u32 chcr);
 extern void psxDma6(u32 madr, u32 bcr, u32 chcr);

@@ -9,6 +9,7 @@
 
 #include "Mdec.h"
 #include "IopHw.h"
+#include "IopDma.h"
 
 struct
 {
@@ -226,7 +227,7 @@ void psxDma0(u32 adr, u32 bcr, u32 chcr)
 
 	// bcr LSBs are the blocksize in words
 	// bcr MSBs are the number of block
-	const int size = (bcr >> 16) * (bcr & 0xffff);
+	const int size = (bcr >> 16) * GetBCRCount(bcr);
 	if (size < 0)
 	{
 		// Need to investigate what happen if the transfer is huge
@@ -268,8 +269,8 @@ void psxDma1(u32 adr, u32 bcr, u32 chcr)
 		return;
 	// bcr LSBs are the blocksize in words
 	// bcr MSBs are the number of block
-	int size = (bcr >> 16) * (bcr & 0xffff);
-	const int size2 = (bcr >> 16) * (bcr & 0xffff);
+	int size = (bcr >> 16) * GetBCRCount(bcr);
+	const int size2 = size;
 	if (size < 0)
 	{
 		// Need to investigate what happen if the transfer is huge

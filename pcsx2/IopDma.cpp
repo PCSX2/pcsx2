@@ -27,7 +27,7 @@ static void psxDmaGeneric(u32 madr, u32 bcr, u32 chcr, u32 spuCore)
 	if (chcr & 0x40000000) DevCon.Warning("SPU 2 DMA %c Unusual bit set on 'to' direction chcr = %x madr = %x bcr = %x\n", dmaNum, chcr, madr, bcr);
 	if ((chcr & 0x1) == 0) DevCon.Status("SPU 2 DMA %c loading from spu2 memory chcr = %x madr = %x bcr = %x\n", dmaNum, chcr, madr, bcr);*/
 
-	const int size = (bcr >> 16) * (bcr & 0xFFFF);
+	const int size = (bcr >> 16) * GetBCRCount(bcr);
 
 	switch (chcr)
 	{
@@ -151,7 +151,7 @@ void psxDma6(u32 madr, u32 bcr, u32 chcr)
 
 void psxDma8(u32 madr, u32 bcr, u32 chcr)
 {
-	const int size = (bcr >> 16) * (bcr & 0xFFFF);
+	const int size = (bcr >> 16) * GetBCRCount(bcr);
 
 	switch (chcr & 0x01000201)
 	{
@@ -204,11 +204,11 @@ void psxDma10(u32 madr, u32 bcr, u32 chcr)
 void psxDma11(u32 madr, u32 bcr, u32 chcr)
 {
 	unsigned int i, j;
-	int size = (bcr >> 16) * (bcr & 0xffff);
+	int size = (bcr >> 16) * GetBCRCount(bcr);
 	PSXDMA_LOG("*** DMA 11 - SIO2 in *** %lx addr = %lx size = %lx", chcr, madr, bcr);
 	// Set dmaBlockSize, so SIO2 knows to count based on the DMA block rather than SEND3 length.
 	// When SEND3 is written, SIO2 will automatically reset this to zero.
-	g_Sio2.dmaBlockSize = (bcr & 0xffff) * 4;
+	g_Sio2.dmaBlockSize = GetBCRCount(bcr) * 4;
 
 	if (chcr != 0x01000201)
 	{
@@ -217,8 +217,22 @@ void psxDma11(u32 madr, u32 bcr, u32 chcr)
 
 	for (i = 0; i < (bcr >> 16); i++)
 	{
-		for (j = 0; j < ((bcr & 0xFFFF) * 4); j++)
+		const u32 block_count = GetBCRCount(bcr) * 4;
+		for (j = 0; j < block_count; j++)
 		{
+			// Let's break out early to avoid any message spam
+			if (g_Sio2.queuePosition > g_Sio2.CmdQueue.size())
+			{
+				if (block_count != 0x10000)
+					madr += block_count - j;
+				else
+				{
+					Console.Warning("%s Received data after exhausting all queue entries!", __FUNCTION__);
+					size = 0;
+				}
+				break;
+			}
+
 			const u8 data = iopMemRead8(madr);
 			g_Sio2.Write(data);
 			madr++;
@@ -240,7 +254,7 @@ void psxDMA11Interrupt()
 
 void psxDma12(u32 madr, u32 bcr, u32 chcr)
 {
-	int size = ((bcr >> 16) * (bcr & 0xFFFF)) * 4;
+	int size = ((bcr >> 16) * GetBCRCount(bcr)) * 4;
 	PSXDMA_LOG("*** DMA 12 - SIO2 out *** %lx addr = %lx size = %lx", chcr, madr, size);
 
 	if (chcr != 0x41000200)
@@ -250,13 +264,25 @@ void psxDma12(u32 madr, u32 bcr, u32 chcr)
 
 	bcr = size;
 
-	while (bcr > 0)
+	if (!g_Sio2FifoOut.empty())
 	{
-		const u8 data = g_Sio2.Read();
-		iopMemWrite8(madr, data);
-		bcr--;
-		madr++;
+		while (bcr > 0)
+		{
+			const u8 data = g_Sio2.Read();
+			iopMemWrite8(madr, data);
+			bcr--;
+			madr++;
+
+			if (g_Sio2FifoOut.empty())
+			{
+				madr += bcr;
+				bcr = 0;
+				break;
+			}
+		}
 	}
+
+	size -= bcr;
 
 	HW_DMA12_MADR = madr;
 	PSX_INT(IopEvt_Dma12, (size >> 2));
