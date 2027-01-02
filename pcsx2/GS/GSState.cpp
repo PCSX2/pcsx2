@@ -1740,7 +1740,7 @@ void GSState::ApplyTEX0(GIFRegTEX0& TEX0)
 			BITBLTBUF.SBW = m_env.TEXCLUT.CBW;
 			BITBLTBUF.SPSM = TEX0.CPSM;
 
-			r.left = m_env.TEXCLUT.COU;
+			r.left = m_env.TEXCLUT.COU << 4;
 			r.top = m_env.TEXCLUT.COV;
 			r.right = r.left + GSLocalMemory::m_psm[TEX0.CPSM].pal;
 			r.bottom = r.top + 1;
