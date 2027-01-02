@@ -98,7 +98,7 @@ const char* MainWindow::DEFAULT_TOOLBAR_LAYOUT =
 	"start_file,start_disc,start_bios,fullscreen_ui,,"
 	"power_off,reset,pause,change_disc,,"
 	"screenshot,video_capture,,"
-	"load_state,save_state,,"
+	"load_state,save_state,save_state_manager,,"
 	"fullscreen,,"
 	"settings,controller_settings,hotkey_settings";
 
@@ -519,6 +519,7 @@ void MainWindow::connectSignals()
 	connect(m_ui.actionToolbarPowerOff, &QAction::triggered, this, [this]() { requestShutdown(true, true, EmuConfig.SaveStateOnShutdown); });
 	connect(m_ui.actionToolbarLoadState, &QAction::triggered, this, [this]() { m_ui.menuLoadState->exec(QCursor::pos()); });
 	connect(m_ui.actionToolbarSaveState, &QAction::triggered, this, [this]() { m_ui.menuSaveState->exec(QCursor::pos()); });
+	connect(m_ui.actionToolbarSaveStateManager, &QAction::triggered, this, &MainWindow::onSaveStateManagerTriggered);
 	connect(m_ui.actionToolbarSettings, &QAction::triggered, this, &MainWindow::onSettingsTriggeredFromToolbar);
 	connect(m_ui.actionToolbarControllerSettings, &QAction::triggered,
 		[this]() { doControllerSettings(ControllerSettingsWindow::Category::GlobalSettings); });
@@ -567,6 +568,7 @@ void MainWindow::connectSignals()
 	connect(m_ui.actionCheckForUpdates, &QAction::triggered, this, [this]() { checkForUpdates(true, true); });
 	connect(m_ui.actionOpenDataDirectory, &QAction::triggered, this, &MainWindow::onToolsOpenDataDirectoryTriggered);
 	connect(m_ui.actionCoverDownloader, &QAction::triggered, this, &MainWindow::onToolsCoverDownloaderTriggered);
+	connect(m_ui.actionSaveStateManager, &QAction::triggered, this, &MainWindow::onSaveStateManagerTriggered);
 	connect(m_ui.actionControllerTester, &QAction::triggered, this, &MainWindow::onToolsControllerTesterTriggered);
 	connect(m_ui.actionShowFavoriteIcons, &QAction::triggered, this, &MainWindow::onShowFavoriteIconsTriggered);
 	connect(m_ui.actionShowCustomSettingsIcons, &QAction::triggered, this, &MainWindow::onShowCustomSettingsIconsTriggered);
@@ -823,6 +825,13 @@ void MainWindow::quit()
 void MainWindow::destroySubWindows()
 {
 	DebuggerWindow::destroyInstance();
+
+	if (m_save_state_manager_window)
+	{
+		m_save_state_manager_window->close();
+		m_save_state_manager_window->deleteLater();
+		m_save_state_manager_window = nullptr;
+	}
 
 	if (m_controller_settings_window)
 	{
@@ -2056,6 +2065,11 @@ void MainWindow::onSaveStateMenuAboutToShow()
 	populateSaveStateMenu(m_ui.menuSaveState, s_current_disc_serial, s_current_disc_crc);
 }
 
+void MainWindow::onSaveStateManagerTriggered()
+{
+	openSaveStateManager();
+}
+
 void MainWindow::onStartFullscreenUITriggered()
 {
 	if (m_display_surface)
@@ -2108,6 +2122,7 @@ static std::vector<ToolbarActionInfo> getToolbarActionRegistry(const Ui::MainWin
 		{"video_capture", ui.actionVideoCapture},
 		{"load_state", ui.actionToolbarLoadState},
 		{"save_state", ui.actionToolbarSaveState},
+		{"save_state_manager", ui.actionToolbarSaveStateManager},
 		{"fullscreen", ui.actionToolbarFullscreen},
 		{"settings", ui.actionToolbarSettings},
 		{"game_settings", ui.actionViewGameProperties},
@@ -3461,6 +3476,23 @@ void MainWindow::doGameSettings(const char* category)
 	}
 }
 
+void MainWindow::openSaveStateManager()
+{
+	if (!m_save_state_manager_window)
+		m_save_state_manager_window = new SaveStateManagerWindow();
+
+	if (!m_save_state_manager_window->isVisible())
+	{
+		m_save_state_manager_window->show();
+	}
+	else
+	{
+		m_save_state_manager_window->raise();
+		m_save_state_manager_window->activateWindow();
+		m_save_state_manager_window->setFocus();
+	}
+}
+
 void MainWindow::openDebugger()
 {
 	DebuggerWindow* dwnd = DebuggerWindow::getInstance();
@@ -3794,7 +3826,12 @@ void MainWindow::populateLoadStateMenu(QMenu* menu, const QString& filename, con
 	const bool is_right_click_menu = (menu != m_ui.menuLoadState);
 	bool has_any_states = false;
 
-	QAction* action = menu->addAction(is_right_click_menu ? tr("Load State File...") : tr("Load From File..."));
+	QAction* action = menu->addAction(tr("Open Save State Manager..."));
+	connect(action, &QAction::triggered, [this]() {
+		onSaveStateManagerTriggered();
+	});
+
+	action = menu->addAction(is_right_click_menu ? tr("Load State File...") : tr("Load From File..."));
 	connect(action, &QAction::triggered, [this, filename]() {
 		const QString path = QDir::toNativeSeparators(QFileDialog::getOpenFileName(this,
 			tr("Select Save State File"), QString(), tr("Save States (*.p2s *.p2s.backup)")));

@@ -206,6 +206,7 @@
     </widget>
     <addaction name="actionOpenDataDirectory"/>
     <addaction name="actionCoverDownloader"/>
+    <addaction name="actionSaveStateManager"/>
     <addaction name="actionControllerTester"/>
     <addaction name="actionToggleSoftwareRendering"/>
     <addaction name="separator"/>
@@ -269,6 +270,7 @@
    <addaction name="separator"/>
    <addaction name="actionToolbarLoadState"/>
    <addaction name="actionToolbarSaveState"/>
+   <addaction name="actionToolbarSaveStateManager"/>
    <addaction name="separator"/>
    <addaction name="actionToolbarFullscreen"/>
    <addaction name="separator"/>
@@ -417,6 +419,14 @@
    </property>
    <property name="text">
     <string comment="In Toolbar">Save State</string>
+   </property>
+  </action>
+  <action name="actionToolbarSaveStateManager">
+   <property name="icon">
+    <iconset theme="save-3-line"/>
+   </property>
+   <property name="text">
+    <string comment="In Toolbar">State Manager</string>
    </property>
   </action>
   <action name="actionExit">
@@ -1074,6 +1084,14 @@
    </property>
    <property name="text">
     <string>&amp;Cover Downloader...</string>
+   </property>
+  </action>
+  <action name="actionSaveStateManager">
+   <property name="icon">
+    <iconset theme="save-3-line"/>
+   </property>
+   <property name="text">
+    <string>Save State &amp;Manager</string>
    </property>
   </action>
   <action name="actionControllerTester">
