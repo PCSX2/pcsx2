@@ -5000,13 +5000,22 @@ void GSRendererHW::Draw()
 			if ((new_w > rt->m_unscaled_size.x || new_h > rt->m_unscaled_size.y || !m_r.rintersect(rt->m_valid).eq(m_r)) && GSConfig.UserHacks_TextureInsideRt >= GSTextureInRtMode::InsideTargets)
 				merge_targets = true;
 
-			if (GSConfig.PreloadFrameWithGSData && m_r.w > rt->m_valid.w)
+			if (GSConfig.PreloadFrameWithGSData && (m_r.w > rt->m_valid.w || m_r.z > rt->m_valid.z))
 			{
 				RGBAMask mask;
 				mask._u32 = GSUtil::GetChannelMask(rt->m_TEX0.PSM);
-				GSVector4i dirty_rect = GSVector4i(std::min(rt->m_valid.x, m_r.x), rt->m_valid.w, std::max(rt->m_valid.z, m_r.z), m_r.w);
-				if (!(dirty_rect.rintersect(m_r).eq(dirty_rect) || !preserve_rt_color))
-					g_texture_cache->AddDirtyRectTarget(rt, dirty_rect, rt->m_TEX0.PSM, rt->m_TEX0.TBW, mask, false);
+				if (m_r.x > rt->m_valid.z || (!IsDiscardingDstRGB() && m_r.z > rt->m_valid.z))
+				{
+					GSVector4i dirty_rect = GSVector4i(rt->m_valid.x, std::min(rt->m_valid.y, m_r.y), m_r.z, std::max(rt->m_valid.w, m_r.w));
+					if (!(dirty_rect.rintersect(m_r).eq(dirty_rect) || !preserve_rt_color))
+						g_texture_cache->AddDirtyRectTarget(rt, dirty_rect, rt->m_TEX0.PSM, rt->m_TEX0.TBW, mask, false);
+				}
+				if (m_r.y > rt->m_valid.w || (!IsDiscardingDstRGB() && m_r.w > rt->m_valid.w))
+				{
+					GSVector4i dirty_rect = GSVector4i(std::min(rt->m_valid.x, m_r.x), rt->m_valid.w, std::max(rt->m_valid.z, m_r.z), m_r.w);
+					if (!(dirty_rect.rintersect(m_r).eq(dirty_rect) || !preserve_rt_color))
+						g_texture_cache->AddDirtyRectTarget(rt, dirty_rect, rt->m_TEX0.PSM, rt->m_TEX0.TBW, mask, false);
+				}
 			}
 
 			rt->ResizeTexture(new_w, new_h);
