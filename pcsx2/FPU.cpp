@@ -2,6 +2,7 @@
 // SPDX-License-Identifier: GPL-3.0+
 
 #include "Common.h"
+#include "PS2Float.h"
 
 #include <cmath>
 
@@ -89,6 +90,19 @@ bool checkUnderflow(u32& xReg, u32 cFlagsToSet) {
 	return false;
 }
 
+bool checkOverflowUnderflowSoft(PS2Float xReg, u32 cFlagsToSet, bool oflw)
+{
+	if ((oflw && xReg.of) || (!oflw && xReg.uf))
+	{
+		_ContVal_ |= (cFlagsToSet);
+		return true;
+	}
+	else if (cFlagsToSet & FPUflagO)
+		_ContVal_ &= oflw ? ~FPUflagO : ~FPUflagU;
+
+	return false;
+}
+
 __fi u32 fp_max(u32 a, u32 b)
 {
 	return ((s32)a < 0 && (s32)b < 0) ? std::min<s32>(a, b) : std::max<s32>(a, b);
@@ -109,6 +123,22 @@ bool checkDivideByZero(u32& xReg, u32 yDivisorReg, u32 zDividendReg, u32 cFlagsT
 	if ( (yDivisorReg & 0x7F800000) == 0 ) {
 		_ContVal_ |= ( (zDividendReg & 0x7F800000) == 0 ) ? cFlagsToSet2 : cFlagsToSet1;
 		xReg = ( (yDivisorReg ^ zDividendReg) & 0x80000000 ) | posFmax;
+		return true;
+	}
+
+	return false;
+}
+
+bool checkDivideByZeroInvalidSoft(PS2Float xReg, u32 cFlagsToSet1, u32 cFlagsToSet2)
+{
+	if (xReg.dz)
+	{
+		_ContVal_ |= cFlagsToSet1;
+		return true;
+	}
+	else if (xReg.iv)
+	{
+		_ContVal_ |= cFlagsToSet2;
 		return true;
 	}
 
@@ -138,7 +168,7 @@ bool checkDivideByZero(u32& xReg, u32 yDivisorReg, u32 zDividendReg, u32 cFlagsT
 #else
 // Used for Comparing; This compares if the floats are exactly the same.
 	#define C_cond_S(cond) {  \
-	   _ContVal_ = ( fpuDouble(_FsValUl_) cond fpuDouble(_FtValUl_) ) ?  \
+	   _ContVal_ = (fpuCompareFull(_FsValUl_) cond fpuCompareFull(_FtValUl_)) ?  \
 				   ( _ContVal_ | FPUflagC ) :  \
 				   ( _ContVal_ & ~FPUflagC );  \
 	}
@@ -182,21 +212,81 @@ float fpuDouble(u32 f)
 	}
 }
 
+static s32 fpuCompareFull(u32 f)
+{
+	if (!(f & 0x7f800000))
+		f = 0;
+	// If f is negative, flip the non-sign bits so integer compares work like fp compares
+	if (f & 0x80000000)
+		f ^= 0x7fffffff;
+	return static_cast<s32>(f);
+}
+
+static __fi PS2Float fpuAccurateAdd(u32 a, u32 b)
+{
+	return PS2Float(a).Add(PS2Float(b));
+}
+
+static __fi PS2Float fpuAccurateSub(u32 a, u32 b)
+{
+	return PS2Float(a).Sub(PS2Float(b));
+}
+
+static __fi PS2Float fpuAccurateMul(u32 a, u32 b)
+{
+	return PS2Float(a).Mul(PS2Float(b));
+}
+
+static __fi PS2Float fpuAccurateDiv(u32 a, u32 b)
+{
+	return PS2Float(a).Div(PS2Float(b));
+}
+
+static __fi PS2Float fpuAccurateMulAdd(u32 a, u32 b, u32 c)
+{
+	return PS2Float(a).MulAdd(PS2Float(b), PS2Float(c));
+}
+
+static __fi PS2Float fpuAccurateMulSub(u32 a, u32 b, u32 c)
+{
+	return PS2Float(a).MulSub(PS2Float(b), PS2Float(c));
+}
+
 void ABS_S() {
 	_FdValUl_ = _FsValUl_ & 0x7fffffff;
 	clearFPUFlags( FPUflagO | FPUflagU );
 }
 
 void ADD_S() {
-	_FdValf_  = fpuDouble( _FsValUl_ ) + fpuDouble( _FtValUl_ );
-	if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_ADDSUB)
+	{
+		PS2Float addres = fpuAccurateAdd(_FsValUl_, _FtValUl_);
+		_FdValUl_ = addres.raw;
+		if (checkOverflowUnderflowSoft(addres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(addres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+		_FdValf_  = fpuDouble( _FsValUl_ ) + fpuDouble( _FtValUl_ );
+		if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
+		checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void ADDA_S() {
-	_FAValf_  = fpuDouble( _FsValUl_ ) + fpuDouble( _FtValUl_ );
-	if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_ADDSUB)
+	{
+		PS2Float addres = fpuAccurateAdd(_FsValUl_, _FtValUl_);
+		_FAValUl_ = addres.raw;
+		if (checkOverflowUnderflowSoft(addres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(addres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+		_FAValf_  = fpuDouble( _FsValUl_ ) + fpuDouble( _FtValUl_ );
+		if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
+		checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void BC1F() {
@@ -247,6 +337,7 @@ void CTC1() {
 
 void CVT_S() {
 	_FdValf_ = (float)_FsValSl_;
+	_FdValf_ = fpuDouble(_FdValUl_);
 }
 
 void CVT_W() {
@@ -257,29 +348,59 @@ void CVT_W() {
 
 void DIV_S() {
 	if (checkDivideByZero( _FdValUl_, _FtValUl_, _FsValUl_, FPUflagD | FPUflagSD, FPUflagI | FPUflagSI)) return;
-	_FdValf_ = fpuDouble( _FsValUl_ ) / fpuDouble( _FtValUl_ );
-	if (checkOverflow( _FdValUl_, 0)) return;
-	checkUnderflow( _FdValUl_, 0);
+	else if (CHECK_FPU_SOFT_DIVSQRT)
+	{
+		PS2Float divres = fpuAccurateDiv(_FsValUl_, _FtValUl_);
+		_FdValUl_ = divres.raw;
+		if (checkOverflowUnderflowSoft(divres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(divres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+		_FdValf_ = fpuDouble( _FsValUl_ ) / fpuDouble( _FtValUl_ );
+		if (checkOverflow( _FdValUl_, 0)) return;
+		checkUnderflow( _FdValUl_, 0);
+	}
 }
 
-/*	The Instruction Set manual has an overly complicated way of
+/*	The Instruction Set manual has an overflow like way of
 	determining the flags that are set. Hopefully this shorter
 	method provides a similar outcome and is faster. (cottonvibes)
 */
 void MADD_S() {
-	FPRreg temp;
-	temp.f = fpuDouble( _FsValUl_ ) * fpuDouble( _FtValUl_ );
-	_FdValf_  = fpuDouble( _FAValUl_ ) + fpuDouble( temp.UL );
-	if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_ADDSUB && CHECK_FPU_SOFT_MUL)
+	{
+		PS2Float fmacres = fpuAccurateMulAdd(_FAValUl_, _FsValUl_, _FtValUl_);
+		_FdValUl_ = fmacres.raw;
+		if (checkOverflowUnderflowSoft(fmacres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(fmacres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+		FPRreg temp;
+		temp.f = fpuDouble( _FsValUl_ ) * fpuDouble( _FtValUl_ );
+		_FdValf_  = fpuDouble( _FAValUl_ ) + fpuDouble( temp.UL );
+		if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
+		checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void MADDA_S() {
-	FPRreg temp;
-	temp.f = fpuDouble(_FsValUl_) * fpuDouble(_FtValUl_);
-	_FAValf_ = fpuDouble(_FAValUl_) + fpuDouble(temp.UL);
-	if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_ADDSUB && CHECK_FPU_SOFT_MUL)
+	{
+		PS2Float fmacres = fpuAccurateMulAdd(_FAValUl_, _FsValUl_, _FtValUl_);
+		_FAValUl_ = fmacres.raw;
+		if (checkOverflowUnderflowSoft(fmacres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(fmacres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+        FPRreg temp;
+        temp.f = fpuDouble(_FsValUl_) * fpuDouble(_FtValUl_);
+        _FAValf_ = fpuDouble(_FAValUl_) + fpuDouble(temp.UL);
+        if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
+        checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void MAX_S() {
@@ -302,19 +423,39 @@ void MOV_S() {
 }
 
 void MSUB_S() {
-	FPRreg temp;
-	temp.f = fpuDouble( _FsValUl_ ) * fpuDouble( _FtValUl_ );
-	_FdValf_ = fpuDouble( _FAValUl_ ) - fpuDouble( temp.UL );
-	if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_ADDSUB && CHECK_FPU_SOFT_MUL)
+	{
+		PS2Float fmacres = fpuAccurateMulSub(_FAValUl_, _FsValUl_, _FtValUl_);
+		_FdValUl_ = fmacres.raw;
+		if (checkOverflowUnderflowSoft(fmacres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(fmacres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+        FPRreg temp;
+        temp.f = fpuDouble( _FsValUl_ ) * fpuDouble( _FtValUl_ );
+        _FdValf_ = fpuDouble( _FAValUl_ ) - fpuDouble( temp.UL );
+        if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
+        checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void MSUBA_S() {
-	FPRreg temp;
-	temp.f = fpuDouble(_FsValUl_) * fpuDouble(_FtValUl_);
-	_FAValf_ = fpuDouble(_FAValUl_) - fpuDouble(temp.UL);
-	if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_ADDSUB && CHECK_FPU_SOFT_MUL)
+	{
+		PS2Float fmacres = fpuAccurateMulSub(_FAValUl_, _FsValUl_, _FtValUl_);
+		_FAValUl_ = fmacres.raw;
+		if (checkOverflowUnderflowSoft(fmacres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(fmacres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+        FPRreg temp;
+        temp.f = fpuDouble(_FsValUl_) * fpuDouble(_FtValUl_);
+        _FAValf_ = fpuDouble(_FAValUl_) - fpuDouble(temp.UL);
+        if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
+        checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void MTC1() {
@@ -322,15 +463,35 @@ void MTC1() {
 }
 
 void MUL_S() {
-	_FdValf_  = fpuDouble( _FsValUl_ ) * fpuDouble( _FtValUl_ );
-	if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_MUL)
+	{
+		PS2Float mulres = fpuAccurateMul(_FsValUl_, _FtValUl_);
+		_FdValUl_ = mulres.raw;
+		if (checkOverflowUnderflowSoft(mulres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(mulres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+		_FdValf_  = fpuDouble( _FsValUl_ ) * fpuDouble( _FtValUl_ );
+		if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
+		checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void MULA_S() {
-	_FAValf_  = fpuDouble( _FsValUl_ ) * fpuDouble( _FtValUl_ );
-	if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_MUL)
+	{
+		PS2Float mulres = fpuAccurateMul(_FsValUl_, _FtValUl_);
+		_FAValUl_ = mulres.raw;
+		if (checkOverflowUnderflowSoft(mulres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(mulres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+		_FAValf_  = fpuDouble( _FsValUl_ ) * fpuDouble( _FtValUl_ );
+		if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
+		checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void NEG_S() {
@@ -341,33 +502,51 @@ void NEG_S() {
 void RSQRT_S() {
 	clearFPUFlags(FPUflagD | FPUflagI);
 
-	if ( _FtValUl_ & 0x80000000 ) // Ft is negative
-		_ContVal_ |= FPUflagI | FPUflagSI;
-
-	if ( ( _FtValUl_ & 0x7F800000 ) == 0 ) // Ft is zero (Denormals are Zero)
+	if (CHECK_FPU_SOFT_DIVSQRT)
 	{
-		if ( ( _FsValUl_ & 0x7F800000 ) == 0 )
-			_ContVal_ |= FPUflagI | FPUflagSI; // 0 / 0
-		else
-			_ContVal_ |= FPUflagD | FPUflagSD; // x / 0
-		_FdValUl_ = ( _FsValUl_ & 0x80000000 ) | posFmax;
-		return;
+		PS2Float rsqrtres = PS2Float(_FsValUl_).Rsqrt(_FtValUl_);
+		_FdValUl_ = rsqrtres.raw;
+		if (checkDivideByZeroInvalidSoft(rsqrtres, FPUflagD | FPUflagSD, FPUflagI | FPUflagSI)) return;
+		if (checkOverflowUnderflowSoft(rsqrtres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(rsqrtres, FPUflagU | FPUflagSU, false);
 	}
 	else
 	{
-		_FdValf_ = fpuDouble( _FsValUl_ ) / sqrtf( fabs( fpuDouble( _FtValUl_ ) ) );
-	}
+		if ( _FtValUl_ & 0x80000000 ) // Ft is negative
+			_ContVal_ |= FPUflagI | FPUflagSI;
 
-	if (checkOverflow( _FdValUl_, 0)) return;
-	checkUnderflow( _FdValUl_, 0);
+		if ( ( _FtValUl_ & 0x7F800000 ) == 0 ) // Ft is zero (Denormals are Zero)
+		{
+			if ( ( _FsValUl_ & 0x7F800000 ) == 0 )
+				_ContVal_ |= FPUflagI | FPUflagSI; // 0 / 0
+			else
+				_ContVal_ |= FPUflagD | FPUflagSD; // x / 0
+			_FdValUl_ = ( _FsValUl_ & 0x80000000 ) | posFmax;
+			return;
+		}
+		else
+		{
+			_FdValf_ = fpuDouble( _FsValUl_ ) / sqrtf( fabs( fpuDouble( _FtValUl_ ) ) );
+		}
+
+		if (checkOverflow( _FdValUl_, 0)) return;
+		checkUnderflow( _FdValUl_, 0);
+	}
 }
 
 void SQRT_S() {
 	clearFPUFlags(FPUflagI | FPUflagD);
 
-	if ( _FtValUl_ & 0x80000000 ) // Ft is negative
+	if (CHECK_FPU_SOFT_DIVSQRT)
+	{
+		PS2Float sqrtres = PS2Float(_FtValUl_).Sqrt();
+		_FdValUl_ = sqrtres.raw;
+		if (checkDivideByZeroInvalidSoft(sqrtres, FPUflagD | FPUflagSD, FPUflagI | FPUflagSI)) return;
+		if (checkOverflowUnderflowSoft(sqrtres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(sqrtres, FPUflagU | FPUflagSU, false);
+	}
+    else if ( _FtValUl_ & 0x80000000 ) // Ft is negative
 		_ContVal_ |= FPUflagI | FPUflagSI;
-
 	if ( ( _FtValUl_ & 0x7F800000 ) == 0 ) // If Ft = +/-0
 		_FdValUl_ = 0; // result is 0
 	else
@@ -375,15 +554,35 @@ void SQRT_S() {
 }
 
 void SUB_S() {
-	_FdValf_  = fpuDouble( _FsValUl_ ) - fpuDouble( _FtValUl_ );
-	if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_ADDSUB)
+	{
+		PS2Float subres = fpuAccurateSub(_FsValUl_, _FtValUl_);
+		_FdValUl_ = subres.raw;
+		if (checkOverflowUnderflowSoft(subres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(subres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+		_FdValf_  = fpuDouble( _FsValUl_ ) - fpuDouble( _FtValUl_ );
+		if (checkOverflow( _FdValUl_, FPUflagO | FPUflagSO)) return;
+		checkUnderflow( _FdValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 void SUBA_S() {
-	_FAValf_  = fpuDouble( _FsValUl_ ) - fpuDouble( _FtValUl_ );
-	if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
-	checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	if (CHECK_FPU_SOFT_ADDSUB)
+	{
+		PS2Float subres = fpuAccurateSub(_FsValUl_, _FtValUl_);
+		_FAValUl_ = subres.raw;
+		if (checkOverflowUnderflowSoft(subres, FPUflagO | FPUflagSO, true)) return;
+		checkOverflowUnderflowSoft(subres, FPUflagU | FPUflagSU, false);
+	}
+	else
+	{
+		_FAValf_  = fpuDouble( _FsValUl_ ) - fpuDouble( _FtValUl_ );
+		if (checkOverflow( _FAValUl_, FPUflagO | FPUflagSO)) return;
+		checkUnderflow( _FAValUl_, FPUflagU | FPUflagSU);
+	}
 }
 
 }	// End Namespace COP1
