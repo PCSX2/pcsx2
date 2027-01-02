@@ -86,6 +86,8 @@
 		<file>icons/black/svg/price-tag-list-fill.svg</file>
 		<file>icons/black/svg/price-tag-fill.svg</file>
 		<file>icons/black/svg/printer-fill.svg</file>
+		<file>icons/black/svg/ps1-fill.svg</file>
+		<file>icons/black/svg/ps2-fill.svg</file>
 		<file>icons/black/svg/realplay-sphere-fill.svg</file>
 		<file>icons/black/svg/refresh-line.svg</file>
 		<file>icons/black/svg/restart-line.svg</file>
@@ -200,6 +202,8 @@
 		<file>icons/white/svg/price-tag-list-fill.svg</file>
 		<file>icons/white/svg/price-tag-fill.svg</file>
 		<file>icons/white/svg/printer-fill.svg</file>
+		<file>icons/white/svg/ps1-fill.svg</file>
+		<file>icons/white/svg/ps2-fill.svg</file>
 		<file>icons/white/svg/realplay-sphere-fill.svg</file>
 		<file>icons/white/svg/refresh-line.svg</file>
 		<file>icons/white/svg/restart-line.svg</file>
