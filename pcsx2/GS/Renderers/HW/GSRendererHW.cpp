@@ -9374,19 +9374,19 @@ void GSRendererHW::EmulateAlphaTestSecondPass()
 			m_conf.alpha_second_pass.ps.afail = PS_AFAIL::KEEP;
 		}
 
-		if (m_conf.require_full_barrier ||
-			(m_conf.require_one_barrier && m_prim_overlap == PRIM_OVERLAP_NO) ||
-			g_gs_device->Features().framebuffer_fetch)
-		{
-			GL_INS("HW: Alpha test: RGB_ONLY_DSB => RGB_ONLY due to FB fetch or barriers.");
-			m_conf.ps.afail = PS_AFAIL::RGB_ONLY;
-		}
-
 		// Setup for RBG_ONLY dual source blend selection
 		if (m_conf.ps.afail == PS_AFAIL::RGB_ONLY_DSB)
 		{
 			pxAssert(m_conf.alpha_test == GSHWDrawConfig::AlphaTestMode::SIMPLE_RGB_ONLY);
-			if (!m_conf.blend.enable)
+
+			if (m_conf.require_full_barrier ||
+				(m_conf.require_one_barrier && m_prim_overlap == PRIM_OVERLAP_NO) ||
+				g_gs_device->Features().framebuffer_fetch)
+			{
+				GL_INS("HW: Alpha test: RGB_ONLY_DSB => RGB_ONLY due to FB fetch or barriers.");
+				m_conf.ps.afail = PS_AFAIL::RGB_ONLY;
+			}
+			else if (!m_conf.blend.enable)
 			{
 				m_conf.blend = GSHWDrawConfig::BlendState(true, GSDevice::CONST_ONE, GSDevice::CONST_ZERO,
 					GSDevice::OP_ADD, GSDevice::SRC1_ALPHA, GSDevice::INV_SRC1_ALPHA, false, 0);
