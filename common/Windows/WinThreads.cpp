@@ -51,7 +51,7 @@ Threading::ThreadHandle::ThreadHandle(const ThreadHandle& handle)
 	{
 		HANDLE new_handle;
 		if (DuplicateHandle(GetCurrentProcess(), (HANDLE)handle.m_native_handle,
-				GetCurrentProcess(), &new_handle, THREAD_QUERY_INFORMATION | THREAD_SET_LIMITED_INFORMATION, FALSE, 0))
+				GetCurrentProcess(), &new_handle, THREAD_QUERY_INFORMATION | THREAD_SET_INFORMATION | THREAD_SET_LIMITED_INFORMATION, FALSE, 0))
 		{
 			m_native_handle = (void*)new_handle;
 		}
@@ -74,7 +74,7 @@ Threading::ThreadHandle::~ThreadHandle()
 Threading::ThreadHandle Threading::ThreadHandle::GetForCallingThread()
 {
 	ThreadHandle ret;
-	ret.m_native_handle = (void*)OpenThread(THREAD_QUERY_INFORMATION | THREAD_SET_LIMITED_INFORMATION, FALSE, GetCurrentThreadId());
+	ret.m_native_handle = (void*)OpenThread(THREAD_QUERY_INFORMATION | THREAD_SET_INFORMATION | THREAD_SET_LIMITED_INFORMATION, FALSE, GetCurrentThreadId());
 	return ret;
 }
 
@@ -97,7 +97,7 @@ Threading::ThreadHandle& Threading::ThreadHandle::operator=(const ThreadHandle& 
 
 	HANDLE new_handle;
 	if (DuplicateHandle(GetCurrentProcess(), (HANDLE)handle.m_native_handle,
-			GetCurrentProcess(), &new_handle, THREAD_QUERY_INFORMATION | THREAD_SET_LIMITED_INFORMATION, FALSE, 0))
+			GetCurrentProcess(), &new_handle, THREAD_QUERY_INFORMATION | THREAD_SET_INFORMATION | THREAD_SET_LIMITED_INFORMATION, FALSE, 0))
 	{
 		m_native_handle = (void*)new_handle;
 	}
@@ -125,10 +125,20 @@ u64 Threading::ThreadHandle::GetCPUTime() const
 
 bool Threading::ThreadHandle::SetAffinity(u64 processor_mask) const
 {
-	if (processor_mask == 0)
-		processor_mask = ~processor_mask;
+	if (!m_native_handle)
+		return false;
 
-	return (SetThreadAffinityMask(GetCurrentThread(), (DWORD_PTR)processor_mask) != 0 || GetLastError() != ERROR_SUCCESS);
+	// A mask with processors outside the process's own mask is rejected, so "any processor" has to be that mask.
+	if (processor_mask == 0)
+	{
+		DWORD_PTR process_mask, system_mask;
+		if (!GetProcessAffinityMask(GetCurrentProcess(), &process_mask, &system_mask))
+			return false;
+
+		processor_mask = static_cast<u64>(process_mask);
+	}
+
+	return (SetThreadAffinityMask((HANDLE)m_native_handle, (DWORD_PTR)processor_mask) != 0);
 }
 
 Threading::Thread::Thread() = default;

@@ -3152,6 +3152,8 @@ void VMManager::CheckForMiscConfigChanges(const Pcsx2Config& old_config)
 	if (HasValidVM() && (EmuConfig.EnableThreadPinning != old_config.EnableThreadPinning ||
 							(s_thread_affinities_set && EmuConfig.Speedhacks.vuThread != old_config.Speedhacks.vuThread)))
 	{
+		// The assignment depends on MTVU, so it has to be redone even if pinning stays on.
+		s_thread_affinities_set = !EmuConfig.EnableThreadPinning;
 		SetEmuThreadAffinities();
 	}
 }
@@ -3729,7 +3731,9 @@ void VMManager::SetEmuThreadAffinities()
 	if (s_thread_affinities_set == new_pin_enable)
 		return;
 
-	s_thread_affinities_set = EmuConfig.EnableThreadPinning;
+	// Not the setting itself: it is still on when a VM shuts down, and the next VM has to be pinned again.
+	s_thread_affinities_set = new_pin_enable;
+	s_software_renderer_processor_list.clear();
 
 	EnsureCPUInfoInitialized();
 
