@@ -13,6 +13,7 @@
 #include "ps2/pgif.h"
 #include "SPU2/spu2.h"
 #include "R3000A.h"
+#include "VMManager.h"
 
 #include "CDVD/Ps1CD.h"
 #include "CDVD/CDVD.h"
@@ -173,6 +174,8 @@ void _hwWrite32( u32 mem, u32 value )
 					{
 						iopIntcIrq(1);
 					}
+					// FIXME: Do all this stuff when a savestate loads if not already in PS1 mode.
+					// Loading from the BIOS will cause PS1 mode to be in 36Mhz and not load the default GS settings.
 					if (value & (1 << 19))
 					{
 						u64 cycle = psxRegs.cycle;
@@ -183,6 +186,7 @@ void _hwWrite32( u32 mem, u32 value )
 						setPs1CDVDSpeed();
 						psxHu32(HW_ICFG) = 0x8;
 						psxHu32(HW_ICTRL) = 1;
+						VMManager::Internal::HasEnteredPS1Mode();
 						psxRegs.cycle = cycle;
 					}
 					if(!(value & 0x100))
