@@ -31,7 +31,7 @@
     </message>
     <message>
         <location filename="../AboutDialog.cpp" line="54"/>
-        <source>Support Forums</source>
+        <source>Forum Archive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -7544,7 +7544,7 @@ The URL was: %1</source>
 <context>
     <name>FullscreenUI</name>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4260"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4259"/>
         <source>Could not find any CD/DVD-ROM devices. Please ensure you have a drive connected and sufficient permissions to access it.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7619,37 +7619,37 @@ The URL was: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4262"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4261"/>
         <source>No save present in this slot.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4263"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4262"/>
         <source>No save states found.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4264"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4263"/>
         <source>Failed to delete save state.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4268"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4267"/>
         <source>Failed to copy text to clipboard.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4270"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4269"/>
         <source>This game has no achievements.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4271"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4270"/>
         <source>This game has no leaderboards.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4389"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4388"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="6430"/>
         <source>Reset System</source>
         <translation type="unfinished"></translation>
@@ -7660,22 +7660,22 @@ The URL was: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4275"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4274"/>
         <source>Launch a game from images scanned from your game directories.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4283"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4282"/>
         <source>Launch a game by selecting a file/disc image.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4287"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4286"/>
         <source>Start the console without any disc inserted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4285"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4284"/>
         <source>Start a game from a disc in your PC&apos;s DVD drive.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -7720,7 +7720,7 @@ The URL was: %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4370"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4369"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="6460"/>
         <source>Options</source>
         <translation type="unfinished"></translation>
@@ -8660,7 +8660,7 @@ Enter the name for the new input profile:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4273"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4272"/>
         <source>Failed to Save State</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8732,7 +8732,7 @@ Supported formats: PNG, JPG, JPEG, BMP.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4332"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4331"/>
         <source>{0} Slot {1}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8935,44 +8935,44 @@ Please check your username and password, and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4359"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4358"/>
         <source>Change Selection</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4360"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4359"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="7121"/>
         <source>Select</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4362"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4361"/>
         <source>Parent Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4363"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4362"/>
         <source>Enter Value</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4364"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4363"/>
         <source>About</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4366"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4365"/>
         <source>Toggle Fullscreen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4365"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4364"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="7120"/>
         <source>Navigate</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4367"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4366"/>
         <source>Load Global State</source>
         <translation type="unfinished"></translation>
     </message>
@@ -8982,27 +8982,27 @@ Please check your username and password, and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4368"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4367"/>
         <source>Return To Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4369"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4368"/>
         <source>Select State</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4372"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4371"/>
         <source>Select Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4375"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4374"/>
         <source>Change View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4376"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4375"/>
         <source>Launch Options</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9047,53 +9047,53 @@ Please check your username and password, and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4276"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4275"/>
         <source>Start Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4277"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4276"/>
         <source>Launch a game from a file, disc, or starts the console without any disc inserted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4279"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4278"/>
         <source>Changes settings for the application.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4281"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4280"/>
         <source>Return to desktop mode, or exit the application.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4288"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4287"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="7122"/>
         <source>Back</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4289"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4288"/>
         <source>Return to the previous menu.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4290"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4289"/>
         <source>Exit PCSX2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4291"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4290"/>
         <source>Completely exits the application, returning you to your desktop.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4292"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4291"/>
         <source>Desktop Mode</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4293"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4292"/>
         <source>Exits Big Picture mode, returning to the desktop interface.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9383,7 +9383,7 @@ Please check your username and password, and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4278"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4277"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="6731"/>
         <source>Settings</source>
         <translation type="unfinished"></translation>
@@ -9519,7 +9519,7 @@ Please check your username and password, and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4295"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4294"/>
         <source>Load State</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9669,84 +9669,84 @@ Please check your username and password, and try again.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4296"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4295"/>
         <source>Save State</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4297"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4296"/>
         <source>Load Resume State</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4298"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4297"/>
         <source>A resume save state created at %s was found.
 
 Do you want to load this save and continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4300"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4299"/>
         <source>Region: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4301"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4300"/>
         <source>Compatibility: </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4299"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4298"/>
         <source>No Game Selected</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4303"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4302"/>
         <source>Search Directories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4304"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4303"/>
         <source>Adds a new directory to the game search list.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4305"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4304"/>
         <source>Scanning Subdirectories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4306"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4305"/>
         <source>Not Scanning Subdirectories</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4307"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4306"/>
         <source>List Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4308"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4307"/>
         <source>Sets which view the game list will open to.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4309"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4308"/>
         <source>Determines which field the game list will be sorted by.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4310"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4309"/>
         <source>Reverses the game list sort order from the default (usually ascending to descending).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4312"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4311"/>
         <source>Only displays games marked as favorites in the list and grid.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4315"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4314"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="6491"/>
         <source>Operations</source>
         <translation type="unfinished"></translation>
@@ -9757,27 +9757,27 @@ Do you want to load this save and continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4316"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4315"/>
         <source>Identifies any new files added to the game directories.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4317"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4316"/>
         <source>Forces a full rescan of all games previously identified.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4318"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4317"/>
         <source>About PCSX2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4319"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4318"/>
         <source>PCSX2 is a free and open-source PlayStation 2 (PS2) emulator. Its purpose is to emulate the PS2&apos;s hardware, using a combination of MIPS CPU Interpreters, Recompilers and a Virtual Machine which manages hardware states and PS2 system memory. This allows you to play PS2 games on your PC, with many additional features and benefits.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4320"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4319"/>
         <source>PlayStation 2 and PS2 are registered trademarks of Sony Interactive Entertainment. This application is not affiliated in any way with Sony Interactive Entertainment.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9802,7 +9802,7 @@ Do you want to load this save and continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4259"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4258"/>
         <source>Error</source>
         <translation type="unfinished"></translation>
     </message>
@@ -9957,19 +9957,19 @@ Do you want to load this save and continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4327"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4326"/>
         <source>An error occurred while deleting empty game settings:
 {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4326"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4325"/>
         <source>An error occurred while saving game settings:
 {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4328"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4327"/>
         <source>{} is not a valid disc image.</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10054,62 +10054,62 @@ Do you want to load this save and continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4329"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4328"/>
         <source>This Session: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4330"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4329"/>
         <source>All Time: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4331"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4330"/>
         <source>Save Slot {0}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4333"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4332"/>
         <source>Saved {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4334"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4333"/>
         <source>{} does not exist.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4335"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4334"/>
         <source>{} deleted.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4336"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4335"/>
         <source>Failed to delete {}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4337"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4336"/>
         <source>File: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4338"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4337"/>
         <source>CRC: {:08X}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4339"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4338"/>
         <source>Time Played: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4340"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4339"/>
         <source>Last Played: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4341"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4340"/>
         <source>Size: {:.2f} MB</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10418,7 +10418,7 @@ Do you want to load this save and continue?</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4261"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4260"/>
         <source>Your memory card is still saving data.
 
 WARNING: Shutting down now can IRREVERSIBLY CORRUPT YOUR MEMORY CARD.
@@ -10489,12 +10489,12 @@ Do you want to shutdown anyway and IRREVERSIBLY CORRUPT YOUR MEMORY CARD?</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4266"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4265"/>
         <source>empty title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4267"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4266"/>
         <source>no serial</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10744,7 +10744,7 @@ Do you want to shutdown anyway and IRREVERSIBLY CORRUPT YOUR MEMORY CARD?</sourc
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4311"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4310"/>
         <source>Shows Titles for Games when in Game Grid View Mode</source>
         <translation type="unfinished"></translation>
     </message>
@@ -10786,7 +10786,7 @@ Your password will not be saved in PCSX2, an access token will be generated and 
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4342"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4341"/>
         <source>Are you sure you want to reset the play time for &apos;{}&apos; ({})?
 
 Your current play time is {}.
@@ -10795,17 +10795,17 @@ This action cannot be undone.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4346"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4345"/>
         <source>Failed to Load State From Backup Slot {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4347"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4346"/>
         <source>Failed to Load State From Slot {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4348"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4347"/>
         <source>Failed to Save State To Slot {}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12052,17 +12052,17 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4371"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4370"/>
         <source>Load/Save State</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4377"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4376"/>
         <source>Startup Error</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4382"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4381"/>
         <source>WARNING: Memory Card Busy</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12132,7 +12132,7 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4408"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4407"/>
         <source>Full Boot</source>
         <translation type="unfinished"></translation>
     </message>
@@ -12792,116 +12792,116 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4350"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4349"/>
         <source>Game Grid</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4274"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4273"/>
         <source>Game List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4265"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4264"/>
         <source>Scanning for new games...</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4294"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4293"/>
         <source>Recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4302"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4301"/>
         <source>Game List Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4313"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4312"/>
         <source>Shows a star icon in the game list on favorited games.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4314"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4313"/>
         <source>Shows a gear icon in the game list on games with custom settings applied.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4349"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4348"/>
         <source>Capture</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4351"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4350"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="7128"/>
         <source>Type</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4352"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4351"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="7126"/>
         <source>Serial</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4353"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4352"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="7125"/>
         <source>Title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4354"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4353"/>
         <source>File Title</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4355"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4354"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="7127"/>
         <source>CRC</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4356"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4355"/>
         <source>Time Played</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4357"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4356"/>
         <source>Last Played</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4358"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4357"/>
         <source>Size</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4380"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4379"/>
         <source>Select Disc Image</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4381"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4380"/>
         <source>Select Disc Drive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4282"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4281"/>
         <source>Start File</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4286"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4285"/>
         <source>Start BIOS</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4284"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4283"/>
         <source>Start Disc</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4280"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4279"/>
         <source>Exit</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13056,7 +13056,7 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4407"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4406"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="7165"/>
         <source>Fast Boot</source>
         <translation type="unfinished"></translation>
@@ -13077,7 +13077,7 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4361"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4360"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="6726"/>
         <source>Cancel</source>
         <translation type="unfinished"></translation>
@@ -13368,92 +13368,92 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4383"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4382"/>
         <source>Resume Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4395"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4394"/>
         <source>Toggle Frame Limit</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4384"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4383"/>
         <source>Achievements</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4392"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4391"/>
         <source>Save Screenshot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4396"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4395"/>
         <source>Switch To Software Renderer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4397"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4396"/>
         <source>Switch To Hardware Renderer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4398"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4397"/>
         <source>Change Disc</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4386"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4385"/>
         <source>Close Game</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4387"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4386"/>
         <source>Exit Without Saving</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4388"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4387"/>
         <source>Back To Pause Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4390"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4389"/>
         <source>Exit And Save State</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4391"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4390"/>
         <source>Leaderboards</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4399"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4398"/>
         <source>Game Properties</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4401"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4400"/>
         <source>Delete Save</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4402"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4401"/>
         <source>Close Menu</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4404"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4403"/>
         <source>Delete State</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4403"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4402"/>
         <source>Default Boot</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4269"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4268"/>
         <source>Download Failed</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13473,27 +13473,27 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4321"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4320"/>
         <source>PCSX2 can automatically download covers for games which do not currently have a cover set. We do not host any cover images, the user must provide their own source for images.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4322"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4321"/>
         <source>Enter one or more cover image URL templates below. Variables such as ${serial} and ${title} are supported. See the Qt Cover Downloader for more information.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4323"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4322"/>
         <source>URLs:</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4324"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4323"/>
         <source>Saves covers using the game&apos;s title instead of serial number.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4325"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4324"/>
         <source>Downloading covers...</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13503,17 +13503,17 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4343"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4342"/>
         <source>Version: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4344"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4343"/>
         <source>Error: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4345"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4344"/>
         <source>Warning: {}</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13529,168 +13529,168 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4373"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4372"/>
         <source>Cover Downloader</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4374"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4373"/>
         <source>Refresh List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4378"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4377"/>
         <source>Open Setup Guide</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4385"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4384"/>
         <source>Emulation</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4393"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4392"/>
         <source>Stop Recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4394"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4393"/>
         <source>Start Recording</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4400"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4399"/>
         <location filename="../../pcsx2/ImGui/FullscreenUI_Settings.cpp" line="6749"/>
         <source>Global Settings</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4405"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4404"/>
         <source>Remove from Favorites</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4406"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4405"/>
         <source>Add to Favorites</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4409"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4408"/>
         <source>Reset Play Time</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4410"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4409"/>
         <source>Confirm Reset</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4411"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4410"/>
         <source>Add Search Directory</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4412"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4411"/>
         <source>Open in File Browser</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4413"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4412"/>
         <source>Disable Subdirectory Scanning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4414"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4413"/>
         <source>Enable Subdirectory Scanning</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4415"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4414"/>
         <source>Remove From List</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4416"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4415"/>
         <source>Default View</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4417"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4416"/>
         <source>Sort By</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4418"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4417"/>
         <source>Sort Reversed</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4419"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4418"/>
         <source>Show Titles</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4420"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4419"/>
         <source>Favorites Only</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4421"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4420"/>
         <source>Show Favorite Icons</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4422"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4421"/>
         <source>Show Custom Settings Icons</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4423"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4422"/>
         <source>Scan For New Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4424"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4423"/>
         <source>Rescan All Games</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4425"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4424"/>
         <source>Website</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
         <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4426"/>
-        <source>Support Forums</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4427"/>
         <source>GitHub Repository</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4428"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4427"/>
         <source>License</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4379"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4378"/>
         <source>Close</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4429"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4425"/>
+        <source>Forum Archive</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4428"/>
         <source>Use Title File Names</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4430"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4429"/>
         <source>Stop</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4431"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4430"/>
         <source>Start</source>
         <translation type="unfinished"></translation>
     </message>
@@ -13710,7 +13710,7 @@ which produces much nicer sound during fast-forward/slowdown.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4272"/>
+        <location filename="../../pcsx2/ImGui/FullscreenUI.cpp" line="4271"/>
         <source>Failed to Load State</source>
         <translation type="unfinished"></translation>
     </message>
@@ -20641,11 +20641,6 @@ Right click to clear binding</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../MainWindow.ui" line="533"/>
-        <source>Support &amp;Forums...</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <location filename="../MainWindow.ui" line="557"/>
         <source>&amp;Discord Server...</source>
         <translation type="unfinished"></translation>
@@ -20795,6 +20790,11 @@ Right click to clear binding</source>
     <message>
         <location filename="../MainWindow.ui" line="504"/>
         <source>&amp;Fullscreen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <location filename="../MainWindow.ui" line="533"/>
+        <source>Forum &amp;Archive</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -24789,49 +24789,49 @@ Please verify your controller settings and amend if required.</source>
 <context>
     <name>SaveState</name>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1042"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1054"/>
         <source>Failed to open zip file &apos;{}&apos; for save state: {}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1054"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1066"/>
         <source>Failed to save state to zip file &apos;{}&apos;.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1063"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1075"/>
         <source>Failed to save state to zip file &apos;{}&apos;: {}.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1112"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1124"/>
         <source>This save state was created with PCSX2 version {0}. It is no longer compatible with your current PCSX2 version {1}.
 
 If you have any unsaved progress on this save state, you can download the compatible PCSX2 version {0} from pcsx2.net, load the save state, and save your progress to the memory card.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1248"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1260"/>
         <source>Failed to load state from slot {}: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1245"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1257"/>
         <source>Failed to load state from backup slot {}: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1252"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1264"/>
         <source>Failed to load state: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1264"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1276"/>
         <source>Failed to save state to slot {}: {}</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../../pcsx2/SaveState.cpp" line="1266"/>
+        <location filename="../../pcsx2/SaveState.cpp" line="1278"/>
         <source>Failed to save state: {}</source>
         <translation type="unfinished"></translation>
     </message>
