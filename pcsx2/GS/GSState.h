@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include <optional>
 #include "GS/GS.h"
 #include "GS/GSPerfMon.h"
 #include "GS/GSLocalMemory.h"
@@ -280,6 +281,14 @@ public:
 		FullCover,
 	};
 
+	enum TriQuadType
+	{
+		TQStandard,
+		TQShuffle,
+		TQAxisAligned,
+		TQCount,
+	};
+
 	GIFPath m_path[4] = {};
 	const GIFRegPRIM* PRIM = nullptr;
 	GSPrivRegSet* m_regs = nullptr;
@@ -292,10 +301,7 @@ public:
 	GSVector4i temp_draw_rect;
 	std::unique_ptr<GSDumpBase> m_dump;
 	bool m_scissor_invalid = false;
-	bool m_quad_check_valid = false;
-	bool m_quad_check_valid_shuffle = false;
-	bool m_are_quads = false;
-	bool m_are_quads_shuffle = false;
+	std::optional<bool> m_are_quads[TQCount];
 	bool m_nativeres = false;
 	bool m_mipmap = false;
 	bool m_texflush_flag = false;
@@ -533,10 +539,10 @@ public:
 	void DumpVertices(const std::string& filename);
 	void DumpTransferList(const std::string& filename);
 	void DumpTransferImages();
-	
-	template<bool shuffle_check>
+
+	template<TriQuadType TYPE>
 	bool TrianglesAreQuadsImpl();
-	bool TrianglesAreQuads(bool shuffle_check = false);
+	bool TrianglesAreQuads(TriQuadType type = TQStandard);
 	template <u32 primclass>
 	PRIM_OVERLAP GetPrimitiveOverlapDrawlistImpl(bool save_drawlist = false, bool save_bbox = false,
 		float bbox_scale = 1.0f, u32* max_size = nullptr);

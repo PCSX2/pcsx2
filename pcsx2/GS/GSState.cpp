@@ -2638,8 +2638,10 @@ void GSState::FlushPrim()
 
 		// Skip draw if Z test is enabled, but set to fail all pixels.
 		const bool skip_draw = (m_context->TEST.ZTE && m_context->TEST.ZTST == ZTST_NEVER);
-		m_quad_check_valid = false;
-		m_quad_check_valid_shuffle = false;
+		for (auto& are_quads : m_are_quads)
+		{
+			are_quads.reset();
+		}
 		m_drawlist.clear();
 		m_drawlist_bbox.clear();
 
@@ -4161,37 +4163,35 @@ __forceinline bool AreTrianglesQuadNonAA(const GSVertex* RESTRICT vin, const u16
 	return false;
 }
 
-template<bool shuffle_check>
+template<GSState::TriQuadType TYPE>
 bool GSState::TrianglesAreQuadsImpl()
 {
 	// are_quads: triangles form axis-aligned quads and they line up end-to-end.
 	// In a shuffle check we want the bboxes
 	// to line up end-to-end when we shift the coordinates by 8 pixels horizontally.
-	// Special case: when only 2 triangles, the quad need not be axis aligned.
-	
-	bool& quad_check_valid = shuffle_check ? m_quad_check_valid_shuffle : m_quad_check_valid;
-	bool& are_quads = shuffle_check ? m_are_quads_shuffle : m_are_quads;
+	// Special case: when only 2 triangles, the quad need not be axis aligned unless forced.
 
 	// Check if the result is cached.
-	if (quad_check_valid)
-		return are_quads;
-
-	quad_check_valid = true;
-	are_quads = true;
+	if (m_are_quads[TYPE].has_value())
+		return *m_are_quads[TYPE];
 
 	if (m_index->tail % 6 != 0)
 	{
-		are_quads = false;
+		m_are_quads[TYPE] = false;
 		return false;
 	}
 
-	constexpr GSVector4i offset = shuffle_check ? GSVector4i::cxpr(8 << 4, 0, 8 << 4, 0) : GSVector4i::cxpr(0);
+	bool are_quads = true;
+
+	constexpr GSVector4i offset = (TYPE == TQShuffle) ?
+		GSVector4i::cxpr(8 << 4, 0, 8 << 4, 0) :
+		GSVector4i::cxpr(0);
 
 	const GSVertex* RESTRICT v = m_vertex->buff;
 	const u16* RESTRICT index = m_index->buff;
 	const size_t count = m_index->tail;
 
-	if (m_index->tail == 6)
+	if (TYPE != TQAxisAligned && m_index->tail == 6)
 	{
 		// Non-axis aligned check when only two triangles
 		are_quads = AreTrianglesQuadNonAA(v, &index[0], &index[3]);
@@ -4214,9 +4214,9 @@ bool GSState::TrianglesAreQuadsImpl()
 			}
 
 			// tri.b is right angle corner
-			GSVector4i corner0 = GSVector4i(v[idx0[tri0.b]].m[1]).upl16().xyxy();
-			GSVector4i corner1 = GSVector4i(v[idx1[tri1.b]].m[1]).upl16().xyxy();
-			GSVector4i bbox = corner0.runion(corner1);
+			const GSVector4i corner0 = GSVector4i(v[idx0[tri0.b]].m[1]).upl16().xyxy();
+			const GSVector4i corner1 = GSVector4i(v[idx1[tri1.b]].m[1]).upl16().xyxy();
+			const GSVector4i bbox = corner0.runion(corner1);
 
 			if (are_quads && i > 0)
 			{
@@ -4246,12 +4246,22 @@ bool GSState::TrianglesAreQuadsImpl()
 		}
 	}
 
+	m_are_quads[TYPE] = are_quads; // Cache result for repeated checks in same draw.
+
 	return are_quads;
 }
 
-bool GSState::TrianglesAreQuads(bool shuffle_check)
+bool GSState::TrianglesAreQuads(TriQuadType type)
 {
-	return shuffle_check ? TrianglesAreQuadsImpl<true>() : TrianglesAreQuadsImpl<false>();
+	switch (type)
+	{
+		case TQStandard: return TrianglesAreQuadsImpl<TQStandard>();
+		case TQShuffle: return TrianglesAreQuadsImpl<TQShuffle>();
+		case TQAxisAligned: return TrianglesAreQuadsImpl<TQAxisAligned>();
+		case TQCount: break;
+	}
+	pxFailRel("Invalid TriQuadType enum");
+	return false;
 }
 
 template<u32 primclass>
@@ -4300,7 +4310,8 @@ GSState::PRIM_OVERLAP GSState::GetPrimitiveOverlapDrawlistImpl(bool save_drawlis
 	// Allows faster comparison than using O(n^2) for full pairwise intersections.
 	// Check Virtua Fighter for example.
 
-	if (primclass == GS_TRIANGLE_CLASS && m_quad_check_valid && m_are_quads && !using_aa1)
+	if (primclass == GS_TRIANGLE_CLASS && m_are_quads[TQStandard].has_value() &&
+		*m_are_quads[TQStandard] && !using_aa1)
 	{
 		// The triangles-are-quads check already ensures that there is no overlap.
 		if (save_drawlist)
@@ -4898,7 +4909,10 @@ void GSState::CalculatePrimitiveCoversWithoutGaps()
 	}
 	else if (m_vt.m_primclass == GS_TRIANGLE_CLASS)
 	{
-		m_primitive_covers_without_gaps = ((m_index->tail == 6 || ((m_index->tail % 6) == 0 && m_primitive_covers_without_gaps == FullCover)) && TrianglesAreQuads()) ? m_primitive_covers_without_gaps : GapsFound;
+		// Full cover only detected for triangles forming tightly packed axis-aligned rectangles.
+		if (m_primitive_covers_without_gaps != FullCover || !TrianglesAreQuads(TQAxisAligned))
+			m_primitive_covers_without_gaps = GapsFound;
+
 		return;
 	}
 	else if (m_vt.m_primclass != GS_SPRITE_CLASS)
@@ -4911,7 +4925,9 @@ void GSState::CalculatePrimitiveCoversWithoutGaps()
 	if (m_primitive_covers_without_gaps != GapsFound && m_index->tail == 2)
 		return;
 
-	m_primitive_covers_without_gaps = SpriteDrawWithoutGaps() ? (m_primitive_covers_without_gaps == GapsFound ? SpriteNoGaps : m_primitive_covers_without_gaps) : GapsFound;
+	m_primitive_covers_without_gaps = SpriteDrawWithoutGaps() ?
+		(m_primitive_covers_without_gaps == GapsFound ?
+			SpriteNoGaps : m_primitive_covers_without_gaps) : GapsFound;
 }
 
 __forceinline bool GSState::EarlyDetectShuffle(u32 prim)
@@ -6257,7 +6273,7 @@ GSState::TextureMinMaxResult GSState::GetTextureMinMax(GIFRegTEX0 TEX0, GIFRegCL
 		// Adjust texture range when sprites get scissor clipped. Since we linearly interpolate, this
 		// optimization doesn't work when perspective correction is enabled.
 		// Allowing for quads when the gradiant is 1. It's not guaranteed (would need to check the grandient on each vector), but should be close enough.
-		if (m_primitive_covers_without_gaps != NoGapsType::GapsFound && (m_vt.m_primclass == GS_SPRITE_CLASS || (m_vt.m_primclass == GS_TRIANGLE_CLASS && grad.x == 1.0f && grad.y == 1.0f && TrianglesAreQuads(false))))
+		if (m_primitive_covers_without_gaps != NoGapsType::GapsFound && (m_vt.m_primclass == GS_SPRITE_CLASS || (m_vt.m_primclass == GS_TRIANGLE_CLASS && grad.x == 1.0f && grad.y == 1.0f && TrianglesAreQuads())))
 		{
 			// When coordinates are fractional, GS appears to draw to the right/bottom (effectively
 			// taking the ceiling), not to the top/left (taking the floor).
