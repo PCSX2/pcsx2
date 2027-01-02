@@ -129,7 +129,7 @@ void SettingsWindow::setupUi(const GameList::Entry* game)
 
 	// Common to both per-game and global settings.
 	addWidget(m_emulation_settings = new EmulationSettingsWidget(this, m_ui.settingsContainer), tr("Emulation"),
-		QStringLiteral("emulation-line"),
+		QStringLiteral("emulation-fill"),
 		tr("<strong>Emulation Settings</strong><hr>These options determine the configuration of frame pacing and game "
 		   "settings.<br><br>Mouse over an option for additional information, and Shift+Wheel to scroll this panel."));
 

@@ -437,7 +437,7 @@
   </action>
   <action name="actionEmulationSettings">
    <property name="icon">
-    <iconset theme="emulation-line"/>
+    <iconset theme="emulation-fill"/>
    </property>
    <property name="text">
     <string>&amp;Emulation</string>
